@@ -66,6 +66,9 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Análise parcial W02–W08](raw/processed/2026-12-14-accumulation-partial-audit.md) — sete janelas analisadas; seleção A0 melhor, lucro operacional não validado; W09 preservada.
 - [Diagnóstico inicial de execução e perdas](raw/processed/2026-12-18-diagnostico-execucao-perdas.md) — distribuição de perdas modeladas, heterogeneidade de BuyEvent e validação matemática pendente.
 - [Hyperliquid Gate 1 — relatório v2](raw/processed/2026-12-18-hyperliquid-gate1-report-v2.md) — 50 contas, 83 requisições sem 429; 8 contas com histórico estrito de 30 dias e 7 copiáveis; PARAR; Gate 2 não executado.
+- [Hyperliquid forward shadow — Etapa 1 v4](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md) — teto de 300 candidatos, mesmas regras; 133 avaliados → 10 copiáveis + controle de 10 disjunto; congelada, pronta para o shadow.
+- [Deploy na OCI — Hyperliquid forward shadow v4](plans/2026-12-18-hyperliquid-shadow-oci-deploy.md) — guia passo a passo de envio via `rsync`, serviço `systemd` 24/7, `summary` e backup.
+- [Hyperliquid forward shadow — Etapa 1 v3](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v3.md) — faixa US$ 25 mil–5 mi, ≤ 10 posições; 100 candidatos → 4 copiáveis + controle de 10 disjunto; congelada.
 - [Hyperliquid forward shadow — Etapa 1 v2](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v2.md) — Opção 2 aprovada; 120 candidatos → 4 copiáveis + controle de 10 disjunto; congelada, abaixo da meta de 10.
 - [Hyperliquid forward shadow — Etapa 1 (v1)](raw/processed/2026-12-18-hyperliquid-shadow-select-report.md) — 48.300 contas → 60 candidatos → 2 copiáveis + controle de 10; congelado, decisão sobre o funil pendente.
 - [Hyperliquid Gate 2 v2 — bug de ordenação corrigido](raw/processed/2026-12-18-hyperliquid-gate2-report-v2.md) — mesmo protocolo; Top 5/10 −US$ 13,54 base; PARAR; supera a v1.

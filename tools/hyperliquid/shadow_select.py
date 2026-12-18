@@ -32,13 +32,13 @@ MIN_MONTH_VOLUME = 25_000.0
 MAX_OPEN_POSITIONS = 10       # clearinghouseState: bots multi-ativo violam a regra de 1 posição por trader
 MIN_MONTH_TURNOVER = 0.5      # volume 30d / accountValue: corta contas quase inativas (igual para os dois grupos)
 MAX_MONTH_TURNOVER = 30.0     # corta HFT (igual para os dois grupos)
-MAX_CANDIDATES = 100          # teto de candidatos avaliados até fechar PRINCIPAL_SIZE aprovados
+MAX_CANDIDATES = 300          # teto de candidatos avaliados até fechar PRINCIPAL_SIZE aprovados
 MAX_FILLS_PER_DAY = 100.0
 MIN_HOLD_MIN, MAX_HOLD_MIN = 60.0, 14 * 24 * 60.0
 MIN_CLOSED_CYCLES = 3
 PRINCIPAL_SIZE = 10
 CONTROL_SIZE = 10
-CONTROL_MAX_FETCH = 60
+CONTROL_MAX_FETCH = 250
 SEED = 20261218
 
 
@@ -169,7 +169,8 @@ def run(out_dir: Path, plan_path: Path) -> dict[str, Any]:
     client = ProbeClient(session, max_info_calls=700)
     fills_store: dict[str, Any] = {}
     cache = load_cache([Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select"),
-                        Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select-v2")])
+                        Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select-v2"),
+                        Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select-v3")])
     cands: list[dict[str, Any]] = []
     for p in perf[:MAX_CANDIDATES]:
         if sum(c["passed"] for c in cands) >= PRINCIPAL_SIZE or client.rate_limited:
@@ -211,8 +212,8 @@ def run(out_dir: Path, plan_path: Path) -> dict[str, Any]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out-dir", type=Path, default=Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select-v3"))
-    p.add_argument("--plan", type=Path, default=Path("maelstrom-docs/plans/2026-12-18-hyperliquid-shadow-watchlist-v3.json"))
+    p.add_argument("--out-dir", type=Path, default=Path("maelstrom-docs/raw/processed/2026-12-18-hyperliquid-shadow-select-v4"))
+    p.add_argument("--plan", type=Path, default=Path("maelstrom-docs/plans/2026-12-18-hyperliquid-shadow-watchlist-v4.json"))
     a = p.parse_args()
     res = run(a.out_dir, a.plan)
     print(json.dumps({k: res[k] for k in res if k not in ("principal", "control", "params")}, indent=1))

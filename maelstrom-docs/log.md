@@ -6,6 +6,14 @@ A pedido do fundador (“Anote isso na wiki por favor, sobre essas possibilidade
 
 Documentadas como hipóteses exploratórias (condicionadas à aprovação do Gate 2 fora da amostra e *forward shadow* ao vivo): Vault nativo (*performance fee* on-chain e requisito de *skin in the game*), interface/bot autocustodiado com *Builder Codes* (*Builder Fee* nativa por volume via Agent Wallet sem permissão de saque), camada SaaS de inteligência e rota híbrida em três fases, junto com pendências de verificação oficial de parâmetros e compliance. D-007 e D-009 permanecem seladas e inalteradas; nenhum código comercial ou capital foi autorizado.
 
+## Hyperliquid — Forward shadow, Etapa 1 v4 (2026-12-18)
+
+Por pedido do fundador, só o teto de candidatos do Principal subiu (100 → 300); filtros e faixa iguais à v3. 133 avaliados → 10 aprovados; Controle de 10 disjunto. Congelado em  (v1–v3 preservadas). Daemon não iniciado. Ver [relatório v4](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md).
+
+## Hyperliquid — Forward shadow, Etapa 1 v3 (2026-12-18)
+
+Faixa de swing traders aprovada pelo fundador (US$ 25 mil–5 mi, giro 0,5–30×, ≤ 10 posições abertas, `allTime` PnL ≥ US$ 50 mil, teto 100 candidatos, controle disjunto). Resultado: 4 aprovados no Principal (meta 10) e 10 no Controle, congelados em `plans/2026-12-18-hyperliquid-shadow-watchlist-v3.json`; v1/v2 preservadas. Gargalo: ≥ 3 ciclos fechados em 30 dias. Daemon não iniciado. Ver [relatório v3](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v3.md).
+
 ## Hyperliquid — Forward shadow, Etapa 1 v2 (2026-12-18)
 
 Opção 2 aprovada pelo fundador: giro 0,5–30×, ranking por `allTime` PnL absoluto, teto de 120 candidatos, controle disjunto. Resultado: 4 aprovados (meta 10) + controle de 10, congelados em `plans/2026-12-18-hyperliquid-shadow-watchlist-v2.json` (v1 preservada). `forward_shadow.py` agora persiste os últimos 5.000 `tid` vistos. Daemon não iniciado. Ver [relatório v2](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v2.md).
