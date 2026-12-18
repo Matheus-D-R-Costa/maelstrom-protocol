@@ -1,0 +1,272 @@
+{
+  "AdminCtoPoolEvent": [
+    47,
+    35,
+    163,
+    249,
+    150,
+    157,
+    147,
+    122
+  ],
+  "AdminUpdateTokenIncentivesEvent": [
+    147,
+    250,
+    108,
+    120,
+    247,
+    29,
+    67,
+    222
+  ],
+  "BoostBuyAndBurnEvent": [
+    63,
+    69,
+    28,
+    22,
+    48,
+    92,
+    194,
+    185
+  ],
+  "BuyEvent": [
+    103,
+    244,
+    82,
+    31,
+    44,
+    245,
+    119,
+    119
+  ],
+  "ClaimCashbackEvent": [
+    226,
+    214,
+    246,
+    33,
+    7,
+    242,
+    147,
+    229
+  ],
+  "ClaimTokenIncentivesEvent": [
+    79,
+    172,
+    246,
+    49,
+    205,
+    91,
+    206,
+    232
+  ],
+  "CloseUserVolumeAccumulatorEvent": [
+    146,
+    159,
+    189,
+    172,
+    146,
+    88,
+    56,
+    244
+  ],
+  "CollectCoinCreatorFeeEvent": [
+    232,
+    245,
+    194,
+    238,
+    234,
+    218,
+    58,
+    89
+  ],
+  "CreateConfigEvent": [
+    107,
+    52,
+    89,
+    129,
+    55,
+    226,
+    81,
+    22
+  ],
+  "CreatePoolEvent": [
+    177,
+    49,
+    12,
+    210,
+    160,
+    118,
+    167,
+    116
+  ],
+  "DepositEvent": [
+    120,
+    248,
+    61,
+    83,
+    31,
+    142,
+    107,
+    144
+  ],
+  "DisableEvent": [
+    107,
+    253,
+    193,
+    76,
+    228,
+    202,
+    27,
+    104
+  ],
+  "ExtendAccountEvent": [
+    97,
+    97,
+    215,
+    144,
+    93,
+    146,
+    22,
+    124
+  ],
+  "InitBoostEvent": [
+    174,
+    124,
+    74,
+    249,
+    4,
+    81,
+    246,
+    17
+  ],
+  "InitUserVolumeAccumulatorEvent": [
+    134,
+    36,
+    13,
+    72,
+    232,
+    101,
+    130,
+    216
+  ],
+  "MigratePoolCoinCreatorEvent": [
+    170,
+    221,
+    82,
+    199,
+    147,
+    165,
+    247,
+    46
+  ],
+  "ReservedFeeRecipientsEvent": [
+    43,
+    188,
+    250,
+    18,
+    221,
+    75,
+    187,
+    95
+  ],
+  "SellEvent": [
+    62,
+    47,
+    55,
+    10,
+    165,
+    3,
+    220,
+    42
+  ],
+  "SetBondingCurveCoinCreatorEvent": [
+    242,
+    231,
+    235,
+    102,
+    65,
+    99,
+    189,
+    211
+  ],
+  "SetBoostAuthorityEvent": [
+    89,
+    128,
+    240,
+    141,
+    91,
+    202,
+    71,
+    105
+  ],
+  "SetMetaplexCoinCreatorEvent": [
+    150,
+    107,
+    199,
+    123,
+    124,
+    207,
+    102,
+    228
+  ],
+  "SweepPoolFeeEvent": [
+    130,
+    164,
+    36,
+    97,
+    228,
+    130,
+    135,
+    165
+  ],
+  "SyncUserVolumeAccumulatorEvent": [
+    197,
+    122,
+    167,
+    124,
+    116,
+    81,
+    91,
+    255
+  ],
+  "UpdateAdminEvent": [
+    225,
+    152,
+    171,
+    87,
+    246,
+    63,
+    66,
+    234
+  ],
+  "UpdateCreatorFeeConfigEvent": [
+    152,
+    198,
+    124,
+    124,
+    106,
+    246,
+    127,
+    191
+  ],
+  "UpdateFeeConfigEvent": [
+    90,
+    23,
+    65,
+    35,
+    62,
+    244,
+    188,
+    208
+  ],
+  "WithdrawEvent": [
+    22,
+    9,
+    133,
+    26,
+    160,
+    44,
+    71,
+    192
+  ]
+}

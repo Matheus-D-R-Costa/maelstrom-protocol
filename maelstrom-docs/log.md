@@ -1,0 +1,351 @@
+# Maelstrom — histórico documental
+
+## Registro de possibilidades de monetização na Hyperliquid — 2026-12-18
+
+A pedido do fundador (“Anote isso na wiki por favor, sobre essas possibilidades e oportunidades”), criada a página draft [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) e atualizados [Escala e Monetização](wiki/escala-monetizacao.md) e [index.md](index.md) (26 páginas).
+
+Documentadas como hipóteses exploratórias (condicionadas à aprovação do Gate 2 fora da amostra e *forward shadow* ao vivo): Vault nativo (*performance fee* on-chain e requisito de *skin in the game*), interface/bot autocustodiado com *Builder Codes* (*Builder Fee* nativa por volume via Agent Wallet sem permissão de saque), camada SaaS de inteligência e rota híbrida em três fases, junto com pendências de verificação oficial de parâmetros e compliance. D-007 e D-009 permanecem seladas e inalteradas; nenhum código comercial ou capital foi autorizado.
+
+## Hyperliquid — Forward shadow, Etapa 1 v2 (2026-12-18)
+
+Opção 2 aprovada pelo fundador: giro 0,5–30×, ranking por `allTime` PnL absoluto, teto de 120 candidatos, controle disjunto. Resultado: 4 aprovados (meta 10) + controle de 10, congelados em `plans/2026-12-18-hyperliquid-shadow-watchlist-v2.json` (v1 preservada). `forward_shadow.py` agora persiste os últimos 5.000 `tid` vistos. Daemon não iniciado. Ver [relatório v2](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v2.md).
+
+## Hyperliquid — Forward shadow, Etapa 1 (2026-12-18)
+
+A pedido do fundador, triagem de longo prazo (matriz tamanho × `allTime` PnL) sobre o leaderboard completo: 48.300 → 1.705 → top 60 por PnL/volume → 2 copiáveis nos 30 dias; controle aleatório de 10. Watchlist congelada em `plans/2026-12-18-hyperliquid-shadow-watchlist.json` (SHA-256 no arquivo). Principal ficou abaixo da meta de 8–10; sem relaxar regras, decisão pendente. `forward_shadow.py` implementado, não executado como daemon. Ver [relatório](raw/processed/2026-12-18-hyperliquid-shadow-select-report.md).
+
+## Hyperliquid — Gate 2 v2 (2026-12-18)
+
+Auditoria apontou bug em `perp_fills()` (ordenação por `(time, tid)`; `tid` não é sequencial): 559 ciclos `pre=True` falsos. Corrigido (ordem estável por `time` + cadeia `startPosition`), sem alterar nenhum parâmetro congelado; excedentes caíram para 30 (gaps reais de fills). Reexecução: **PARAR**, Top 5/10 −US$ 13,54 base e −US$ 23,92 pessimista. v1 preservada como histórico corrompido. Ver [relatório v2](raw/processed/2026-12-18-hyperliquid-gate2-report-v2.md).
+
+## Hyperliquid — Gate 1 corrigido e Gate 2 (2026-12-18)
+
+O fundador apontou que o Gate 1 v2 confundiu cobertura completa da API com atividade em ≥ 29 dias. O veredito do Gate 1 foi corrigido para **PASSAR** (41/50 contas completas; ressalva de viés do leaderboard) e o Gate 2 gratuito/offline foi executado: seleção nos dias 1–15, simulação do seguidor (US$ 100, margem US$ 20, 4 posições, stop −10%, 39 bps round-trip + funding) nos dias 16–30. Resultado **PARAR**: Top 5 = Top 10 (só 5 elegíveis), −US$ 7,78 base e −US$ 14,28 pessimista, sem superar ETH nem a mediana aleatória; nenhum dos 12 cenários positivo. Sem capital, bot ou custo; D-007/D-009 intactos. Ver [relatório Gate 2](raw/processed/2026-12-18-hyperliquid-gate2-report.md).
+
+## Hyperliquid — Gate 1 v2 (2026-12-18)
+
+O fundador pediu uma conclusão real do Gate 1 em um único script, após a primeira sonda ter ficado INCONCLUSIVO. Criado [gate1_probe.py](../tools/hyperliquid/gate1_probe.py), com [testes](../tools/hyperliquid/test_gate1_probe.py); executadas 50 contas estratificadas/aleatórias do leaderboard de 48.264 linhas, com 17 positivas, 17 negativas e 16 neutras.
+
+**Resultado: PARAR.** A execução v2 consumiu 80 requisições iniciais e 3 adicionais de candles 5m (total 83; máximo 100; sem 429, sem retry e sem custo). Das 50 contas, 47 tiveram consulta de 30 dias completa, 41 com fills perp; 6 não tinham fills perp e 3 ficaram incompletas após 3 páginas. Com a definição estrita de histórico de 30 dias (consulta completa + fills + atividade observada ≥29 dias), apenas **8 contas** ficaram limpas e **7 passaram aos filtros estruturais** (HFT 4, martingale 1, proxy hedger/funding 3, ordem compatível 43, hold ≥30 min 35). Com ≥14 dias observados, 27/19; não atingiu ≥30/10. O teto de 10.000 fills não foi observado diretamente em 3 páginas.
+
+Mercado: `l2Book` e `clearinghouseState` responderam; `userFills` retornou 2.000; 15m cobriu 30 dias para BTC/ETH/SOL; funding com 2 páginas cobriu 30 dias (720 registros/ativo); 5m só cobriu ~17 dias, e as 3 chamadas de página anterior retornaram 39/39/37 candles sem alcançar 30 dias. Gate 2 não foi executado; D-007/D-009 permanecem intactos. Relatórios: [v2](raw/processed/2026-12-18-hyperliquid-gate1-report-v2.md) e [v1 histórico](raw/processed/2026-12-18-hyperliquid-gate1-report.md).
+
+## Triagem kill-fast sem reabertura formal — D-009
+
+Em 2026-12-18, após a reabertura D-008, o fundador pediu explicitamente: **“Mantenha D-007 selada (isto é apenas uma triagem exploratória sem reabrir o projeto formalmente, sem custo pago, sem bot e sem capital)”**, e solicitou reescrever o draft com três gates, atrasos +3/+5/+10 s, custos, análise de OPEX e grafo fora da fase.
+
+D-009 supersede a reabertura geral de D-008 e restabelece D-007 selada; o episódio D-008 permanece como histórico. O [plano kill-fast](plans/2026-12-18-copy-carteiras-candidatas.md) fixa os limiares operacionais solicitados, com PASSAR/PARAR/INCONCLUSIVO, e não declara que eles são empiricamente ótimos. D-006 e D-005 continuam vigentes.
+
+### Execução do Gate 1 — 2026-12-18
+
+Após o pedido “Execute então!”, foram feitas **11 chamadas gratuitas** ao RPC público, sem 429, sem retries e sem custo: 8 `getSignaturesForAddress` e 3 `getTransaction`. A primeira candidata mostrou duas páginas (1.000 + 135 assinaturas) e uma página anterior vazia, cobrindo ~11 dias; as outras duas tiveram páginas iniciais de 1.000 e 804 assinaturas, mas apenas amostras de transação. Não havia universo point-in-time de ≥10 carteiras nem transferências/saldos/liquidez para medir hold e impacto; a amostra de 30 assinaturas contra transações não foi atingida.
+Resultado: **INCONCLUSIVO**, com parada antes do Gate 2. [Relatório do Gate 1](raw/processed/2026-12-18-gate1-report.md), chamadas em [initial-rpc](raw/processed/2026-12-18-gate1/initial-rpc.json), [primary-probe](raw/processed/2026-12-18-gate1/primary-probe.json) e [página anterior](raw/processed/2026-12-18-gate1/first-anterior-page.json). Nenhum capital, bot, coleta paga ou Gate 2 foi iniciado.
+
+## Reabertura do Maelstrom — D-008
+
+Em 2026-12-18, após examinar carteiras candidatas e seus riscos, o fundador pediu literalmente: **“Faça a reabertura! qual seria o proximo passo! o que devemos considerar do projeto? vamos reabrir e procurar a estrategia milionaria que tenho certeza que ela existe!”**
+
+D-008 registra a reabertura do projeto para investigação, substituindo apenas o encerramento geral de D-007, que permanece preservada como histórico. A busca por uma estratégia muito lucrativa expressa ambição do fundador, não resultado ou promessa. D-001–D-006 seguem seladas; D-006 não é autorização para retomar a campanha antiga e D-004/D-005 não liberam gastos, capital ou transações.
+
+Reconciliados índice, página de produto, seleção de carteiras e desenho das candidatas. Próximo passo recomendado pelo assistente, ainda não aprovado como desenho definitivo: verificar a proveniência e a viabilidade de obter histórico, reconciliar uma carteira e validar execução em dados primários, antes de implementar seletor ou operar. Dois episódios retrospectivos são insuficientes para aprovar cópia ou inferir PnL futuro.
+
+## Candidatas de copy e riscos — 2026-12-18
+
+O fundador contestou a interpretação de inviabilidade geral, apresentou uma captura GMGN de `2Mpbv…7Fuzv` com PnL realizado de 7 dias de +167,89% e apontou também `Bwdh1…zHuNc` e `35oQz…UqgCo`. Pediu analisar, anotar e considerar riscos de rug/token. A captura local foi lida, não copiada nem tratada como confirmação independente de PnL.
+
+Investigação somente leitura sobre W02–W08: 53 eventos decodificados da primeira carteira em duas pools, nenhum das outras no recorte. Dois exercícios retrospectivos e otimistas de saída integral após primeira venda do alvo foram contrastados com saída fixa em cinco minutos; a pequena amostra e as limitações de execução impedem conclusão de lucro. Nenhuma nova conexão de rede, campanha, ordem ou capital foi usada. A análise e hashes estão em [candidatas](raw/processed/2026-12-18-carteiras-candidatas-copy.md) e `tools/p0_pumpswap/wallet_observation.py`.
+
+Os eventos da primeira carteira indicam entradas de ~201,79 SOL em cada uma das duas pools e somas de saídas observadas de ~549,99 e ~451,99 SOL. São campos ainda não reconciliados, não PnL comprovado; os dois eventos de compra têm valores numéricos/reservas exatamente iguais em tokens distintos, o que requer conferência primária sem inferir fraude. Isso oferece hipótese de escala para os ganhos exibidos, não garante retorno copiável.
+
+Também iniciado, a pedido anterior do fundador, o [diagnóstico matemático e de perdas](raw/processed/2026-12-18-diagnostico-execucao-perdas.md): distribuição de 586 operações A0 precificadas, identidades de fee e discrepâncias por formato de BuyEvent. É comparação com os próprios eventos, não validação de valores em transações independentes. Permanecem sem prova o modelo de custos completo e a viabilidade econômica.
+
+Foi preparado [desenho draft de seleção/cópia](plans/2026-12-18-copy-carteiras-candidatas.md), com controles, histórico point-in-time e risco de token. B1 anterior era seleção por atividade no warmup, não por PnL histórico; não há base para declarar que falha de A0 refuta toda seleção de carteiras. D-007 permanece selada; esta investigação limitada não registra reabertura formal nem revoga D-004–D-006.
+
+## Encerramento oficial do Maelstrom (D-007) — 2026-12-14
+
+Após revisar a síntese das quatro frentes de auditoria offline sobre W02–W08 e avaliar o custo de oportunidade frente à construção de produtos de software (como a Adrix Finance), o fundador determinou: **“Faça isso, registre o fim do maelstrom”**.
+
+Registrada **D-007** em [DECISIONS.md](DECISIONS.md), encerrando e arquivando o projeto Maelstrom no estado de pesquisa concluída:
+- **Motivos documentados:** rejeição técnica do ramo micro-fluxo ([2026-12-09-microflow-audit.md](raw/processed/2026-12-09-microflow-audit.md)); 0/60 cenários positivos no portfólio cronológico A0 de R$500 a R$50.000; pinça estrutural OPEX × *price impact* incompatível com o capital inicial; lacunas de execução/taxas e rugs dispersos em carteiras descartáveis; e custo de oportunidade de engenharia frente a projetos com retorno econômico mais favorável ([síntese das 4 frentes](raw/processed/2026-12-14-capacity-audit.md)).
+- **Balanço da pesquisa:** zero reais de capital arriscados ou perdidos; zero infraestrutura paga contratada; base integral preservada (D-001 a D-007, 25 páginas de wiki, dados brutos, W09 preservada, relatórios de auditoria e 115 testes automatizados).
+- **Alcance:** nenhuma ação automática futura; pendências abertas ficam congeladas salvo reabertura explícita pelo fundador.
+
+## Auditoria de capacidade econômica (Frente 4) e fechamento do diagnóstico W02–W08 — 2026-12-14
+
+Após autorização do fundador (“Rode! e não esqueça de anotar tudo ai”), foi executada a auditoria offline da Frente 4 (`tools/p0_pumpswap/capacity_audit.py`) sobre as 672 operações A0 em W02–W08, avaliando impacto por tamanho de posição (R$50 a R$5.000), peso de custos de rede, break-even mensal de OPEX e replay cronológico em 5 escalas proporcionais a D-005 (60 combinações), sem chamadas RPC, coleta nova ou capital. Artefatos: [2026-12-14-capacity-audit.json](raw/processed/2026-12-14-capacity-audit.json) e [relatório consolidado das 4 frentes](raw/processed/2026-12-14-capacity-audit.md).
+
+Achados principais:
+- **Pinça OPEX × Impacto:** em R$500 de banca (posição R$50), 99,0% cabem em ≤1% da reserva quote (arrasto mediano 0,66%), mas rede de R$1,80/ciclo consome 3,60% por operação e OPEX de R$100–R$600/mês exige +20% a +120%/mês só para empatar. Ao escalar para posição R$1.500 (banca R$15.000), a cobertura ≤1% cai para 55,7%, o arrasto sobe para 2,25% e a mediana geral vira negativa (−0,21%); em R$5.000/posição cai para 13,7%, arrasto 5,80% e mediana −3,01%.
+- **Replay em escalas:** **0 de 60 cenários** terminaram positivos (D-005 estresse 100%, rede zero: −R$130,31 em R$500 até −R$4.561,13 em R$50.000). Mais capital não corrige sinal perdedor e amplia a perda em reais.
+- **Conclusão das 4 frentes:** nenhuma autorização de capital ou shadow; D-005 e D-006 permanecem seladas e inalteradas. Próximo passo depende de decisão explícita do fundador: encerrar/congelar esta linha ou pré-registrar um único experimento fora da amostra após corrigir decodificador/taxas.
+
+## Diagnóstico point-in-time de perfis de carteira e pools W02–W08 — 2026-12-14
+
+Após autorização do fundador (“SIm!”), foi executado o diagnóstico offline da Frente 3 (`tools/p0_pumpswap/wallet_audit.py`) sobre os 672 sinais A0 em W02–W08 (`471` carteiras e `413` pools), usando apenas eventos anteriores a cada sinal na janela local, sem chamadas RPC, coleta nova ou capital. Artefatos: [2026-12-14-wallet-profile-audit.json](raw/processed/2026-12-14-wallet-profile-audit.json) e [relatório](raw/processed/2026-12-14-wallet-profile-audit.md).
+
+Achados principais:
+- **Poluição por *spray bots*:** top 10 carteiras geraram 24,9% (167/672) dos sinais operando 8–128 pools pré-sinal, com retornos negativos/nulos (`ARu4n5mF...`: 71 sinais nas 7 janelas, mediana −0,58%). Sinais de carteiras em ≥3 pools pré-sinal tiveram mediana negativa em todas as faixas (−0,33% a −0,78%), enquanto carteiras focadas em 1–2 pools (420 sinais) tiveram mediana +3,12%.
+- **Pools rasas e recém-criadas:** reserva `< 50 SOL` (79 sinais) teve 30,4% de `last_known` e mediana −3,27% (`priced` −7,05%). Pools criadas na janela (< 20 min, 96 sinais) concentraram 42,6% de todas as perdas severas (20/47; taxa de 20,8% vs. 4,7% em pré-existentes).
+- **Dispersão de rugs e criadores:** 0/672 sinais vieram do `creator`/`coin_creator` do `CreatePoolEvent`; 47 perdas severas espalharam-se por 46 carteiras distintas (quase todas de 1 sinal/1 pool).
+- **Hold curto pré-sinal:** `flip < 15 s` teve 91,0% de venda pós-entrada e 10,4% de perdas severas, mas mediana +2,78% (`priced` +6,18%), contradizendo a premissa intuitiva de que banir hold curto sempre melhora o resultado.
+
+Cortes exploratórios na mesma amostra não validam filtros; D-005 e D-006 permanecem inalteradas.
+
+## Diagnóstico de trajetórias intraposição (MFE/MAE) W02–W08 — 2026-12-14
+
+Após autorização do fundador (“SIm!”), foi executado o diagnóstico offline da Frente 2 (`tools/p0_pumpswap/trajectory_audit.py`) sobre as 672 operações A0 com entrada/saída (`586 priced + 86 last_known`, `h=300s`, `q=0,1 SOL`) em W02–W08, sem novas chamadas RPC, coleta ou capital. Artefatos: [2026-12-14-trajectory-audit.json](raw/processed/2026-12-14-trajectory-audit.json) e [relatório](raw/processed/2026-12-14-trajectory-audit.md).
+
+Achados principais:
+- **MFE/MAE e devolução:** nas 672 operações, MFE mediano de +6,60% (média +19,15%) vs. final mediano +1,71% (devolução mediana 3,45 p.p., média 17,58 p.p.). Nas 222 perdas precificadas, 37,4% (83/222) nunca ficaram positivas (`MFE ≤ 0`) e o MFE mediano foi +0,72%; nas 86 `last_known`, 72,1% passaram de 0% (MFE mediano +2,92%) antes de devoluções severas (média 42,53 p.p.).
+- **Assimetria temporal:** nas 364 vencedoras, o MAE mediano (−2,13%) ocorre cedo (13,5 s) e o MFE (+12,19%) ocorre tarde (280,6 s) — indicando que stops iniciais apertados tendem a cortar vencedoras no ruído inicial.
+- **Gatilhos reativos no próximo slot:** a carteira-alvo vendeu em 57,9% (389/672) das operações (mediana 36,9 s; 67,3% das vencedoras em 31,4 s), e sair ali derruba as vencedoras de +8,44% para +0,10% medianos (retorno agregado mediano −0,54%). Queda ≥30% da reserva quote disparou em 63/672 operações, mas no próximo slot o retorno executável mediano já estava em −83,94% (−99,97% em `last_known`).
+
+Diagnóstico puramente retrospectivo: não aprova política de saída, não otimiza na mesma amostra e não altera D-005/D-006. Aponta para a Frente 3 (perfil das carteiras que geram A0 e perdas).
+
+## Auditoria offline de execução e perdas W02–W08 — 2026-12-14
+
+Após a análise parcial W02–W08, foi executada auditoria offline somente leitura (`tools/p0_pumpswap/execution_audit.py`) sobre os 1.547.440 swaps bem-sucedidos e as 681 operações de A0 (`h=300s`), sem novas chamadas RPC, retomada de coleta ou capital. Artefatos gerados e preservados: [v1](raw/processed/2026-12-14-execution-loss-audit.json), [v2](raw/processed/2026-12-14-execution-loss-audit-v2.json), [v3](raw/processed/2026-12-14-execution-loss-audit-v3.json) e [relatório](raw/processed/2026-12-14-execution-loss-audit.md).
+
+Achados principais:
+- **Execução e taxas:** os formatos `buy` 504/507/500 B trazem `quote_amount == bounded_quote_amount` em 100% dos eventos; em 504 B, `user_quote_amount` bate na curva (`1e-6`), mas 507/492/500 B mantêm erro mediano de 6,6%–13,3%. Há resíduos positivos de taxa além de `lp_fee + protocol_fee` em 28,8% dos `sell` 441 B, 33,9% dos `buy` 489 B e 97,6% dos `buy` 492 B (mediana de 95 bps). A fórmula aproximada atual não está validada para todos os formatos e tende a subestimar taxas reais.
+- **Decomposição das perdas A0:** das 222 perdas precificadas, 185 (83,3%) caem já no preço bruto e 37 (16,7%) viram perda por taxa/impacto DEX (arrasto mediano 0,63%); 5 têm `WithdrawEvent` e 9 sofrem queda ≥90% da reserva quote. Das 86 `last_known`, 25 já estavam ≤−90%, 24 tinham queda ≥90% da reserva e 23 tinham `WithdrawEvent`.
+- **Sensibilidade do portfólio:** trocar o estresse de −100% em `last_known` pelo último estado observado reduz a perda de D-005 (rede R$0) de −R$130,31 para −R$43,96, mas **todos os 12 cenários continuam negativos**, inclusive excluindo todas as saídas incertas (diagnóstico com viés de sobrevivência: −R$21,60 a −R$72,10).
+
+D-005 e D-006 permanecem inalteradas; nenhum capital ou shadow foi autorizado.
+
+## Encerramento e análise parcial W02–W08 — 2026-12-14
+
+O fundador pediu: “analise os sete conjuntos do coletor corrigido, preserve como coleta incompleta o W09, não precisa retornar [...] vamos usar o que temos”. Após explicação da falta de mints e orçamento de aproximadamente 49 chamadas, autorizou “Autorizo! execute!”. Registrada D-006, limitada ao encerramento desta coleta e ao escopo parcial.
+
+Foram inventariados 1.718.939 registros e completados os metadados das 6.781 pools de swaps bem-sucedidos: caches existentes, 371 eventos de criação e 49 chamadas espaçadas, sem retries/erros. Não houve retomada da campanha. W09, manifesto e pré-registro foram preservados por hash. Processados horizontes de 5 min (primário) e 1 min (diagnóstico), com os mesmos parâmetros de sinal e q=0,1 SOL.
+
+O primeiro processamento excedeu o tempo da ferramenta após completar os metadados. A otimização do fluxo acumulado usa deque e agregados inteiros; cinco artefatos anteriores foram preservados e resultados comparados, sem mudança de sinais/retornos. A revisão independente identificou perda de reservas da entrada em operações sem saída: isso fazia o cenário de portfólio evitar algumas perdas de estresse. O teste falhou antes da correção, passou depois e os artefatos finais foram regenerados. Nenhuma chamada RPC extra foi feita nas reexecuções.
+
+Resultado parcial: A0 teve 681 sinais, 672 retornos modelados (86 por último estado conhecido), mediana positiva em 6/7 janelas e média aparada positiva em 4/7. Superou as medianas dos controles nas sete janelas. No portfólio cronológico com R$500/R$50 e cenários de rede zero ou R$1,80, os quatro braços terminaram negativos, inclusive com a reserva prospectiva candidata. Não é evidência de lucro, nem refutação universal de acumulação.
+
+[Relatório completo](raw/processed/2026-12-14-accumulation-partial-audit.md) · [Plano e registro](plans/2026-12-14-partial-accumulation-audit.md). Nenhum capital, assinatura de transação ou alteração de D-005.
+
+Verificação final: 94 testes de código e 10 documentais passaram; wiki-lint estrito sem problemas (25 páginas). Conferidos hashes de todos os 14 resultados e respectivas fontes, cobertura de metadados, contagem de sinais e entradas/saídas; W09, manifesto e pré-registro permanecem byte a byte. Revisões de cálculo usaram o cache existente: 49 chamadas totais, nenhuma adicional.
+
+## Disponibilidade, custos e cenário preventivo — 2026-12-09
+
+Após o fundador perguntar se os ajustes poderiam ser feitos agora, foram corrigidos relógio UTC, intervalos de assinatura e silêncio de entrega do coletor. O teste com relógio falso reproduz reconexão e mede seis segundos reais sem assinatura, sem confundir o orçamento restante. Há backoff assíncrono, limite de tentativas, recusa de sobrescrita e gate que rejeita telemetria legada/inválida e arquivo truncado/vazio. O smoke ao vivo de 30 s registrou 5.064 eventos, gap inicial de 0,684 s e silêncio máximo de 0,408 s; não prova cobertura integral.
+
+O scheduler residente e o calendário permanecem ativos. Foi registrada [emenda explícita](raw/processed/2026-12-09-accumulation-campaign/collection-amendment-v2.json) para que as próximas janelas usem filhos v2 e seus hashes; o manifesto original não foi reescrito. W01 permanece v1 com cobertura a revisar.
+
+Sem consultas RPC adicionais, `cost_audit.py` auditou amostras locais: seis sucessos on-chain com fee mediano 12.024 lamports por transação e quatro falhas com mediana 5.923; dez consultas indisponíveis. Isso não valida os custos fixos hipotéticos anteriores nem mede o round trip do bot. Corrigida a narrativa de mínimo econômico universal; D-005 permanece selada.
+
+O replay agora discrimina rede, tips, falhas e setup/rent. Um cenário opcional reserva a perda integral potencial e custos futuros antes de comprar (`--enforce-loss-budget`), com testes de caixa/custo e choque correlacionado. Não houve mudança automática de limites, capital real ou cálculo de probabilidade de ruína. Ver [relatório de ajustes](raw/processed/2026-12-09-gap-cost-risk-adjustments.md).
+
+Verificação deste ajuste: 86 testes de código, 10 testes documentais, wiki-lint estrito sem avisos (25 páginas), integridade gzip e hashes da emenda/coletores/pré-registro conferidos. Scheduler original ativo; calendário preservado e próximas janelas pendentes no momento da conferência.
+
+## Corrigenda e preparação de cenários — 2026-12-09
+
+Após o pedido do fundador “execute!”, a revisão reproduziu dois erros na análise: pools canônicas sem `quote_mint` eram removidas do braço WSOL; pools invertidas mantinham os montantes originais, fazendo A0/FLOW somar unidades erradas. Corrigida a normalização com preservação de campos nativos, testes de equivalência, exportação por operação e hashes de código/fontes.
+
+Relatórios antigos e eventos brutos preservados. Pré-registro, manifesto, coletor e scheduler não foram reescritos. Foram produzidos novos JSONs `h300-v2` e `h60-v2`, ligados na [corrigenda](raw/processed/2026-12-09-corrigenda-analise-acumulacao.md). A0 em 5 min: mediana modelada +2,5918%, média aparada −3,8540%; em 1 min: −0,0445% e −1,4764%. Não é conclusão de rentabilidade. Os +4,35% históricos foram retirados como evidência.
+
+Implementado `tools/p0_pumpswap/risk_scenarios.py`: replay com caixa, simultaneidade, reservas, taxas de rede explícitas, limites D-005 e bootstrap por blocos. Bootstrap validado apenas com dados sintéticos; a janela técnica recebeu somente replay ilustrativo, sem probabilidade de ruína. [Plano de cenários](plans/2026-12-09-portfolio-scenarios.md).
+
+Achado de risco: três posições de R$50 podem perder R$150 antes do hard kill em R$100; os limites selados não foram alterados. Pendência antes de produção. Identificada também limitação na métrica de gap do coletor, sem modificar o processo em execução.
+
+Verificação desta corrigenda: 75 testes de código, 10 testes documentais e wiki-lint estrito com 25 páginas sem problemas. JSONs v2 conferidos contra hashes de código/fontes e contagem de todos os sinais. Collector, scheduler e pré-registro mantêm os hashes do manifesto; nenhuma chamada de rede nova foi feita.
+
+## Confirmacao do fundador
+
+Em 2026-12-07, nesta sessão, o usuário aprovou a abordagem documental apresentada com **“sim aprovo!”** e confirmou: **“Mas de fato vamos construir o maelstrom que é um copy trading de memecoins na solnaa orientando por grafos, acumulação e gestão de riscos com inteligencia off-chain e propostas de proteção on-chain”**.
+
+Esse trecho é uma citação da confirmação no chat, não parte da transcrição do Maximus. A proposta aprovada foi adaptar a estrutura do Adrix, preparar os arquivos faltantes antes da ingestão, preservar a fonte e distinguir decisões de sugestões. O [desenho](plans/2026-12-07-segundo-cerebro-design.md) e o [plano](plans/2026-12-07-segundo-cerebro-plan.md) registram o escopo da execução documental. Fundamenta D-001 e D-002.
+
+## Registro cronológico
+
+| Data | Fonte / ação | Resultado |
+|---|---|---|
+| 2026-12-07 | Inspeção do Maelstrom e referência `adrix-finance/adrix-docs` | Identificados arquivos de suporte ausentes, comando herdado no `AGENTS.md` e linter ainda apontando para Adrix. A referência fornece método, não decisões de produto. |
+| 2026-12-07 | Aprovação do fundador nesta sessão | D-001 e D-002: produto confirmado e desenho documental aprovado. Detalhes técnicos de Maximus continuam propostas. |
+| 2026-12-07 | Preparação da base documental | Criados README, decisões, índice, histórico e planos; `AGENTS.md` atualizado. Linter adaptado para localizar seus próprios docs e exigir `supersede`; regras específicas do Adrix removidas sem importar IDs. Oito testes de regressão do CLI passaram após observar as falhas iniciais. |
+| 2026-12-07 | Ingestão de [first-conversation-maximus.md](raw/processed/first-conversation-maximus.md) | Leitura integral das 1.255 linhas; criadas 15 páginas interligadas: produto, estratégia, grafo, seleção, arquitetura, ingestão, execução, risco, saídas, PositionGuard, SessionVault, shadow mode, infraestrutura, premissas financeiras e escala. Uma página `active` de produto e 14 propostas `draft`; todas identificadas como hubs. Fonte movida de `raw/` para `raw/processed/` sem intenção de alterar bytes. SHA-256 original: `362c2ea85e766ece8fbcf697e90375dbe890702bd162710154609b186b53444a`. |
+| 2026-12-07 | [Rodada 1 de Maximus](raw/processed/2026-12-07-maximus-rodada-1.md), fornecida pelo fundador no chat | Corpo da resposta arquivado com nota de proveniência, sem alterar a primeira fonte. Não existia arquivo de entrada para mover: o registro foi criado diretamente em `raw/processed/` após leitura integral. Maximus retirou projeções sem base e a escada automática de regimes; novos parâmetros, recorte e experimentos continuam propostas. |
+| 2026-12-07 | Pedido do fundador “Faça o que tu tem que fazer então!”, após revisão crítica no chat | Preparada [devolutiva para Maximus](plans/2026-12-07-devolutiva-rodada-1-maximus.md) com oito grupos de correções e entrega esperada antes da Rodada 2. Criadas duas páginas: alcance da evidência do estudo e critérios de avanço/interrupção. Reconciliadas seis páginas existentes, índice e acompanhamento do questionário. Sem novas decisões seladas ou alteração de D-001/D-002. |
+| 2026-12-07 | Pedido do fundador “Já salve/escreva o que já temos. Já volto com a resposta da rodada 5.” | Registradas quatro **sínteses**, não transcrições literais: [corrigenda da Rodada 1](raw/processed/2026-12-07-maximus-corrigenda-rodada-1-sintese.md), [Rodada 2](raw/processed/2026-12-07-maximus-rodada-2-sintese.md), [Rodada 3](raw/processed/2026-12-07-maximus-rodada-3-sintese.md) e [Rodada 4](raw/processed/2026-12-07-maximus-rodada-4-sintese.md). As mensagens integrais permanecem no chat; não foi fornecido arquivo exportado para mover. Notas editoriais distinguem proposta recebida de revisão do assistente. |
+| 2026-12-07 | Consolidação das Rodadas 2–4 | Criadas cinco páginas atômicas: AFLC, contabilidade/resíduos, ordens, simulação contrafactual e protocolo estatístico. Reconciliadas 11 páginas existentes, índice, acompanhamento e pendências abertas. Criado [registro de revisões e retomada](plans/2026-12-07-revisoes-rodadas-2-a-4.md): **Rodada 5 aguardada**, R4-01 a R4-07 ainda a conferir na próxima resposta. D-001/D-002 preservadas, sem novos IDs selados. |
+
+## Fase 0 e PumpSwap
+
+Em 2026-12-08, o fundador respondeu às três definições pedidas: **“1) Não, mas consigo uma OCI free uma vps baratinha. 2) Aprovo. 3) Referencia de raciocionio, se eu ver que consigo render muito mais, vou aumentando o aporte.”** Em seguida escreveu **“Concordo com seu posicionamento”**, perguntou o próximo passo e autorizou a execução com **“Execute!”** depois de receber as formulações propostas de D-003 e D-004.
+
+Leitura registrada:
+- **“Aprovo”** autoriza investigar PumpSwap como primeiro programa da Fase 0, não consolida o programa como universo comercial definitivo.
+- **R$ 100** são perda máxima aceita num eventual teste técnico, não gasto autorizado agora.
+- **R$ 500** é referência de raciocínio, não verba comprometida.
+- A OCI Always Free ou VPS barata é a infraestrutura-alvo; sua disponibilidade, capacidade e política de recuperação de instância ainda serão verificadas.
+- Rendimento observado pode justificar aportes adicionais no futuro; nenhum aporte extra está aprovado nesta decisão.
+- O trabalho de desenvolvimento sem cobrança tem desembolso zero, mas não custo econômico zero.
+
+Esse registro fundamenta D-003 e D-004 e inicia o [plano da Fase 0](plans/2026-12-08-fase-0-pumpswap.md). Não há capital em risco nesta etapa.
+
+### Execução da P0
+
+Em 2026-12-08, após a autorização **“Execute!”**, o assistente:
+- registrou D-003/D-004 e reconciliou wiki, índice e plano;
+- criou a sonda somente leitura `tools/p0_pumpswap/probe.py` e 15 testes unitários, todos aprovados;
+- executou sondas de fumaça e uma janela final de 60 s;
+- não usou capital, chave privada, transação, contrato ou OCI.
+
+Resultado final registrado em [P0 — Resultado](raw/processed/2026-12-08-p0-pumpswap-resultado.md) e [página da wiki](wiki/viabilidade-coleta-p0.md): 42.450 menções, 18.601 invocações Pump, cobertura de assinaturas exata em 5 slots internos (371/371), Buy/Sell decodificado em 99,33% dos sucessos, mas 193 inversões de ordem intrasslot, `blockSubscribe` indisponível e `getTransaction` público com 10 sucessos/10 HTTP 429. Stream bruto medido ≈132,1 GB/dia; eventos JSON ≈17,2 GB/dia. A rota gratuita pública testada foi considerada **insuficiente para coletor completo contínuo**, porém útil para uma amostra curta de eventos. Provedores gratuitos com conta/chave não foram testados. Nenhuma nova decisão foi selada; a escolha do próximo caminho é do fundador.
+
+## Opção A — Amostra limitada PumpSwap
+
+Em 2026-12-08, após o fundador aprovar a Opção A e perguntar sobre tempo/rede/disco, o assistente executou uma amostra curta somente leitura, sem capital ou OCI:
+- tentativa de 180 s encerrada pelo endpoint público em 39,21 s com `ConnectionClosedError 1002`;
+- amostra final de 60 s concluída, sem erro de conexão;
+- **28.044** mensagens WebSocket/72,8 MB; **12.248 eventos** em **3,69 MB** gzip; **9 chamadas HTTP**/12,3 MB; **247/247** assinaturas em cinco slots; **106 inversões** de ordem;
+- **6.208 Buys, 5.729 Sells, 2 CreatePool, 1 Withdraw e 308 eventos auxiliares**;
+- **10.850 de 10.855** invocações bem-sucedidas com evento (**99,954%**).
+
+A amostra inicial foi substituída por uma coleta limpa após a correção de atribuição de `Program data` pelo contexto de invocação. A amostra final tem 12.248 eventos: 6.208 Buy, 5.729 Sell, 2 CreatePool, 1 Withdraw, 308 eventos auxiliares; 450 pools e 5.967 carteiras reconstructadas; 11.299 transições com 2 divergências (0,0177%). Três Buy/Sell e um Withdraw foram validados contra vaults reais, 4/4 exatos. O adaptador revelou que as reservas do evento são pré-trade. Deposit real e eventos auxiliares permanecem pendentes. Ver [resultado](raw/processed/2026-12-08-p0a-pumpswap-resultado.md), [resumo A2](raw/processed/2026-12-08-p0a-adapter-summary.json) e [wiki](wiki/amostra-p0a-pumpswap.md). Nenhuma decisão nova foi selada.
+
+## Critérios aplicados nesta ingestão
+- Propostas técnicas, custos e resultados financeiros atribuídos a Maximus; nenhum número tratado como benchmark, previsão ou regra aprovada.
+- Evidência nova do chat mantida separada da transcrição histórica; data da conversa original desconhecida.
+- Divergências explícitas: copiar trades/acumulação e pré/pós-migração; WSOL/SOL nativo; custódia do primeiro/segundo exemplo; gasto/perda; ausência de venda no SessionVault; paralelismo condicionado por contas compartilhadas; sete dias não comprovam edge.
+- Observações e critérios novos desta ingestão identificados como análise/proposta, não fala do fundador ou conclusão de auditoria.
+- Execução direta no workspace existente, sem Git ou commits; revisão documental e testes do verificador são a evidência desta entrega. Não houve compilação dos exemplos Solana, operação real, deploy ou pesquisa externa de provedores/retornos.
+
+## Revisão final
+- A revisão independente apontou dois problemas corrigidos nesta sessão: explicitar na página SessionVault o conflito entre sessão gravável e bloqueio de sua passagem à CPI; e rejeitar no linter caminhos absolutos locais/Windows, além de links `file://`.
+- Os dois novos testes de caminhos absolutos falharam antes da correção; a verificação final está registrada abaixo.
+- A movimentação via ferramenta de edição acrescentou uma quebra de linha final; esse byte adicional foi removido após conferir o hash do conteúdo sem ele. O arquivo arquivado recuperou exatamente o SHA-256 original, sem alteração de conteúdo ou formatação.
+- Resultado final em 2026-12-07: `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes passaram**; `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **15 páginas, nenhum problema**. Verificação ampliada também conferiu títulos iguais ao h1 e atribuição nas páginas; após atualizar plano/log, foram reconferidos **133 links locais** e o hash da fonte idêntico ao original.
+
+## Revisão da Rodada 1
+- O assistente conferiu diretamente o resumo e seções pertinentes da v2 de arXiv:2601.08641: dataset de 6.000 projetos; retorno de copiador modelado na curva Pump.fun; replicação imediata de mesma quantidade e trades do alvo exógenos. Não houve reprodução do estudo nem comparação com a v3. Solidus e Jupiter permanecem sem conferência primária nesta revisão.
+- Atribuição separada: resposta recebida do Maximus, evidência consultada e análise/propostas do segundo cérebro. O original recebido preserva inclusive “aproximadamente 4.000” e as conclusões contestadas; as correções ficam nas páginas e na devolutiva.
+- Conflitos expostos: mesmo slot não implica atomicidade/MEV; ausência de vínculo não prova independência; PnL do alvo não é condição suficiente ou necessária de todo sinal copiável; não significância não é refutação automática; universos precisam ser point-in-time; liquidez não garante saída; diferença live/sim não prova manipulação.
+- A autorização foi executada como registro, reconciliação documental e preparação da devolutiva. Não confirma a recomendação de universo B, thresholds, orçamento, piloto real ou encerramento automático do produto. O documento está pronto para reenvio pelo fundador; não houve contato externo com Maximus.
+- Verificação desta atualização: `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **17 páginas, nenhum problema**. Verificação ampliada — **175 links locais válidos**, títulos/fontes/hubs presentes, apenas D-001/D-002, hash da primeira fonte preservado e estrutura das cinco respostas/oito grupos de correção conferida. Código do linter inalterado; não foram repetidos os testes unitários nem executados testes de estratégia ou Solana.
+
+## Consolidação até a Rodada 4 — Escopo da gravação
+- As quatro fontes novas são registros editoriais por síntese, com fórmulas, desenhos, exemplos, retratações e limites relevantes; não substituem as mensagens integrais como evidência literal. Foram arquivadas diretamente em `raw/processed/` após leitura das mensagens, sem criar um falso arquivo original.
+- A primeira conversa e a transcrição da Rodada 1 já existentes foram preservadas. Correções posteriores aparecem nas páginas e nos novos registros, sem apagar as versões históricas.
+- O registro de revisões guarda as conferências aritméticas realizadas anteriormente na sessão. Os exemplos permanecem hipotéticos, não resultado do Maelstrom. A consulta a Solana RPC/expiração e ao artigo está atribuída; não houve pesquisa nova de preços/provedores ou validação de programas nesta gravação.
+- Autorização para salvar não foi interpretada como aprovação de universo, algoritmo, parâmetros, capital, política de saída ou piloto. Nenhum bot, contrato, dependência, commit ou deploy foi criado.
+- Verificação da consolidação: `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **22 páginas, nenhum problema**. Verificação ampliada — **315 links locais válidos**, títulos/fontes/hubs conferidos, D-001/D-002 preservadas, hash da primeira fonte idêntico, respostas 6–21 e sete pendências R4 registradas, checkpoint “Rodada 5 aguardada” conferido. Linter/código não foram modificados; não foram repetidos testes unitários ou realizados testes de estratégia.
+
+## Verificação da execução P0
+
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **23 páginas, nenhum problema**.
+- `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes**.
+- `python3 -B -m unittest tools.p0_pumpswap.test_probe` — **20 testes**.
+- `gzip -t` no bruto compactado — válido.
+- A sonda final registrou 42.450 menções, 18.601 invocações Pump, 371/371 assinaturas em 5 slots, 6.552 Buy + 6.540 Sell decodificados, 99,33% das invocações bem-sucedidas com evento, 193 inversões de ordem e 10/20 enriquecimentos HTTP.
+- Limites: uma janela de 60 s não valida 24/7, e os preços/quotas de provedores não foram contratados nem exaustivamente testados.
+
+## Verificação da amostra A
+
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **24 páginas, nenhum problema**.
+- `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes**.
+- Verificação da amostra: `gzip -t` válido e dados consistentes com o resumo A2.
+- Verificação ampliada: gzip de eventos com hash `b91dc04b...`; **12.248 registros** (6.208 Buy, 5.729 Sell, 2 CreatePool, 1 Withdraw, 308 auxiliares); **247/247** assinaturas em cinco slots; **106 inversões** de ordem; JSON, gzip e resumo A2 consistentes; vault checks 4/4.
+- O armazenamento local da amostra ficou em 3,69 MB; nenhum stream bruto foi salvo.
+
+## Verificação A2
+
+- `python3 -B -m unittest tools.p0_pumpswap.test_probe tools.p0_pumpswap.test_adapter tools.p0_pumpswap.test_vault_check` — **43 testes**.
+- `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes**.
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **24 páginas, nenhum problema**.
+- Verificação ampliada: gzip íntegro, 12.248 eventos, 450 pools, 11.299 transições com 2 divergências e checks de vaults 4/4; links verificados.
+- Limites mantidos: amostra curta; sem DepositEvent real; eventos auxiliares não aplicados ao estado; ordem intrasslot não confiável; fluxos de carteira são observados, não PnL. A validação contra vaults passou em 4/4 e o Withdraw foi confirmado.
+
+## Harness B0/B1/B1b — dry-run
+
+- Executado offline sobre a amostra P0-A, sem rede e sem capital.
+- Config: aquecimento 30 s, horizonte 10 s, acumulação 15 s, mínimo de 1 compra anterior.
+- B0: 3.108 sinais, 1.822 com saída, média −0,510%.
+- B1: 892 sinais, 547 com saída, média −0,069%.
+- B1b: 168 sinais, 108 com saída, média +0,122% sem custos; top 5% representam 108% do total positivo.
+- Com 100 bps ilustrativos, B1b cai para −1,878% e B0/B1 também ficam negativos.
+- Resultado é validação de engenharia, não evidência; amostra pós-aquecimento de 30 s e sem impacto/execução. Ver [wiki](wiki/harness-b0-b1b-pumpswap.md).
+- Verificação final: `python3 -B -m unittest tools.p0_pumpswap.test_probe tools.p0_pumpswap.test_adapter tools.p0_pumpswap.test_vault_check tools.p0_pumpswap.test_harness` — **43 testes**; `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **25 páginas, nenhum problema**.
+
+## Campanha de janelas — 2026-12-08
+
+- Coletadas 3 janelas de 60 s na mesma sessão, separadas por 60 s; sem capital ou rede paga.
+- Harness congelado: 30 s warmup, 10 s horizon, 15 s acumulação.
+- Sem custos, B1b teve mediana positiva nas 3 janelas (+0,814%, +0,007%, +0,002%), mas em duas delas praticamente zero.
+- Com 100 bps ilustrativos, B1b teve mediana negativa em 3/3; médias aparadas +0,21%, −0,37%, −5,80%.
+- W3 teve média de B0/B1 acima de 3.700% por um outlier, mediana negativa: média isolada é enganosa.
+- Nenhum resultado justifica otimização, capital ou shadow. Evidência em [summary.json](raw/processed/2026-12-08-campaign1/summary.json) e [relatório](raw/processed/2026-12-08-campaign1.md).
+
+## Verificação final do harness e campanha
+
+- `python3 -B -m unittest tools.p0_pumpswap.test_probe tools.p0_pumpswap.test_adapter tools.p0_pumpswap.test_vault_check tools.p0_pumpswap.test_harness` — **44 testes**.
+- `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes**.
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **25 páginas, nenhum problema**.
+- A campanha de três janelas está em `raw/processed/2026-12-08-campaign1/`; os resultados indicam B1b dependente de custos e uma janela com outlier extremo. Nenhuma decisão nova foi selada.
+
+## Rodada 5, protocolo e Rodada 6
+
+Em 2026-12-08, o fundador pediu para registrar a Rodada 5, definiu que **1–2% era por trade mas apenas como mínimo**, pediu uma recomendação, autorizou o protocolo e solicitou as perguntas para o Maximus.
+
+- Resposta da Rodada 5 registrada como [síntese](raw/processed/2026-12-08-maximus-rodada-5-sintese.md), não transcrição literal.
+- Criado o [protocolo de avaliação](plans/2026-12-08-protocolo-avaliacao.md), em draft: 12 janelas em ≥3 dias, harness congelado, unidade por janela, metade/trimmed, custos 0/100 bps e critérios favorável/desfavorável/inconclusivo.
+- Recomendação registrada: **não usar 1–2% líquido por trade como gate universal**; pesquisar `MESE_trade = max(0,25% líquido; 2 × custo round-trip)` e meta de negócio de ≥1% ao mês sobre capital após OPEX, ambas ainda dependentes de aprovação. Moeda: SOL para o edge primário, USD/BRL reportados; decisão de negócio na moeda de financiamento.
+- Criadas [perguntas da Rodada 6](plans/2026-12-08-rodada-6-maximus.md) para revisão adversarial do protocolo. Não houve contato externo; o fundador envia.
+- Nenhuma nova decisão selada. R$ 100/R$ 500 permanecem conforme D-004.
+
+## Correção do harness e Rodada 6 — 2026-12-08
+
+- A Rodada 6 confirmou bug de custo duplo no harness, risco de orientação invertida de pool, ausência de `tx_index` intrasslot, censura em `missing_forward`, sobreposição de sinais, fragilidade do critério 8/12 e outlier de 15.996× em W3.
+- O harness foi corrigido para cobrar o custo uma vez, exigir entrada em slot posterior ao sinal, deduplicar sinais, excluir borda e isolar outlier; também ganhou suporte opcional a metadados de orientação. A coleta em massa de metadados foi evitada para não abusar de chamadas de rede.
+- A [auditoria corretiva](raw/processed/2026-12-08-corrected-audit.md) foi executada offline e registrada em [2026-12-08-corrected-audit](raw/processed/2026-12-08-corrected-audit/). B1b com 100 bps reais teve mediana entre −0,9963% e −0,9974% nas quatro janelas; os valores antigos de 100 bps eram, na prática, 200 bps. A resposta da Rodada 6 foi sintetizada em [2026-12-08-maximus-rodada-6-sintese.md](raw/processed/2026-12-08-maximus-rodada-6-sintese.md).
+- O protocolo foi ajustado para **micro-fluxo** e para gates sem o 0,25% arbitrário; a orientação por metadados continua pendente. Nenhuma decisão nova foi selada.
+
+## Campanha micro-fluxo — 2026-12-08
+
+- Criado `tools/p0_pumpswap/campaign_runner.py` e teste de plano; campanha iniciada em 2026-12-08T19:23:44Z com **12 janelas de 60 s, uma por hora**, até 2026-12-08T06:23Z (horário local seguinte).
+- Política: somente leitura, sem capital, sem cobertura de blocos, sem enriquecimento, sem metadados em lote; apenas eventos gzip e resultado por janela. O processo está em `raw/processed/2026-12-08-microflow-campaign/`.
+- W01 concluída: 10.122 registros, 9.792 eventos Pump decodificados, 424 pools, 9.846 eventos Buy/Sell, zero erro de decodificação, 3 chamadas RPC, 3,07 MB gzip. Harness corretivo na W01: B1b com 100 bps, 26 sinais, 26 saídas, mediana −0,9969%, média aparada −1,1802%, zero `missing_forward`.
+- As 11 janelas restantes são coleta de dados para análise posterior; não autorizam capital nem conclusão antecipada.
+
+## Verificação final após correções
+
+- `python3 -B -m unittest tools.p0_pumpswap.test_probe tools.p0_pumpswap.test_adapter tools.p0_pumpswap.test_vault_check tools.p0_pumpswap.test_harness tools.p0_pumpswap.test_pool_metadata tools.p0_pumpswap.test_campaign_runner` — **50 testes**.
+- `python3 -B -m unittest discover -s maelstrom-docs/scripts -p 'test_*.py'` — **10 testes**.
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **25 páginas, nenhum problema**.
+
+## Auditoria final do micro-fluxo — 2026-12-09
+
+- As 12 janelas terminaram: 142.685 registros e 1.942 pools; metadados completos com 20 chamadas únicas. Orientação: 437 pools invertidas, 1.178 canônicas e 327 sem par suportado.
+- Harness corrigido com orientação: B1b bruto +0,0815% de mediana por janela; a 25 bps, 2/12 janelas positivas e mediana −0,1685%; a 50 bps, −0,4185%; a 100 bps, −0,9185%. B0/B1 não foram superados.
+- Conclusão: micro-fluxo B1b **desfavorável**; não otimizar nos mesmos dados, não autorizar capital nem shadow. Registro em [auditoria final](raw/processed/2026-12-09-microflow-audit.md) e [resumo](raw/processed/2026-12-09-microflow-audit/summary.json).
+- Próxima tese proposta: acumulação em horizonte de minutos. Criado draft da [Rodada 7](plans/2026-12-09-rodada-7-maximus.md) para revisão do Maximus; nenhuma decisão nova foi selada.
+
+## Acumulação em minutos — pré-registro e janela técnica
+
+Em 2026-12-09, após a Rodada 7, o fundador autorizou a execução do plano de acumulação. Foram criados:
+- `tools/p0_pumpswap/long_probe.py`, coletor de janelas longas com reconexão e registro de gaps;
+- `tools/p0_pumpswap/accumulation_harness.py`, com A0, FLOW, B0/B1, taxa efetiva dos eventos e impacto de `q` por produto constante;
+- `tools/p0_pumpswap/accumulation_campaign.py`, executor com gate técnico e calendário pré-registrado;
+- [pré-registro](plans/2026-12-09-accumulation-campaign.md), com 12 janelas de 20 min, warmup 5 min, horizonte primário 5 min e A0/FLOW.
+
+A janela técnica de 15 min passou: 1 segmento conectado, 0 gaps, 140.907 registros e 41,7 MB gzip; 1.380 pools com metadados completos. A taxa round-trip mediana observada foi **60 bps**. O harness preliminar mostrou A0 sem superioridade sobre B0 em 5 min; a amostra é de uma janela e não foi tratada como avaliação. Ver [janela técnica](raw/processed/2026-12-09-accumulation-technical.md).
+
+A [campanha de acumulação](raw/processed/2026-12-09-accumulation-campaign/manifest.json) foi agendada para 2026-12-09T14:15Z, com 12 janelas a cada 6 h até 2026-12-12T08:15Z. Nenhum capital, shadow ou transação foi autorizado.
+
+## Verificação após acumulação
+
+- `python3 -B -m unittest` dos testes de probe, adapter, vault, harness, pool metadata, campaign runner, long probe, accumulation harness e accumulation campaign — **61 testes**.
+- `python3 maelstrom-docs/scripts/wiki-lint.py --strict` — **25 páginas, nenhum problema**.
+
+## Politica de risco D-005
+
+Em 2026-12-09, após a resposta da Rodada 7 e a confirmação do fundador, foi selada D-005:
+
+- R$ 100 são orçamento de **teste de fumaça**: 1 trade de R$ 40–50 na carteira quente, depois parar; não são banca operacional nem autorização de gasto.
+- R$ 500 são o piso de planejamento para banca operacional, não verba comprometida.
+- Piloto: R$ 50 fixo por trade (10%), no máximo 3 posições/30% simultâneas, 70% de reserva, perda diária de R$ 50 e hard kill-switch de R$ 100.
+- O risco por trade é o notional inteiro; stop não é garantia.
+- A [política de saída](plans/2026-12-09-exit-policy.md) continua draft; nenhuma família de saída foi aprovada.
+
+Ver [Política de Risco D-005](plans/2026-12-09-risk-policy.md), [D-005](DECISIONS.md) e [Gestão de Risco](wiki/gestao-risco.md). Nenhum capital foi liberado; a campanha de acumulação continua somente leitura.

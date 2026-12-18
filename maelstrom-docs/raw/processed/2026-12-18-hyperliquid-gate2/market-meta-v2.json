@@ -1,0 +1,621 @@
+{
+ "coins": 12,
+ "calls": 36,
+ "rate_limited": false,
+ "http_429": 0,
+ "errors": {},
+ "request_log": [
+  {
+   "call": 1,
+   "utc_started": "2026-12-18T17:58:49.401070+00:00",
+   "label": "candle15m:BNB",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "BNB",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.181,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 2,
+   "utc_started": "2026-12-18T17:58:51.082123+00:00",
+   "label": "funding:BNB",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "BNB",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.284,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 3,
+   "utc_started": "2026-12-18T17:58:51.866591+00:00",
+   "label": "funding:BNB",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "BNB",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.286,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 4,
+   "utc_started": "2026-12-18T17:58:52.652340+00:00",
+   "label": "candle15m:ZK",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "ZK",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 0.559,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 5,
+   "utc_started": "2026-12-18T17:58:53.711551+00:00",
+   "label": "funding:ZK",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "ZK",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.802,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 6,
+   "utc_started": "2026-12-18T17:58:55.013803+00:00",
+   "label": "funding:ZK",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "ZK",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.291,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 7,
+   "utc_started": "2026-12-18T17:58:55.804459+00:00",
+   "label": "candle15m:io:ANTH",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "io:ANTH",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.307,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 8,
+   "utc_started": "2026-12-18T17:58:57.611185+00:00",
+   "label": "funding:io:ANTH",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "io:ANTH",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.305,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 9,
+   "utc_started": "2026-12-18T17:58:58.416324+00:00",
+   "label": "funding:io:ANTH",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "io:ANTH",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.291,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 10,
+   "utc_started": "2026-12-18T17:58:59.207689+00:00",
+   "label": "candle15m:kPEPE",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "kPEPE",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.33,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 11,
+   "utc_started": "2026-12-18T17:59:01.038035+00:00",
+   "label": "funding:kPEPE",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "kPEPE",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.567,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 12,
+   "utc_started": "2026-12-18T17:59:02.105203+00:00",
+   "label": "funding:kPEPE",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "kPEPE",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.282,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 13,
+   "utc_started": "2026-12-18T17:59:02.887618+00:00",
+   "label": "candle15m:xyz:CBRS",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:CBRS",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.323,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 14,
+   "utc_started": "2026-12-18T17:59:04.710465+00:00",
+   "label": "funding:xyz:CBRS",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:CBRS",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.541,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 15,
+   "utc_started": "2026-12-18T17:59:05.751211+00:00",
+   "label": "funding:xyz:CBRS",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:CBRS",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.379,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 16,
+   "utc_started": "2026-12-18T17:59:06.630001+00:00",
+   "label": "candle15m:xyz:CRWV",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:CRWV",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.073,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 17,
+   "utc_started": "2026-12-18T17:59:50.632088+00:00",
+   "label": "funding:xyz:CRWV",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:CRWV",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.29,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 18,
+   "utc_started": "2026-12-18T17:59:51.421699+00:00",
+   "label": "funding:xyz:CRWV",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:CRWV",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.295,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 19,
+   "utc_started": "2026-12-18T17:59:52.217172+00:00",
+   "label": "candle15m:xyz:MSTR",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:MSTR",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.31,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 20,
+   "utc_started": "2026-12-18T17:59:54.026865+00:00",
+   "label": "funding:xyz:MSTR",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:MSTR",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.809,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 21,
+   "utc_started": "2026-12-18T17:59:55.336172+00:00",
+   "label": "funding:xyz:MSTR",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:MSTR",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.286,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 22,
+   "utc_started": "2026-12-18T17:59:56.122203+00:00",
+   "label": "candle15m:xyz:NET",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:NET",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.154,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 23,
+   "utc_started": "2026-12-18T17:59:57.776220+00:00",
+   "label": "funding:xyz:NET",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:NET",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.29,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 24,
+   "utc_started": "2026-12-18T17:59:58.566481+00:00",
+   "label": "funding:xyz:NET",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:NET",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.288,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 25,
+   "utc_started": "2026-12-18T17:59:59.354143+00:00",
+   "label": "candle15m:xyz:PANW",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:PANW",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 0.568,
+   "weight_estimate": 120,
+   "result_count": 2843,
+   "error": null
+  },
+  {
+   "call": 26,
+   "utc_started": "2026-12-18T18:00:00.588043+00:00",
+   "label": "funding:xyz:PANW",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:PANW",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.538,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 27,
+   "utc_started": "2026-12-18T18:00:01.625986+00:00",
+   "label": "funding:xyz:PANW",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:PANW",
+    "startTime": 1796857200031,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.307,
+   "weight_estimate": 31,
+   "result_count": 210,
+   "error": null
+  },
+  {
+   "call": 28,
+   "utc_started": "2026-12-18T18:00:02.433702+00:00",
+   "label": "candle15m:xyz:SOFTBANK",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:SOFTBANK",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.363,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 29,
+   "utc_started": "2026-12-18T18:00:04.297166+00:00",
+   "label": "funding:xyz:SOFTBANK",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SOFTBANK",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.337,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 30,
+   "utc_started": "2026-12-18T18:00:05.134447+00:00",
+   "label": "funding:xyz:SOFTBANK",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SOFTBANK",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.571,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 31,
+   "utc_started": "2026-12-18T18:00:06.205975+00:00",
+   "label": "candle15m:xyz:SP500",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:SP500",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 1.521,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 32,
+   "utc_started": "2026-12-18T18:00:08.227454+00:00",
+   "label": "funding:xyz:SP500",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SP500",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.291,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 33,
+   "utc_started": "2026-12-18T18:00:09.018635+00:00",
+   "label": "funding:xyz:SP500",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SP500",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.288,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  },
+  {
+   "call": 34,
+   "utc_started": "2026-12-18T18:00:09.806692+00:00",
+   "label": "candle15m:xyz:SPCX",
+   "payload": {
+    "type": "candleSnapshot",
+    "req": {
+     "coin": "xyz:SPCX",
+     "interval": "15m",
+     "startTime": 1795023110157,
+     "endTime": 1797615110157
+    }
+   },
+   "status": 200,
+   "elapsed_s": 0.306,
+   "weight_estimate": 120,
+   "result_count": 2881,
+   "error": null
+  },
+  {
+   "call": 35,
+   "utc_started": "2026-12-18T18:00:53.576869+00:00",
+   "label": "funding:xyz:SPCX",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SPCX",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.801,
+   "weight_estimate": 45,
+   "result_count": 500,
+   "error": null
+  },
+  {
+   "call": 36,
+   "utc_started": "2026-12-18T18:00:54.877806+00:00",
+   "label": "funding:xyz:SPCX",
+   "payload": {
+    "type": "fundingHistory",
+    "coin": "xyz:SPCX",
+    "startTime": 1796821200046,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.284,
+   "weight_estimate": 31,
+   "result_count": 220,
+   "error": null
+  }
+ ]
+}

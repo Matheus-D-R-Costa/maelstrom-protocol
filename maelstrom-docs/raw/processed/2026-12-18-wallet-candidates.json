@@ -1,0 +1,107 @@
+{
+  "scope": "W02-W08; successful decoded PumpSwap events only",
+  "wallets": {
+    "2MpbvBtL8duQcuK653pq1piUj2KEoTzokpYdpDE7Fuzv": {
+      "native_events": 53,
+      "native_counts": {
+        "buy": 2,
+        "sell": 51
+      },
+      "observations": [
+        {
+          "window": 2,
+          "pool": "AVbT2qhF4uxsXntTnhkCVMXk5JBQXJyNoLDjppAruEau",
+          "events": 29,
+          "native_counts": {
+            "buy": 1,
+            "sell": 28
+          },
+          "base_mint": "9SLHmLMjyaXp5vuq4pkPdpvoLhce7iTyEMAR8qy6pump",
+          "quote_mint": "So11111111111111111111111111111111111111112",
+          "current_creator_match": false
+        },
+        {
+          "window": 7,
+          "pool": "5ApAVqcuxFyVvqYRM67PUgZnWDkAKfoZxXtovd8Sz7fd",
+          "events": 24,
+          "native_counts": {
+            "buy": 1,
+            "sell": 23
+          },
+          "base_mint": "GgWz1TRAESF3XuEAHmmvpVJV95Uiorwzmp73JZoepump",
+          "quote_mint": "So11111111111111111111111111111111111111112",
+          "current_creator_match": false
+        }
+      ],
+      "exploratory_cases": [
+        {
+          "window": 2,
+          "pool": "AVbT2qhF4uxsXntTnhkCVMXk5JBQXJyNoLDjppAruEau",
+          "buy_signature": "3yBhJbdngCF3UGkBWzDGWjXgCVpggLF7UYvZsMcFTWXuVxV6uf31ywyrdHk7aFsYAmoDUHWX394YbNW1Tr2ApZyK",
+          "buy_time": "2026-12-09T20:28:33.828650+00:00",
+          "buy_slot": 479531112,
+          "status": "modeled",
+          "entry_time": "2026-12-09T20:28:33.886899+00:00",
+          "entry_slot": 479531113,
+          "target_first_sell_time": "2026-12-09T20:29:02.670658+00:00",
+          "first_sell_exit_time": "2026-12-09T20:29:02.840528+00:00",
+          "first_sell_exit_slot": 479531249,
+          "first_sell_model_return": 0.026752165745999257,
+          "fixed_5min_exit_time": "2026-12-09T20:33:33.943632+00:00",
+          "fixed_5min_model_return": -0.5689748277818734
+        },
+        {
+          "window": 7,
+          "pool": "5ApAVqcuxFyVvqYRM67PUgZnWDkAKfoZxXtovd8Sz7fd",
+          "buy_signature": "3LBQUEqF5LzEofQWGuXcAff8rVQq42D6SUT4bFec7AGyoQ9W3X2XrgjUZAvutEW25entJerRdVrpGhzBpByEbK2k",
+          "buy_time": "2026-12-11T02:21:24.549782+00:00",
+          "buy_slot": 480032545,
+          "status": "modeled",
+          "entry_time": "2026-12-11T02:21:24.784381+00:00",
+          "entry_slot": 480032546,
+          "target_first_sell_time": "2026-12-11T02:22:22.676725+00:00",
+          "first_sell_exit_time": "2026-12-11T02:22:22.933389+00:00",
+          "first_sell_exit_slot": 480032816,
+          "first_sell_model_return": -0.005828306837316499,
+          "fixed_5min_exit_time": "2026-12-11T02:26:24.956759+00:00",
+          "fixed_5min_model_return": -0.6951639404531198
+        }
+      ]
+    },
+    "Bwdh18LjinKvmaaygPVukBpjisPy1VkrnzKUAYuzHuNc": {
+      "native_events": 0,
+      "native_counts": {},
+      "observations": [],
+      "exploratory_cases": []
+    },
+    "35oQzQoNaDpsjvCnaWzFSPXXddb22pQM4UUAqBaUqgCo": {
+      "native_events": 0,
+      "native_counts": {},
+      "observations": [],
+      "exploratory_cases": []
+    }
+  },
+  "source_sha256": {
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w02-events.jsonl.gz": "92c01918c7529969ba9ea35d389c105c8e0b9e40bb4e766f3176670d8106aefb",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w03-events.jsonl.gz": "48c3d85139accd4c26dfc31edfcc41a2547c79f84c620a105561efa6fa9ef87f",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w04-events.jsonl.gz": "8204e40e2faac221a1648521c00a8f1e6e4d733268ce22d408c2fcc7f8836ec6",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w05-events.jsonl.gz": "65c7aedd2605e773191643a73412f1bb42c6fe9c9796cbdf0dc6548752986154",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w06-events.jsonl.gz": "f31ce0173c99c36f9e8bf2d1b621f0f4a757d660dba1963f390a2fbf2972b672",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w07-events.jsonl.gz": "7adfc0772abb22b310d5251017be924c84f34aa51ca4d601402a2960b510da4d",
+    "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w08-events.jsonl.gz": "7aceed72dd6bce1c8612d54fee035f497a86dda692b1321fe4e060f13e902d76"
+  },
+  "metadata_sha256": "bc98d975b70c3ea51f20d0f2740ab6163514204e4af5ce157d72fe1b91734b94",
+  "limitations": [
+    "janelas interrompidas e esparsas não reconstroem histórico completo ou PnL de 7 dias",
+    "sem saldos iniciais, transferências ou outras DEXs não há livro de posições confiável",
+    "saída integral na primeira venda do alvo não é cópia proporcional",
+    "next-slot é hipótese otimista, não prova de execução; custos de rede/tips e creator fee ausentes",
+    "seleção retrospectiva desta carteira e duas observações não validam estratégia",
+    "metadados atuais de creator/mints não provam vínculos históricos ou ausência de rug"
+  ],
+  "code_sha256": {
+    "wallet_observation.py": "63e9a2e3d24a28d4bf9844e5f30f8e3353ba81ff69f7dc42a1026633422e366a",
+    "harness.py": "e376b901f7f6fac73c4590a780cab9c0631df834e6001943e25daa0f6076550e",
+    "accumulation_harness.py": "fae371569946abd5e9105e467146ece96a463d8476927a66cbac320825343402"
+  }
+}

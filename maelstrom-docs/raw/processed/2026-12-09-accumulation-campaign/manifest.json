@@ -1,0 +1,240 @@
+{
+  "campaign": "accumulation-minutes-2026-12-09",
+  "created_utc": "2026-12-09T12:58:40.632556+00:00",
+  "start_utc": "2026-12-09T14:15:00+00:00",
+  "windows_planned": 12,
+  "interval_seconds": 21600,
+  "duration_seconds": 1200,
+  "technical_gate": {
+    "result": "maelstrom-docs/raw/processed/2026-12-09-accumulation-technical/technical-15m-result.json",
+    "passed": true
+  },
+  "pre_registration": "/home/matheus.costa/Documentos/maelstrom/maelstrom-docs/plans/2026-12-09-accumulation-campaign.md",
+  "pre_registration_sha256": "c701f6073aea7bf60e640ce9026048e00c817bec6056946d2f3b69426f873b52",
+  "code_sha256": {
+    "long_probe.py": "33a12c0d7eeea07762991901683800f64f633b840f0c7b5f273ffaa9b56c9d6a",
+    "accumulation_harness.py": "bfe3a75487130d5a976478becad3de54ef527fdf5f6698bc86b5d9f54cbbc488",
+    "accumulation_campaign.py": "c0d96a9c3d81b386c66336fadeadea5039e6ae7055b163dd0eeaa45d20efff50",
+    "probe.py": "31ec57d5ccecb2f29b44870081c696df376f79c0eb02e5e47e44595039759910"
+  },
+  "policy": "read-only; 20min windows; 6h interval; no capital; no block coverage; no enrichment",
+  "windows": [
+    {
+      "window": 1,
+      "scheduled_utc": "2026-12-09T14:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w01-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w01-result.json",
+      "actual_start_utc": "2026-12-09T14:15:00.000091+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1205.853,
+      "actual_end_utc": "2026-12-09T14:35:05.854377+00:00",
+      "gap_fraction": 0.0,
+      "max_gap_seconds": 0.0,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w01-events.jsonl.gz",
+        "records": 242541,
+        "truncated": false,
+        "compressed_bytes": 71262221,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 2,
+      "scheduled_utc": "2026-12-09T20:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w02-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w02-result.json",
+      "actual_start_utc": "2026-12-09T20:15:00.007786+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1200.863,
+      "actual_end_utc": "2026-12-09T20:35:00.899868+00:00",
+      "gap_fraction": 0.000495,
+      "max_gap_seconds": 0.59424,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w02-events.jsonl.gz",
+        "records": 182135,
+        "truncated": false,
+        "compressed_bytes": 53368793,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 3,
+      "scheduled_utc": "2026-12-10T02:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w03-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w03-result.json",
+      "actual_start_utc": "2026-12-10T02:15:00.000156+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1215.901,
+      "actual_end_utc": "2026-12-10T02:35:15.906449+00:00",
+      "gap_fraction": 0.000473,
+      "max_gap_seconds": 0.567404,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w03-events.jsonl.gz",
+        "records": 286630,
+        "truncated": false,
+        "compressed_bytes": 79602176,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 4,
+      "scheduled_utc": "2026-12-10T08:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w04-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w04-result.json",
+      "actual_start_utc": "2026-12-10T08:15:00.000075+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1200.66,
+      "actual_end_utc": "2026-12-10T08:35:00.661553+00:00",
+      "gap_fraction": 0.000459,
+      "max_gap_seconds": 0.55097,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w04-events.jsonl.gz",
+        "records": 213166,
+        "truncated": false,
+        "compressed_bytes": 62489870,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 5,
+      "scheduled_utc": "2026-12-10T14:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w05-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w05-result.json",
+      "actual_start_utc": "2026-12-10T14:15:00.000096+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1206.062,
+      "actual_end_utc": "2026-12-10T14:35:06.065600+00:00",
+      "gap_fraction": 0.000492,
+      "max_gap_seconds": 0.590108,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w05-events.jsonl.gz",
+        "records": 256225,
+        "truncated": false,
+        "compressed_bytes": 76370335,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 6,
+      "scheduled_utc": "2026-12-10T20:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w06-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w06-result.json",
+      "actual_start_utc": "2026-12-10T20:15:00.011177+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1205.714,
+      "actual_end_utc": "2026-12-10T20:35:05.755405+00:00",
+      "gap_fraction": 0.000526,
+      "max_gap_seconds": 0.631151,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w06-events.jsonl.gz",
+        "records": 239932,
+        "truncated": false,
+        "compressed_bytes": 70627261,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 7,
+      "scheduled_utc": "2026-12-11T02:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w07-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w07-result.json",
+      "actual_start_utc": "2026-12-11T02:15:00.000088+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1205.726,
+      "actual_end_utc": "2026-12-11T02:35:05.748370+00:00",
+      "gap_fraction": 0.000461,
+      "max_gap_seconds": 0.552924,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w07-events.jsonl.gz",
+        "records": 257153,
+        "truncated": false,
+        "compressed_bytes": 76248749,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 8,
+      "scheduled_utc": "2026-12-11T08:15:00+00:00",
+      "status": "done",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w08-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w08-result.json",
+      "actual_start_utc": "2026-12-11T08:15:00.021804+00:00",
+      "exit_code": 0,
+      "stderr_tail": "",
+      "elapsed_seconds": 1215.893,
+      "actual_end_utc": "2026-12-11T08:35:15.924865+00:00",
+      "gap_fraction": 0.000488,
+      "max_gap_seconds": 0.585052,
+      "event_output": {
+        "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w08-events.jsonl.gz",
+        "records": 283698,
+        "truncated": false,
+        "compressed_bytes": 80367807,
+        "error": null
+      },
+      "valid": true,
+      "invalid_reason": null
+    },
+    {
+      "window": 9,
+      "scheduled_utc": "2026-12-11T14:15:00+00:00",
+      "status": "failed",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w09-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w09-result.json",
+      "actual_start_utc": "2026-12-11T14:15:00.013934+00:00",
+      "error": "TimeoutExpired: Command '['/usr/bin/python3', '-B', '-m', 'tools.p0_pumpswap.long_probe', '--duration', '1200', '--events-gzip-out', 'maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w09-events.jsonl.gz', '--out', 'maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w09-result.json', '--max-events', '2000000']' timed out after 1380 seconds",
+      "elapsed_seconds": 1386.985,
+      "actual_end_utc": "2026-12-11T14:38:07.055578+00:00",
+      "valid": false
+    },
+    {
+      "window": 10,
+      "scheduled_utc": "2026-12-11T20:15:00+00:00",
+      "status": "pending",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w10-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w10-result.json"
+    },
+    {
+      "window": 11,
+      "scheduled_utc": "2026-12-12T02:15:00+00:00",
+      "status": "pending",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w11-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w11-result.json"
+    },
+    {
+      "window": 12,
+      "scheduled_utc": "2026-12-12T08:15:00+00:00",
+      "status": "pending",
+      "events_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w12-events.jsonl.gz",
+      "result_path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w12-result.json"
+    }
+  ]
+}

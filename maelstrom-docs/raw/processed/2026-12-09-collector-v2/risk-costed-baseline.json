@@ -1,0 +1,53 @@
+{
+  "scenario_version": 2,
+  "code_sha256": {
+    "risk_scenarios.py": "353d8e775517b626d762d6f427b9c82816e3fc7bcd98ceab544f9035f5ace14d",
+    "accumulation_harness.py": "33afb0381afab2623e1c66c08c7abc7723c11ae59d3fc696c48dd9fc15b352ec"
+  },
+  "policy": {
+    "brl_per_sol": 900.0,
+    "network_roundtrip_brl": 1.8,
+    "bankroll": 500.0,
+    "position": 50.0,
+    "max_positions": 3,
+    "exposure": 150.0,
+    "daily_loss": 50.0,
+    "hard_loss": 100.0,
+    "reserve": 350.0,
+    "tip_roundtrip_brl": 0,
+    "failed_attempt_cost_brl": 0,
+    "account_setup_cost_brl": 0,
+    "enforce_loss_budget": false
+  },
+  "arm": "A0",
+  "source_sha256": [
+    "5c4370515214e0b400d10b02827144f05d0f7052e828fd566f539b7483bc622d"
+  ],
+  "scenario": "D005_trigger_replay",
+  "window_replays": [
+    {
+      "final_brl": 420.18067581302415,
+      "pnl_brl": -79.81932418697585,
+      "max_realized_drawdown_brl": 79.81932418697585,
+      "worst_loss_if_open_positions_zero_brl": 103.59999999999995,
+      "hard_kill_triggered": false,
+      "accepted": 3,
+      "max_open_notional_brl": 100.0,
+      "skipped": {
+        "cash_reserve": 46
+      },
+      "fixed_costs_paid_brl": 5.4
+    }
+  ],
+  "stress_all_open_zero_brl": 150.0,
+  "limitations": [
+    "cenários exploratórios; não estimativa de rentabilidade nem autorização de capital",
+    "câmbio e custo de rede fornecidos pelo usuário; não são preços medidos",
+    "censura, outliers e last_known tratados como perda integral no estresse",
+    "limites de perda observados na realização; sem marcação executável intraposição",
+    "reserva de quote é proxy; não comprova profundidade executável de D-005",
+    "gaps podem ultrapassar R$100 antes do kill-switch; três posições arriscam R$150",
+    "reserva prospectiva só limita perdas sob os custos fornecidos e perda máxima de 100% por posição",
+    "valores extras omitidos são hipóteses zero, não comprovação de custo inexistente"
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "rpc": "https://api.hyperliquid.xyz/info",
+  "sample_address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+  "now_ms": 1797613227928,
+  "calls": [
+    {
+      "call": 1,
+      "utc_started": "2026-12-18T17:00:27.928247+00:00",
+      "label": "l2Book_BTC",
+      "payload": {
+        "type": "l2Book",
+        "coin": "BTC"
+      },
+      "status": 200,
+      "elapsed_s": 0.376,
+      "error": null,
+      "summary": {
+        "levels": null,
+        "coin": null,
+        "time": null
+      }
+    },
+    {
+      "call": 2,
+      "utc_started": "2026-12-18T17:00:29.504609+00:00",
+      "label": "candle_1m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "1m",
+          "startTime": 1795021227928,
+          "endTime": 1797613227928
+        }
+      },
+      "status": 200,
+      "elapsed_s": 1.076,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    },
+    {
+      "call": 3,
+      "utc_started": "2026-12-18T17:00:31.783208+00:00",
+      "label": "candle_5m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "5m",
+          "startTime": 1795021227928,
+          "endTime": 1797613227928
+        }
+      },
+      "status": 200,
+      "elapsed_s": 0.365,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    },
+    {
+      "call": 4,
+      "utc_started": "2026-12-18T17:00:33.349305+00:00",
+      "label": "fundingHistory_BTC_30d",
+      "payload": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1795021227928,
+        "endTime": 1797613227928
+      },
+      "status": 200,
+      "elapsed_s": 0.582,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "sample": []
+      }
+    },
+    {
+      "call": 5,
+      "utc_started": "2026-12-18T17:00:35.131938+00:00",
+      "label": "clearinghouseState_sample",
+      "payload": {
+        "type": "clearinghouseState",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 0.311,
+      "error": null,
+      "summary": {
+        "has_margin_summary": false,
+        "asset_positions": null,
+        "account_value": null
+      }
+    },
+    {
+      "call": 6,
+      "utc_started": "2026-12-18T17:00:36.643129+00:00",
+      "label": "userFills_sample",
+      "payload": {
+        "type": "userFills",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 1.338,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_time": null,
+        "last_time": null,
+        "max_2000": false
+      }
+    },
+    {
+      "call": 7,
+      "utc_started": "2026-12-18T17:00:39.180939+00:00",
+      "label": "userFillsByTime_sample_30d",
+      "payload": {
+        "type": "userFillsByTime",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+        "startTime": 1795021227928,
+        "endTime": 1797613227928
+      },
+      "status": 200,
+      "elapsed_s": 1.302,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_time": null,
+        "last_time": null,
+        "max_2000": false,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    }
+  ],
+  "checks": [
+    {
+      "call": 1,
+      "utc_started": "2026-12-18T17:00:27.928247+00:00",
+      "label": "l2Book_BTC",
+      "payload": {
+        "type": "l2Book",
+        "coin": "BTC"
+      },
+      "status": 200,
+      "elapsed_s": 0.376,
+      "error": null,
+      "summary": {
+        "levels": null,
+        "coin": null,
+        "time": null
+      }
+    },
+    {
+      "call": 2,
+      "utc_started": "2026-12-18T17:00:29.504609+00:00",
+      "label": "candle_1m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "1m",
+          "startTime": 1795021227928,
+          "endTime": 1797613227928
+        }
+      },
+      "status": 200,
+      "elapsed_s": 1.076,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    },
+    {
+      "call": 3,
+      "utc_started": "2026-12-18T17:00:31.783208+00:00",
+      "label": "candle_5m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "5m",
+          "startTime": 1795021227928,
+          "endTime": 1797613227928
+        }
+      },
+      "status": 200,
+      "elapsed_s": 0.365,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    },
+    {
+      "call": 4,
+      "utc_started": "2026-12-18T17:00:33.349305+00:00",
+      "label": "fundingHistory_BTC_30d",
+      "payload": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1795021227928,
+        "endTime": 1797613227928
+      },
+      "status": 200,
+      "elapsed_s": 0.582,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_t": null,
+        "last_t": null,
+        "sample": []
+      }
+    },
+    {
+      "call": 5,
+      "utc_started": "2026-12-18T17:00:35.131938+00:00",
+      "label": "clearinghouseState_sample",
+      "payload": {
+        "type": "clearinghouseState",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 0.311,
+      "error": null,
+      "summary": {
+        "has_margin_summary": false,
+        "asset_positions": null,
+        "account_value": null
+      }
+    },
+    {
+      "call": 6,
+      "utc_started": "2026-12-18T17:00:36.643129+00:00",
+      "label": "userFills_sample",
+      "payload": {
+        "type": "userFills",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 1.338,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_time": null,
+        "last_time": null,
+        "max_2000": false
+      }
+    },
+    {
+      "call": 7,
+      "utc_started": "2026-12-18T17:00:39.180939+00:00",
+      "label": "userFillsByTime_sample_30d",
+      "payload": {
+        "type": "userFillsByTime",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+        "startTime": 1795021227928,
+        "endTime": 1797613227928
+      },
+      "status": 200,
+      "elapsed_s": 1.302,
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "summary": {
+        "count": 0,
+        "first_time": null,
+        "last_time": null,
+        "max_2000": false,
+        "oldest_iso": null,
+        "newest_iso": null
+      }
+    }
+  ],
+  "budget": {
+    "max_total": 40,
+    "no_retries": true
+  }
+}

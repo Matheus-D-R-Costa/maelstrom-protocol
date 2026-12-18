@@ -1,0 +1,277 @@
+{
+ "frozen_utc": "2026-12-18T18:11:38.802000+00:00",
+ "window_start_utc": "2026-11-18T18:11:38.802000+00:00",
+ "leaderboard_rows": 48300,
+ "stage1_perf_eligible": 1705,
+ "stage1_size_active": 6709,
+ "params": {
+  "DAY_MS": 86400000,
+  "MIN_ACCOUNT_VALUE": 10000.0,
+  "MIN_ALLTIME_PNL": 25000.0,
+  "MAX_ALLTIME_ROI": 10.0,
+  "MIN_MONTH_VOLUME": 10000.0,
+  "MAX_MONTH_TURNOVER": 30.0,
+  "TOP_CANDIDATES": 60,
+  "MAX_FILLS_PER_DAY": 100.0,
+  "MIN_HOLD_MIN": 60.0,
+  "MAX_HOLD_MIN": 20160.0,
+  "MIN_CLOSED_CYCLES": 3,
+  "PRINCIPAL_SIZE": 10,
+  "CONTROL_SIZE": 10,
+  "CONTROL_MAX_FETCH": 60,
+  "SEED": 20261218
+ },
+ "candidates_evaluated": 60,
+ "candidates_passed": 2,
+ "control_fetched": 23,
+ "control_passed": 10,
+ "principal": [
+  {
+   "address": "0x400d21f078bb51482fa315606529e22274352d34",
+   "account_value": 4180485.614607,
+   "alltime_pnl": 2693824.944607,
+   "alltime_roi": 1.7741386021,
+   "month_pnl": 19018.302068,
+   "month_vlm": 1197763.17,
+   "pnl_per_volume": 0.7040293753228302,
+   "hold_median_min": 667.6835333333333,
+   "closed_cycles": 5,
+   "fills_per_day": 5.666666666666667,
+   "assets": [
+    "BTC",
+    "HYPE"
+   ],
+   "open_positions_now": [
+    "BTC"
+   ]
+  },
+  {
+   "address": "0xb0691cda26a77820b80b6effe1b89b3f0db5af37",
+   "account_value": 819885.585229,
+   "alltime_pnl": 384338.575229,
+   "alltime_roi": 0.4008881354,
+   "month_pnl": 22099.99,
+   "month_vlm": 1102313.45,
+   "pnl_per_volume": 0.2206536847037073,
+   "hold_median_min": 1155.6666833333334,
+   "closed_cycles": 3,
+   "fills_per_day": 44.36666666666667,
+   "assets": [
+    "HYPE"
+   ],
+   "open_positions_now": []
+  }
+ ],
+ "control": [
+  {
+   "address": "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
+   "account_value": 1774166.778668,
+   "alltime_pnl": 1630653.479276,
+   "alltime_roi": 1.0138132022,
+   "month_pnl": 359691.771222,
+   "month_vlm": 12658570.14,
+   "pnl_per_volume": 0.01410897896975414,
+   "hold_median_min": 2441.8556166666667,
+   "closed_cycles": 8,
+   "fills_per_day": 44.766666666666666,
+   "assets": [
+    "BTC",
+    "ENA",
+    "GRASS",
+    "LIT",
+    "ZEC"
+   ],
+   "open_positions_now": [
+    "BTC",
+    "ENA",
+    "GRASS",
+    "ZEC",
+    "LIT"
+   ]
+  },
+  {
+   "address": "0xa991c1e5f0e74e345fc1d405f6b376ecd113e321",
+   "account_value": 292431.676624,
+   "alltime_pnl": -110556.533529,
+   "alltime_roi": -0.2960683153,
+   "month_pnl": -110565.350202,
+   "month_vlm": 3909920.14,
+   "pnl_per_volume": -0.028275488664792476,
+   "hold_median_min": 470.05285,
+   "closed_cycles": 3,
+   "fills_per_day": 6.266666666666667,
+   "assets": [
+    "BTC"
+   ],
+   "open_positions_now": [
+    "BTC"
+   ]
+  },
+  {
+   "address": "0x712d331a9012dece9bb6d55ce6db54ed3795a4ae",
+   "account_value": 183292.661886,
+   "alltime_pnl": -82560.26,
+   "alltime_roi": -0.6207538346,
+   "month_pnl": -5153.035,
+   "month_vlm": 650106.13,
+   "pnl_per_volume": -0.008300550685110175,
+   "hold_median_min": 2522.685975,
+   "closed_cycles": 4,
+   "fills_per_day": 4.866666666666666,
+   "assets": [
+    "BTC",
+    "NEAR"
+   ],
+   "open_positions_now": []
+  },
+  {
+   "address": "0x27aef25d774abc98ed55ec926c3e1461eca4184a",
+   "account_value": 28728.15259,
+   "alltime_pnl": -425600.43741,
+   "alltime_roi": -0.9367678961,
+   "month_pnl": -1955.597712,
+   "month_vlm": 504380.87,
+   "pnl_per_volume": -0.0022943482371057264,
+   "hold_median_min": 281.1698,
+   "closed_cycles": 3,
+   "fills_per_day": 3.533333333333333,
+   "assets": [
+    "BTC",
+    "HYPE"
+   ],
+   "open_positions_now": [
+    "BTC"
+   ]
+  },
+  {
+   "address": "0x2a21cc5d8bcaa0d10078c99606b03ee46c58817d",
+   "account_value": 255311.333595,
+   "alltime_pnl": 1669606.633595,
+   "alltime_roi": 7.077599187,
+   "month_pnl": 27284.857662,
+   "month_vlm": 4993879.75,
+   "pnl_per_volume": 0.020115092046509943,
+   "hold_median_min": 435.63723333333337,
+   "closed_cycles": 10,
+   "fills_per_day": 33.5,
+   "assets": [
+    "HYPE"
+   ],
+   "open_positions_now": []
+  },
+  {
+   "address": "0xa6bde2bb456610730be4279cb14d75635543f781",
+   "account_value": 28013.571462,
+   "alltime_pnl": 492014.291462,
+   "alltime_roi": 1.5841572281,
+   "month_pnl": -12018.260858,
+   "month_vlm": 447029.8,
+   "pnl_per_volume": 0.005884671292802506,
+   "hold_median_min": 7999.030725,
+   "closed_cycles": 6,
+   "fills_per_day": 1.3333333333333333,
+   "assets": [
+    "BTC",
+    "ETH",
+    "HYPE",
+    "SOL"
+   ],
+   "open_positions_now": [
+    "SOL",
+    "TAO",
+    "HYPE"
+   ]
+  },
+  {
+   "address": "0xa1654cd855e60d55f8065ff22b450f657b159d41",
+   "account_value": 475106.854429,
+   "alltime_pnl": 159851.554429,
+   "alltime_roi": 0.5070542967,
+   "month_pnl": 77616.773728,
+   "month_vlm": 12102344.61,
+   "pnl_per_volume": 0.0023755177581977114,
+   "hold_median_min": 108.69126666666666,
+   "closed_cycles": 26,
+   "fills_per_day": 54.1,
+   "assets": [
+    "BTC",
+    "ETH",
+    "PUMP",
+    "VVV",
+    "ZEC"
+   ],
+   "open_positions_now": []
+  },
+  {
+   "address": "0x1636542fa2ed61cfed3fddf758bd824f904c0bca",
+   "account_value": 108377.150535,
+   "alltime_pnl": 50992.550535,
+   "alltime_roi": 0.8509593972,
+   "month_pnl": 32362.536112,
+   "month_vlm": 1526740.49,
+   "pnl_per_volume": 0.0024468547424227514,
+   "hold_median_min": 78.82925,
+   "closed_cycles": 3,
+   "fills_per_day": 3.8,
+   "assets": [
+    "ETH"
+   ],
+   "open_positions_now": [
+    "BTC"
+   ]
+  },
+  {
+   "address": "0x2c39986db74c1e57ab6317a37420b1a602597d26",
+   "account_value": 12453.019893,
+   "alltime_pnl": 1456.309893,
+   "alltime_roi": 0.1312258075,
+   "month_pnl": -558.296048,
+   "month_vlm": 39792.82,
+   "pnl_per_volume": 0.00013384991565233223,
+   "hold_median_min": 423.04337499999997,
+   "closed_cycles": 12,
+   "fills_per_day": 2.2666666666666666,
+   "assets": [
+    "BTC",
+    "HYPE",
+    "LIT",
+    "SOL",
+    "ZEC",
+    "ZRO"
+   ],
+   "open_positions_now": []
+  },
+  {
+   "address": "0x4652ee2e7bb7d53467fced01e3df8ded989795ae",
+   "account_value": 352529.810355,
+   "alltime_pnl": -12538.477949,
+   "alltime_roi": -0.0989212718,
+   "month_pnl": 19905.552051,
+   "month_vlm": 1976076.9,
+   "pnl_per_volume": -0.002739204037311378,
+   "hold_median_min": 540.9811083333334,
+   "closed_cycles": 20,
+   "fills_per_day": 6.866666666666666,
+   "assets": [
+    "APT",
+    "ARB",
+    "BTC",
+    "ETH",
+    "ETHFI",
+    "HYPE",
+    "LINEA",
+    "OP",
+    "S",
+    "STRK"
+   ],
+   "open_positions_now": [
+    "BTC",
+    "ETH",
+    "OP",
+    "ARB",
+    "S"
+   ]
+  }
+ ],
+ "sha256": "cfc2ad224ada8b5e2d4b0dd050f11ed029262878e683754c8ab3874dbfa3a218"
+}

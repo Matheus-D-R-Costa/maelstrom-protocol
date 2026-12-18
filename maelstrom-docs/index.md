@@ -1,0 +1,92 @@
+# Maelstrom — índice
+
+Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão de risco. Leia primeiro as [decisões](DECISIONS.md) e o [guia de uso](README.md).
+
+**Estado:** projeto **formalmente encerrado por D-007, restabelecida em D-009 (2026-12-18)** após a reabertura histórica D-008. Apenas triagem exploratória gratuita kill-fast está proposta. Não há bot ou programa on-chain implementado, rentabilidade comprovada, capital liberado ou perdido. As 26 páginas abaixo são hubs; cada página aparece uma única vez no índice.
+
+**Triagem kill-fast:** o Gate 1 foi executado em 2026-12-18 com 11 chamadas públicas gratuitas, sem 429, e terminou **INCONCLUSIVO** — a primeira candidata tinha ~11 dias recuperáveis, o universo tem só três endereços escolhidos após destaque e faltavam transferências/liquidez para medir hold e impacto. Gate 2 não foi executado. Ver [plano das candidatas](plans/2026-12-18-copy-carteiras-candidatas.md). A campanha encerrada em D-006 não foi retomada; reabertura formal futura requer novo pedido explícito.
+
+## Produto e estratégia
+- [Maelstrom — Produto e Escopo](wiki/produto-maelstrom.md) — direção aprovada em D-001 e estado real do projeto.
+- [Estratégia de Acumulação](wiki/estrategia-acumulacao.md) — evolução de seguir trades para acompanhar fluxo sustentado; universo inicial em aberto.
+- [AFLC — Sinal Candidato de Acumulação](wiki/sinal-aflc.md) — núcleo A0, retenção revisada e sequência de ablações.
+- [Funding Graph](wiki/funding-graph.md) — financiamento e clusters como evidência probabilística de relacionamento.
+- [Seleção de Carteiras e Anti-Farming](wiki/selecao-carteiras-anti-farming.md) — histórico, toxicidade e rotação da watchlist.
+
+## Arquitetura e dados
+- [Arquitetura do Sistema](wiki/arquitetura-sistema.md) — seis responsabilidades e fronteiras off-chain/on-chain.
+- [Ingestão de Dados Solana](wiki/ingestao-dados-solana.md) — streams, ALTs, continuidade e histórico.
+- [Execução e Liquidez](wiki/execucao-liquidez.md) — simulação, impacto, envio e distinção WSOL/SOL nativo.
+- [Ciclo de Vida e Reconciliação de Ordens](wiki/ciclo-vida-ordens.md) — intenção, assinatura, incerteza, retransmissão e posição real.
+- [Simulação Contrafactual de Execução](wiki/simulacao-contrafactual.md) — fidelidade por programa, cenários S1/S2/S3 e live-to-sim.
+- [P0 — Viabilidade da Coleta PumpSwap](wiki/viabilidade-coleta-p0.md) — cobertura exata, eventos Buy/Sell, ordem intrasslot, rate limit, volume e gate.
+- [P0-A — Amostra Limitada de Eventos PumpSwap](wiki/amostra-p0a-pumpswap.md) — 12.248 eventos em 3,69 MB, cobertura 247/247, 450 pools, 0,0177% de divergência e vaults 4/4.
+- [Harness B0/B1/B1b — Dry-Run PumpSwap](wiki/harness-b0-b1b-pumpswap.md) — três janelas; B1b falha com custos e mostra como ler média, mediana e outliers.
+- [Protocolo de Avaliação — Fase 1](plans/2026-12-08-protocolo-avaliacao.md) — draft de metas, janelas, custos e critérios; limiares ainda não selados.
+
+## Risco e proteções propostas
+- [Gestão de Risco](wiki/gestao-risco.md) — dimensionamento, exposição e distinção entre gasto e perda.
+- [Saídas e Desrisco](wiki/saidas-desrisco.md) — parciais, trailing stop e cluster exit; limites de execução.
+- [Contabilidade de Posições e Resíduos](wiki/contabilidade-posicoes.md) — inventário, fluxos, write-off físico/contábil e recuperação.
+- [PositionGuard — Proteção de Posição](wiki/position-guard.md) — proposta de marcador por mint e limites de swap; não é custódia fria.
+- [SessionVault — Custódia e Limites de Gasto](wiki/session-vault.md) — separação hot/cold e janela de gasto; ciclo de venda ausente no exemplo.
+
+## Validação e sustentabilidade
+- [Validação em Shadow Mode](wiki/validacao-shadow-mode.md) — PnL líquido, atraso, vieses e critérios ainda por definir.
+- [Critérios de Avanço e Interrupção](wiki/criterios-avanco-interrupcao.md) — três estados de evidência e alcance de cada conclusão experimental.
+- [Protocolo Estatístico de Validação](wiki/protocolo-estatistico.md) — lucro absoluto versus delta do grafo, poder, dependência e testes repetidos.
+- [Estudo de Copy Trading — Alcance da Evidência](wiki/evidencia-estudo-copy-trading.md) — conferência do artigo 14%/3% e limites de transferência ao Maelstrom.
+- [Infraestrutura e Custos](wiki/infraestrutura-custos.md) — estimativas históricas de RPC/gRPC/VPS, sem contratação ou preços verificados.
+- [Premissas Financeiras e Evidência](wiki/premissas-financeiras.md) — retornos, probabilidades e alegações sem comprovação apresentada.
+- [Escala e Monetização](wiki/escala-monetizacao.md) — multi-regime, LP e eventual produto/API como hipóteses futuras.
+- [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) — hipóteses de Vault nativo (performance fee), Builder Codes (taxa por volume), SaaS e rota híbrida, condicionados à validação prévia.
+
+## Rastreabilidade
+- [Histórico documental](log.md) — aprovação, origem e registro da ingestão.
+- [Primeira conversa com Maximus](raw/processed/first-conversation-maximus.md) — fonte integral arquivada; data original não informada.
+- [Resposta da Rodada 1](raw/processed/2026-12-07-maximus-rodada-1.md) — transcrição da resposta recebida no chat, com divergências preservadas no original.
+- [Corrigenda da Rodada 1 — síntese](raw/processed/2026-12-07-maximus-corrigenda-rodada-1-sintese.md) — retratações e H1/H2/H3 reformuladas.
+- [Rodada 2 — síntese](raw/processed/2026-12-07-maximus-rodada-2-sintese.md) — descoberta, grafo, AFLC e braços de comparação.
+- [Rodada 3 — síntese](raw/processed/2026-12-07-maximus-rodada-3-sintese.md) — correções da Rodada 2, política candidata e exemplos.
+- [Rodada 4 — síntese](raw/processed/2026-12-07-maximus-rodada-4-sintese.md) — correções da Rodada 3, dataset, estatística e piloto.
+- [Questionário em oito rodadas](plans/2026-12-07-perguntas-planejamento-maximus.md) — 40 perguntas originais; próxima resposta aguardada: 22–26.
+- [Devolutiva inicial da Rodada 1](plans/2026-12-07-devolutiva-rodada-1-maximus.md) — histórico dos primeiros pedidos de correção.
+- [Plano da Fase 0 — PumpSwap](plans/2026-12-08-fase-0-pumpswap.md) — sonda gratuita, gate de cobertura e limites.
+- [Resultado P0 PumpSwap](raw/processed/2026-12-08-p0-pumpswap-resultado.md) — relatório da execução, JSON de resumo e bruto compactado.
+- [Resultado P0-A PumpSwap](raw/processed/2026-12-08-p0a-pumpswap-resultado.md) — amostra de eventos, consumo e validação do adaptador.
+- [Resumo A2 do adaptador](raw/processed/2026-12-08-p0a-adapter-summary.json) — pools, carteiras, consistência de reservas e checks de vaults.
+- [Harness 0 bps](raw/processed/2026-12-08-p0a-harness-dryrun-0bps.json) e [100 bps](raw/processed/2026-12-08-p0a-harness-dryrun-100bps.json) — dry-run histórico; valores de 100 bps anteriores à correção, não usar como custo real.
+- [Campanha de três janelas](raw/processed/2026-12-08-campaign1/summary.json) — piloto histórico, anterior à correção do custo.
+- [Auditoria corretiva do harness](raw/processed/2026-12-08-corrected-audit.md) — custo corrigido, entrada `slot+1`, deduplicação, borda e outlier; orientação ainda não normalizada.
+- [Campanha micro-fluxo — W01](raw/processed/2026-12-08-microflow-campaign/w01-result.json) — exemplo das 12 janelas horárias concluídas em 2026-12-09; dados brutos e metadados.
+- [Auditoria final do micro-fluxo](raw/processed/2026-12-09-microflow-audit.md) — 12 janelas, orientação normalizada e B1b negativo a 25 bps.
+- [Janela técnica de acumulação](raw/processed/2026-12-09-accumulation-technical.md) — 140.907 registros; tabela financeira histórica afetada por bugs, com corrigenda explícita.
+- [Campanha de acumulação em minutos](plans/2026-12-09-accumulation-campaign.md) — pré-registro, 12 janelas de 20 min, A0/FLOW contra B0/B1.
+- [Manifesto da campanha encerrada](raw/processed/2026-12-09-accumulation-campaign/manifest.json) — registro original: oito coletas concluídas, uma falha e três não executadas; D-006 encerra sem retomada.
+- [Análise parcial W02–W08](raw/processed/2026-12-14-accumulation-partial-audit.md) — sete janelas analisadas; seleção A0 melhor, lucro operacional não validado; W09 preservada.
+- [Diagnóstico inicial de execução e perdas](raw/processed/2026-12-18-diagnostico-execucao-perdas.md) — distribuição de perdas modeladas, heterogeneidade de BuyEvent e validação matemática pendente.
+- [Hyperliquid Gate 1 — relatório v2](raw/processed/2026-12-18-hyperliquid-gate1-report-v2.md) — 50 contas, 83 requisições sem 429; 8 contas com histórico estrito de 30 dias e 7 copiáveis; PARAR; Gate 2 não executado.
+- [Hyperliquid forward shadow — Etapa 1 v2](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v2.md) — Opção 2 aprovada; 120 candidatos → 4 copiáveis + controle de 10 disjunto; congelada, abaixo da meta de 10.
+- [Hyperliquid forward shadow — Etapa 1 (v1)](raw/processed/2026-12-18-hyperliquid-shadow-select-report.md) — 48.300 contas → 60 candidatos → 2 copiáveis + controle de 10; congelado, decisão sobre o funil pendente.
+- [Hyperliquid Gate 2 v2 — bug de ordenação corrigido](raw/processed/2026-12-18-hyperliquid-gate2-report-v2.md) — mesmo protocolo; Top 5/10 −US$ 13,54 base; PARAR; supera a v1.
+- [Hyperliquid Gate 2 — fora da amostra (v1, corrompida)](raw/processed/2026-12-18-hyperliquid-gate2-report.md) — dias 16–30, 41 contas, Top 5/10 congelados nos dias 1–15; todos os cenários negativos; PARAR; Gate 1 corrigido para PASSAR.
+- [Hyperliquid Gate 1 — sonda v1 histórica](raw/processed/2026-12-18-hyperliquid-gate1-report.md) — 18 chamadas; primeira sonda, superada pela v2.
+- [Protocolo Hyperliquid Gate 1](plans/2026-12-18-hyperliquid-gate1.md) — triagem kill-fast separada, sem reabrir D-007; Gate 2 apenas desenhado.
+- [Gate 1 — triagem gratuita](raw/processed/2026-12-18-gate1-report.md) — 11 chamadas sem 429, histórico insuficiente na primeira candidata e universo não point-in-time; INCONCLUSIVO, parar antes do Gate 2.
+- [Plano da análise parcial](plans/2026-12-14-partial-accumulation-audit.md) — escopo aprovado, parâmetros preservados, consultas limitadas e registro de revisão.
+- [Frente 1 — Auditoria de execução e perdas](raw/processed/2026-12-14-execution-loss-audit.md) — formatos de compra, resíduos de taxa (até 95 bps), decomposição das 222 perdas e sensibilidade a saídas incertas.
+- [Frente 2 — Diagnóstico de trajetórias MFE/MAE](raw/processed/2026-12-14-trajectory-audit.md) — MFE/MAE intraposição, trade-off de stop curto, 1ª venda do alvo e reação tardia a queda de liquidez.
+- [Frente 3 — Perfis point-in-time de carteiras e pools](raw/processed/2026-12-14-wallet-profile-audit.md) — *spray bots* multi-pool, pools `< 50 SOL`, pools `< 20 min` e rugs em carteiras descartáveis.
+- [Frente 4 — Capacidade econômica e síntese das 4 frentes](raw/processed/2026-12-14-capacity-audit.md) — pinça OPEX × impacto, 0/60 cenários positivos de R$500 a R$50.000 e opções de decisão.
+- [Política de Risco D-005](plans/2026-12-09-risk-policy.md) — limites de fumaça, banca mínima, Kmax, perda diária e kill-switch.
+- [Política de Saída](plans/2026-12-09-exit-policy.md) — hipóteses de take-profit, trailing, tempo, liquidez e cluster.
+- [Portfólio e cenários](plans/2026-12-09-portfolio-scenarios.md) — registro individual, replay de caixa e bootstrap condicional por janelas.
+- [Carteiras candidatas e captura GMGN](raw/processed/2026-12-18-carteiras-candidatas-copy.md) — três endereços, dois episódios locais e limites de copiabilidade.
+- Protocolo de seleção histórica e copy: ver plano das candidatas no estado acima; triagem gratuita kill-fast, atrasos em segundos e teste fora da amostra sem grafo.
+- [Ajustes de gaps, custos e perda potencial](raw/processed/2026-12-09-gap-cost-risk-adjustments.md) — coletor v2, taxas locais auditadas e cenário candidato de orçamento de perda.
+- [Rodada 5 — síntese](raw/processed/2026-12-08-maximus-rodada-5-sintese.md) — banca, risco e capacidade; propostas ainda não seladas.
+- [Rodada 6 — perguntas](plans/2026-12-08-rodada-6-maximus.md) — revisão adversarial do protocolo, pronta para envio.
+- [Rodada 6 — síntese](raw/processed/2026-12-08-maximus-rodada-6-sintese.md) — correções materiais e recomendações recebidas.
+- [Rodada 7 — perguntas](plans/2026-12-09-rodada-7-maximus.md) — draft sobre rejeição do micro-fluxo e acumulação em minutos.
+- [Rodada 7 — síntese](raw/processed/2026-12-09-maximus-rodada-7-sintese.md) — resposta recebida: custo, A0/FLOW, desenho e critérios.
+- [Desenho aprovado](plans/2026-12-07-segundo-cerebro-design.md) e [plano de execução](plans/2026-12-07-segundo-cerebro-plan.md).

@@ -1,0 +1,125 @@
+{
+  "dry_run": true,
+  "events_total": 11155,
+  "warmup_end": "2026-12-08T18:44:41.095630+00:00",
+  "warmup_seconds": 30.0,
+  "horizon_seconds": 10.0,
+  "fee_bps_round_trip": 100.0,
+  "accumulation_window_seconds": 15.0,
+  "min_prior_buys": 1,
+  "selected_wallets": 419,
+  "classes": {
+    "B0": {
+      "signals": 2428,
+      "matched": 1404,
+      "missing_forward": 1024,
+      "unique_wallets": 1554,
+      "unique_pools": 246,
+      "gross_return": {
+        "p10": -0.04035543978605634,
+        "median": 3.708368014332386e-05,
+        "mean": 0.009011194289840836,
+        "p90": 0.04804076221408669,
+        "trimmed_mean_1pct": 0.005821495363897546,
+        "mean_excluding_top_1pct": 0.00442442394389641,
+        "max": 0.8334446570638776,
+        "min": -0.2618263843241161,
+        "profit_factor": 1.9575237733178463,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.06035543978605635,
+        "median": -0.019962916319856677,
+        "mean": -0.010988805710159167,
+        "p90": 0.02804076221408669,
+        "trimmed_mean_1pct": -0.014178504636102455,
+        "mean_excluding_top_1pct": -0.01557557605610359,
+        "max": 0.8134446570638776,
+        "min": -0.2818263843241161,
+        "profit_factor": 0.5490140132540178,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.1787749287749288,
+      "top5_contribution_sum": 14.335494730506214,
+      "top5_multiple_of_total": null
+    },
+    "B1": {
+      "signals": 864,
+      "matched": 543,
+      "missing_forward": 321,
+      "unique_wallets": 282,
+      "unique_pools": 79,
+      "gross_return": {
+        "p10": -0.004911240452114529,
+        "median": 4.001483323801125e-05,
+        "mean": 0.009004375489707504,
+        "p90": 0.0441008581258585,
+        "trimmed_mean_1pct": 0.006877115362334163,
+        "mean_excluding_top_1pct": 0.005840774939481979,
+        "max": 0.3089667441935935,
+        "min": -0.0933834202961219,
+        "profit_factor": 2.888143159903124,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.02491124045211453,
+        "median": -0.01995998516676199,
+        "mean": -0.010995624510292496,
+        "p90": 0.024100858125858493,
+        "trimmed_mean_1pct": -0.013122884637665836,
+        "mean_excluding_top_1pct": -0.01415922506051802,
+        "max": 0.28896674419359347,
+        "min": -0.1133834202961219,
+        "profit_factor": 0.44562132311853037,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.1712707182320442,
+      "top5_contribution_sum": 3.4752980846356727,
+      "top5_multiple_of_total": null
+    },
+    "B1b": {
+      "signals": 254,
+      "matched": 180,
+      "missing_forward": 74,
+      "unique_wallets": 69,
+      "unique_pools": 27,
+      "gross_return": {
+        "p10": -0.0003347353990302594,
+        "median": 0.008142704343782059,
+        "mean": 0.02462299703792299,
+        "p90": 0.06212104895090362,
+        "trimmed_mean_1pct": 0.02213519129270364,
+        "mean_excluding_top_1pct": 0.02144663090091221,
+        "max": 0.3089667441935935,
+        "min": -0.040138812309895466,
+        "profit_factor": 17.367178694122824,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.02033473539903026,
+        "median": -0.011857295656217941,
+        "mean": 0.004622997037922986,
+        "p90": 0.04212104895090362,
+        "trimmed_mean_1pct": 0.0021351912927036385,
+        "mean_excluding_top_1pct": 0.0014466309009122102,
+        "max": 0.28896674419359347,
+        "min": -0.06013881230989547,
+        "profit_factor": 1.3967760023141327,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.4111111111111111,
+      "top5_contribution_sum": 1.3757976374180703,
+      "top5_multiple_of_total": 1.6533257852382595
+    }
+  },
+  "limitations": [
+    "não é rentabilidade nem prova estatística: é validação do pipeline",
+    "ordem de chegada não é ordem canônica intrasslot",
+    "entrada usa a próxima observação da mesma pool; não simula impacto da nossa ordem",
+    "saída usa o primeiro evento após o horizonte; posição truncada no fim é ausente",
+    "B1 usa carteiras ativas no aquecimento, não desempenho comprovado; B1b usa acumulação mínima",
+    "fee_bps é um custo redondo fixo opcional, não uma calibração de execução"
+  ],
+  "events_path": "/tmp/opencode/campaign1/w1-events.jsonl.gz",
+  "generated_utc": "2026-12-08T18:52:08.048081+00:00"
+}

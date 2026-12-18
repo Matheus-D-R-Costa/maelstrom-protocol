@@ -1,0 +1,387 @@
+{
+  "rpc": "https://api.hyperliquid.xyz/info",
+  "sample_address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+  "now_ms": 1797613266695,
+  "calls": [
+    {
+      "call": 1,
+      "utc_started": "2026-12-18T17:01:06.695983+00:00",
+      "label": "l2Book_BTC",
+      "payload": {
+        "type": "l2Book",
+        "coin": "BTC"
+      },
+      "status": 200,
+      "elapsed_s": 0.352,
+      "error": null,
+      "summary": {
+        "response_type": "dict",
+        "coin": "BTC",
+        "time": 1797613266586,
+        "bid_levels": 20,
+        "ask_levels": 20
+      }
+    },
+    {
+      "call": 2,
+      "utc_started": "2026-12-18T17:01:08.247940+00:00",
+      "label": "candle_1m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "1m",
+          "startTime": 1795021266695,
+          "endTime": 1797613266695
+        }
+      },
+      "status": 200,
+      "elapsed_s": 1.34,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 5000,
+        "first_t": 1797313320000,
+        "last_t": 1797613260000,
+        "oldest_iso": "2026-12-15T05:42:00+00:00",
+        "newest_iso": "2026-12-18T17:01:00+00:00",
+        "first_keys": [
+          "T",
+          "c",
+          "h",
+          "i",
+          "l",
+          "n",
+          "o",
+          "s",
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "call": 3,
+      "utc_started": "2026-12-18T17:01:10.788240+00:00",
+      "label": "candle_5m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "5m",
+          "startTime": 1795021266695,
+          "endTime": 1797613266695
+        }
+      },
+      "status": 200,
+      "elapsed_s": 0.821,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 5000,
+        "first_t": 1796113500000,
+        "last_t": 1797613200000,
+        "oldest_iso": "2026-12-01T08:25:00+00:00",
+        "newest_iso": "2026-12-18T17:00:00+00:00",
+        "first_keys": [
+          "T",
+          "c",
+          "h",
+          "i",
+          "l",
+          "n",
+          "o",
+          "s",
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "call": 4,
+      "utc_started": "2026-12-18T17:01:12.810283+00:00",
+      "label": "fundingHistory_BTC_30d",
+      "payload": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1795021266695,
+        "endTime": 1797613266695
+      },
+      "status": 200,
+      "elapsed_s": 0.284,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 500,
+        "first_time": 1795024800060,
+        "last_time": 1796821200045,
+        "sample": [
+          {
+            "coin": "BTC",
+            "fundingRate": "0.0000105757",
+            "premium": "-0.0004153944",
+            "time": 1795024800060
+          }
+        ]
+      }
+    },
+    {
+      "call": 5,
+      "utc_started": "2026-12-18T17:01:14.295632+00:00",
+      "label": "clearinghouseState_sample",
+      "payload": {
+        "type": "clearinghouseState",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 0.402,
+      "error": null,
+      "summary": {
+        "response_type": "dict",
+        "has_margin_summary": true,
+        "asset_positions": 0,
+        "account_value": "4387302.6930769999",
+        "keys": [
+          "assetPositions",
+          "crossMaintenanceMarginUsed",
+          "crossMarginSummary",
+          "marginSummary",
+          "time",
+          "withdrawable"
+        ]
+      }
+    },
+    {
+      "call": 6,
+      "utc_started": "2026-12-18T17:01:15.898077+00:00",
+      "label": "userFills_sample",
+      "payload": {
+        "type": "userFills",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 1.103,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 742,
+        "first_time": 1795790960218,
+        "last_time": 1749836550169,
+        "max_2000": false
+      }
+    },
+    {
+      "call": 7,
+      "utc_started": "2026-12-18T17:01:18.202392+00:00",
+      "label": "userFillsByTime_sample_30d",
+      "payload": {
+        "type": "userFillsByTime",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+        "startTime": 1795021266695,
+        "endTime": 1797613266695
+      },
+      "status": 200,
+      "elapsed_s": 1.055,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 623,
+        "first_time": 1795781546030,
+        "last_time": 1795790960218,
+        "max_2000": false,
+        "oldest_iso": "2026-11-27T12:12:26.030000+00:00",
+        "newest_iso": "2026-11-27T14:49:20.218000+00:00"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "call": 1,
+      "utc_started": "2026-12-18T17:01:06.695983+00:00",
+      "label": "l2Book_BTC",
+      "payload": {
+        "type": "l2Book",
+        "coin": "BTC"
+      },
+      "status": 200,
+      "elapsed_s": 0.352,
+      "error": null,
+      "summary": {
+        "response_type": "dict",
+        "coin": "BTC",
+        "time": 1797613266586,
+        "bid_levels": 20,
+        "ask_levels": 20
+      }
+    },
+    {
+      "call": 2,
+      "utc_started": "2026-12-18T17:01:08.247940+00:00",
+      "label": "candle_1m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "1m",
+          "startTime": 1795021266695,
+          "endTime": 1797613266695
+        }
+      },
+      "status": 200,
+      "elapsed_s": 1.34,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 5000,
+        "first_t": 1797313320000,
+        "last_t": 1797613260000,
+        "oldest_iso": "2026-12-15T05:42:00+00:00",
+        "newest_iso": "2026-12-18T17:01:00+00:00",
+        "first_keys": [
+          "T",
+          "c",
+          "h",
+          "i",
+          "l",
+          "n",
+          "o",
+          "s",
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "call": 3,
+      "utc_started": "2026-12-18T17:01:10.788240+00:00",
+      "label": "candle_5m_30d",
+      "payload": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "interval": "5m",
+          "startTime": 1795021266695,
+          "endTime": 1797613266695
+        }
+      },
+      "status": 200,
+      "elapsed_s": 0.821,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 5000,
+        "first_t": 1796113500000,
+        "last_t": 1797613200000,
+        "oldest_iso": "2026-12-01T08:25:00+00:00",
+        "newest_iso": "2026-12-18T17:00:00+00:00",
+        "first_keys": [
+          "T",
+          "c",
+          "h",
+          "i",
+          "l",
+          "n",
+          "o",
+          "s",
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "call": 4,
+      "utc_started": "2026-12-18T17:01:12.810283+00:00",
+      "label": "fundingHistory_BTC_30d",
+      "payload": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1795021266695,
+        "endTime": 1797613266695
+      },
+      "status": 200,
+      "elapsed_s": 0.284,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 500,
+        "first_time": 1795024800060,
+        "last_time": 1796821200045,
+        "sample": [
+          {
+            "coin": "BTC",
+            "fundingRate": "0.0000105757",
+            "premium": "-0.0004153944",
+            "time": 1795024800060
+          }
+        ]
+      }
+    },
+    {
+      "call": 5,
+      "utc_started": "2026-12-18T17:01:14.295632+00:00",
+      "label": "clearinghouseState_sample",
+      "payload": {
+        "type": "clearinghouseState",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 0.402,
+      "error": null,
+      "summary": {
+        "response_type": "dict",
+        "has_margin_summary": true,
+        "asset_positions": 0,
+        "account_value": "4387302.6930769999",
+        "keys": [
+          "assetPositions",
+          "crossMaintenanceMarginUsed",
+          "crossMarginSummary",
+          "marginSummary",
+          "time",
+          "withdrawable"
+        ]
+      }
+    },
+    {
+      "call": 6,
+      "utc_started": "2026-12-18T17:01:15.898077+00:00",
+      "label": "userFills_sample",
+      "payload": {
+        "type": "userFills",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf"
+      },
+      "status": 200,
+      "elapsed_s": 1.103,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 742,
+        "first_time": 1795790960218,
+        "last_time": 1749836550169,
+        "max_2000": false
+      }
+    },
+    {
+      "call": 7,
+      "utc_started": "2026-12-18T17:01:18.202392+00:00",
+      "label": "userFillsByTime_sample_30d",
+      "payload": {
+        "type": "userFillsByTime",
+        "user": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+        "startTime": 1795021266695,
+        "endTime": 1797613266695
+      },
+      "status": 200,
+      "elapsed_s": 1.055,
+      "error": null,
+      "summary": {
+        "response_type": "list",
+        "count": 623,
+        "first_time": 1795781546030,
+        "last_time": 1795790960218,
+        "max_2000": false,
+        "oldest_iso": "2026-11-27T12:12:26.030000+00:00",
+        "newest_iso": "2026-11-27T14:49:20.218000+00:00"
+      }
+    }
+  ]
+}

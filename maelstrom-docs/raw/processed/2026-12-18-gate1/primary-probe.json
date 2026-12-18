@@ -1,0 +1,128 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "calls": [
+    {
+      "call": 1,
+      "utc_started": "2026-12-18T16:51:27.160753+00:00",
+      "method": "getSignaturesForAddress",
+      "status": 200,
+      "elapsed_s": 0.96,
+      "error": null,
+      "target": "first_page_requery",
+      "summary": {
+        "count": 1000,
+        "newest_utc": "2026-12-18T04:33:26+00:00",
+        "oldest_utc": "2026-12-09T21:33:35+00:00",
+        "first_signature": "rTwiWSfVfEm7HfSTrCNo2c7dsjRLySGdneA8jvuhpLgsKFJkcK2dGCfUa7UcmYoJ2EZ4epEkunUmdv9R2sQVktS",
+        "last_signature": "2PyUtTM7oq4AnzjQT6LCPWeBwhhmhm25X7JCmZUmxY3WuasnR4zpW8t7CZNR4GUkXPiaqTuStijkc7BeRLhZHLAE",
+        "sig_errors": 6
+      }
+    },
+    {
+      "call": 2,
+      "utc_started": "2026-12-18T16:51:29.321513+00:00",
+      "method": "getSignaturesForAddress",
+      "status": 200,
+      "elapsed_s": 0.34,
+      "error": null,
+      "target": "first_page_before_oldest",
+      "summary": {
+        "count": 135,
+        "newest_utc": "2026-12-09T21:32:33+00:00",
+        "oldest_utc": "2026-12-07T00:01:15+00:00",
+        "first_signature": "5bRcJ3Y8RFBhSPJKg2LE91UkjAgNxBhuF3hwW7qRQ2kvWq2Q5XxKvuifPTmjVLHDBaoPh7XJEtnNo2o1QxetH4MC",
+        "last_signature": "4igtvyoJ72MsV4iDcQ6iKf48hNboXRKZjTSu5TfQsX5urFYX2y5oipDNgeo3xmuhCmCVZnmbfzCdNGNXvDZbSUjj",
+        "sig_errors": 0
+      }
+    },
+    {
+      "call": 3,
+      "utc_started": "2026-12-18T16:51:29.661299+00:00",
+      "method": "getSignaturesForAddress",
+      "status": 200,
+      "elapsed_s": 0.28,
+      "error": null,
+      "target": "second_sample",
+      "summary": {
+        "count": 3,
+        "newest_utc": "2026-12-18T08:33:24+00:00",
+        "oldest_utc": "2026-12-18T08:31:33+00:00",
+        "first_signature": "78HHQqS1YGLLL8SfieoYwo9ahVVZGRt198AgbKZiCgRzuMPRuyfmicKFW9VdKyv1eysKVvAsnWcLcfZku7FStSq",
+        "last_signature": "2a6Jxqgx1F6ANqy8JZUyLucUoLbPSH7ob7i7xbvB8nGifMUp1A2Uanwf23mJaGQYfWaoK1kBZJAoYJhaQHb2Lukt",
+        "sig_errors": 0
+      }
+    },
+    {
+      "call": 4,
+      "utc_started": "2026-12-18T16:51:29.941072+00:00",
+      "method": "getTransaction",
+      "status": 200,
+      "elapsed_s": 0.383,
+      "error": null,
+      "target": "second_transaction",
+      "summary": {
+        "signature": "78HHQqS1YGLLL8SfieoYwo9ahVVZGRt198AgbKZiCgRzuMPRuyfmicKFW9VdKyv1eysKVvAsnWcLcfZku7FStSq",
+        "present": true,
+        "slot": 482939199,
+        "fee": 10000,
+        "err": null,
+        "log_count": 10
+      }
+    },
+    {
+      "call": 5,
+      "utc_started": "2026-12-18T16:51:31.523748+00:00",
+      "method": "getSignaturesForAddress",
+      "status": 200,
+      "elapsed_s": 0.325,
+      "error": null,
+      "target": "third_sample",
+      "summary": {
+        "count": 3,
+        "newest_utc": "2026-12-17T22:52:27+00:00",
+        "oldest_utc": "2026-12-16T19:41:47+00:00",
+        "first_signature": "qnj27iA3HTbAiH4T41EtDd5rBDDrhoTtCLBSnXQBXtVCEXKmNkHD1Y5np1Hvw9ghXmas9JD2va4eRoUpkKbcS7H",
+        "last_signature": "3J8vC8MZynWgrqepcVgfdMtfK4s3ZYnDquWgESz7LRkgGZC5BmNN5V4Aw3PVTQR65KttvPnh2MiRddQDWrb8ps6K",
+        "sig_errors": 0
+      }
+    },
+    {
+      "call": 6,
+      "utc_started": "2026-12-18T16:51:31.848492+00:00",
+      "method": "getTransaction",
+      "status": 200,
+      "elapsed_s": 0.296,
+      "error": null,
+      "target": "third_transaction",
+      "summary": {
+        "signature": "qnj27iA3HTbAiH4T41EtDd5rBDDrhoTtCLBSnXQBXtVCEXKmNkHD1Y5np1Hvw9ghXmas9JD2va4eRoUpkKbcS7H",
+        "present": true,
+        "slot": 482779115,
+        "fee": 10000,
+        "err": null,
+        "log_count": 10
+      }
+    },
+    {
+      "call": 7,
+      "utc_started": "2026-12-18T16:51:33.344619+00:00",
+      "method": "getTransaction",
+      "status": 200,
+      "elapsed_s": 0.416,
+      "error": null,
+      "target": "first_local_buy_transaction",
+      "summary": {
+        "signature": "3yBhJbdngCF3UGkBWzDGWjXgCVpggLF7UYvZsMcFTWXuVxV6uf31ywyrdHk7aFsYAmoDUHWX394YbNW1Tr2ApZyK",
+        "present": true,
+        "slot": 479531112,
+        "fee": 22500,
+        "err": null,
+        "log_count": 48
+      }
+    }
+  ],
+  "budget": {
+    "planned_max_total": 60,
+    "no_retries": true
+  }
+}

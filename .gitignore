@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Segredos e variáveis de ambiente (nunca versionar chaves)
+.env
+.env.*
+*.key
+*.pem
+secrets/
+*private*key*
+
+# Dumps comprimidos pesados e logs de execução ao vivo
+*.gz
+*.jsonl
+*.log
+*.tmp
+maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

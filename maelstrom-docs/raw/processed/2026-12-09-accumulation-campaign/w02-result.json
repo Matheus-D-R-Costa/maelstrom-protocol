@@ -1,0 +1,84 @@
+{
+  "probe": "maelstrom-long-window",
+  "version": 2,
+  "gap_measurement": "subscription_interval_complement_v2",
+  "coverage_verified": false,
+  "limitations": [
+    "disponibilidade da assinatura não comprova cobertura de eventos on-chain",
+    "silêncio de entrega é suspeita de falha ou inatividade, não prova de perdas"
+  ],
+  "started_utc": "2026-12-09T20:15:00.545311+00:00",
+  "finished_utc": "2026-12-09T20:35:00.858228+00:00",
+  "duration_requested_seconds": 1200.0,
+  "reconnect_delay_seconds": 2.0,
+  "connected_segments": 1,
+  "attempts": 1,
+  "total_gap_seconds": 0.594,
+  "gap_fraction": 0.000495,
+  "max_gap_seconds": 0.59424,
+  "gap_intervals": [
+    {
+      "start_offset_seconds": 0.0,
+      "end_offset_seconds": 0.5942402969812974
+    }
+  ],
+  "max_delivery_silence_seconds": 0.77076,
+  "observation_elapsed_seconds": 1199.491,
+  "observed_slot_min": 479527312,
+  "observed_slot_max": 479532913,
+  "segments": [
+    {
+      "started_utc": "2026-12-09T20:15:00.545323+00:00",
+      "finished_utc": "2026-12-09T20:35:00.766894+00:00",
+      "requested_seconds": 1200.0,
+      "elapsed_seconds": 1200.222,
+      "observation_elapsed_seconds": 1199.491,
+      "connected": true,
+      "subscribe_latency_ms": 137.834,
+      "notifications": 385933,
+      "pump_invoked_notifications": 185868,
+      "error_notifications": 94488,
+      "subscription_started_mono_ns": 624517144444366,
+      "observation_stopped_mono_ns": 625716635933734,
+      "observed_slot_min": 479527312,
+      "observed_slot_max": 479532913,
+      "max_delivery_silence_seconds": 0.77076,
+      "errors": []
+    }
+  ],
+  "event_stats": {
+    "decoded_by_type": {
+      "sell": 92243,
+      "buy": 80710
+    },
+    "other_pump_event_counts": {
+      "InitUserVolumeAccumulatorEvent": 1740,
+      "CloseUserVolumeAccumulatorEvent": 6643,
+      "CreatePoolEvent": 35,
+      "InitBoostEvent": 8,
+      "BoostBuyAndBurnEvent": 204,
+      "ExtendAccountEvent": 35,
+      "ClaimCashbackEvent": 294,
+      "SweepPoolFeeEvent": 116,
+      "CollectCoinCreatorFeeEvent": 64,
+      "WithdrawEvent": 40,
+      "DepositEvent": 3
+    },
+    "errors": {},
+    "decoded_event_count": 172953
+  },
+  "event_output": {
+    "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w02-events.jsonl.gz",
+    "records": 182135,
+    "truncated": false,
+    "compressed_bytes": 53368793,
+    "error": null
+  },
+  "code_sha256": {
+    "probe.py": "e11a2c00efbf32ddd965842fa55208f4a9582d5f0e69e0586acba3f52df3dbf5",
+    "long_probe.py": "efa494b200c7c52ff303b8040738a07a95d0b507139424baa879917bb967b81b",
+    "accumulation_campaign.py": "effd3aeab29244895cabd449f0f3b542c39d0a81ee3a960bd827a95c8f38cc75"
+  },
+  "local_collection_valid": true,
+  "invalid_reason": null
+}

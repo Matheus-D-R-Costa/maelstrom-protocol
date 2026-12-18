@@ -1,0 +1,207 @@
+{
+  "probe": "maelstrom-p0-pumpswap",
+  "version": 1,
+  "started_utc": "2026-12-09T01:23:44.574254+00:00",
+  "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+  "rpc_url": "https://api.mainnet-beta.solana.com",
+  "ws_url": "wss://api.mainnet-beta.solana.com",
+  "read_only": true,
+  "capital_at_risk": 0,
+  "rpc_health": {
+    "getHealth": {
+      "result": "ok",
+      "method": "getHealth",
+      "attempt": 1,
+      "elapsed_ms": 447.229,
+      "response_bytes": 39
+    },
+    "getVersion": {
+      "result": {
+        "feature-set": 1114245175,
+        "solana-core": "4.5.0-rc.1"
+      },
+      "method": "getVersion",
+      "attempt": 1,
+      "elapsed_ms": 129.097,
+      "response_bytes": 88
+    },
+    "getSlot": {
+      "result": 479209572,
+      "method": "getSlot",
+      "attempt": 1,
+      "elapsed_ms": 128.864,
+      "response_bytes": 44
+    }
+  },
+  "block_subscribe_probe": null,
+  "logs_subscription": {
+    "started_utc": "2026-12-09T01:23:45.279889+00:00",
+    "duration_requested_seconds": 60.0,
+    "connected": true,
+    "subscribe_latency_ms": 134.036,
+    "notifications": 15238,
+    "unique_mention_signatures": 15238,
+    "pump_invoked_notifications": 12434,
+    "pump_invoked_unique_signatures": 12434,
+    "nonpump_mentions": 2804,
+    "notification_bytes": 62034374,
+    "log_lines": 758777,
+    "pump_log_lines": 733020,
+    "pump_log_bytes": 54037744,
+    "nonpump_log_bytes": 1754845,
+    "error_notifications": 4860,
+    "pump_error_notifications": 3858,
+    "events": [],
+    "errors": [],
+    "subscription_id": 1250,
+    "finished_utc": "2026-12-09T01:24:45.896287+00:00",
+    "elapsed_seconds": 60.616,
+    "observed_slot_min": 479209576,
+    "observed_slot_max": 479209856,
+    "observation_elapsed_seconds": 59.952,
+    "pump_events_per_second": 207.399,
+    "mention_notifications_per_second": 254.17,
+    "pump_log_bytes_per_second": 901350.147,
+    "notification_bytes_per_second": 1034734.021,
+    "event_stats": {
+      "transactions_with_decoded_buy_or_sell": 9037,
+      "transactions_without_decoded_buy_or_sell": 3397,
+      "decoded_event_count": 10216,
+      "decoded_by_type": {
+        "sell": 5020,
+        "buy": 5196
+      },
+      "other_pump_program_data_lines": 478,
+      "other_pump_event_counts": {
+        "CloseUserVolumeAccumulatorEvent": 236,
+        "InitUserVolumeAccumulatorEvent": 71,
+        "SweepPoolFeeEvent": 159,
+        "BoostBuyAndBurnEvent": 8,
+        "ClaimCashbackEvent": 2,
+        "WithdrawEvent": 2
+      },
+      "other_pump_event_samples": {
+        "CloseUserVolumeAccumulatorEvent": [
+          "kp+9rJJYOPTls7nqraA5WvVnA4IYcD4iRgV0vEfKOvq2g23Cjdz03aGtGGsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "kp+9rJJYOPQVaDqG2m2I30aON9M0BBlHxDsMNjKO8k7Y/zfkl/CE2aGtGGsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+          "kp+9rJJYOPTdP4npv3O2+G+LKWBdUgM+W9CGhjAmgwZAK58J9JzWGqGtGGsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+        ],
+        "InitUserVolumeAccumulatorEvent": [
+          "hiQNSOhlgtiP6PYF1uHHVWw3Yu290WwfoJctXFuo42k+H3q5ZO1WtBVoOobabYjfRo430zQEGUfEOww2Mo7yTtj/N+SX8ITZoa0YawAAAAA=",
+          "hiQNSOhlgtgGyD1owVomrrTXpnrV6Z3Y+7xOZ4eGW7gAhNiLfXe+/QbIPWjBWiautNemetXpndj7vE5nh4ZbuACE2It9d779pa0YawAAAAA=",
+          "hiQNSOhlgtiYsUZ51bCQq3bF9XromTi9KJDiVZKP1RwStAzsh3AFYJixRnnVsJCrdsX1euiZOL0okOJVko/VHBK0DOyHcAVgpa0YawAAAAA="
+        ],
+        "SweepPoolFeeEvent": [
+          "gqQkYeSCh6WirRhrAAAAALe9dJfQyp3YYMLMeerWC+LczYBoee19oQuk2ao6m/BB2TxVec78nR7GtExpN25de0vYkE+Nxwy0DAvXEJf5vp8Gm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAW51AYIg+UJncAMje01rRTdZtKXGkLWcNdm7GHoJDL0q1FK+FUB7XKP1xWiJcmpZ4Y7Cl0PflSU2kJXEJIX6Z/DGsQAAAAAAAAA=",
+          "gqQkYeSCh6WirRhrAAAAAO29HkjCBLQ8Nb3Q0K5LTq+zNnjuTtaHtidCqtvvZ47hcizFytmOB71sAr5mBcOazHL0gLRQhBOiHMxK4dg2JT8Gm4hX/quBhPtof2NGGMA12sQ53BrrO1WYoPAAAAAAAW51AYIg+UJncAMje01rRTdZtKXGkLWcNdm7GHoJDL0q1FK+FUB7XKP1xWiJcmpZ4Y7Cl0PflSU2kJXEJIX6Z/ANfQoAAAAAAAA=",
+          "gqQkYeSCh6WirRhrAAAAAK7OpJRAKdWVuOcOioRcDRX4KGih/PIrbV1v5jC7KctrN4DlgoWUIXV7Vx56pif05BFRrOqFsDpWmGn4epEVmh8H6ALNE6K1GiFfTw1mXFPTbG2rozsx+ICbyqBOJ+3Aw90GtswJwFfCz1uKnWucUOVcrWiMZ+cHFokkU9tgAI9U1FK+FUB7XKP1xWiJcmpZ4Y7Cl0PflSU2kJXEJIX6Z/BcxwAAAAAAAAA="
+        ],
+        "BoostBuyAndBurnEvent": [
+          "P0UcFjBcwrmjrRhrAAAAAEgMyIC37aOlSx3avbd7RFojyOviRtIBSMqodeO9zSw/fgiRkZLyGsufVpBoKQp51ouSlldyfBflvCbT2h/ajiImOZGaS12RCo411cEG7gRTXg74djfGipTS2lPznKSPS/SEYofB0vyr1vGBX2l/VABW/RZVaGEbANPK6XSCwSxlyL4EGAAAAADIvgQYAAAAAAYBWPOsAAAAzkEeGAQAAAAAAAAAAAAAAP+O+rESAAAAdbuUs2yjAAAnMMS2AQAAAA==",
+          "P0UcFjBcwrmjrRhrAAAAAKlfjrWTjtkJsdMi8Oa9O7pJXQsJKv+1zrXVJw5UIfu/IP+TxHUvMtaLatO6fUJoX1ZSHGYFxSB0CF9iToAq7QgRAoNZq2lqNSZYJfWpO25VFNAVB1SsPPgKvGTwOCQTg/SEYofB0vyr1vGBX2l/VABW/RZVaGEbANPK6XSCwSxl5g5qHQAAAADmDmodAAAAALNPKwUAAAAAyEEeGAQAAAAAAAAAAAAAAGKOgEsXCQAA6xwNsZkBAABdiC5JAAAAAA==",
+          "P0UcFjBcwrmurRhrAAAAAEgMyIC37aOlSx3avbd7RFojyOviRtIBSMqodeO9zSw/fgiRkZLyGsufVpBoKQp51ouSlldyfBflvCbT2h/ajiImOZGaS12RCo411cEG7gRTXg74djfGipTS2lPznKSPS/SEYofB0vyr1vGBX2l/VABW/RZVaGEbANPK6XSCwSxlXLmgIwAAAABcuaAjAAAAAPbiPiL+AAAAraUYGAQAAAAAAAAAAAAAAD+sYtMSAAAAsRDysH6iAADLdiOTAQAAAA=="
+        ],
+        "ClaimCashbackEvent": [
+          "4tb2IQfyk+XXZ0/URy/05Xjro37dIFXeQwrYmeuq/iyleatUMRGB/6IkHQAAAAAArq0YawAAAACiJB0AAAAAAKIkHQAAAAAA",
+          "4tb2IQfyk+Xy/lFT321oy3DhLIboEq3RnzC34Vfoa+iKq44jAMAD1zMTAAAAAAAA2a0YawAAAAAzEwAAAAAAADMTAAAAAAAA"
+        ],
+        "WithdrawEvent": [
+          "FgmFGqAsR8DDrRhrAAAAAEyHfD4DAwAAknChIyoAAADv3FTuzDAAAAAAAAAAAAAAAAAAAAAAAACNmUHSLgAAAPYY0Ag5NgAAhplB0i4AAADuEdAIOTYAALCHfD4DAwAA0XK912MNOaLYBUob2ZEL2Fi972l4Rq7lsg3VMnUqDJqJg0JKhmPNzZPKafGqJWyHeoiRp+/UJ6+hcD2UlctvXWl7bENMdHQftlS/edap4XvLSTGAtPjmtsm1TENGx7ixsPUe0bmOoD6LtbAMZwzx2WUuTpzR1GD2JDjAWsUZrPgl9kMBk2zC8n7KBeYubBLm316SDb+W8l/TdJ+ofQZfmgAAAAAAAAAA",
+          "FgmFGqAsR8DZrRhrAAAAAM5f+LjcDAAAVtoCiAAAAADCgwQP/AcAAAAAAAAAAAAAAAAAAAAAAAAjUB4hNQAAAIf8q891HgMAIVAeITUAAACfPmjOdR4DADJg+LjcDAAAftH8+hbzvvbINeuJ+cejZHYti1XlnGfAVIyfulqhFaqajtdOl3CEHGGFDF2iHTXkWVeNyyVJkNZtXXflLDEHnwKFVudmAKCAvWmaPFd4jWw9oG56DoyIshR6gWWPRjlcfjLUuQXzEklRRn4sNr6ctVlZIpngw6aVNGLL3KwYLXihh1/0WYW/9g2vqevqIFl0jCbq51danBGruCBhMMt2oAAAAAAAAAAA"
+        ]
+      },
+      "pump_event_decode_errors": 0,
+      "nonpump_program_data_lines": 0,
+      "unique_pools": 382,
+      "unique_users": 4508,
+      "sum_base_amount_raw": 4586030329549130,
+      "sum_quote_amount_raw": 50309050688161509,
+      "event_json_bytes_total": 8757174,
+      "minimal_event_json_bytes_total": 9981062,
+      "full_event_json_bytes_per_day": 12620426901.521,
+      "samples": [
+        {
+          "signature": "4cwDBPUSYU1JR31frAYaA5Tbok1rC4uecRtsWDwRQ54irWrNChkkdK5izHjkXsVhsu8tRaR48Fysd1X5oumhUyXX",
+          "slot": 479209576,
+          "event_type": "sell",
+          "base_amount": 1386287719,
+          "quote_amount": 979691,
+          "pool": "E6G516SEPHVtEMJ3wg6CEc3wQuSgcs49Dws3c1wKeBVQ",
+          "user": "DXZTcs5xswT8jRgwXHvKL9DtLgdxpf7KDcoFrEuhznTh",
+          "body_bytes": 441
+        },
+        {
+          "signature": "4dxSp8tMQ2SWPnQrwHZHvBJcBPM4oeRMfi4DKGK29z3HxG7XCMHSFYg9CvFF4uWniLLhCPRuRtJ7xDeKx5Ckxya8",
+          "slot": 479209576,
+          "event_type": "sell",
+          "base_amount": 47531,
+          "quote_amount": 61,
+          "pool": "JBofT1n36LTSjABFFjrds13FEs7UwitA56CFUfpxA73P",
+          "user": "AFT7LZfMuS4umduA7xb2QGKuTiX3A4pnD7mQyqSABBaF",
+          "body_bytes": 441
+        },
+        {
+          "signature": "iAvxemLeCodNNr4LLDVk2ViMz6vx6au2UQJtuF1zwGEYSKXYQk4QA16HrQXowsiKM6UBSomsCxEgB7YY6Yy19Z4",
+          "slot": 479209576,
+          "event_type": "buy",
+          "base_amount": 15627648,
+          "quote_amount": 1329743,
+          "pool": "BJ95wP5e4RmLJVcGd1KCG2L8k4tsSCQuik9DhBTGaGwv",
+          "user": "23zXF2tqxnMaWMKs9B9nQtGphWYghqKhMB4cF9e28HU3",
+          "body_bytes": 489
+        },
+        {
+          "signature": "4hqK5EiB4Jz2SahmB1hrtCbqzdxKtnez1dbV3u8ajk5bWWMbt5bF92Kugw9DouC49CkRLC48vhaH9rATbRuKUsmx",
+          "slot": 479209576,
+          "event_type": "sell",
+          "base_amount": 51803334553,
+          "quote_amount": 152972197122,
+          "pool": "BrKcUsc972jPNEMz8N5u4QnXWc3oMM3SjmwezBZJqH8q",
+          "user": "DmQSnFzRoENh3weu6EtBBhHTpQBQSsvjpMX8iYKRygQ4",
+          "body_bytes": 441
+        },
+        {
+          "signature": "4hqK5EiB4Jz2SahmB1hrtCbqzdxKtnez1dbV3u8ajk5bWWMbt5bF92Kugw9DouC49CkRLC48vhaH9rATbRuKUsmx",
+          "slot": 479209576,
+          "event_type": "sell",
+          "base_amount": 152207336135,
+          "quote_amount": 623930603,
+          "pool": "8ymFvPheU5TEyd7bqsDFJQKGVMrZUv4WnHPeTTNTBaSn",
+          "user": "DmQSnFzRoENh3weu6EtBBhHTpQBQSsvjpMX8iYKRygQ4",
+          "body_bytes": 441
+        }
+      ]
+    },
+    "event_count_before_omission": 12434
+  },
+  "enrichment": {
+    "sampled": 0,
+    "success": 0,
+    "null_or_error": 0,
+    "newly_observed_slots": 0,
+    "samples": []
+  },
+  "block_coverage": null,
+  "limits": [],
+  "event_output": {
+    "path": "maelstrom-docs/raw/processed/2026-12-08-microflow-campaign/w07-events.jsonl.gz",
+    "records": 10694,
+    "truncated": false,
+    "compressed_bytes": 3126755,
+    "error": null
+  },
+  "http_rpc": {
+    "calls": 3,
+    "errors_downstream": {},
+    "response_bytes": 171
+  },
+  "finished_utc": "2026-12-09T01:24:45.903335+00:00",
+  "limitations": [
+    "uma janela curta não prova cobertura contínua nem disponibilidade 24/7",
+    "RPC público não representa os limites de todos os provedores gratuitos",
+    "assinatura/taxa/cobertura medidos não demonstram rentabilidade",
+    "mentions do logsSubscribe inclui transações que referenciam o programa sem invocá-lo; os eventos Pump são filtrados pelos logs",
+    "slots de borda da janela são excluídos da conferência porque a assinatura pode começar ou terminar no meio do slot",
+    "nenhum estado de pool foi reconstruído ou adaptador PumpSwap foi validado nesta sonda"
+  ]
+}

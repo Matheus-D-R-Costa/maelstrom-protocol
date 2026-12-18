@@ -1,0 +1,521 @@
+{
+  "probe": "maelstrom-p0-pumpswap",
+  "started_utc": "2026-12-08T17:06:22.459424+00:00",
+  "finished_utc": "2026-12-08T17:07:56.979228+00:00",
+  "command": "python3 -B -m tools.p0_pumpswap.probe --duration 60 --enrich-sample 20 --block-samples 5 --rpc-rps 3 --finality-wait 35 --out /tmp/opencode/p0-pumpswap/final3.json",
+  "environment": {
+    "host_uname": "Linux D1200.digitro.corp 7.0.0-44-generic x86_64",
+    "python": "3.12.3",
+    "websockets": "10.4",
+    "requests": "2.34.2"
+  },
+  "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+  "rpc_url": "https://api.mainnet-beta.solana.com",
+  "ws_url": "wss://api.mainnet-beta.solana.com",
+  "read_only": true,
+  "rpc_health": {
+    "getHealth": {
+      "result": "ok",
+      "method": "getHealth",
+      "attempt": 1,
+      "elapsed_ms": 488.504,
+      "response_bytes": 39
+    },
+    "getVersion": {
+      "result": {
+        "feature-set": 1114245175,
+        "solana-core": "4.5.0-rc.1"
+      },
+      "method": "getVersion",
+      "attempt": 1,
+      "elapsed_ms": 124.687,
+      "response_bytes": 88
+    },
+    "getSlot": {
+      "result": 479069892,
+      "method": "getSlot",
+      "attempt": 1,
+      "elapsed_ms": 130.486,
+      "response_bytes": 44
+    }
+  },
+  "block_subscribe_probe": {
+    "method": "blockSubscribe",
+    "supported": false,
+    "connected": true,
+    "responses": 0,
+    "errors": [
+      {
+        "code": -32601,
+        "message": "Method not found"
+      }
+    ],
+    "elapsed_ms": 716.435
+  },
+  "logs_subscription": {
+    "connected": true,
+    "subscribe_latency_ms": 165.635,
+    "notifications": 42450,
+    "unique_mention_signatures": 42450,
+    "pump_invoked_notifications": 18601,
+    "pump_invoked_unique_signatures": 18601,
+    "nonpump_mentions": 23849,
+    "notification_bytes": 91603374,
+    "pump_log_bytes": 67382963,
+    "nonpump_log_bytes": 10025242,
+    "log_lines": 1053315,
+    "pump_log_lines": 905382,
+    "error_notifications": 13051,
+    "pump_error_notifications": 6898,
+    "observation_elapsed_seconds": 59.924,
+    "elapsed_seconds": 65.715,
+    "pump_events_per_second": 310.41,
+    "notification_bytes_per_second": 1528659.202,
+    "pump_log_bytes_per_second": 1124473.717,
+    "observed_slot_min": 479069901,
+    "observed_slot_max": 479070169,
+    "errors": []
+  },
+  "event_stats": {
+    "transactions_with_decoded_buy_or_sell": 11928,
+    "transactions_without_decoded_buy_or_sell": 6673,
+    "decoded_event_count": 13092,
+    "decoded_by_type": {
+      "sell": 6540,
+      "buy": 6552
+    },
+    "unknown_program_data_lines": 1361,
+    "unique_pools": 424,
+    "unique_users": 7122,
+    "sum_base_amount_raw": 3483635964494497,
+    "sum_quote_amount_raw": 276059329214355537,
+    "event_json_bytes_total": 10336516,
+    "minimal_event_json_bytes_total": 11904992,
+    "full_event_json_bytes_per_day": 14903460756.959
+  },
+  "success_analysis": {
+    "successful_pump_invocations": 11703,
+    "successful_with_decoded_buy_or_sell": 11624,
+    "successful_without_decoded_buy_or_sell": 79,
+    "successful_coverage_ratio": 0.99325,
+    "failed_pump_invocations": 6898,
+    "failed_with_decoded_event": 304,
+    "failed_without_decoded_event": 6594
+  },
+  "derived": {
+    "pump_event_rate_per_second": 310.41,
+    "notification_gb_per_day": 132.076,
+    "pump_log_gb_per_day": 97.155,
+    "pump_events_per_day": 26819424,
+    "parsed_event_json_gb_per_day": 14.903,
+    "parsed_event_with_context_json_gb_per_day": 17.165,
+    "helius_free_hours_per_month_at_measured_raw_rate": 9.086,
+    "credits_per_30d_24_7_at_measured_raw_rate": 79245693
+  },
+  "enrichment": {
+    "sampled": 20,
+    "success": 10,
+    "null_or_error": 10,
+    "rpc_errors": {
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 14 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 17 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 20 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 23 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 26 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 29 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 32 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 35 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 38 } \r\n": 1,
+      "HTTP 429:  {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 429,\"message\":\"Too many requests for a specific RPC call\"}, \"id\": 41 } \r\n": 1
+    },
+    "samples": [
+      {
+        "signature": "61YZpQP7sPZh1wdsVAiuAfymo55YPxfrPEMLeK9jgogKTZW71UWDXjTfifb9qCfnSyBszC5CGnDiwGWJf2awypig",
+        "slot": 479069901,
+        "version": "legacy",
+        "err": {
+          "InstructionError": [
+            3,
+            {
+              "Custom": 6040
+            }
+          ]
+        },
+        "fee": 5102,
+        "program_instruction_count": 1,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 23,
+        "null": false
+      },
+      {
+        "signature": "mJuchHNbE86SSWbjPJjZjHtXrgZRtKDP3e8gHomx1qtkPQQQUdLTDD1RYahdoADeqw6aYdKzmvUWEyKsMPteXTn",
+        "slot": 479069922,
+        "version": 0,
+        "err": null,
+        "fee": 6410,
+        "program_instruction_count": 2,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 19,
+        "null": false
+      },
+      {
+        "signature": "W8GACwFh1DVwewEw7ycaWyvijcjMLhwzA6mUQVssPYcq71tVZnjdHKP8fgHtKbT1LQ5UBgDYtaNCW1w9mzQJgDN",
+        "slot": 479069943,
+        "version": 0,
+        "err": null,
+        "fee": 10000,
+        "program_instruction_count": 4,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 5,
+        "account_key_count": 27,
+        "null": false
+      },
+      {
+        "signature": "5GytsbEgVmnUm4WNpMDjXgoUjekrJopichBa7vkiSUJHGzwzjhynr8ZQDha6tTPVT6CzXi51qGvvaoSLqy6FhQxS",
+        "slot": 479069964,
+        "version": 0,
+        "err": {
+          "InstructionError": [
+            5,
+            {
+              "Custom": 6004
+            }
+          ]
+        },
+        "fee": 5000,
+        "program_instruction_count": 1,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 24,
+        "null": false
+      },
+      {
+        "signature": "3DLVVsvrLdfBKvJ5ra6CGuj73w84f4qkozCE2A1sTskgiKzYsedeCYH3nqqg58bHTSBUCJVLcELZ6rbNRHWXQoJd",
+        "slot": 479069979,
+        "version": "legacy",
+        "err": null,
+        "fee": 35000,
+        "program_instruction_count": 2,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 27,
+        "null": false
+      },
+      {
+        "signature": "3Dt7QeioNwXjYDbAiW8sa19WRMPqDcjT9YVCSa5xGMw6b5j7kHLQ9qHoRcuAqczPeCKiu5fy5R45cQ2X349LQa4n",
+        "slot": 479069992,
+        "version": 1,
+        "err": null,
+        "fee": 25593,
+        "program_instruction_count": 2,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 24,
+        "null": false
+      },
+      {
+        "signature": "2foTVxk8tHKEEWCHFwtQFXR1tWteuM7TC2D2kw9pX9isJY3iJdLtdwqAL4TFQPLT6GV1mjEHaP4Kowr8677oDAdb",
+        "slot": 479070004,
+        "version": "legacy",
+        "err": {
+          "InstructionError": [
+            3,
+            {
+              "Custom": 2006
+            }
+          ]
+        },
+        "fee": 15000,
+        "program_instruction_count": 1,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 26,
+        "null": false
+      },
+      {
+        "signature": "35rkrGGeE6ZzWChXvKGtLZnnqGXuvdte82D4Ypo3mcmB1mhkDhuF3tFuHWcS38YU7Q6RMgKVGi7THKbHTb6iUV8S",
+        "slot": 479070015,
+        "version": 1,
+        "err": null,
+        "fee": 14048,
+        "program_instruction_count": 2,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 59,
+        "null": false
+      },
+      {
+        "signature": "67UArK8rgbqAqaf3JRL98YsNDZEBFcSduS8rRry2JkT6ZqnEVvNvb2p5r21z1zSpmZgKCjheHy4Nh8sD8sGLtuF9",
+        "slot": 479070026,
+        "version": 1,
+        "err": {
+          "InstructionError": [
+            3,
+            {
+              "Custom": 6040
+            }
+          ]
+        },
+        "fee": 6744,
+        "program_instruction_count": 1,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 18,
+        "null": false
+      },
+      {
+        "signature": "fRrHdpae59SK59eCsMaNhf673UFFRxzDgASZmHfTfJauTFCnU5kppwjveAPVwV5UMqGbUfW2zu5e9eJfUScCu31",
+        "slot": 479070037,
+        "version": "legacy",
+        "err": null,
+        "fee": 5000,
+        "program_instruction_count": 2,
+        "loaded_writable_count": 0,
+        "loaded_readonly_count": 0,
+        "account_key_count": 26,
+        "null": false
+      },
+      {
+        "signature": "28wzw8Bk6RCtjuSWt6z2Xi7Y9GETo9RJQboW3iVVNfZtQmqXrcnDZJi3FiFjhXHHo3Zzz9jiaBH4D79FndT4pQ3C",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "8ZFyTPGKvMmWKdS98fC32WZU9Yne9vuDwW6hNSon6ih9HQZNFAAjYYKGPjTn5dwT7fTcK3cyeRrdkpg4cAoM6sf",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "5j7EuN5SFyo9ySxqAYvEFooFMKmYKx7K61dzeeFbovJgMWYnczUfbLRSMZPp6mbT1KzhbiVoEUTC328kDoPcAWAK",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "2CcSBXr6p5jbsYQfc8B6DnoC8XmwRSWoxX55RGS422197HtyfeQjRsR3BhSyP9dfWcD9XuVKemJLQKyTfrBeBcy7",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "2rCmocaTYjjdwDfmffyXcLVEaoyiCBacLnvgqx3erwV9ktVfPMKRMp5gfnFLCroqqrGSXtcvoQerwY7LErThNXvC",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "2SSyH7CxdK9SYhjr1958848it9k6o5B3jD24QuGqNyTcAcP3kZqoyNseTVi6xjeSqKWpr9Pxs6qqs5o7wWpU4Tt4",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "4HypsqQTkUF2u4VoNDcpqFApkYfkeUj3NvfWSk2nTGt6GPsVNizUn9TJpbcCVRQBCUmpwgS9H9QGmKKFPF6CCuWS",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "2Pri8AKPNfvhVxTrBTzx1NBiWYwCz2vMcdGop4iua6wzbQhT5CuSK46Haqfs4H2F1o8yYA68fav1cW5ZqWPgogXg",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "4KikZKcHv27bEkjKVEwtgJvya3zTpVn6XgCkVfzaCkWj4ezhBxNiVc4GFJL6ZqgwjcgXCPJr6Wd54AKthjMAJ3Vj",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      },
+      {
+        "signature": "27sbgrRjRht8TyMR2kM3JmB36dDXL4Pp6WVDbKssyxqCC6xyg2VvwX9V8upaBKncxXxfwyRykVrtz5ohgbTtcPgm",
+        "slot": null,
+        "version": null,
+        "err": null,
+        "fee": null,
+        "program_instruction_count": null,
+        "loaded_writable_count": null,
+        "loaded_readonly_count": null,
+        "account_key_count": null,
+        "null": true
+      }
+    ]
+  },
+  "block_coverage": {
+    "excluded_edge_slots": [
+      479069901,
+      479070169
+    ],
+    "finalized_slot_at_fetch": 479070321,
+    "rpc": {
+      "calls": 5,
+      "errors": 0,
+      "response_bytes": 16557093
+    },
+    "samples": [
+      {
+        "canonical_count": 39,
+        "observed_count": 39,
+        "matched": 39,
+        "missing": [],
+        "extra": [],
+        "slot": 479069902,
+        "order": {
+          "exact": false,
+          "common": 39,
+          "inversions": 13,
+          "first_mismatch_index": 0
+        },
+        "block_transaction_count": 314,
+        "block_height": 457078591
+      },
+      {
+        "canonical_count": 101,
+        "observed_count": 101,
+        "matched": 101,
+        "missing": [],
+        "extra": [],
+        "slot": 479069968,
+        "order": {
+          "exact": false,
+          "common": 101,
+          "inversions": 45,
+          "first_mismatch_index": 1
+        },
+        "block_transaction_count": 560,
+        "block_height": 457078657
+      },
+      {
+        "canonical_count": 86,
+        "observed_count": 86,
+        "matched": 86,
+        "missing": [],
+        "extra": [],
+        "slot": 479070035,
+        "order": {
+          "exact": false,
+          "common": 86,
+          "inversions": 81,
+          "first_mismatch_index": 1
+        },
+        "block_transaction_count": 617,
+        "block_height": 457078724
+      },
+      {
+        "canonical_count": 62,
+        "observed_count": 62,
+        "matched": 62,
+        "missing": [],
+        "extra": [],
+        "slot": 479070102,
+        "order": {
+          "exact": false,
+          "common": 62,
+          "inversions": 21,
+          "first_mismatch_index": 7
+        },
+        "block_transaction_count": 459,
+        "block_height": 457078791
+      },
+      {
+        "canonical_count": 83,
+        "observed_count": 83,
+        "matched": 83,
+        "missing": [],
+        "extra": [],
+        "slot": 479070168,
+        "order": {
+          "exact": false,
+          "common": 83,
+          "inversions": 33,
+          "first_mismatch_index": 0
+        },
+        "block_transaction_count": 573,
+        "block_height": 457078857
+      }
+    ],
+    "totals": {
+      "canonical": 371,
+      "observed": 371,
+      "matched": 371,
+      "missing": 0,
+      "extra": 0,
+      "order_inversions": 193
+    }
+  },
+  "http_rpc": {
+    "calls": 49,
+    "errors_downstream": {
+      "getTransaction": 30
+    },
+    "response_bytes": 16689667
+  },
+  "limits": [
+    "uma janela curta não prova cobertura contínua nem disponibilidade 24/7",
+    "RPC público não representa os limites de todos os provedores gratuitos",
+    "assinatura/taxa/cobertura medidos não demonstram rentabilidade",
+    "mentions do logsSubscribe inclui transações que referenciam o programa sem invocá-lo; os eventos Pump são filtrados pelos logs",
+    "slots de borda da janela são excluídos da conferência porque a assinatura pode começar ou terminar no meio do slot",
+    "nenhum estado de pool foi reconstruído ou adaptador PumpSwap foi validado nesta sonda"
+  ],
+  "raw_evidence": "2026-12-08-p0-pumpswap-raw.json.gz",
+  "interpretation_status": "partial: exact event membership coverage and decoded buy/sell data for ~99.3% successful invocations, but no exact intra-slot order and no free continuous enrichment/SLA; continuous zero-cost collector not approved"
+}

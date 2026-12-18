@@ -1,0 +1,30 @@
+{
+  "checks_total": 1,
+  "both_match": 1,
+  "base_match": 1,
+  "quote_match": 1,
+  "checks": [
+    {
+      "signature": "38mBKoL3zKtqEU5eZkamY8pcVbfiw9PMQNohDy6Gm2rf7k26ctpRhe2o4uk8f2ykgVd2t8B4ZtS7LSWHa6YrRgCU",
+      "slot": 479092457,
+      "event_type": "withdraw",
+      "pool": "EKUQenYe1P1Mdu5zMfDc3p1YmfwByTdJAB1wDf2EBrvN",
+      "base_mint": "So11111111111111111111111111111111111111112",
+      "quote_mint": "65wjwGpLBRtW36r7244d63qg9YaftmYWzw72ipKNVk5T",
+      "event_base_reserves": 391786419768,
+      "event_quote_reserves": 491194600893247,
+      "vault_base_balance": 391786419768,
+      "vault_quote_balance": 491194600893247,
+      "base_match": true,
+      "quote_match": true,
+      "both_match": true
+    }
+  ],
+  "errors": [],
+  "rpc_calls": 2,
+  "limitations": [
+    "preTokenBalances são do instante da transação; não é uma leitura histórica do estado atual",
+    "pool account é lido no estado atual apenas para obter os endereços das vaults",
+    "uma divergência pode indicar ordem, evento auxiliar ausente ou semântica de reserva não coberta"
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "seed": 20261218,
+  "selected": [
+    {
+      "ethAddress": "0x04c4888e1bcf38b619aa71691a8529cbb60b98f0",
+      "accountValue": 20919.890832,
+      "monthPnl": 7614.644789,
+      "monthVolume": 1721175.74,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x055de0509847776d1d1b8e6ad9635fb5b53a0bc0",
+      "accountValue": 91736.437295,
+      "monthPnl": 25672.707401,
+      "monthVolume": 690287.98,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x07114a4b8e2b8b036913b09ede519bb1484cfced",
+      "accountValue": 188356.716337,
+      "monthPnl": 0.0,
+      "monthVolume": 95807.52,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x0ca4109c94438dde8d7386da27180f414de80fa8",
+      "accountValue": 25470.797834,
+      "monthPnl": -69975.538142,
+      "monthVolume": 583279.47,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x0d32540541029b7a1102be60f0be3652646daa25",
+      "accountValue": 221761.983244,
+      "monthPnl": 90085.195078,
+      "monthVolume": 5469.91,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x13b43faa22d854bf43b4e7581c1b3dfcd416f8c3",
+      "accountValue": 1843.437962,
+      "monthPnl": 4.818354,
+      "monthVolume": 50566.01,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x278d09971da58e9eb5b83279c3c2a502266e989a",
+      "accountValue": 210323.533434,
+      "monthPnl": -18720.95,
+      "monthVolume": 846878.27,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x2b754de9330dc7f6a00ffda6204a5609ad164cdc",
+      "accountValue": 41198.510643,
+      "monthPnl": -198135.957041,
+      "monthVolume": 4082983.23,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x2d760d867ebebd7da5b0be18fed71b4bcc9610eb",
+      "accountValue": 340946.116058,
+      "monthPnl": -12959.028162,
+      "monthVolume": 2604591.64,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x2e91bac65dd522a211ab4ef448e365b02a7859f9",
+      "accountValue": 6785.059819,
+      "monthPnl": 0.0,
+      "monthVolume": 57.56,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x362a04ba0138ea4c4b56bdf3c2639283f275ee63",
+      "accountValue": 65518.360685,
+      "monthPnl": -22.79,
+      "monthVolume": 5532.73,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x38160dc5b34ced1307ea5703802b32ef6f70b9a7",
+      "accountValue": 4932.655259,
+      "monthPnl": -1417.910838,
+      "monthVolume": 423176.79,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x402904e954aebee2e78b7b09595393cf05571333",
+      "accountValue": 207153.021874,
+      "monthPnl": 4691.49552,
+      "monthVolume": 658675.4,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x4282292d0d2470de6e2c29ef28f9251b98f36d4f",
+      "accountValue": 6564.775826,
+      "monthPnl": -9718.774289,
+      "monthVolume": 3637323.2,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x4c1d71c380b9fd030ace6ece46a8569fb8c75863",
+      "accountValue": 119816.481912,
+      "monthPnl": -140.705091,
+      "monthVolume": 999.7,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x540e46260b98f5bf5b241c0a1c63b33988343fde",
+      "accountValue": 41964.703862,
+      "monthPnl": -32365.514251,
+      "monthVolume": 9496400.74,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x5537ba15b2f6fd86aabd713915785c4ca48274a7",
+      "accountValue": 143278.924465,
+      "monthPnl": 3554.98,
+      "monthVolume": 99178.66,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x5b676c5b03f38557e6f21257732608d019cec66a",
+      "accountValue": 6668.613592,
+      "monthPnl": -559282.74302,
+      "monthVolume": 144998322.06,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x5ff1769487dea379f17be2788635e3bdca8abed7",
+      "accountValue": 100345.796478,
+      "monthPnl": -4274.039784,
+      "monthVolume": 30200.66,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x608946d910e0bbeea32948238357c4302ae129d7",
+      "accountValue": 2848.079852,
+      "monthPnl": -620.779878,
+      "monthVolume": 1100773.0,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x672dc456d24f9da63d5ab7191cb6b56580ff6ca1",
+      "accountValue": 3477.9411,
+      "monthPnl": -10592.5,
+      "monthVolume": 625104.12,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x6daafc55ad39970d5ebea808dba2e8a598945632",
+      "accountValue": 5842.687067,
+      "monthPnl": 1175.147067,
+      "monthVolume": 2901934.45,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x72a4651c201b387b5432fda2af378b8d9ff6169b",
+      "accountValue": 15657.677014,
+      "monthPnl": 1458.949087,
+      "monthVolume": 1117370.73,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x7717a7a245d9f950e586822b8c9b46863ed7bd7e",
+      "accountValue": 8836059.639636,
+      "monthPnl": 1067051.921814,
+      "monthVolume": 1241932980.98,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x79193e030975be354f89bab486c54bbfbc30e28e",
+      "accountValue": 5600.40954,
+      "monthPnl": 32.710619,
+      "monthVolume": 2086.89,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x7acf52ea9079801d697a66cdb561ec230f9a7f43",
+      "accountValue": 24868.815179,
+      "monthPnl": 450.29,
+      "monthVolume": 127818.02,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0x84b91618c2cb393c115f31cdd5f0430534ea3740",
+      "accountValue": 1981.069005,
+      "monthPnl": -975.169509,
+      "monthVolume": 330229.96,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x8878187bc43d41764cd4a3320dbc933f08608a52",
+      "accountValue": 111051.845408,
+      "monthPnl": 348.488343,
+      "monthVolume": 6833.68,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x8fec806c9e94ff7ab2af3d7e4875c2381413f98e",
+      "accountValue": 6708544.312889,
+      "monthPnl": -41150.974869,
+      "monthVolume": 1014729.6,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x9155edc011c8345cb63a1fe2808c3b7177fc458b",
+      "accountValue": 6783.58188,
+      "monthPnl": -45.423076,
+      "monthVolume": 1223252.84,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x98e499210ec2f4085b4bc0ca2ed93a1b26a8402b",
+      "accountValue": 1308.929088,
+      "monthPnl": -1540.97,
+      "monthVolume": 2051687.45,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0x9a3e2b1dff845c0f03af216078be783474231e6e",
+      "accountValue": 126552.83886,
+      "monthPnl": 96.38,
+      "monthVolume": 4253.88,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0x9c699b83ddf6cac6219ad4fc52539c0f2b4d948e",
+      "accountValue": 14240.206031,
+      "monthPnl": 26.570853,
+      "monthVolume": 306.78,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xa4db748d91c6618c77a6f4598bf6b849d5b95f49",
+      "accountValue": 84484.18175,
+      "monthPnl": 6503.096354,
+      "monthVolume": 1561075.89,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xa5c58190ee269cebd9c206b61101d075f46d4758",
+      "accountValue": 517845.386607,
+      "monthPnl": 189349.49,
+      "monthVolume": 2062499.3,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xadf41a2ea519cf4dbbb4d2ed33a3ce42874de80e",
+      "accountValue": 230876.746855,
+      "monthPnl": -25356.04,
+      "monthVolume": 858195.57,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0xaf6f7a06f7bfb3bdf7bcd2c751564f4990d1efc7",
+      "accountValue": 297974.431623,
+      "monthPnl": 82321.249293,
+      "monthVolume": 931736.53,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xbce1e63ebf40685ab471757e97855c7fce0a1383",
+      "accountValue": 270405.376003,
+      "monthPnl": 9066.237862,
+      "monthVolume": 1746615.63,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xc12d7bdbdabd98d369d4163720d032c1e8c7174c",
+      "accountValue": 4243.639823,
+      "monthPnl": -425.531554,
+      "monthVolume": 769307.32,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0xc4fd270b797c3d199521f5c36a94332373fc78d0",
+      "accountValue": 2046.82364,
+      "monthPnl": -8962.646083,
+      "monthVolume": 4906511.69,
+      "bucket": "negative"
+    },
+    {
+      "ethAddress": "0xc517bdae9932b70deb120f951913e6cbc4ca21e5",
+      "accountValue": 162820.673875,
+      "monthPnl": 12897.943875,
+      "monthVolume": 40999.88,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xcbcfb5360f1bf7d55d9e529e298ecd439fd353fc",
+      "accountValue": 95573.969212,
+      "monthPnl": 28616.032995,
+      "monthVolume": 35945054.3,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xccc762685c9c6f022510cf0502b2ff9e402ef167",
+      "accountValue": 110238.407148,
+      "monthPnl": 0.0,
+      "monthVolume": 4499.56,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xdb93342558502d4f522e774eac55d71bff8e6130",
+      "accountValue": 82704.599604,
+      "monthPnl": -515.02,
+      "monthVolume": 54601.36,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xdc475216e16a4e46ebfbea1ccc79b0e50b4dcf0c",
+      "accountValue": 64147.456659,
+      "monthPnl": 0.0,
+      "monthVolume": 65737.35,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xe1059d78209df28676c18d1cd21ec113c0ea6a47",
+      "accountValue": 204525.595498,
+      "monthPnl": 165601.90387,
+      "monthVolume": 14701022.19,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xe5e096ff9413971c6b2377e7811af53e82ca4d70",
+      "accountValue": 127585.961156,
+      "monthPnl": 208.863059,
+      "monthVolume": 716180.14,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xe829697f42e1a952fa1f3eab8e948d5b6d878fd2",
+      "accountValue": 228509.501151,
+      "monthPnl": 0.0,
+      "monthVolume": 1042029.07,
+      "bucket": "neutral"
+    },
+    {
+      "ethAddress": "0xf4605fa919825e4a85813752006697bc14cfc0ed",
+      "accountValue": 4204.600393,
+      "monthPnl": 1607.810912,
+      "monthVolume": 41377.65,
+      "bucket": "positive"
+    },
+    {
+      "ethAddress": "0xfcc2f763f4570d28efa5566417c98afbb314951c",
+      "accountValue": 179401.675582,
+      "monthPnl": -61318.390863,
+      "monthVolume": 2168559.49,
+      "bucket": "negative"
+    }
+  ],
+  "selected_count": 50
+}

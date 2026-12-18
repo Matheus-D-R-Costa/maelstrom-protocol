@@ -1,0 +1,134 @@
+{
+  "scope": "meta.fee de transações amostradas; não custo garantido do bot",
+  "unit": "lamports_per_transaction",
+  "lamports_per_sol": 1000000000,
+  "successful_transactions": {
+    "transactions": 6,
+    "min_lamports": 5000,
+    "median_lamports": 12024.0,
+    "max_lamports": 35000
+  },
+  "failed_transactions": {
+    "transactions": 4,
+    "min_lamports": 5000,
+    "median_lamports": 5923.0,
+    "max_lamports": 15000
+  },
+  "unavailable_rows": 10,
+  "excluded_rows": 0,
+  "samples": [
+    {
+      "signature": "61YZpQP7sPZh1wdsVAiuAfymo55YPxfrPEMLeK9jgogKTZW71UWDXjTfifb9qCfnSyBszC5CGnDiwGWJf2awypig",
+      "slot": 479069901,
+      "fee": 5102,
+      "err": {
+        "InstructionError": [
+          3,
+          {
+            "Custom": 6040
+          }
+        ]
+      },
+      "program_instruction_count": 1
+    },
+    {
+      "signature": "mJuchHNbE86SSWbjPJjZjHtXrgZRtKDP3e8gHomx1qtkPQQQUdLTDD1RYahdoADeqw6aYdKzmvUWEyKsMPteXTn",
+      "slot": 479069922,
+      "fee": 6410,
+      "err": null,
+      "program_instruction_count": 2
+    },
+    {
+      "signature": "W8GACwFh1DVwewEw7ycaWyvijcjMLhwzA6mUQVssPYcq71tVZnjdHKP8fgHtKbT1LQ5UBgDYtaNCW1w9mzQJgDN",
+      "slot": 479069943,
+      "fee": 10000,
+      "err": null,
+      "program_instruction_count": 4
+    },
+    {
+      "signature": "5GytsbEgVmnUm4WNpMDjXgoUjekrJopichBa7vkiSUJHGzwzjhynr8ZQDha6tTPVT6CzXi51qGvvaoSLqy6FhQxS",
+      "slot": 479069964,
+      "fee": 5000,
+      "err": {
+        "InstructionError": [
+          5,
+          {
+            "Custom": 6004
+          }
+        ]
+      },
+      "program_instruction_count": 1
+    },
+    {
+      "signature": "3DLVVsvrLdfBKvJ5ra6CGuj73w84f4qkozCE2A1sTskgiKzYsedeCYH3nqqg58bHTSBUCJVLcELZ6rbNRHWXQoJd",
+      "slot": 479069979,
+      "fee": 35000,
+      "err": null,
+      "program_instruction_count": 2
+    },
+    {
+      "signature": "3Dt7QeioNwXjYDbAiW8sa19WRMPqDcjT9YVCSa5xGMw6b5j7kHLQ9qHoRcuAqczPeCKiu5fy5R45cQ2X349LQa4n",
+      "slot": 479069992,
+      "fee": 25593,
+      "err": null,
+      "program_instruction_count": 2
+    },
+    {
+      "signature": "2foTVxk8tHKEEWCHFwtQFXR1tWteuM7TC2D2kw9pX9isJY3iJdLtdwqAL4TFQPLT6GV1mjEHaP4Kowr8677oDAdb",
+      "slot": 479070004,
+      "fee": 15000,
+      "err": {
+        "InstructionError": [
+          3,
+          {
+            "Custom": 2006
+          }
+        ]
+      },
+      "program_instruction_count": 1
+    },
+    {
+      "signature": "35rkrGGeE6ZzWChXvKGtLZnnqGXuvdte82D4Ypo3mcmB1mhkDhuF3tFuHWcS38YU7Q6RMgKVGi7THKbHTb6iUV8S",
+      "slot": 479070015,
+      "fee": 14048,
+      "err": null,
+      "program_instruction_count": 2
+    },
+    {
+      "signature": "67UArK8rgbqAqaf3JRL98YsNDZEBFcSduS8rRry2JkT6ZqnEVvNvb2p5r21z1zSpmZgKCjheHy4Nh8sD8sGLtuF9",
+      "slot": 479070026,
+      "fee": 6744,
+      "err": {
+        "InstructionError": [
+          3,
+          {
+            "Custom": 6040
+          }
+        ]
+      },
+      "program_instruction_count": 1
+    },
+    {
+      "signature": "fRrHdpae59SK59eCsMaNhf673UFFRxzDgASZmHfTfJauTFCnU5kppwjveAPVwV5UMqGbUfW2zu5e9eJfUScCu31",
+      "slot": 479070037,
+      "fee": 5000,
+      "err": null,
+      "program_instruction_count": 2
+    }
+  ],
+  "limitations": [
+    "meta.fee inclui base/prioridade; não somar prioridade novamente",
+    "tips/transferências Jito, rent e taxas DEX não são cobertos por meta.fee",
+    "uma transação pode conter várias instruções/swaps; não é taxa por trade",
+    "amostra pequena, antiga e sujeita a viés de disponibilidade e seleção",
+    "não há pares compra/venda reconciliados; não inferir round trip nem probabilidade de inclusão",
+    "dados indisponíveis não foram convertidos em custo zero"
+  ],
+  "code_sha256": "fcc48031d8e7b606ed6de1fbb33cf3648af2d4fbbe0f95d4d1650977abf3ca1b",
+  "sources": [
+    {
+      "path": "maelstrom-docs/raw/processed/2026-12-08-p0-pumpswap-resultado.json",
+      "sha256": "5bcc019fcd757544907ff36049c6f79b892d7fe133beec1107c6fe6e67160cf2"
+    }
+  ]
+}

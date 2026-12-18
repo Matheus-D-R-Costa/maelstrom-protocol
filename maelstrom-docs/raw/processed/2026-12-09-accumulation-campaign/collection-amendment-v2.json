@@ -1,0 +1,21 @@
+{
+  "amendment": "explicit_gap_measurement_correction",
+  "date": "2026-12-09",
+  "effective_from_window": 2,
+  "calendar_changed": false,
+  "scheduler_restarted": false,
+  "original_manifest_preserved": true,
+  "legacy_windows": [1],
+  "legacy_status": "gap telemetry v1 is not accepted as proof of coverage; raw events preserved",
+  "collector_version": 2,
+  "gap_measurement": "subscription_interval_complement_v2",
+  "validation_result": "../2026-12-09-collector-v2/smoke-result.json",
+  "code_sha256": {
+    "probe.py": "e11a2c00efbf32ddd965842fa55208f4a9582d5f0e69e0586acba3f52df3dbf5",
+    "long_probe.py": "efa494b200c7c52ff303b8040738a07a95d0b507139424baa879917bb967b81b",
+    "child_local_gate_source": "effd3aeab29244895cabd449f0f3b542c39d0a81ee3a960bd827a95c8f38cc75"
+  },
+  "runtime": "Resident scheduler retains original code; each future window launches a new child using collector v2. Child exits nonzero on failed local gate, so original scheduler counts failure toward its technical stop.",
+  "coverage_verified": false,
+  "report": "../2026-12-09-gap-cost-risk-adjustments.md"
+}

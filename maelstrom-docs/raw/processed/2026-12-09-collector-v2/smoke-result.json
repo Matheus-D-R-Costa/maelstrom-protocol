@@ -1,0 +1,80 @@
+{
+  "probe": "maelstrom-long-window",
+  "version": 2,
+  "gap_measurement": "subscription_interval_complement_v2",
+  "coverage_verified": false,
+  "limitations": [
+    "disponibilidade da assinatura não comprova cobertura de eventos on-chain",
+    "silêncio de entrega é suspeita de falha ou inatividade, não prova de perdas"
+  ],
+  "started_utc": "2026-12-09T15:08:28.175549+00:00",
+  "finished_utc": "2026-12-09T15:09:03.182673+00:00",
+  "duration_requested_seconds": 30.0,
+  "reconnect_delay_seconds": 2.0,
+  "connected_segments": 1,
+  "attempts": 1,
+  "total_gap_seconds": 0.684,
+  "gap_fraction": 0.022787,
+  "max_gap_seconds": 0.6836,
+  "gap_intervals": [
+    {
+      "start_offset_seconds": 0.0,
+      "end_offset_seconds": 0.6836001130286604
+    }
+  ],
+  "max_delivery_silence_seconds": 0.408178,
+  "observation_elapsed_seconds": 29.317,
+  "observed_slot_min": 479441437,
+  "observed_slot_max": 479441575,
+  "segments": [
+    {
+      "started_utc": "2026-12-09T15:08:28.175566+00:00",
+      "finished_utc": "2026-12-09T15:09:03.181234+00:00",
+      "requested_seconds": 30.0,
+      "elapsed_seconds": 35.006,
+      "observation_elapsed_seconds": 29.317,
+      "connected": true,
+      "subscribe_latency_ms": 154.388,
+      "notifications": 6306,
+      "pump_invoked_notifications": 4449,
+      "error_notifications": 1159,
+      "subscription_started_mono_ns": 606124864045592,
+      "observation_stopped_mono_ns": 606154180718021,
+      "observed_slot_min": 479441437,
+      "observed_slot_max": 479441575,
+      "max_delivery_silence_seconds": 0.408178,
+      "errors": []
+    }
+  ],
+  "event_stats": {
+    "decoded_by_type": {
+      "sell": 2458,
+      "buy": 2371
+    },
+    "other_pump_event_counts": {
+      "InitUserVolumeAccumulatorEvent": 52,
+      "CloseUserVolumeAccumulatorEvent": 109,
+      "BoostBuyAndBurnEvent": 6,
+      "CollectCoinCreatorFeeEvent": 5,
+      "SweepPoolFeeEvent": 60,
+      "ClaimCashbackEvent": 2,
+      "WithdrawEvent": 1
+    },
+    "errors": {},
+    "decoded_event_count": 4829
+  },
+  "event_output": {
+    "path": "maelstrom-docs/raw/processed/2026-12-09-collector-v2/smoke-events.jsonl.gz",
+    "records": 5064,
+    "truncated": false,
+    "compressed_bytes": 1492534,
+    "error": null
+  },
+  "code_sha256": {
+    "probe.py": "e11a2c00efbf32ddd965842fa55208f4a9582d5f0e69e0586acba3f52df3dbf5",
+    "long_probe.py": "efa494b200c7c52ff303b8040738a07a95d0b507139424baa879917bb967b81b",
+    "accumulation_campaign.py": "effd3aeab29244895cabd449f0f3b542c39d0a81ee3a960bd827a95c8f38cc75"
+  },
+  "local_collection_valid": true,
+  "invalid_reason": null
+}

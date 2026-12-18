@@ -1,0 +1,41 @@
+{
+  "calls": [
+    {
+      "coin": "BTC",
+      "request_start": 1795022058043,
+      "request_end": 1796114099999,
+      "status": 200,
+      "error": null,
+      "count": 39,
+      "oldest_utc": "2026-12-01T05:20:00+00:00",
+      "newest_utc": "2026-12-01T08:30:00+00:00",
+      "covers_30d": false,
+      "elapsed_s": 0.488
+    },
+    {
+      "coin": "ETH",
+      "request_start": 1795022058043,
+      "request_end": 1796114099999,
+      "status": 200,
+      "error": null,
+      "count": 39,
+      "oldest_utc": "2026-12-01T05:20:00+00:00",
+      "newest_utc": "2026-12-01T08:30:00+00:00",
+      "covers_30d": false,
+      "elapsed_s": 0.31
+    },
+    {
+      "coin": "SOL",
+      "request_start": 1795022058043,
+      "request_end": 1796114099999,
+      "status": 200,
+      "error": null,
+      "count": 37,
+      "oldest_utc": "2026-12-01T05:30:00+00:00",
+      "newest_utc": "2026-12-01T08:30:00+00:00",
+      "covers_30d": false,
+      "elapsed_s": 0.288
+    }
+  ],
+  "start_time": 1795022058043
+}

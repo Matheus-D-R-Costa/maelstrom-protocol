@@ -1,0 +1,59 @@
+{
+  "probe": "maelstrom-long-window",
+  "version": 1,
+  "started_utc": "1970-01-07T23:28:36.149763+00:00",
+  "finished_utc": "2026-12-09T14:35:05.733523+00:00",
+  "duration_requested_seconds": 1200.0,
+  "reconnect_delay_seconds": 2.0,
+  "connected_segments": 1,
+  "attempts": 1,
+  "total_gap_seconds": 0.0,
+  "gap_fraction": 0.0,
+  "max_gap_seconds": 0.0,
+  "observation_elapsed_seconds": 1199.865,
+  "observed_slot_min": 479426435,
+  "observed_slot_max": 479432038,
+  "segments": [
+    {
+      "started_utc": "2026-12-09T14:15:00.144883+00:00",
+      "finished_utc": "2026-12-09T14:35:05.680418+00:00",
+      "requested_seconds": 1200.0,
+      "elapsed_seconds": 1205.536,
+      "observation_elapsed_seconds": 1199.865,
+      "connected": true,
+      "subscribe_latency_ms": 136.996,
+      "notifications": 553444,
+      "pump_invoked_notifications": 280148,
+      "error_notifications": 213198,
+      "gap_seconds": 0.0,
+      "errors": []
+    }
+  ],
+  "event_stats": {
+    "decoded_by_type": {
+      "sell": 125057,
+      "buy": 108192
+    },
+    "other_pump_event_counts": {
+      "CloseUserVolumeAccumulatorEvent": 5275,
+      "InitUserVolumeAccumulatorEvent": 1984,
+      "BoostBuyAndBurnEvent": 72,
+      "WithdrawEvent": 58,
+      "CollectCoinCreatorFeeEvent": 67,
+      "ClaimCashbackEvent": 50,
+      "CreatePoolEvent": 50,
+      "SweepPoolFeeEvent": 1686,
+      "ExtendAccountEvent": 47,
+      "InitBoostEvent": 3
+    },
+    "errors": {},
+    "decoded_event_count": 233249
+  },
+  "event_output": {
+    "path": "maelstrom-docs/raw/processed/2026-12-09-accumulation-campaign/w01-events.jsonl.gz",
+    "records": 242541,
+    "truncated": false,
+    "compressed_bytes": 71262221,
+    "error": null
+  }
+}

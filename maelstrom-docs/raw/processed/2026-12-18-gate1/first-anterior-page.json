@@ -1,0 +1,14 @@
+{
+  "call": 1,
+  "utc_started": "2026-12-18T16:52:13.058439+00:00",
+  "method": "getSignaturesForAddress",
+  "wallet": "2MpbvBtL8duQcuK653pq1piUj2KEoTzokpYdpDE7Fuzv",
+  "status": 200,
+  "elapsed_s": 0.793,
+  "error": null,
+  "result_count": 0,
+  "newest_utc": null,
+  "oldest_utc": null,
+  "newest_slot": null,
+  "oldest_slot": null
+}

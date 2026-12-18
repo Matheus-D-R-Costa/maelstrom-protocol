@@ -1,0 +1,125 @@
+{
+  "dry_run": true,
+  "events_total": 12248,
+  "warmup_end": "2026-12-08T18:26:16.922375+00:00",
+  "warmup_seconds": 30.0,
+  "horizon_seconds": 10.0,
+  "fee_bps_round_trip": 0.0,
+  "accumulation_window_seconds": 15.0,
+  "min_prior_buys": 1,
+  "selected_wallets": 456,
+  "classes": {
+    "B0": {
+      "signals": 3108,
+      "matched": 1822,
+      "missing_forward": 1286,
+      "unique_wallets": 2129,
+      "unique_pools": 219,
+      "gross_return": {
+        "p10": -0.03883896331017607,
+        "median": -2.837528996380012e-06,
+        "mean": -0.0051000402218778,
+        "p90": 0.027346059339871623,
+        "trimmed_mean_1pct": -0.0031731479963769058,
+        "mean_excluding_top_1pct": -0.006372312289088689,
+        "max": 0.2987742002219522,
+        "min": -0.5743559955989063,
+        "profit_factor": 0.6136242699920517,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.03883896331017607,
+        "median": -2.837528996380012e-06,
+        "mean": -0.0051000402218778,
+        "p90": 0.027346059339871623,
+        "trimmed_mean_1pct": -0.0031731479963769058,
+        "mean_excluding_top_1pct": -0.006372312289088689,
+        "max": 0.2987742002219522,
+        "min": -0.5743559955989063,
+        "profit_factor": 0.6136242699920517,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.49670691547749724,
+      "top5_contribution_sum": 7.143803799658796,
+      "top5_multiple_of_total": null
+    },
+    "B1": {
+      "signals": 892,
+      "matched": 547,
+      "missing_forward": 345,
+      "unique_wallets": 308,
+      "unique_pools": 73,
+      "gross_return": {
+        "p10": -0.006544858099873084,
+        "median": -0.00046597754889654563,
+        "mean": -0.0006932595779953758,
+        "p90": 0.010924176554568966,
+        "trimmed_mean_1pct": -0.00040466027699156217,
+        "mean_excluding_top_1pct": -0.0014409517828305985,
+        "max": 0.0942835408131033,
+        "min": -0.1285850636056005,
+        "profit_factor": 0.8292990496477215,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.006544858099873084,
+        "median": -0.00046597754889654563,
+        "mean": -0.0006932595779953758,
+        "p90": 0.010924176554568966,
+        "trimmed_mean_1pct": -0.00040466027699156217,
+        "mean_excluding_top_1pct": -0.0014409517828305985,
+        "max": 0.0942835408131033,
+        "min": -0.1285850636056005,
+        "profit_factor": 0.8292990496477215,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.42047531992687387,
+      "top5_contribution_sum": 0.8978989776277542,
+      "top5_multiple_of_total": null
+    },
+    "B1b": {
+      "signals": 168,
+      "matched": 108,
+      "missing_forward": 60,
+      "unique_wallets": 66,
+      "unique_pools": 21,
+      "gross_return": {
+        "p10": -0.004072386318622034,
+        "median": 1.669396020831382e-05,
+        "mean": 0.0012228884218339312,
+        "p90": 0.010347532203752619,
+        "trimmed_mean_1pct": 0.0011331092484284837,
+        "mean_excluding_top_1pct": 0.000589714427779156,
+        "max": 0.03502402999911114,
+        "min": -0.027755371914688354,
+        "profit_factor": 1.7980800615666954,
+        "main_driver": "distribution"
+      },
+      "net_return": {
+        "p10": -0.004072386318622034,
+        "median": 1.669396020831382e-05,
+        "mean": 0.0012228884218339312,
+        "p90": 0.010347532203752619,
+        "trimmed_mean_1pct": 0.0011331092484284837,
+        "mean_excluding_top_1pct": 0.000589714427779156,
+        "max": 0.03502402999911114,
+        "min": -0.027755371914688354,
+        "profit_factor": 1.7980800615666954,
+        "main_driver": "distribution"
+      },
+      "hit_rate": 0.6851851851851852,
+      "top5_contribution_sum": 0.14260371345175438,
+      "top5_multiple_of_total": 1.0797426245991741
+    }
+  },
+  "limitations": [
+    "não é rentabilidade nem prova estatística: é validação do pipeline",
+    "ordem de chegada não é ordem canônica intrasslot",
+    "entrada usa a próxima observação da mesma pool; não simula impacto da nossa ordem",
+    "saída usa o primeiro evento após o horizonte; posição truncada no fim é ausente",
+    "B1 usa carteiras ativas no aquecimento, não desempenho comprovado; B1b usa acumulação mínima",
+    "fee_bps é um custo redondo fixo opcional, não uma calibração de execução"
+  ],
+  "events_path": "maelstrom-docs/raw/processed/2026-12-08-p0a-pumpswap-events.jsonl.gz",
+  "generated_utc": "2026-12-08T18:51:33.560869+00:00"
+}

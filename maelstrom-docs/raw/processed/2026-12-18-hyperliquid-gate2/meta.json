@@ -1,0 +1,747 @@
+{
+ "start_ms": 1795023110157,
+ "split_ms": 1796319110157,
+ "end_ms": 1797615110157,
+ "accounts": 41,
+ "complete": 41,
+ "calls": 46,
+ "rate_limited": false,
+ "request_log": [
+  {
+   "call": 1,
+   "utc_started": "2026-12-18T17:31:50.158158+00:00",
+   "label": "userFillsByTime:0x04c488:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x04c4888e1bcf38b619aa71691a8529cbb60b98f0",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.673,
+   "weight_estimate": 31,
+   "result_count": 210,
+   "error": null
+  },
+  {
+   "call": 2,
+   "utc_started": "2026-12-18T17:31:51.331321+00:00",
+   "label": "userFillsByTime:0x055de0:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x055de0509847776d1d1b8e6ad9635fb5b53a0bc0",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.809,
+   "weight_estimate": 50,
+   "result_count": 592,
+   "error": null
+  },
+  {
+   "call": 3,
+   "utc_started": "2026-12-18T17:31:52.640181+00:00",
+   "label": "userFillsByTime:0x0ca410:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x0ca4109c94438dde8d7386da27180f414de80fa8",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.097,
+   "weight_estimate": 49,
+   "result_count": 567,
+   "error": null
+  },
+  {
+   "call": 4,
+   "utc_started": "2026-12-18T17:31:54.237871+00:00",
+   "label": "userFillsByTime:0x13b43f:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x13b43faa22d854bf43b4e7581c1b3dfcd416f8c3",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.274,
+   "weight_estimate": 21,
+   "result_count": 9,
+   "error": null
+  },
+  {
+   "call": 5,
+   "utc_started": "2026-12-18T17:31:55.012287+00:00",
+   "label": "userFillsByTime:0x278d09:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x278d09971da58e9eb5b83279c3c2a502266e989a",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.534,
+   "weight_estimate": 27,
+   "result_count": 122,
+   "error": null
+  },
+  {
+   "call": 6,
+   "utc_started": "2026-12-18T17:31:56.046260+00:00",
+   "label": "userFillsByTime:0x2b754d:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x2b754de9330dc7f6a00ffda6204a5609ad164cdc",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.058,
+   "weight_estimate": 67,
+   "result_count": 930,
+   "error": null
+  },
+  {
+   "call": 7,
+   "utc_started": "2026-12-18T17:31:57.604626+00:00",
+   "label": "userFillsByTime:0x2d760d:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x2d760d867ebebd7da5b0be18fed71b4bcc9610eb",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.528,
+   "weight_estimate": 35,
+   "result_count": 289,
+   "error": null
+  },
+  {
+   "call": 8,
+   "utc_started": "2026-12-18T17:31:58.633100+00:00",
+   "label": "userFillsByTime:0x2e91ba:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x2e91bac65dd522a211ab4ef448e365b02a7859f9",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.279,
+   "weight_estimate": 22,
+   "result_count": 22,
+   "error": null
+  },
+  {
+   "call": 9,
+   "utc_started": "2026-12-18T17:31:59.412332+00:00",
+   "label": "userFillsByTime:0x362a04:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x362a04ba0138ea4c4b56bdf3c2639283f275ee63",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.276,
+   "weight_estimate": 21,
+   "result_count": 16,
+   "error": null
+  },
+  {
+   "call": 10,
+   "utc_started": "2026-12-18T17:32:00.188516+00:00",
+   "label": "userFillsByTime:0x38160d:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x38160dc5b34ced1307ea5703802b32ef6f70b9a7",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.287,
+   "weight_estimate": 41,
+   "result_count": 418,
+   "error": null
+  },
+  {
+   "call": 11,
+   "utc_started": "2026-12-18T17:32:00.975682+00:00",
+   "label": "userFillsByTime:0x402904:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x402904e954aebee2e78b7b09595393cf05571333",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.617,
+   "weight_estimate": 39,
+   "result_count": 377,
+   "error": null
+  },
+  {
+   "call": 12,
+   "utc_started": "2026-12-18T17:32:02.093244+00:00",
+   "label": "userFillsByTime:0x428229:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x4282292d0d2470de6e2c29ef28f9251b98f36d4f",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.324,
+   "weight_estimate": 54,
+   "result_count": 673,
+   "error": null
+  },
+  {
+   "call": 13,
+   "utc_started": "2026-12-18T17:32:03.917533+00:00",
+   "label": "userFillsByTime:0x4c1d71:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x4c1d71c380b9fd030ace6ece46a8569fb8c75863",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.278,
+   "weight_estimate": 21,
+   "result_count": 3,
+   "error": null
+  },
+  {
+   "call": 14,
+   "utc_started": "2026-12-18T17:32:04.695820+00:00",
+   "label": "userFillsByTime:0x540e46:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x540e46260b98f5bf5b241c0a1c63b33988343fde",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.564,
+   "weight_estimate": 120,
+   "result_count": 2000,
+   "error": null
+  },
+  {
+   "call": 15,
+   "utc_started": "2026-12-18T17:32:05.760258+00:00",
+   "label": "userFillsByTime:0x540e46:p2",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x540e46260b98f5bf5b241c0a1c63b33988343fde",
+    "startTime": 1796230762102,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.352,
+   "weight_estimate": 120,
+   "result_count": 2000,
+   "error": null
+  },
+  {
+   "call": 16,
+   "utc_started": "2026-12-18T17:32:07.612340+00:00",
+   "label": "userFillsByTime:0x540e46:p3",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x540e46260b98f5bf5b241c0a1c63b33988343fde",
+    "startTime": 1797323358283,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.044,
+   "weight_estimate": 61,
+   "result_count": 803,
+   "error": null
+  },
+  {
+   "call": 17,
+   "utc_started": "2026-12-18T17:32:09.156609+00:00",
+   "label": "userFillsByTime:0x5537ba:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x5537ba15b2f6fd86aabd713915785c4ca48274a7",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.337,
+   "weight_estimate": 21,
+   "result_count": 6,
+   "error": null
+  },
+  {
+   "call": 18,
+   "utc_started": "2026-12-18T17:32:09.994163+00:00",
+   "label": "userFillsByTime:0x5ff176:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x5ff1769487dea379f17be2788635e3bdca8abed7",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.278,
+   "weight_estimate": 22,
+   "result_count": 29,
+   "error": null
+  },
+  {
+   "call": 19,
+   "utc_started": "2026-12-18T17:32:10.772379+00:00",
+   "label": "userFillsByTime:0x608946:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x608946d910e0bbeea32948238357c4302ae129d7",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.533,
+   "weight_estimate": 27,
+   "result_count": 137,
+   "error": null
+  },
+  {
+   "call": 20,
+   "utc_started": "2026-12-18T17:32:11.805764+00:00",
+   "label": "userFillsByTime:0x672dc4:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x672dc456d24f9da63d5ab7191cb6b56580ff6ca1",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.809,
+   "weight_estimate": 31,
+   "result_count": 215,
+   "error": null
+  },
+  {
+   "call": 21,
+   "utc_started": "2026-12-18T17:32:13.115162+00:00",
+   "label": "userFillsByTime:0x6daafc:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x6daafc55ad39970d5ebea808dba2e8a598945632",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.54,
+   "weight_estimate": 50,
+   "result_count": 600,
+   "error": null
+  },
+  {
+   "call": 22,
+   "utc_started": "2026-12-18T17:32:14.155103+00:00",
+   "label": "userFillsByTime:0x79193e:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x79193e030975be354f89bab486c54bbfbc30e28e",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.281,
+   "weight_estimate": 21,
+   "result_count": 13,
+   "error": null
+  },
+  {
+   "call": 23,
+   "utc_started": "2026-12-18T17:32:14.936273+00:00",
+   "label": "userFillsByTime:0x7acf52:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x7acf52ea9079801d697a66cdb561ec230f9a7f43",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.535,
+   "weight_estimate": 30,
+   "result_count": 182,
+   "error": null
+  },
+  {
+   "call": 24,
+   "utc_started": "2026-12-18T17:32:15.971784+00:00",
+   "label": "userFillsByTime:0x84b916:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x84b91618c2cb393c115f31cdd5f0430534ea3740",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.536,
+   "weight_estimate": 31,
+   "result_count": 208,
+   "error": null
+  },
+  {
+   "call": 25,
+   "utc_started": "2026-12-18T17:32:17.007513+00:00",
+   "label": "userFillsByTime:0x887818:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x8878187bc43d41764cd4a3320dbc933f08608a52",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.278,
+   "weight_estimate": 22,
+   "result_count": 37,
+   "error": null
+  },
+  {
+   "call": 26,
+   "utc_started": "2026-12-18T17:32:17.785738+00:00",
+   "label": "userFillsByTime:0x8fec80:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x8fec806c9e94ff7ab2af3d7e4875c2381413f98e",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.53,
+   "weight_estimate": 32,
+   "result_count": 239,
+   "error": null
+  },
+  {
+   "call": 27,
+   "utc_started": "2026-12-18T17:32:18.815463+00:00",
+   "label": "userFillsByTime:0x9155ed:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x9155edc011c8345cb63a1fe2808c3b7177fc458b",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.584,
+   "weight_estimate": 101,
+   "result_count": 1610,
+   "error": null
+  },
+  {
+   "call": 28,
+   "utc_started": "2026-12-18T17:32:53.787911+00:00",
+   "label": "userFillsByTime:0x98e499:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x98e499210ec2f4085b4bc0ca2ed93a1b26a8402b",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.35,
+   "weight_estimate": 50,
+   "result_count": 590,
+   "error": null
+  },
+  {
+   "call": 29,
+   "utc_started": "2026-12-18T17:32:54.638505+00:00",
+   "label": "userFillsByTime:0x9a3e2b:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x9a3e2b1dff845c0f03af216078be783474231e6e",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.285,
+   "weight_estimate": 21,
+   "result_count": 13,
+   "error": null
+  },
+  {
+   "call": 30,
+   "utc_started": "2026-12-18T17:32:55.596282+00:00",
+   "label": "userFillsByTime:0x9c699b:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0x9c699b83ddf6cac6219ad4fc52539c0f2b4d948e",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.29,
+   "weight_estimate": 21,
+   "result_count": 2,
+   "error": null
+  },
+  {
+   "call": 31,
+   "utc_started": "2026-12-18T17:32:57.154645+00:00",
+   "label": "userFillsByTime:0xa4db74:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xa4db748d91c6618c77a6f4598bf6b849d5b95f49",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.044,
+   "weight_estimate": 120,
+   "result_count": 2000,
+   "error": null
+  },
+  {
+   "call": 32,
+   "utc_started": "2026-12-18T17:32:58.962350+00:00",
+   "label": "userFillsByTime:0xa4db74:p2",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xa4db748d91c6618c77a6f4598bf6b849d5b95f49",
+    "startTime": 1797368296725,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.058,
+   "weight_estimate": 36,
+   "result_count": 312,
+   "error": null
+  },
+  {
+   "call": 33,
+   "utc_started": "2026-12-18T17:33:00.525674+00:00",
+   "label": "userFillsByTime:0xa5c581:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xa5c58190ee269cebd9c206b61101d075f46d4758",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.56,
+   "weight_estimate": 55,
+   "result_count": 689,
+   "error": null
+  },
+  {
+   "call": 34,
+   "utc_started": "2026-12-18T17:33:01.643418+00:00",
+   "label": "userFillsByTime:0xadf41a:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xadf41a2ea519cf4dbbb4d2ed33a3ce42874de80e",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.84,
+   "weight_estimate": 35,
+   "result_count": 289,
+   "error": null
+  },
+  {
+   "call": 35,
+   "utc_started": "2026-12-18T17:33:03.467553+00:00",
+   "label": "userFillsByTime:0xaf6f7a:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xaf6f7a06f7bfb3bdf7bcd2c751564f4990d1efc7",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.056,
+   "weight_estimate": 40,
+   "result_count": 400,
+   "error": null
+  },
+  {
+   "call": 36,
+   "utc_started": "2026-12-18T17:33:05.024038+00:00",
+   "label": "userFillsByTime:0xbce1e6:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xbce1e63ebf40685ab471757e97855c7fce0a1383",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.795,
+   "weight_estimate": 48,
+   "result_count": 543,
+   "error": null
+  },
+  {
+   "call": 37,
+   "utc_started": "2026-12-18T17:33:06.319535+00:00",
+   "label": "userFillsByTime:0xc12d7b:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xc12d7bdbdabd98d369d4163720d032c1e8c7174c",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.543,
+   "weight_estimate": 26,
+   "result_count": 118,
+   "error": null
+  },
+  {
+   "call": 38,
+   "utc_started": "2026-12-18T17:33:07.363064+00:00",
+   "label": "userFillsByTime:0xc4fd27:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xc4fd270b797c3d199521f5c36a94332373fc78d0",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.287,
+   "weight_estimate": 65,
+   "result_count": 883,
+   "error": null
+  },
+  {
+   "call": 39,
+   "utc_started": "2026-12-18T17:33:08.150001+00:00",
+   "label": "userFillsByTime:0xcbcfb5:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xcbcfb5360f1bf7d55d9e529e298ecd439fd353fc",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.426,
+   "weight_estimate": 120,
+   "result_count": 2000,
+   "error": null
+  },
+  {
+   "call": 40,
+   "utc_started": "2026-12-18T17:33:10.076307+00:00",
+   "label": "userFillsByTime:0xcbcfb5:p2",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xcbcfb5360f1bf7d55d9e529e298ecd439fd353fc",
+    "startTime": 1797214732693,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.795,
+   "weight_estimate": 37,
+   "result_count": 339,
+   "error": null
+  },
+  {
+   "call": 41,
+   "utc_started": "2026-12-18T17:33:11.371442+00:00",
+   "label": "userFillsByTime:0xdb9334:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xdb93342558502d4f522e774eac55d71bff8e6130",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.274,
+   "weight_estimate": 22,
+   "result_count": 24,
+   "error": null
+  },
+  {
+   "call": 42,
+   "utc_started": "2026-12-18T17:33:12.145979+00:00",
+   "label": "userFillsByTime:0xe1059d:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xe1059d78209df28676c18d1cd21ec113c0ea6a47",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.584,
+   "weight_estimate": 120,
+   "result_count": 2000,
+   "error": null
+  },
+  {
+   "call": 43,
+   "utc_started": "2026-12-18T17:33:14.230233+00:00",
+   "label": "userFillsByTime:0xe1059d:p2",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xe1059d78209df28676c18d1cd21ec113c0ea6a47",
+    "startTime": 1795990340322,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.79,
+   "weight_estimate": 68,
+   "result_count": 947,
+   "error": null
+  },
+  {
+   "call": 44,
+   "utc_started": "2026-12-18T17:33:15.522104+00:00",
+   "label": "userFillsByTime:0xe5e096:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xe5e096ff9413971c6b2377e7811af53e82ca4d70",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.798,
+   "weight_estimate": 42,
+   "result_count": 421,
+   "error": null
+  },
+  {
+   "call": 45,
+   "utc_started": "2026-12-18T17:33:17.335759+00:00",
+   "label": "userFillsByTime:0xf4605f:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xf4605fa919825e4a85813752006697bc14cfc0ed",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 0.306,
+   "weight_estimate": 23,
+   "result_count": 52,
+   "error": null
+  },
+  {
+   "call": 46,
+   "utc_started": "2026-12-18T17:33:18.365477+00:00",
+   "label": "userFillsByTime:0xfcc2f7:p1",
+   "payload": {
+    "type": "userFillsByTime",
+    "user": "0xfcc2f763f4570d28efa5566417c98afbb314951c",
+    "startTime": 1795023110157,
+    "endTime": 1797615110157
+   },
+   "status": 200,
+   "elapsed_s": 1.047,
+   "weight_estimate": 40,
+   "result_count": 381,
+   "error": null
+  }
+ ]
+}

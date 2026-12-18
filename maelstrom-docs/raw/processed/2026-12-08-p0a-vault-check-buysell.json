@@ -1,0 +1,60 @@
+{
+  "checks_total": 3,
+  "both_match": 3,
+  "base_match": 3,
+  "quote_match": 3,
+  "checks": [
+    {
+      "signature": "6411Tr3CNVWJfRzRevxAHSeXhAktS5aj2GPwDZFzkSKFqVYJzQNjxArNh4UiZErcEb79qE6xP2KS1RXrkwnJFpvG",
+      "slot": 479092192,
+      "event_type": "buy",
+      "pool": "ENvGx8fwtoimw6LpfJdc9YwQ2sN8TxfytqFPx7BX87o6",
+      "base_mint": "HebauSrhg2LqS1RGrP6mnXKDTYnUgJhJE1nUPiWQpump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "event_base_reserves": 128073311205865,
+      "event_quote_reserves": 457180569059,
+      "vault_base_balance": 128073311205865,
+      "vault_quote_balance": 457180569059,
+      "base_match": true,
+      "quote_match": true,
+      "both_match": true
+    },
+    {
+      "signature": "3vDhaS6Xjxkp36PTDGknChanCXRr4JeJYg1FpcLyDHiv3CXKNczVQAuB7WeHAbZz8ZwV6YW3x9ekX1atmuB2sPyT",
+      "slot": 479092192,
+      "event_type": "buy",
+      "pool": "7cHQ9M2WHuWRkWL6T1XQgyikN7Y55fzgCE515j3U8Hq",
+      "base_mint": "h9ZFC5x2KQyGLQGHZCvveGYDWD5FirRYjwSFhjfpump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "event_base_reserves": 6227778798484,
+      "event_quote_reserves": 2815646179017,
+      "vault_base_balance": 6227778798484,
+      "vault_quote_balance": 2815646179017,
+      "base_match": true,
+      "quote_match": true,
+      "both_match": true
+    },
+    {
+      "signature": "3ZvRBSGJtCzhJS6dv5FkDpc3J87YFHSzjgwfgh7iQdF1wiEDyfPw4SR5uQ5bdcxDDMwTcHr4myMc9X7QD6WW997M",
+      "slot": 479092192,
+      "event_type": "buy",
+      "pool": "GMzWKhNcNrWcawk4KHZgNBdJjNmGATgcVtfBy91iQLa5",
+      "base_mint": "EW6X7dogGbMphoWAGRBm9G6DXoAbpTaVp68MqbYipump",
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "event_base_reserves": 92710048646884,
+      "event_quote_reserves": 182659371136,
+      "vault_base_balance": 92710048646884,
+      "vault_quote_balance": 182659371136,
+      "base_match": true,
+      "quote_match": true,
+      "both_match": true
+    }
+  ],
+  "errors": [],
+  "rpc_calls": 6,
+  "limitations": [
+    "preTokenBalances são do instante da transação; não é uma leitura histórica do estado atual",
+    "pool account é lido no estado atual apenas para obter os endereços das vaults",
+    "uma divergência pode indicar ordem, evento auxiliar ausente ou semântica de reserva não coberta"
+  ]
+}

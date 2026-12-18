@@ -1,0 +1,277 @@
+{
+  "events_total": 12248,
+  "decoded_by_type": {
+    "buy": 6208,
+    "sell": 5729,
+    "create_pool": 2,
+    "withdraw": 1
+  },
+  "undecoded_by_type": {
+    "CloseUserVolumeAccumulatorEvent": 225,
+    "InitUserVolumeAccumulatorEvent": 61,
+    "BoostBuyAndBurnEvent": 3,
+    "CollectCoinCreatorFeeEvent": 4,
+    "SweepPoolFeeEvent": 9,
+    "ExtendAccountEvent": 2,
+    "ClaimCashbackEvent": 3,
+    "InitBoostEvent": 1
+  },
+  "decode_errors": {},
+  "pools_total": 450,
+  "pools_with_reserves": 450,
+  "pools_created_in_sample": 2,
+  "wallets_total": 5967,
+  "swaps_decoded": 11937,
+  "failed_events": 189,
+  "direction_checks": 11299,
+  "direction_mismatches": 2,
+  "direction_mismatch_by_type": {
+    "buy": 2
+  },
+  "direction_mismatch_ratio": 0.000177,
+  "first_slot": 479092192,
+  "last_slot": 479092473,
+  "first_received_utc": "2026-12-08T18:25:46.922375+00:00",
+  "last_received_utc": "2026-12-08T18:26:46.426397+00:00",
+  "top_pools": [
+    {
+      "pool": "BVBHBmbzntHDGk1cZPBUYoKj6M7ea94MQwixzqJHVtBa",
+      "swaps": 1206,
+      "buys": 595,
+      "sells": 611,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 113,
+      "base_reserves": 105391087886487,
+      "quote_reserves": 153580548155,
+      "lp_supply": null
+    },
+    {
+      "pool": "6KmkWMf2M5akE8dHpNvAtFUcji5g9myFNh66teyhg8Hr",
+      "swaps": 480,
+      "buys": 185,
+      "sells": 295,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 147,
+      "base_reserves": 187441493477,
+      "quote_reserves": 72709842013678,
+      "lp_supply": null
+    },
+    {
+      "pool": "HChDgzFk9CLD8PHkCYiFP14gmznAViorGdhfuSTdUDT8",
+      "swaps": 475,
+      "buys": 186,
+      "sells": 289,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 96,
+      "base_reserves": 219594510302,
+      "quote_reserves": 56705605844445,
+      "lp_supply": null
+    },
+    {
+      "pool": "6M831N7azxdkmGMhuA7wG1qGUoXQYo62qLKbMn3Hvsas",
+      "swaps": 471,
+      "buys": 335,
+      "sells": 136,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 349,
+      "base_reserves": 83147380781984,
+      "quote_reserves": 227766799256,
+      "lp_supply": null
+    },
+    {
+      "pool": "86rSaF9uYKsj8SUxfcEYfpMWWneyE78noae3ppngEov2",
+      "swaps": 419,
+      "buys": 206,
+      "sells": 213,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 111,
+      "base_reserves": 189475045413170,
+      "quote_reserves": 76884243231,
+      "lp_supply": null
+    },
+    {
+      "pool": "8pWGdXnRFCfMrTekCz37ybymmvXyXJEbbYuDw4WjuZRq",
+      "swaps": 291,
+      "buys": 289,
+      "sells": 2,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 275,
+      "base_reserves": 3162477517748,
+      "quote_reserves": 5554861772176,
+      "lp_supply": null
+    },
+    {
+      "pool": "4UzHazmR9uqqUFzEuiyZpF1wpeumYTR2t9a9WFHJG7D8",
+      "swaps": 274,
+      "buys": 101,
+      "sells": 173,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 78,
+      "base_reserves": 1190615849188,
+      "quote_reserves": 836279932907871,
+      "lp_supply": null
+    },
+    {
+      "pool": "dWhBmGDGjR56numjNkVn3XhDRx8xHzs7SeZiBneRZa9",
+      "swaps": 268,
+      "buys": 126,
+      "sells": 142,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 21,
+      "base_reserves": 894462369608,
+      "quote_reserves": 84131292514108817,
+      "lp_supply": null
+    },
+    {
+      "pool": "BEDTN1s3e1FSShQPmkW7JskFNWWp2DaYt4dNVRsL8TNa",
+      "swaps": 267,
+      "buys": 109,
+      "sells": 158,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 160,
+      "base_reserves": 207252786504,
+      "quote_reserves": 90741006046267,
+      "lp_supply": null
+    },
+    {
+      "pool": "6vb3TdvVdZgaArUV346CbkSyYPUrUhkGGfnaPoZYcD2N",
+      "swaps": 252,
+      "buys": 87,
+      "sells": 165,
+      "deposits": 0,
+      "withdrawals": 0,
+      "users": 78,
+      "base_reserves": 981558409549,
+      "quote_reserves": 817137907353740,
+      "lp_supply": null
+    }
+  ],
+  "top_wallets": [
+    {
+      "user": "974MjreZ7Q3GB3oS6n4LvTHfapF5NJy3JbKdFwrtbAr4",
+      "pool": "GMzWKhNcNrWcawk4KHZgNBdJjNmGATgcVtfBy91iQLa5",
+      "swaps": 34,
+      "base_bought": 454491270580,
+      "base_sold": 556424246129,
+      "quote_spent": 940489218,
+      "quote_received": 1132666373,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "3A7X3dPjkCo8iukzHDcPgZqSQW55ct3QaT3nmv5JwRpT",
+      "pool": "GMzWKhNcNrWcawk4KHZgNBdJjNmGATgcVtfBy91iQLa5",
+      "swaps": 33,
+      "base_bought": 291974894999,
+      "base_sold": 327863102820,
+      "quote_spent": 609733770,
+      "quote_received": 673607938,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "4MHCRe5nLSjsbmqPvf6hGRDmvEhfTV4NBr5Ep9GVita1",
+      "pool": "4xhLMdWLPbwpjRhrCxz2XhjGzWMTFtqNzQNLPKYVRahX",
+      "swaps": 29,
+      "base_bought": 700427290,
+      "base_sold": 0,
+      "quote_spent": 2841159,
+      "quote_received": 0,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "DJpm4hjBazxmPChywUmRKnjRJjsd47irL6oKbVNLzkus",
+      "pool": "EdLTggMq9S6Lb65ypVTnaezxsA8RtmSX9Hcbx6REMPFt",
+      "swaps": 25,
+      "base_bought": 91797365336,
+      "base_sold": 82606597638,
+      "quote_spent": 96776092350250,
+      "quote_received": 86569037394606,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "9yTCvSvKGppbf64FhYemrWoQJLbWyJvDZL4w9MzMubcj",
+      "pool": "EdLTggMq9S6Lb65ypVTnaezxsA8RtmSX9Hcbx6REMPFt",
+      "swaps": 24,
+      "base_bought": 99742324159,
+      "base_sold": 102395836051,
+      "quote_spent": 105114306195630,
+      "quote_received": 107199950180204,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "4hNohvWbHR1UBLdCG4iACgGtvBrWdN5UteQFXbCbywqG",
+      "pool": "GMzWKhNcNrWcawk4KHZgNBdJjNmGATgcVtfBy91iQLa5",
+      "swaps": 23,
+      "base_bought": 198037596048,
+      "base_sold": 304961652444,
+      "quote_spent": 426854459,
+      "quote_received": 634839593,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "8bcAhi1D5rs2wLpS4XwG4dBbCx1q1zahXPEZqqQrfjiv",
+      "pool": "EdLTggMq9S6Lb65ypVTnaezxsA8RtmSX9Hcbx6REMPFt",
+      "swaps": 23,
+      "base_bought": 63761449685,
+      "base_sold": 64964093259,
+      "quote_spent": 67358036502354,
+      "quote_received": 68194683056559,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "BunbFPjxMzHXHuyEGZY5Knxfib78Q3EPdo44yNLRoobg",
+      "pool": "CDi2wz1hjQceLkcxYRcCk6ohbbBSconTPxmpMsYonvCv",
+      "swaps": 22,
+      "base_bought": 106821455824,
+      "base_sold": 103554787795,
+      "quote_spent": 9670387640696247,
+      "quote_received": 9311804744461062,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "DrpWam5DfgUkZ7V8sUGk3HR9WE3qGuT6CQiF4ubWyVHN",
+      "pool": "EdLTggMq9S6Lb65ypVTnaezxsA8RtmSX9Hcbx6REMPFt",
+      "swaps": 22,
+      "base_bought": 85965095774,
+      "base_sold": 75320564700,
+      "quote_spent": 90632538648120,
+      "quote_received": 78903878189722,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    },
+    {
+      "user": "5VAvvp33VKy64mwqipXLtLmFR2SA4FhX7JpjAfMWqYWn",
+      "pool": "7dF4Avy8pEgY65x6RgQQF3pYkkx7XxKQkdgsv1r2rVQY",
+      "swaps": 22,
+      "base_bought": 3436189896,
+      "base_sold": 3468914507,
+      "quote_spent": 8378626599936,
+      "quote_received": 8403762479744,
+      "lp_deposits": 0,
+      "lp_withdrawals": 0
+    }
+  ],
+  "limitations": [
+    "ordem de eventos é a de chegada do WebSocket, não a ordem canônica intrasslot",
+    "estado de pools é semeado no primeiro evento observado, não no nascimento histórico",
+    "eventos fora de Buy/Sell/Deposit/Withdraw/CreatePool foram catalogados sem decodificação completa",
+    "wallet quote flows usam user_quote_amount quando presente; se ausente, caem em quote_amount aproximado",
+    "direção de reservas é diagnóstico, não prova de reconstrução contábil independente"
+  ]
+}
