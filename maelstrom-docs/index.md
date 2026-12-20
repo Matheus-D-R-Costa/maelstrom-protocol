@@ -2,7 +2,7 @@
 
 Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão de risco. Leia primeiro as [decisões](DECISIONS.md) e o [guia de uso](README.md).
 
-**Estado:** projeto **formalmente encerrado por D-007, restabelecida em D-009 (2026-12-18)** após a reabertura histórica D-008. Apenas triagem exploratória gratuita kill-fast está proposta. Não há bot ou programa on-chain implementado, rentabilidade comprovada, capital liberado ou perdido. As 26 páginas abaixo são hubs; cada página aparece uma única vez no índice.
+**Estado:** projeto **formalmente encerrado por D-007, restabelecida em D-009 (2026-12-18)** após a reabertura histórica D-008. Apenas triagem exploratória gratuita kill-fast está proposta. Não há bot ou programa on-chain implementado, rentabilidade comprovada, capital liberado ou perdido. As 27 páginas abaixo são hubs; cada página aparece uma única vez no índice.
 
 **Triagem kill-fast:** o Gate 1 foi executado em 2026-12-18 com 11 chamadas públicas gratuitas, sem 429, e terminou **INCONCLUSIVO** — a primeira candidata tinha ~11 dias recuperáveis, o universo tem só três endereços escolhidos após destaque e faltavam transferências/liquidez para medir hold e impacto. Gate 2 não foi executado. Ver [plano das candidatas](plans/2026-12-18-copy-carteiras-candidatas.md). A campanha encerrada em D-006 não foi retomada; reabertura formal futura requer novo pedido explícito.
 
@@ -39,10 +39,12 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Infraestrutura e Custos](wiki/infraestrutura-custos.md) — estimativas históricas de RPC/gRPC/VPS, sem contratação ou preços verificados.
 - [Premissas Financeiras e Evidência](wiki/premissas-financeiras.md) — retornos, probabilidades e alegações sem comprovação apresentada.
 - [Escala e Monetização](wiki/escala-monetizacao.md) — multi-regime, LP e eventual produto/API como hipóteses futuras.
-- [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) — hipóteses de Vault nativo (performance fee), Builder Codes (taxa por volume), SaaS e rota híbrida, condicionados à validação prévia.
+- [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) — hipóteses de escada sem capital (Web App + Builder Code → Vault nativo → DeFi/Tranches na HyperEVM), condicionados à validação prévia.
+- [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](wiki/rotacao-filtros-hyperliquid.md) — motor estilo índice, filtros `≤ 2–3` posições + `clearinghouseState`, *netting* e diagnóstico `portfolio` da v4.
 
 ## Rastreabilidade
 - [Histórico documental](log.md) — aprovação, origem e registro da ingestão.
+- [Conversa Hyperliquid — escada, DeFi e rotação (2026-12-20)](raw/processed/2026-12-20-conversa-hyperliquid-vault-defi-rotacao.md) — deploy OCI da v4, consultas ao vivo (`clearinghouseState`, `portfolio`), escada Builder Code → Vault → HyperEVM e rotação contínua.
 - [Primeira conversa com Maximus](raw/processed/first-conversation-maximus.md) — fonte integral arquivada; data original não informada.
 - [Resposta da Rodada 1](raw/processed/2026-12-07-maximus-rodada-1.md) — transcrição da resposta recebida no chat, com divergências preservadas no original.
 - [Corrigenda da Rodada 1 — síntese](raw/processed/2026-12-07-maximus-corrigenda-rodada-1-sintese.md) — retratações e H1/H2/H3 reformuladas.

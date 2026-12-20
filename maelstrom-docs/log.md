@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Ingestão — Hyperliquid: escada sem capital, DeFi/Tranches e rotação contínua (2026-12-20)
+
+A pedido do fundador, registrada em [síntese da conversa](raw/processed/2026-12-20-conversa-hyperliquid-vault-defi-rotacao.md) a evolução das hipóteses de produto e observações dos dois primeiros dias do *forward shadow* v4 na OCI (`maelstrom-shadow.service`, somente leitura, watchlist v4 congelada). Atualizada [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) com a escada a partir de capital zero (Shadow → Web App com *Builder Code* + alavancagem configurável → Vault nativo HyperCore sem upgrade de contrato → camada DeFi na HyperEVM com *Tranches* Senior/Junior em vez de `PT/YT`) e criada a página hub draft [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](wiki/rotacao-filtros-hyperliquid.md) (filtros `≤ 2–3` posições, guarda em tempo real via `clearinghouseState`, *netting*, diagnóstico `portfolio` de 1–3 anos dos 10 do Principal e rotação estilo índice). Índice atualizado para 27 páginas. D-007 e D-009 permanecem intactos; watchlist v4 inalterada; zero capital liberado.
+
 ## Registro de possibilidades de monetização na Hyperliquid — 2026-12-18
 
 A pedido do fundador (“Anote isso na wiki por favor, sobre essas possibilidades e oportunidades”), criada a página draft [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) e atualizados [Escala e Monetização](wiki/escala-monetizacao.md) e [index.md](index.md) (26 páginas).
