@@ -34,6 +34,8 @@ Exigir mais ciclos, punir forma recente ou trocar o ranking pode ajudar ou piora
 ## Resultado do Gate v5b (2026-12-21)
 O [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md) aplicou a regra de consistência em três cortes de 2026 sobre as 1.970 contas e terminou **INCONCLUSIVO**: aprovados ficaram +2,5 e +2,4 p.p./mês acima dos reprovados nos dois primeiros cortes e −4,0 p.p. no terceiro (agregado +0,29 p.p., p = 0,54). A correlação entre `consistency_score` e resultado futuro dentro dos aprovados ficou perto de zero (+0,02, +0,10, −0,11), o que é compatível com H5. Não houve mês em que quase todos os aprovados perdessem (máximo de 41% negativos), o que é compatível com H4. H1 e H3 seguem sem refutação nem confirmação: a regra não mostrou vantagem confiável, o que não prova que seja inútil.
 
+**Camada 1 (2026-12-21):** o pré-filtro de PnL acumulado ≥ US$ 50 mil, aplicado sem olhar o futuro, deu PASSAR (+1,55 p.p./mês, p = 0,014), ao contrário da consistência e do ranking. Ainda num universo com viés de sobrevivência.
+
 ## Fonte
 - Watchlist congelada [v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json) (`positive_month_frac`, `active_months`, `consistency_score`, `perp_month_pnl`) e regra de consistência em `tools/hyperliquid/shadow_select.py`.
 - Estimativas e argumentos apresentados pelo assistente ao fundador em 2026-12-21, registrados a pedido do fundador como hipóteses.

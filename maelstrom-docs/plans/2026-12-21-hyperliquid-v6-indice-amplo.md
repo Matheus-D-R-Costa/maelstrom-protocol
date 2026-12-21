@@ -16,6 +16,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 
 ## Universo
 - **Congelado:** [universo de 2026-12-21](2026-12-21-hyperliquid-universe-frozen.json), com 4.827 contas do filtro de tamanho e atividade da v5b e SHA-256 `25bd83a3…`. A lista não muda durante o experimento.
+- **Resultado da camada 1 (2026-12-21): PASSAR** (+1,55 p.p. por mês, p = 0,014; [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)). Pela regra abaixo, o sorteio usa só contas com `allTime` ≥ US$ 50 mil no congelamento (1.941 das 4.827), a confirmar pelo teste do universo "como era na data".
 - **Condicional à camada 1, decidida agora:**
   - Se o teste da camada 1 do Gate v5b der **PASSAR**, o sorteio usa só as contas com `allTime` ≥ US$ 50 mil no congelamento.
   - Caso contrário (PARAR ou INCONCLUSIVO), usa todas as 4.827.

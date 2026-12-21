@@ -41,6 +41,8 @@ O teste do universo "como era na data" ([protocolo](../plans/2026-12-21-hyperliq
 
 O teste limpo, com meses que ninguém viu, vem com o [universo congelado](../plans/2026-12-21-hyperliquid-universe-frozen.json).
 
+**Primeiro indício na Hyperliquid (2026-12-21):** ter acumulado ≥ US$ 50 mil de lucro em perps até a data previu resultado futuro um pouco melhor (camada 1 do Gate v5b, PASSAR, +1,55 p.p./mês), enquanto consistência mensal e ranking não previram. Ainda com viés de sobrevivência.
+
 ## Fonte
 - Explicação do assistente ao fundador em 2026-12-21, registrada como hipótese a pedido do fundador.
 - Carhart, M. (1997), *Journal of Finance*; Barber, B., Lee, Y.-T., Liu, Y.-J. e Odean, T. (2014), *Journal of Financial Markets*: referências citadas de memória, a conferir.

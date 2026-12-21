@@ -94,3 +94,21 @@ Pedido do fundador. 1 download do leaderboard público (HTTP 200, 48.354 linhas)
 - 22.297 contas (46%) têm saldo < US$ 1 mil e nenhum volume no último mês, todas com volume histórico ≥ US$ 10 mi. Dessas, 6.093 acumulam prejuízo ≤ −US$ 50 mil e 1.084 ≤ −US$ 500 mil.
 - No total, 27.024 linhas (56%) têm lucro acumulado negativo.
 - **Consequência:** o viés de sobrevivência dos testes de hoje veio do **nosso** filtro de saldo atual (US$ 25 mil–5 mi), não da fonte. Um universo "como era na data", montado a partir do leaderboard completo com o saldo histórico de cada conta, recupera boa parte das contas que quebraram. Contas eventualmente removidas do leaderboard continuam invisíveis; não se sabe se isso acontece.
+
+## Extensão — camada 1: pré-filtro de PnL (2026-12-21)
+Desenho registrado no [protocolo](../../plans/2026-12-21-hyperliquid-gate-v5b.md) antes da coleta. Universo: 4.827 contas do filtro de tamanho e atividade do leaderboard de 2026-12-21. Coleta desta máquina: 2.906 consultas `portfolio`, todas HTTP 200, de 17:37 a 19:44 UTC, pico de 483 de peso por minuto (1.921 contas reaproveitadas do cache). Saída em [analysis-layer1.json](2026-12-21-hyperliquid-gate-v5b/analysis-layer1.json).
+
+**Grupos:** P = PnL perp acumulado no fim do mês de corte ≥ US$ 50 mil (sem olhar o futuro); N = demais elegíveis com ≥ 3 meses.
+
+| Corte | P (com futuro) | N (com futuro) | Mediana P | Mediana N | P − N |
+|---|---|---|---|---|---|
+| 2026-02 → mar–mai | 434 | 933 | +0,37% | +0,26% | +0,11 p.p. |
+| 2026-05 → jun–ago | 510 | 1.012 | +4,92% | +3,22% | +1,70 p.p. |
+| 2026-08 → set–nov | 669 | 1.199 | +2,28% | −0,56% | +2,84 p.p. |
+
+- Diferença agregada **+1,55 p.p. por mês**, p unilateral = **0,014**, 3 de 3 cortes positivos → **PASSAR** pela regra pré-registrada. É o primeiro veredito positivo do Gate v5b.
+- **Controle de tamanho (diagnóstico acrescentado depois do desenho):** P tem contas maiores e mais antigas (saldo mediano no corte de US$ 170 / 126 / 72 mil contra 27 / 27 / 17 mil; 11–12 meses de histórico contra 7–8). Restringindo os dois grupos à faixa de saldo de US$ 50 mil a 500 mil no corte, P continua à frente nos três cortes (+0,37% × 0,00%; +4,55% × +1,35%; +2,99% × 0,00%).
+- **Contaminação do filtro de hoje (diagnóstico):** usando o `allTime` ≥ US$ 50 mil de dezembro, que olha o futuro, a diferença salta para +6,7 p.p. por mês (p < 0,001). Cerca de três quartos da vantagem aparente do filtro usado na v5b vinham de saber o futuro; a parte sem olhar o futuro é bem menor, mas existe.
+- **Limitação principal:** o universo ainda é o de saldo **atual** (viés de sobrevivência nos dois grupos). O teste do universo "como era na data", em coleta na OCI, repete esta comparação contando quem quebrou.
+
+**Leitura:** ter acumulado lucro relevante em perps é, nestes dados, um sinal fraco mas consistente de resultado futuro melhor, ao contrário da consistência mensal e do ranking. É compatível com a hipótese de que filtros simples ajudam mais a evitar perdedores do que a escolher vencedores. Pela regra decidida antes no [plano da v6](../../plans/2026-12-21-hyperliquid-v6-indice-amplo.md), o sorteio da v6 passa a usar só contas com `allTime` ≥ US$ 50 mil no congelamento, salvo se o teste "como era na data" contradisser.

@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — camada 1 do Gate v5b: PASSAR (2026-12-21)
+
+Coleta de 2.906 consultas `portfolio` desta máquina (todas HTTP 200) e análise pré-registrada: contas com PnL perp acumulado ≥ US$ 50 mil na data do corte tiveram mediana mensal futura +1,55 p.p. acima das demais (p = 0,014, 3 de 3 cortes positivos), **PASSAR**, e a vantagem sobrevive a um controle de tamanho. O mesmo filtro com dados de hoje exagera a vantagem para +6,7 p.p. O universo ainda tem viés de sobrevivência; o teste "como era na data" confirma ou não. Pela regra decidida antes, a v6 passa a sortear só contas com `allTime` ≥ US$ 50 mil. Ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
 ## Hyperliquid — hipótese de troca de carteiras (2026-12-21)
 
 A pedido do fundador, registrada como hipótese em [Troca de Carteiras e Traders que Somem](wiki/troca-carteiras-hyperliquid.md): quem saca e migra de carteira escapa da regra de 12 meses e some do *shadow* sem aviso. Diagnóstico barato (separar quebra de saque nas contas "mortas") previsto para o relatório do universo "como era na data".

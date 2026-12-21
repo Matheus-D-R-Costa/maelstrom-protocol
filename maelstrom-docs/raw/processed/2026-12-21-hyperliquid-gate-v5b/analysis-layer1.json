@@ -1,0 +1,91 @@
+{
+ "universe": 4827,
+ "cached": 4827,
+ "complete": true,
+ "cutoffs": [
+  {
+   "cutoff": "2026-02",
+   "forward": [
+    "2026-03",
+    "2026-04",
+    "2026-05"
+   ],
+   "absent": 0,
+   "ineligible": 3112,
+   "P": 473,
+   "N": 1242,
+   "P_with_forward": 434,
+   "N_with_forward": 933,
+   "median_P": 0.003696036772826744,
+   "median_N": 0.002635315645585807,
+   "valid": true,
+   "today_filter": {
+    "n_yes": 805,
+    "n_no": 562,
+    "median_yes": 0.011069169786817053,
+    "median_no": 0.0
+   },
+   "diff": 0.0010607211272409371
+  },
+  {
+   "cutoff": "2026-05",
+   "forward": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+   ],
+   "absent": 0,
+   "ineligible": 2765,
+   "P": 575,
+   "N": 1487,
+   "P_with_forward": 510,
+   "N_with_forward": 1012,
+   "median_P": 0.04917112859791123,
+   "median_N": 0.03217612721643083,
+   "valid": true,
+   "today_filter": {
+    "n_yes": 862,
+    "n_no": 660,
+    "median_yes": 0.06254586154244346,
+    "median_no": 0.015965924820783392
+   },
+   "diff": 0.0169950013814804
+  },
+  {
+   "cutoff": "2026-08",
+   "forward": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "absent": 0,
+   "ineligible": 2423,
+   "P": 741,
+   "N": 1663,
+   "P_with_forward": 669,
+   "N_with_forward": 1199,
+   "median_P": 0.02283293444561475,
+   "median_N": -0.005583567735554705,
+   "valid": true,
+   "today_filter": {
+    "n_yes": 1014,
+    "n_no": 854,
+    "median_yes": 0.06383803331883689,
+    "median_no": -0.07958493285301087
+   },
+   "diff": 0.028416502181169454
+  }
+ ],
+ "aggregate_diff": 0.01549074156329693,
+ "p_one_sided": 0.0143985601439856,
+ "cutoffs_positive": 3,
+ "cutoffs_valid": 3,
+ "verdict": "PASSAR",
+ "today_filter_diagnostic": {
+  "aggregate_diff": 0.06702402422677495,
+  "p_one_sided": 9.999000099990002e-05,
+  "cutoffs_positive": 3,
+  "cutoffs_valid": 3,
+  "verdict": "PASSAR"
+ }
+}
