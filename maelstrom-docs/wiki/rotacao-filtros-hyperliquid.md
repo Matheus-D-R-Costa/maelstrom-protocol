@@ -2,7 +2,7 @@
 titulo: "Rotação Contínua e Filtros Anti-Hedge — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-20
+atualizado: 2026-12-21
 decisoes: []
 supersede: []
 ---
@@ -34,6 +34,51 @@ Nos dois primeiros dias do *forward shadow* v4 na OCI, a consulta ao vivo de `cl
 - **Alocação por fatias (ex.: 20% por trade, máx. 4 simultâneos):** reduz volatilidade e drawdown (aumenta Sharpe) sem derrubar a expectativa média — desde que os traders não estejam concentrados no mesmo ativo.
 - **Teto de capacidade (*crowding*):** em TVL alto, entradas simultâneas em altcoins menores geram *slippage* próprio no `l2Book`, exigindo teto de TVL ou fatiamento de ordem.
 
+## Atenção à latência de ponta a ponta
+
+Na observação de 2026-12-21, três sinais do Controle v5b levaram aproximadamente **28,9 s, 29,0 s e 41,6 s** entre o fill do alvo e a detecção. Os atrasos simulados de **3 s/5 s são adicionais após a detecção**, não o atraso total. O polling sequencial, o intervalo configurado de 45 s e o orçamento de chamadas ajudam a explicar a ordem de grandeza, mas a contribuição de cada componente não foi medida.
+
+Antes de interpretar rentabilidade copiável ou propor uma nova versão, manter este risco visível e avaliar distribuição da latência total, sinais perdidos, preços executáveis após detecção e custos. As três observações não caracterizam a distribuição completa. Preservar a v5b e seus dados ao comparar eventuais mudanças; corrigir erro de medição identificado não implica alterar silenciosamente o experimento.
+
+Fonte: consulta somente leitura aos eventos do shadow v5b na OCI em 2026-12-21 e implementação `forward_shadow.py`; valores observados não representam ordens reais.
+
+## Proposta em avaliação: v6 de latência e aposentadoria da v4 (2026-12-21)
+
+**Recomendação de IA, não decisão do fundador.** Nada aqui altera a v4, a v5b, suas watchlists ou a OCI; abrir uma v6 ou parar a v4 depende de ordem explícita do fundador e continua dentro de D-009 (triagem gratuita, sem capital, ordens ou bot).
+
+**Divergência exposta.** A primeira resposta recomendou esperar antes de abrir uma v6. O fundador questionou: se o gargalo é de engenharia e pode ser corrigido, por que não corrigir? A recomendação foi revista: esperar vale para **nova seleção de traders** (cada reseleção sobre as mesmas 1.970 contas aumenta o risco de ajuste ao acaso), mas **não** para uma v6 que preserve a watchlist v5b e só encurte a detecção.
+
+**Fotografia observada em 2026-12-21 (leitura somente leitura na OCI, 15:29–15:35 UTC):**
+- Ambos os serviços ativos, 0 reinícios. v4: 11 sinais, 16 entradas, 8 saídas (−US$ 0,41); 46 erros HTTP 502/504, o último em 2026-12-19, sem avaliação de sinais perdidos. v5b: 5 sinais, 18 entradas, 0 saídas.
+- **Nenhuma entrada do Principal** em nenhuma das duas (a v4 teve um sinal de fechamento do Principal, de posição que o livro não tinha). Sem entradas do Principal não há comparação com o Controle.
+- Posições abertas do Controle, marcadas a mercado no último `mark` (não realizado, sem taxa de saída nem funding): v5b TAO long `0x54eef5fa…` −1,75%, ENA long `0xb7658d7c…` −0,86%, BTC short `0x2fd0115e…` +0,14%; v4 UNI short `0x03ed2f4e…` +3,53% (perna isolada de um *pair trade*, ver acima) e HYPE long `0xaf9eb4f8…` −0,72%.
+- Latência de detecção (amostras, não distribuição): v5b 24,1–42,8 s em 5 sinais (mediana 29,0 s); v4 0,4–24,8 s nos 6 últimos sinais (mediana ~20,7 s). O polling de estado a cada 45 s da v5b é compatível com a ordem de grandeza, mas a contribuição de cada componente continua não medida.
+
+**O que a v6 seria (proposta).** Mesma watchlist congelada da v5b (`SHA-256 847387df…`), sem reselecionar, com detecção mais rápida e métricas definidas antes. Serve para isolar o efeito da latência. O custo é peso de IP: cada `clearinghouseState` pesa 2, então 20 traders a 10 s custam cerca de 240 de peso/min só em estado (mais consultas de fills quando o estado muda, não estimadas), contra ~804/min que a v4 consome hoje no mesmo IP (teto de 1.200). Estimativa grosseira, a validar antes de decidir o intervalo. A assinatura WebSocket de fills por usuário é limitada pela documentação a 10 usuários únicos, o que cobriria só o Principal, e exigiria um serviço novo.
+
+**Aposentar a v4 (proposta).** Libera orçamento de IP e o Principal dela nunca abriu posição (6 de 10 traders eram lucro de spot, ver acima). Contra: é o experimento planejado para 14–30 dias (iniciado em 2026-12-19; 14 dias fecham em 2027-01-02) e hoje é a única amostra com saídas fechadas, só do Controle. Se parar, fazer antes o backup dos logs do guia de deploy, preservar os dados e registrar data e motivo.
+
+**Antes de escolher o intervalo da v6:** medir de onde vêm os 24–43 s (intervalo de polling, consultas sequenciais, latência da API) e quantos sinais não foram vistos, reconciliando com os fills reais dos traders.
+
+## Expectativa e avaliação da v5b (registradas em 2026-12-21, antes de qualquer resultado do Principal)
+Registradas a pedido do fundador depois do [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md). São critérios sugeridos pela IA e aceitos para registro, não uma decisão selada; não alteram a v5b, que segue rodando como está.
+
+**Expectativa prévia: Principal − Controle ≈ 0.** O Principal passa por duas camadas que o Controle não passa: o pré-filtro de PnL acumulado ≥ US$ 50 mil e a consistência mensal com ranking. O Gate não encontrou vantagem confiável da consistência nem poder preditivo do ranking; a camada de PnL está em teste. Até esse teste sair, uma diferença grande a favor do Principal deve ser tratada primeiro como sorte ou concentração em um trader.
+
+**Datas.** Leitura intermediária em **2027-01-04** (14 dias), só descritiva, sem veredito, salvo falha operacional. Avaliação em **2027-01-20** (cerca de 30 dias de execução).
+
+**Na avaliação:**
+- **INCONCLUSIVO** se o Principal tiver menos de 30 trades fechados ou menos de 3 traders com trades fechados. Nesse caso decidir se estende o prazo, sem mudar a watchlist.
+- **Desfavorável** se o Principal tiver líquido ≤ 0 no cenário base. Nesse caso não investir mais engenharia (v6, reseleção) na linha "copiar indivíduos" sem nova evidência.
+- **Compatível com edge, não prova**, se ao mesmo tempo: líquido positivo nos cenários base e pessimista; Principal acima do Controle em pelo menos 2 dos 3 formatos de livro; nenhum trader acima de ~40% do resultado; e os próprios traders ainda lucrando nas contas deles no período (para separar perda de edge de custo de execução).
+- Em qualquer caso, registrar sinais perdidos e latência mediana.
+
+**Reteste fora da amostra.** Os meses de dez/2026 a fev/2027 ainda não aconteceram. Variações do filtro só devem ser testadas se forem fixadas antes, e aplicadas a esses meses em março de 2027, junto com a regra atual.
+
+Estimativa de IA sem base estatística: a chance de edge real após custos, antes estimada em cerca de 1 em 5, ficou **menor** depois do Gate v5b; não há número novo que se sustente.
+
+Fonte: consultas somente leitura aos eventos e `state.json` dos shadows v4 e v5b na OCI em 2026-12-21, leitura desta página e a conversa com o fundador. Valores observados não representam ordens reais.
+
 ## Diagnóstico `allTime` vs `perpAllTime` e evolução v4 → v5 → v5b
 1. **Consulta inicial `allTime` (spot + perps misturados):** os 10 traders do Principal da v4 apresentavam 160 meses positivos contra 94 negativos (~63%), mediana mensal bruta de +5,97% a.m., mas alta correlação e 9/10 concentrados em `HYPE`.
 2. **Por que a v4 enganava e por que a 1ª tentativa da v5 parou ([relatório v5](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5.md)):**
@@ -50,6 +95,7 @@ Nos dois primeiros dias do *forward shadow* v4 na OCI, a consulta ao vivo de `cl
 - Contexto da v4 congelada: [relatório v4](../raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md) e [guia de deploy OCI](../plans/2026-12-18-hyperliquid-shadow-oci-deploy.md).
 
 ## Páginas relacionadas
+- [Sorte, Maldição do Vencedor e Ruído na Seleção — Hyperliquid](sorte-ruido-selecao-hyperliquid.md)
 - [Seleção de Carteiras e Anti-Farming](selecao-carteiras-anti-farming.md)
 - [Validação em Shadow Mode](validacao-shadow-mode.md)
 - [Gestão de Risco](gestao-risco.md)

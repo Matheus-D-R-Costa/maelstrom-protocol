@@ -1,0 +1,85 @@
+{
+ "accounts": 1970,
+ "universe": 1970,
+ "complete": true,
+ "with_perp": 1970,
+ "cutoffs": [
+  {
+   "cutoff": "2026-02",
+   "forward": [
+    "2026-03",
+    "2026-04",
+    "2026-05"
+   ],
+   "absent": 0,
+   "ineligible": 1620,
+   "A": 59,
+   "B": 291,
+   "A_projected_full": 59,
+   "A_with_forward": 58,
+   "B_with_forward": 266,
+   "valid": true,
+   "median_A": 0.025107489941022475,
+   "median_B": 0.0,
+   "median_C": 0.07287297730253375,
+   "median_D": -1.3031578038483552e-05,
+   "spearman_score_forward_A": 0.02254760220246701,
+   "sensitivity_median_A": 0.03573354950074844,
+   "sensitivity_median_B": 0.0,
+   "diff": 0.025107489941022475
+  },
+  {
+   "cutoff": "2026-05",
+   "forward": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+   ],
+   "absent": 0,
+   "ineligible": 1481,
+   "A": 76,
+   "B": 413,
+   "A_projected_full": 76,
+   "A_with_forward": 71,
+   "B_with_forward": 342,
+   "valid": true,
+   "median_A": 0.055837976530643534,
+   "median_B": 0.03205702735189406,
+   "median_C": 0.08465407791669169,
+   "median_D": -0.04397362584862383,
+   "spearman_score_forward_A": 0.09510395707578806,
+   "sensitivity_median_A": 0.15779241973335806,
+   "sensitivity_median_B": 0.0013660770920638338,
+   "diff": 0.023780949178749476
+  },
+  {
+   "cutoff": "2026-08",
+   "forward": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "absent": 0,
+   "ineligible": 1366,
+   "A": 83,
+   "B": 521,
+   "A_projected_full": 83,
+   "A_with_forward": 76,
+   "B_with_forward": 448,
+   "valid": true,
+   "median_A": 0.06063648592662742,
+   "median_B": 0.10094760633314763,
+   "median_C": 0.036259205644845825,
+   "median_D": -0.002347851537854572,
+   "spearman_score_forward_A": -0.10859876965140124,
+   "sensitivity_median_A": 0.09374534211199866,
+   "sensitivity_median_B": 0.23394963644877617,
+   "diff": -0.04031112040652021
+  }
+ ],
+ "aggregate_diff": 0.00285910623775058,
+ "p_one_sided": 0.5366463353664633,
+ "cutoffs_positive": 2,
+ "cutoffs_valid": 3,
+ "verdict": "INCONCLUSIVO"
+}

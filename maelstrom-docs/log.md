@@ -1,5 +1,70 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — hipótese sobre o que é previsível (2026-12-21)
+
+A pedido do fundador, registrada como hipótese em [O Que É Previsível na Cópia de Traders](wiki/o-que-e-previsivel-hyperliquid.md): risco, custos e quebras são previsíveis; vencedores, só fracamente. Referências acadêmicas citadas de memória, marcadas para conferência.
+
+## Hyperliquid — v4 parada e coleta do universo "como era na data" na OCI (2026-12-21)
+
+Com autorização explícita do fundador ("se tiveres que parar a v4 para rodar o script de 3.5h pode fazer. só não derrube a v5"):
+- Backup da v4 (dados do *shadow*, watchlist e journal) em `~/backups` na OCI e em [2026-12-21-hyperliquid-v4-backup](raw/processed/2026-12-21-hyperliquid-v4-backup/).
+- `maelstrom-shadow.service` (v4) **parado às 18:49:25 UTC**, sem desabilitar, para liberar orçamento de IP; o experimento de 14 dias da v4 termina antes do previsto (iniciado em 2026-12-19).
+- v5b intacta: mesmo processo, 0 reinícios, antes e depois.
+- Iniciada em `~/maelstrom-gate`, diretório separado dos *shadows*, a coleta de 4.619 consultas `portfolio` da [extensão "como era na data"](plans/2026-12-21-hyperliquid-gate-v5b.md), com ≤ 600 de peso por minuto e parada no primeiro erro.
+- O cache do Gate passou a ser gravado de forma atômica.
+
+## Hyperliquid — leaderboard guarda contas que quebraram (2026-12-21)
+
+A pedido do fundador, 1 download do leaderboard público: 22.297 das 48.354 contas estão sem saldo e sem operar no mês, 6.093 delas com prejuízo ≤ −US$ 50 mil. O viés de sobrevivência dos testes de hoje veio do filtro de saldo atual, e um universo "como era na data" parece viável com dados gratuitos. Ver diagnóstico no [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
+## Hyperliquid — universo congelado e plano da v6 (2026-12-21)
+
+A pedido do fundador, congelado o [universo de 2026-12-21](plans/2026-12-21-hyperliquid-universe-frozen.json) (4.827 contas do filtro de tamanho e atividade, do leaderboard baixado às 17:37 UTC; SHA-256 `25bd83a3e6e394934cd365985f8d75a44a323c7603defc6160c1e3c233eeb645`), e escrito o [plano da v6 — índice amplo](plans/2026-12-21-hyperliquid-v6-indice-amplo.md) em draft. Nada implementado, nenhuma consulta nova, OCI intocada.
+
+## Hyperliquid — motor de pesos: hipótese e simulação (2026-12-21)
+
+A pedido do fundador, registrada como hipótese em [Motor de Pesos do Índice de Traders](wiki/motor-pesos-hyperliquid.md), com regras fixadas antes de rodar, e simuladas as peças 1 (peso por evidência) e 2 (pesos multiplicativos) em `tools/hyperliquid/weight_sim.py` (5 testes), sem consultas novas. Nenhuma variante foi promissora: carteiras sorteadas do mesmo tamanho foram melhores, a diversificação explicou quase toda a estabilidade, o peso por evidência reduziu muito a queda máxima ao custo de retorno e a atualização multiplicativa ficou abaixo dos pesos iguais.
+
+## Hyperliquid — hipótese do sinal contrário das contas voláteis (2026-12-21)
+
+A pedido do fundador, registrada como hipótese em [Sinal Contrário das Contas Voláteis](wiki/sinal-contrario-volateis-hyperliquid.md): usar o amontoado de contas voláteis e alavancadas numa direção como sinal de excesso. Não testada; nenhuma coleta.
+
+## Hyperliquid — mercado ou habilidade (2026-12-21)
+
+Com autorização do fundador e desenho registrado antes no [protocolo](plans/2026-12-21-hyperliquid-gate-v5b.md), 1 consulta `candleSnapshot` do BTC desta máquina e regressão do retorno mensal de 726 contas contra o BTC. As aprovadas na consistência têm beta mediano −0,29 e R² 0,07: o retorno delas não é acompanhar o mercado, e anda contra o BTC (Spearman −0,67). A perda comum de agosto/2026 coincide com alta de 25% do BTC. O alfa alto das aprovadas é circular (selecionadas nos mesmos meses). Ver extensão no [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
+## Hyperliquid — séries de promoção e rebaixamento: hipótese e simulação (2026-12-21)
+
+A pedido do fundador, registrada como hipótese em [Séries de Promoção e Rebaixamento de Carteiras](wiki/series-promocao-rebaixamento-hyperliquid.md), com refinamentos do assistente e regras fixadas antes de rodar. Simulação em `tools/hyperliquid/tier_sim.py` (9 testes), sem consultas novas. A primeira execução revelou um artefato (contas sem saldo perp no mês da decisão); corrigido com o piso de US$ 10 mil, registrado como emenda posterior. Nenhuma variante foi promissora; o rebaixamento por perda piorou o resultado e o peso por risco reduziu o pior mês.
+
+## Hyperliquid — Gate v5b: reseleção mensal, PARAR (2026-12-21)
+
+Com autorização do fundador e desenho registrado antes no [protocolo](plans/2026-12-21-hyperliquid-gate-v5b.md), reaplicada a regra de consistência no fim de cada mês de jan a out/2026 e comparado só o mês seguinte, sem consultas novas. Aprovados à frente em 8 de 10 meses, mas com perdas grandes em agosto (−31 p.p.) e novembro (−14 p.p.); diferença agregada −1,72 p.p., p = 0,90; veredito pré-registrado **PARAR**. Ver extensão no [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
+## Hyperliquid — expectativa da v5b, hipótese do agregado e teste da camada 1 (2026-12-21)
+
+A pedido do fundador: registradas em [Rotação Contínua e Filtros Anti-Hedge](wiki/rotacao-filtros-hyperliquid.md) a expectativa prévia para o *shadow* (Principal − Controle ≈ 0) e os critérios de avaliação da v5b (leitura em 2027-01-04, avaliação em 2027-01-20), substituindo os critérios sugeridos anteriores; criada a hipótese [Sinal Agregado de Contas Consistentes](wiki/sinal-agregado-hyperliquid.md). Autorizado e iniciado o teste da camada 1 (pré-filtro de PnL), com desenho registrado no [protocolo](plans/2026-12-21-hyperliquid-gate-v5b.md) antes da coleta: leaderboard baixado e ~2.900 consultas `portfolio` desta máquina. *Shadows* intocados.
+
+## Hyperliquid — Gate v5b: varredura completa, INCONCLUSIVO (2026-12-21)
+
+Com autorização do fundador, executada a fase 2 do [protocolo](plans/2026-12-21-hyperliquid-gate-v5b.md): 1.870 consultas `portfolio` (1.970 no total com o piloto), todas HTTP 200, pico de 483 de peso por minuto, desta máquina. A regra de consistência da v5b não mostrou vantagem confiável sobre as contas reprovadas (+2,5 / +2,4 / −4,0 p.p. por mês nos três cortes; p = 0,54) e o `consistency_score` não previu o resultado futuro. Veredito pré-registrado **INCONCLUSIVO**; ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md). Hipóteses atualizadas em [Sorte, Maldição do Vencedor e Ruído na Seleção](wiki/sorte-ruido-selecao-hyperliquid.md). *Shadows* intocados.
+
+## Hyperliquid — Gate v5b: script e piloto (2026-12-21)
+
+Com aprovação do fundador, criado `tools/hyperliquid/gate_v5b.py` com 12 testes e executado só o piloto do [protocolo](plans/2026-12-21-hyperliquid-gate-v5b.md): 100 consultas `portfolio` desta máquina (IP de saída reconferido como diferente do da OCI), todas HTTP 200, pico de 483 de peso por minuto. Pela regra pré-registrada o piloto manda seguir para a fase 2, com risco registrado de veredito INCONCLUSIVO por cortes com poucos aprovados. Ver [relatório do piloto](raw/processed/2026-12-21-hyperliquid-gate-v5b-pilot-report.md). Fase 2 não autorizada; *shadows* intocados.
+
+## Hyperliquid — hipóteses sobre sorte na seleção e protocolo do Gate v5b (2026-12-21)
+
+A pedido do fundador, registradas como hipóteses em [Sorte, Maldição do Vencedor e Ruído na Seleção — Hyperliquid](wiki/sorte-ruido-selecao-hyperliquid.md) as explicações dadas sobre comparações múltiplas, limites da analogia com o S&P 500, maldição do vencedor, meses negativos esperados (≈ 3,2 contra 4 observados) e ruído do `consistency_score`. Redigido o [protocolo draft do Gate v5b](plans/2026-12-21-hyperliquid-gate-v5b.md), que testa a persistência da regra de consistência em três cortes de 2026; aguarda aprovação, sem consultas, script ou alteração nos *shadows*.
+
+## Hyperliquid — v6 de latência e aposentadoria da v4: proposta registrada (2026-12-21)
+
+A pedido do fundador, registrada em [Rotação Contínua e Filtros Anti-Hedge](wiki/rotacao-filtros-hyperliquid.md#proposta-em-avaliação-v6-de-latência-e-aposentadoria-da-v4-2026-12-21) a recomendação de IA (não decisão) de abrir uma v6 com a mesma watchlist da v5b e detecção mais rápida, sem reselecionar, e de aposentar a v4 depois de backup e com data. Inclui a fotografia somente leitura dos dois shadows e a divergência exposta: a primeira resposta sugeria esperar, e foi revista após questionamento do fundador. Nenhum serviço, watchlist ou dado foi alterado; nenhuma decisão `D-NNN` criada.
+
+## Alerta de latência do shadow Hyperliquid (2026-12-21)
+
+A pedido do fundador, registrado em [Rotação Contínua e Filtros Anti-Hedge](wiki/rotacao-filtros-hyperliquid.md#atenção-à-latência-de-ponta-a-ponta) que os atrasos de 3 s/5 s se somam à detecção e que três sinais observados levaram cerca de 29–42 s até serem detectados. Registrar a necessidade de medir a distribuição completa, sinais perdidos, execução e custos; sem alterar a watchlist ou os serviços.
+
 ## Hyperliquid — Forward shadow v5 (parada honesta) → v5b congelada e deploy paralelo na OCI (2026-12-20)
 
 Para não aguardar sequencialmente 30 dias da v4 antes de testar as correções estruturais identificadas ao vivo, foram implementados com TDD (`74` testes unitários passando em `tools/hyperliquid`):
