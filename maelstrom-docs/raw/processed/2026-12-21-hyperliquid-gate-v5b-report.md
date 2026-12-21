@@ -112,3 +112,32 @@ Desenho registrado no [protocolo](../../plans/2026-12-21-hyperliquid-gate-v5b.md
 - **Limitação principal:** o universo ainda é o de saldo **atual** (viés de sobrevivência nos dois grupos). O teste do universo "como era na data", em coleta na OCI, repete esta comparação contando quem quebrou.
 
 **Leitura:** ter acumulado lucro relevante em perps é, nestes dados, um sinal fraco mas consistente de resultado futuro melhor, ao contrário da consistência mensal e do ranking. É compatível com a hipótese de que filtros simples ajudam mais a evitar perdedores do que a escolher vencedores. Pela regra decidida antes no [plano da v6](../../plans/2026-12-21-hyperliquid-v6-indice-amplo.md), o sorteio da v6 passa a usar só contas com `allTime` ≥ US$ 50 mil no congelamento, salvo se o teste "como era na data" contradisser.
+
+## Extensão — universo "como era na data" (2026-12-21)
+Desenho registrado no [protocolo](../../plans/2026-12-21-hyperliquid-gate-v5b.md) antes da coleta. Amostra de 5.000 endereços do leaderboard completo (semente `20261221`); 4.619 consultas `portfolio` feitas da OCI, todas HTTP 200, de 18:50 a 22:26 UTC (381 vieram do cache). Saída em [analysis-pit.json](2026-12-21-hyperliquid-gate-v5b/analysis-pit.json). Elegibilidade pelo saldo **no mês de corte**; quebra conta como perda de até −100%. A métrica é a variação acumulada em **3 meses** (não mensal), por isso os números não se comparam diretamente aos das seções anteriores.
+
+**Todas as elegíveis (o "trader qualquer" antes de custos):**
+
+| Corte | Elegíveis | Mediana 3 meses (IC 95%) | Média | Perda total | Positivas | Mortas no fim | Quebraram | Sacaram |
+|---|---|---|---|---|---|---|---|---|
+| 2026-02 | 394 | −0,3% (−1,9% a 0,0%) | −0,7% | 7% | 39% | 58% | 61 (15%) | 166 (42%) |
+| 2026-05 | 438 | 0,0% (0,0% a +0,9%) | +16% | 13% | 47% | 55% | 75 (17%) | 165 (38%) |
+| 2026-08 | 354 | −5,0% (−15% a −0,1%) | +20% | 20% | 38% | 44% | 58 (16%) | 97 (27%) |
+
+**Camada 1 (P = PnL perp acumulado no corte ≥ US$ 50 mil × N = demais):**
+
+| Corte | n P / N | Mediana P | Mediana N | P − N | Quebraram P / N |
+|---|---|---|---|---|---|
+| 2026-02 | 130 / 264 | −0,7% | −0,1% | −0,6 p.p. | 12% / 17% |
+| 2026-05 | 123 / 315 | +5,8% | 0,0% | +5,8 p.p. | 13% / 19% |
+| 2026-08 | 138 / 216 | −1,8% | −7,7% | +5,9 p.p. | 14% / 18% |
+
+- **Camada 1: INCONCLUSIVO** pela regra pré-registrada: diferença agregada +3,7 p.p. em 3 meses, p unilateral = **0,060** (o corte é 0,05), 2 de 3 cortes positivos. A direção confirma o teste anterior; a força não chega ao limiar.
+- **Consistência: INCONCLUSIVO por falta de dados.** Os aprovados na regra da v5b eram só 10 / 16 / 18 por corte, abaixo do mínimo de 30. Medianas descritivas: −4% × 0%, +24% × 0%, +8% × −0,7%. A amostra de 10% do leaderboard é pequena demais para esse teste.
+- **Quebrou ou sacou (diagnóstico acrescentado depois do desenho):** "morta" = saldo < US$ 1 mil em 2026-12-21 (o protocolo dizia fim de novembro; usou-se o último ponto disponível). Quebrou = PnL perp desde o corte ≤ −50% do saldo do corte; o resto sacou. Cerca de um terço das mortas quebrou; dois terços saíram sem perda grande. Contas P quebraram menos que N nos três cortes (12–14% × 17–19%).
+- **Médias muito acima das medianas:** poucas contas com ganhos enormes puxam a média; a conta típica fica perto de zero ou negativa.
+
+**Leitura:**
+- Copiar um trader elegível **qualquer**, no universo honesto, dá mediana perto de zero ou negativa em 3 meses, antes de custos, e cerca de 1 em 6 quebra. Um índice amplo sem filtro não tem retorno típico a colher; a média positiva depende de poucos vencedores.
+- O pré-filtro de US$ 50 mil continua apontando na direção certa e reduz quebras, mas a vantagem sem viés de sobrevivência é mais fraca do que no teste anterior e não atinge a significância pré-registrada.
+- **Divergência sem decisão aplicável:** o [plano da v6](../../plans/2026-12-21-hyperliquid-v6-indice-amplo.md) aplica o filtro "a confirmar pelo teste como era na data", mas não definiu o que fazer com INCONCLUSIVO. Fica para o fundador decidir.

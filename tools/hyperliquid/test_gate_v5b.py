@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from tools.hyperliquid.gate_v5b import (
     CUTOFFS, _next_ym, analyze, analyze_layer1, analyze_monthly, as_of_rows, assign_groups, cum_perp_pnl, forward_change, forward_rows,
-    analyze_pit, cutoff_av, layer1_groups, load_cache, permutation_p, save_cache, pilot_sample, spearman, strip_perp,
+    analyze_pit, cutoff_av, dead_split, layer1_groups, load_cache, permutation_p, save_cache, pilot_sample, spearman, strip_perp,
 )
 
 
@@ -167,7 +167,14 @@ class PitTests(unittest.TestCase):
         self.assertEqual(row["eligible"], 1)                       # só quem tinha saldo no corte
         self.assertEqual(row["all_eligible"]["median"], -1.0)      # quebra = perda total, não some
         self.assertEqual(row["dead_by_end_frac"], 1.0)
+        self.assertEqual(row["dead_split"], {"broke": 1, "withdrew": 0, "unknown": 0})
         self.assertFalse(out["complete"])
+
+    def test_dead_without_loss_is_withdrawal(self):
+        withdrew = perp([100] * 18, av=lambda y, m: 50_000 if (y, m) <= (2026, 2) else 0)
+        self.assertEqual(dead_split(withdrew, "2026-02"), "withdrew")
+        alive = perp([100] * 18, av=lambda y, m: 50_000)
+        self.assertIsNone(dead_split(alive, "2026-02"))
 
     def test_save_cache_is_atomic(self):
         import tempfile

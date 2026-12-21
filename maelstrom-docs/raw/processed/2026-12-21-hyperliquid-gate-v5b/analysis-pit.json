@@ -1,0 +1,170 @@
+{
+ "sample": 5000,
+ "fetched": 5000,
+ "complete": true,
+ "cutoffs": [
+  {
+   "cutoff": "2026-02",
+   "forward": [
+    "2026-03",
+    "2026-04",
+    "2026-05"
+   ],
+   "eligible": 394,
+   "dead_by_end_frac": 0.5761421319796954,
+   "dead_split": {
+    "broke": 61,
+    "withdrew": 166,
+    "unknown": 0
+   },
+   "all_eligible": {
+    "median": -0.0029408606456981937,
+    "mean": -0.006535254146240046,
+    "median_ci95": [
+     -0.019228308875972534,
+     0.0
+    ],
+    "mean_ci95": [
+     -0.06613551282820962,
+     0.056207669717708617
+    ],
+    "frac_total_loss": 0.07360406091370558,
+    "frac_positive": 0.38578680203045684
+   },
+   "consistency": {
+    "n_1": 10,
+    "n_2": 125,
+    "valid": false,
+    "median_1": -0.040178748898726316,
+    "median_2": -0.0002598336089572817,
+    "broke_1": 0,
+    "broke_2": 16,
+    "secondary_monthly_median_1": -0.01515458193264155,
+    "secondary_monthly_median_2": 0.0
+   },
+   "layer1": {
+    "n_1": 130,
+    "n_2": 264,
+    "valid": true,
+    "median_1": -0.006598252114708434,
+    "median_2": -0.000566903686361824,
+    "broke_1": 16,
+    "broke_2": 45,
+    "diff": -0.0060313484283466105
+   }
+  },
+  {
+   "cutoff": "2026-05",
+   "forward": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+   ],
+   "eligible": 438,
+   "dead_by_end_frac": 0.547945205479452,
+   "dead_split": {
+    "broke": 75,
+    "withdrew": 165,
+    "unknown": 0
+   },
+   "all_eligible": {
+    "median": 0.0,
+    "mean": 0.15968392479405183,
+    "median_ci95": [
+     -6.699288629518043e-08,
+     0.008970710786828522
+    ],
+    "mean_ci95": [
+     0.046904513984243126,
+     0.27585925534374617
+    ],
+    "frac_total_loss": 0.12557077625570776,
+    "frac_positive": 0.4726027397260274
+   },
+   "consistency": {
+    "n_1": 16,
+    "n_2": 138,
+    "valid": false,
+    "median_1": 0.23816543212735802,
+    "median_2": 0.0,
+    "broke_1": 0,
+    "broke_2": 22,
+    "secondary_monthly_median_1": 0.1522216878997108,
+    "secondary_monthly_median_2": 0.0
+   },
+   "layer1": {
+    "n_1": 123,
+    "n_2": 315,
+    "valid": true,
+    "median_1": 0.057846730360018646,
+    "median_2": 0.0,
+    "broke_1": 16,
+    "broke_2": 59,
+    "diff": 0.057846730360018646
+   }
+  },
+  {
+   "cutoff": "2026-08",
+   "forward": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "eligible": 354,
+   "dead_by_end_frac": 0.4378531073446328,
+   "dead_split": {
+    "broke": 58,
+    "withdrew": 97,
+    "unknown": 0
+   },
+   "all_eligible": {
+    "median": -0.05011741840792227,
+    "mean": 0.2044892364873366,
+    "median_ci95": [
+     -0.1516983065391896,
+     -0.0008973788527185413
+    ],
+    "mean_ci95": [
+     -0.011160148889368443,
+     0.46569631570125525
+    ],
+    "frac_total_loss": 0.20056497175141244,
+    "frac_positive": 0.3813559322033898
+   },
+   "consistency": {
+    "n_1": 18,
+    "n_2": 128,
+    "valid": false,
+    "median_1": 0.0831794712159868,
+    "median_2": -0.007187159485998385,
+    "broke_1": 0,
+    "broke_2": 15,
+    "secondary_monthly_median_1": 0.06028660998526454,
+    "secondary_monthly_median_2": 0.0
+   },
+   "layer1": {
+    "n_1": 138,
+    "n_2": 216,
+    "valid": true,
+    "median_1": -0.018026221298629647,
+    "median_2": -0.07679517311538187,
+    "broke_1": 19,
+    "broke_2": 39,
+    "diff": 0.05876895181675222
+   }
+  }
+ ],
+ "verdicts": {
+  "consistency": {
+   "cutoffs_valid": 0,
+   "verdict": "INCONCLUSIVO"
+  },
+  "layer1": {
+   "aggregate_diff": 0.03686144458280809,
+   "p_one_sided": 0.05979402059794021,
+   "cutoffs_positive": 2,
+   "cutoffs_valid": 3,
+   "verdict": "INCONCLUSIVO"
+  }
+ }
+}

@@ -40,3 +40,5 @@ Hipótese: parte dos bons traders saca o dinheiro e passa a operar em outra cart
 - [Sorte, Maldição do Vencedor e Ruído na Seleção — Hyperliquid](sorte-ruido-selecao-hyperliquid.md)
 - [Motor de Pesos do Índice de Traders — Hyperliquid](motor-pesos-hyperliquid.md)
 - [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](rotacao-filtros-hyperliquid.md)
+
+**Primeira medida (2026-12-21):** entre contas elegíveis que morreram até dezembro, cerca de um terço quebrou (perda ≥ 50% do saldo do corte) e dois terços saíram sem perda grande, compatível com saque ou troca de carteira. Isso não prova migração: só mostra que a maioria das contas "mortas" não morreu por perda. Ver [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).

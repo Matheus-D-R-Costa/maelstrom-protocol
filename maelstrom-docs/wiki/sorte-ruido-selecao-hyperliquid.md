@@ -36,6 +36,8 @@ O [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md) aplicou
 
 **Camada 1 (2026-12-21):** o pré-filtro de PnL acumulado ≥ US$ 50 mil, aplicado sem olhar o futuro, deu PASSAR (+1,55 p.p./mês, p = 0,014), ao contrário da consistência e do ranking. Ainda num universo com viés de sobrevivência.
 
+**Universo "como era na data" (2026-12-21):** sem viés de sobrevivência, a camada 1 ficou INCONCLUSIVO (+3,7 p.p. em 3 meses, p = 0,060), na mesma direção mas abaixo do limiar; a consistência não pôde ser testada (poucos aprovados). O trader elegível típico teve mediana perto de zero ou negativa, e cerca de 1 em 6 quebrou. Ver [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
 ## Fonte
 - Watchlist congelada [v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json) (`positive_month_frac`, `active_months`, `consistency_score`, `perp_month_pnl`) e regra de consistência em `tools/hyperliquid/shadow_select.py`.
 - Estimativas e argumentos apresentados pelo assistente ao fundador em 2026-12-21, registrados a pedido do fundador como hipóteses.

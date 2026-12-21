@@ -43,6 +43,8 @@ O teste limpo, com meses que ninguém viu, vem com o [universo congelado](../pla
 
 **Primeiro indício na Hyperliquid (2026-12-21):** ter acumulado ≥ US$ 50 mil de lucro em perps até a data previu resultado futuro um pouco melhor (camada 1 do Gate v5b, PASSAR, +1,55 p.p./mês), enquanto consistência mensal e ranking não previram. Ainda com viés de sobrevivência.
 
+No universo "como era na data", o mesmo sinal ficou mais fraco (INCONCLUSIVO, p = 0,060), mas as contas com lucro acumulado quebraram menos (12–14% × 17–19%), o que é compatível com a ideia de que quebras são mais previsíveis que vencedores. Ver [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
 ## Fonte
 - Explicação do assistente ao fundador em 2026-12-21, registrada como hipótese a pedido do fundador.
 - Carhart, M. (1997), *Journal of Finance*; Barber, B., Lee, Y.-T., Liu, Y.-J. e Odean, T. (2014), *Journal of Financial Markets*: referências citadas de memória, a conferir.

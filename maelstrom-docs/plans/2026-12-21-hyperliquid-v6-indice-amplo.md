@@ -17,6 +17,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 ## Universo
 - **Congelado:** [universo de 2026-12-21](2026-12-21-hyperliquid-universe-frozen.json), com 4.827 contas do filtro de tamanho e atividade da v5b e SHA-256 `25bd83a3…`. A lista não muda durante o experimento.
 - **Resultado da camada 1 (2026-12-21): PASSAR** (+1,55 p.p. por mês, p = 0,014; [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)). Pela regra abaixo, o sorteio usa só contas com `allTime` ≥ US$ 50 mil no congelamento (1.941 das 4.827), a confirmar pelo teste do universo "como era na data".
+- **Teste "como era na data" (2026-12-21): INCONCLUSIVO** (P − N = +3,7 p.p. em 3 meses, p = 0,060; P quebra menos, 12–14% × 17–19%). Não confirma nem contradiz com a força exigida, e esta regra não previu esse caso: **pendente de decisão do fundador**. O mesmo teste mostrou que o trader elegível típico tem mediana perto de zero ou negativa em 3 meses, o que enfraquece a premissa de um índice amplo sem filtro.
 - **Condicional à camada 1, decidida agora:**
   - Se o teste da camada 1 do Gate v5b der **PASSAR**, o sorteio usa só as contas com `allTime` ≥ US$ 50 mil no congelamento.
   - Caso contrário (PARAR ou INCONCLUSIVO), usa todas as 4.827.
@@ -72,7 +73,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - Os parâmetros do motor não foram testados e podem ser ruins; mudá-los no meio invalida o experimento.
 
 ## Próximos passos (cada um exige autorização)
-1. Resultado da camada 1, que define o universo do sorteio.
+1. Decisão do fundador sobre o universo do sorteio, depois da camada 1 (PASSAR) e do teste "como era na data" (INCONCLUSIVO).
 2. Implementar o motor e os testes localmente, sem consultas.
 3. Triagem dos 100 traders desta máquina.
 4. Aposentar a v4 após 2027-01-02, com backup.

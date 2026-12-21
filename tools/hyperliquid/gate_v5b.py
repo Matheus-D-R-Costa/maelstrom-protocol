@@ -426,6 +426,22 @@ def _last_av(perp: dict[str, Any]) -> float:
     return pts[-1][1] if pts else 0.0
 
 
+BROKE_LOSS = -0.5   # diagnóstico pós-desenho: morta com perda perp >= 50% do saldo do corte = "quebrou"
+
+
+def dead_split(perp: dict[str, Any], cut: str) -> str | None:
+    """Conta morta no fim (saldo < US$ 1 mil): "broke" se o PnL perp desde o corte perdeu >= 50% do saldo
+    do corte, senão "withdrew" (o saldo sumiu por saque/transferência, não por perda). None se viva."""
+    if _last_av(perp) >= DEAD_AV:
+        return None
+    pts = sorted((_num(t), _num(v)) for t, v in perp.get("pnlHistory") or [])
+    at_cut = [v for t, v in pts if t < _month_end_ms(cut)]
+    av = cutoff_av(perp, cut)
+    if not at_cut or not pts or av <= 0:
+        return "unknown"
+    return "broke" if (pts[-1][1] - at_cut[-1]) / av <= BROKE_LOSS else "withdrew"
+
+
 def _bootstrap_ci(vals: list[float], stat: Any) -> list[float]:
     rng = random.Random(SEED)
     est = sorted(stat([rng.choice(vals) for _ in vals]) for _ in range(BOOTSTRAP))
@@ -461,6 +477,8 @@ def analyze_pit(cache: dict[str, dict[str, Any] | None], sample: list[str]) -> d
         row: dict[str, Any] = {
             "cutoff": cut, "forward": months, "eligible": len(elig),
             "dead_by_end_frac": (sum(_last_av(data[a]) < DEAD_AV for a in elig) / len(elig)) if elig else None,
+            "dead_split": {k: sum(dead_split(data[a], cut) == k for a in elig)
+                           for k in ("broke", "withdrew", "unknown")},
             "all_eligible": ({"median": statistics.median(vals), "mean": statistics.mean(vals),
                               "median_ci95": _bootstrap_ci(vals, statistics.median),
                               "mean_ci95": _bootstrap_ci(vals, statistics.mean),
@@ -471,7 +489,9 @@ def analyze_pit(cache: dict[str, dict[str, Any] | None], sample: list[str]) -> d
             ok = len(x) >= MIN_GROUP and len(y) >= MIN_GROUP
             row[name] = {"n_1": len(x), "n_2": len(y), "valid": ok,
                          "median_1": statistics.median(x) if x else None,
-                         "median_2": statistics.median(y) if y else None}
+                         "median_2": statistics.median(y) if y else None,
+                         "broke_1": sum(dead_split(data[a], cut) == "broke" for a in g1),
+                         "broke_2": sum(dead_split(data[a], cut) == "broke" for a in g2)}
             if ok:
                 row[name]["diff"] = statistics.median(x) - statistics.median(y)
                 tests[name][0].append((x, y))

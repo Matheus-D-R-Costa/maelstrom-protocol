@@ -90,6 +90,7 @@ Autorizada pelo fundador. Pergunta: quanto do retorno mensal das contas é só a
 - **Limitações:** só BTC como mercado (HYPE e outras altcoins ficam no alfa); contas mudam de direção ao longo do tempo, então um beta fixo é aproximação; o universo de sobreviventes infla o alfa; t > 2 com 12–24 meses é pouco poder estatístico.
 
 ## Extensão — universo "como era na data" (registrada em 2026-12-21, antes da coleta)
+**Resultado (2026-12-21):** camada 1 **INCONCLUSIVO** (+3,7 p.p. em 3 meses, p = 0,060, 2 de 3 cortes); consistência INCONCLUSIVO (aprovados < 30 por corte). Ver [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
 Autorizada pelo fundador, com coleta a partir da OCI e permissão para parar a v4 para liberar orçamento de IP; a v5b não pode ser tocada. Motivo: o leaderboard guarda as contas que quebraram ([diagnóstico](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)), e o viés de sobrevivência dos testes anteriores veio do filtro de saldo **atual**.
 - **Fonte:** leaderboard completo salvo em 2026-12-21 (48.354 linhas).
 - **Amostra:** 5.000 endereços sorteados uniformemente, com semente `20261221`. Contas já no cache não são consultadas de novo.

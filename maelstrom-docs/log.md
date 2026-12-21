@@ -1,5 +1,13 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — universo "como era na data": camada 1 INCONCLUSIVO (2026-12-21)
+
+Coleta de 4.619 consultas `portfolio` na OCI (todas HTTP 200, 18:50–22:26 UTC; v5b intacta, v4 segue parada) e análise pré-registrada em amostra de 5.000 contas do leaderboard completo, sem viés de sobrevivência:
+- Camada 1: **INCONCLUSIVO** (+3,7 p.p. em 3 meses, p = 0,060, 2 de 3 cortes); contas com lucro acumulado ≥ US$ 50 mil quebraram menos (12–14% × 17–19%).
+- Consistência: INCONCLUSIVO por falta de aprovados (< 30 por corte).
+- Trader elegível típico: mediana em 3 meses de −0,3%, 0,0% e −5,0%; ~1 em 6 quebrou; das contas mortas, ~1/3 quebrou e ~2/3 sacou (diagnóstico acrescentado depois do desenho).
+- O [plano da v6](plans/2026-12-21-hyperliquid-v6-indice-amplo.md) não previu INCONCLUSIVO: o universo do sorteio fica pendente de decisão do fundador. Ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+
 ## Hyperliquid — camada 1 do Gate v5b: PASSAR (2026-12-21)
 
 Coleta de 2.906 consultas `portfolio` desta máquina (todas HTTP 200) e análise pré-registrada: contas com PnL perp acumulado ≥ US$ 50 mil na data do corte tiveram mediana mensal futura +1,55 p.p. acima das demais (p = 0,014, 3 de 3 cortes positivos), **PASSAR**, e a vantagem sobrevive a um controle de tamanho. O mesmo filtro com dados de hoje exagera a vantagem para +6,7 p.p. O universo ainda tem viés de sobrevivência; o teste "como era na data" confirma ou não. Pela regra decidida antes, a v6 passa a sortear só contas com `allTime` ≥ US$ 50 mil. Ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
