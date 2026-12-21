@@ -44,6 +44,18 @@ Nos dois primeiros dias do *forward shadow* v4 na OCI, a consulta ao vivo de `cl
    - **Ganhos estruturais medidos na v5b vs v4:** mediana `accountValue` Principal × Controle caiu de `14,1×` (US$ 1,33 mi × US$ 94 mil) para **`1,25×`** (US$ 196,9 mil × US$ 157,2 mil); concentração em `HYPE` caiu de **90% para 50%**; correlação mensal média par-a-par ficou em **`+0,096`**; overlap *long/short* é **`0,0%` em 9/10** do Principal; e ciclos fechados em 30d subiram de **61 para 159** (~2,6× mais sinais).
    - **Isolamento e orçamento de IP na OCI:** a v5b roda em `~/maelstrom-v5` (`maelstrom-shadow-v5.service`, 12 livros: `1x_stop`, `1x_mirror` sem stop fixo e `2x_stop` × `3s/5s`) sem tocar em `~/maelstrom` (`maelstrom-shadow.service`, v4). Para respeitar o teto compartilhado de `1.200` peso/min por IP (v4 consome ~804/min), a v5b faz polling primário via `clearinghouseState` (peso 2 a cada 45 s; ~96–110 peso/min em regime), limita rajadas a `220` peso/min efetivos no `ProbeClient` e aplica *backoff* de 65 s em eventual HTTP 429 sem encerrar o processo.
 
+## Backlog para eventual `v6` (somente após observar 7–14 dias de dados reais da `v5b`)
+Três melhorias estruturais identificadas ao revisar a `v5b`, mantidas em espera deliberada:
+
+1. **Piso de margem por ciclo (`perp_pnl / perp_volume`) acima da fricção *taker*:** contas muito constantes mas de giro alto (ex.: `#2` da `v5b` em `kPEPE`, com 58 ciclos/mês e mediana `+2,54%/m`) podem operar como *maker* com margem média por trade estreita demais para absorver `9 bps` *taker* + *spread* do seguidor. Exigir um piso mínimo de `perp_pnl / perp_volume` (ex.: ≥ 25–30 bps por lado) cortaria perfis sensíveis à taxa *taker*.
+2. **Acompanhamento de realizações parciais relevantes:** hoje o simulador entra na transição `0 → != 0` e só encerra quando o alvo zera `100%` (`!= 0 → 0`). Se o alvo realizar 70% do ganho no topo e devolver o restante até o ponto de entrada, o seguidor atual perde a realização principal.
+3. **Separar saldo perp puro já no `stage1`:** o `accountValue` do arquivo público do leaderboard soma *spot + perps*, o que excluiu contas cujo saldo perp é elegível (< US$ 5 mi), mas cujo patrimônio *spot* ultrapassa o teto de US$ 5 mi (caso do `#1` da v4, com ~US$ 961 mil em perps e ~US$ 4,42 mi em *spot*).
+
+**Por que NÃO subir uma `v5c` antes dos dados da `v5b`:**
+- **Orçamento de IP na OCI (`1.200/min`):** `v4` (~804/min) + `v5b` (~100/min em regime, teto 220/min) já ocupam ~75%–85% da margem segura do IP; uma 3ª instância simultânea na mesma VM elevaria o risco de `HTTP 429` sobre a `v4`.
+- **Avaliação *offline* gratuita nos logs da `v5b`:** os próprios `.jsonl` da `v5b` permitirão medir por carteira o impacto real de giro alto (*maker → taker*) sem chutar parâmetros no escuro.
+- **Disciplina contra *data snooping*:** empilhar variantes antes de observar trades reais fora da amostra aumenta o risco de escolher ruído por acaso.
+
 ## Fonte
 - Observações operacionais do *forward shadow* v4 na OCI e consultas públicas em 2026-12-19/20: [síntese da conversa](../raw/processed/2026-12-20-conversa-hyperliquid-vault-defi-rotacao.md).
 - Implementação, parada honesta da v5, congelamento da v5b e deploy paralelo: [relatório v5](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5.md), [relatório v5b](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5b.md) e [watchlist v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json).
