@@ -348,10 +348,14 @@ def fetch_user_history(client: Any, address: str, start_ms: int, end_ms: int,
 
 class ProbeClient:
     def __init__(self, session: requests.Session, max_info_calls: int = MAX_INFO_CALLS,
-                 request_log: list[dict[str, Any]] | None = None) -> None:
+                 request_log: list[dict[str, Any]] | None = None,
+                 max_weight_per_minute: int = MAX_WEIGHT_PER_MINUTE,
+                 min_pause: float = MIN_PAUSE) -> None:
         self.session = session
         self.max_info_calls = max_info_calls
         self.request_log = request_log if request_log is not None else []
+        self.max_weight_per_minute = max_weight_per_minute
+        self.min_pause = min_pause
         self.calls = 0
         self.recent: deque[tuple[float, int]] = deque()
         self.last_call = 0.0
@@ -371,8 +375,8 @@ class ProbeClient:
             while self.recent and now - self.recent[0][0] >= 60:
                 self.recent.popleft()
             used = sum(weight for _, weight in self.recent)
-            pause = max(0.0, MIN_PAUSE - (now - self.last_call))
-            if used + RESERVED_WEIGHT <= MAX_WEIGHT_PER_MINUTE:
+            pause = max(0.0, self.min_pause - (now - self.last_call))
+            if used + RESERVED_WEIGHT <= self.max_weight_per_minute:
                 if pause > 0:
                     time.sleep(pause)
                 return

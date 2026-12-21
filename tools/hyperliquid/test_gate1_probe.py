@@ -1,6 +1,8 @@
 import unittest
+from unittest import mock
 
 from tools.hyperliquid.gate1_probe import (
+    ProbeClient,
     _fetch_candles,
     account_metrics,
     classify_account,
@@ -130,6 +132,29 @@ class VerdictTests(unittest.TestCase):
         self.assertEqual(evaluate_verdict(30, 9, True, 50), "PARAR")
         self.assertEqual(evaluate_verdict(30, 10, False, 50), "INCONCLUSIVO")
         self.assertEqual(evaluate_verdict(30, 10, True, 49), "INCONCLUSIVO")
+
+    def test_probe_client_respects_custom_weight_budget(self):
+        sess = mock.MagicMock()
+        resp = mock.MagicMock(status_code=200)
+        resp.json.return_value = {}
+        sess.post.return_value = resp
+        client = ProbeClient(sess, max_info_calls=10, max_weight_per_minute=140, min_pause=0.0)
+        slept = []
+        t = [100.0]
+
+        def fake_mono():
+            return t[0]
+
+        def fake_sleep(s):
+            slept.append(s)
+            t[0] += s
+
+        with mock.patch("tools.hyperliquid.gate1_probe.time.monotonic", side_effect=fake_mono), \
+             mock.patch("tools.hyperliquid.gate1_probe.time.sleep", side_effect=fake_sleep):
+            client.info({"type": "portfolio", "user": "0x1"}, "p1")  # peso 20; used=20, 20+120 <= 140
+            client.info({"type": "portfolio", "user": "0x2"}, "p2")  # used=20 -> ok; depois used=40 > 20
+            client.info({"type": "portfolio", "user": "0x3"}, "p3")  # precisa aguardar janela de 60s
+        self.assertTrue(any(s >= 59.0 for s in slept))
 
 
 if __name__ == "__main__":

@@ -132,5 +132,43 @@ sudo systemctl disable --now maelstrom-shadow
 ---
 
 ## Disciplina do experimento
-- **Não alterar** a watchlist v4 (`SHA-256 44492a02…`) nem os parâmetros do simulador durante os 14–30 dias de observação.
-- **Somente leitura:** o serviço não usa chaves da Hyperliquid, não envia ordens e não libera capital; D-007/D-009 permanecem intactos.
+- **Não alterar** a watchlist v4 (`SHA-256 44492a02…`) nem a watchlist v5b (`SHA-256 847387df…`) nem os parâmetros dos simuladores durante os 14–30 dias de observação.
+- **Isolamento total entre v4 e v5b:** a **v4** roda intacta em `~/maelstrom` (`maelstrom-shadow.service`) e a **v5b** roda isolada em `~/maelstrom-v5` (`maelstrom-shadow-v5.service`), compartilhando o limite de `1.200` peso/min do IP (~804/min na v4 + ~96–110/min na v5b em regime, teto duro de 220/min na v5b).
+- **Somente leitura:** nenhum dos serviços usa chaves da Hyperliquid, envia ordens ou libera capital; D-007/D-009 permanecem intactos.
+
+---
+
+## 7. Referência rápida de comandos (PowerShell — `v4` e `v5b` em paralelo na OCI)
+
+Substitua `$KEY`, `$PORT` e `$HOST_OCI` se necessário (ex.: `$KEY = "$HOME\Documents\llm-infinita.key"`, `$PORT = 42918`, `$HOST_OCI = "ubuntu@llm-infinita.duckdns.org"`):
+
+```powershell
+$KEY = "$HOME\Documents\llm-infinita.key"
+$PORT = 42918
+$HOST_OCI = "ubuntu@llm-infinita.duckdns.org"
+
+# 1. Status dos dois serviços lado a lado (v4 + v5b)
+ssh -i $KEY -p $PORT $HOST_OCI "sudo systemctl status maelstrom-shadow maelstrom-shadow-v5 --no-pager"
+
+# 2. Placar consolidado da v4 (8 livros: 1x/2x x 3s/5s)
+ssh -i $KEY -p $PORT $HOST_OCI "cd ~/maelstrom && python3 -m tools.hyperliquid.forward_shadow summary --watchlist maelstrom-docs/plans/2026-12-18-hyperliquid-shadow-watchlist-v4.json --out-dir maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live"
+
+# 3. Placar consolidado da v5b (12 livros: 1x_stop, 1x_mirror, 2x_stop x 3s/5s + skips da guarda)
+ssh -i $KEY -p $PORT $HOST_OCI "cd ~/maelstrom-v5 && python3 -m tools.hyperliquid.forward_shadow summary --watchlist maelstrom-docs/plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json --out-dir maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b"
+
+# 4. Logs do systemd (últimas 50 linhas ou tempo real com -f)
+ssh -i $KEY -p $PORT $HOST_OCI "journalctl -u maelstrom-shadow -u maelstrom-shadow-v5 -n 50 --no-pager"
+ssh -i $KEY -p $PORT $HOST_OCI "journalctl -u maelstrom-shadow-v5 -f"
+
+# 5. Últimos eventos gravados (.jsonl) e posições abertas (state.json) na v5b
+ssh -i $KEY -p $PORT $HOST_OCI "tail -n 20 ~/maelstrom-v5/maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b/events-*.jsonl"
+ssh -i $KEY -p $PORT $HOST_OCI "cat ~/maelstrom-v5/maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b/state.json"
+
+# 6. Backup dos logs de v4 e v5b para a máquina local
+New-Item -ItemType Directory -Force -Path "maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live", "maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b" | Out-Null
+scp -P $PORT -i $KEY "${HOST_OCI}:~/maelstrom/maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live/*" maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live/
+scp -P $PORT -i $KEY "${HOST_OCI}:~/maelstrom-v5/maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b/*" maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5b/
+
+# 7. Parar os serviços ao final dos 14–30 dias
+# ssh -i $KEY -p $PORT $HOST_OCI "sudo systemctl disable --now maelstrom-shadow maelstrom-shadow-v5"
+```

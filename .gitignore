@@ -23,6 +23,7 @@ secrets/
 *.log
 *.tmp
 maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live/
+maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5*/
 
 # Sistema operacional e editores
 .DS_Store

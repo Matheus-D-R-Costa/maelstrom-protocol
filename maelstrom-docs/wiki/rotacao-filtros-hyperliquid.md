@@ -9,9 +9,9 @@ supersede: []
 
 # Rotação Contínua e Filtros Anti-Hedge — Hyperliquid
 
-Princípios de perenidade, filtragem de carteiras *long/short*, *netting* de sinais opostos e aprendizados ao vivo do *forward shadow* v4 na OCI para uma eventual iteração futura.
+Princípios de perenidade, separação `perpAllTime` vs *spot*, filtragem de carteiras *long/short*, *netting* de sinais opostos e implementação paralela do *forward shadow* v5b ao lado da v4 na OCI.
 
-**Hub:** conecta seleção de carteiras, validação em *shadow mode*, gestão de risco e monetização na Hyperliquid. **Proposta exploratória em draft; não altera a watchlist v4 congelada em execução na OCI nem reabre D-007/D-009.**
+**Hub:** conecta seleção de carteiras, validação em *shadow mode*, gestão de risco e monetização na Hyperliquid. **Proposta exploratória em draft; a watchlist v4 congelada permanece intocada em `~/maelstrom` e a v5b roda isolada em `~/maelstrom-v5`; D-007/D-009 permanecem seladas.**
 
 ## Por que o produto é o motor de rotação (e não 10 carteiras fixas)
 Carteiras individuais têm prazo de validade: traders sacam capital, trocam de subconta, mudam de estilo (viram HFT ou martingale) ou perdem o *edge* em novos regimes. Uma lista fixa de 10 endereços é temporária; um **motor estilo índice / multi-gestor** é perene se combinar regras frias de entrada, pausa e substituição:
@@ -25,23 +25,29 @@ Nos dois primeiros dias do *forward shadow* v4 na OCI, a consulta ao vivo de `cl
 - **Carteira direcional pura (Controle #8, `0xaf9eb4f8…`):** abriu `LONG HYPE` como única posição aberta (~2,2x efetivo), perfil limpo para copy.
 - **Scalp curto (Controle #2, `0x9302d357…`):** trade de ~5,5 min em `HYPE` (+0,18% bruto) teve **metade do lucro consumida pela taxa taker** (9 bps round-trip), reforçando a exigência de *hold* longo.
 
-**Combinação proposta para uma eventual v5 (sem mexer na v4):**
-1. **Na seleção (origem):** reduzir o teto de posições simultâneas de `≤ 10` para **`≤ 2–3` posições abertas** e excluir contas com *long* e *short* simultâneos em criptos correlacionadas.
-2. **Em tempo real (cinto de segurança):** consultar `clearinghouseState` (peso 2 na API) no momento do sinal e ignorar entradas quando o trader tiver passado a operar *long/short* simultâneo ou quando a nova posição representar fração minúscula (< 10–15%) do livro bruto.
+**Implementação realizada na v5 / v5b (sem mexer na v4):**
+1. **Na seleção (origem):** teto de posições simultâneas reduzido de `≤ 10` para **`≤ 3` posições abertas**, mínimo de ciclos fechados em 30d elevado de `3` para **`5`**, exclusão de contas com *long* e *short* abertos simultaneamente (`long_short_now`) e exclusão de contas com mais de **`10%`** do tempo posicionado em 30d mantendo pernas opostas abertas (`opposite_overlap`).
+2. **Em tempo real (guarda de abertura):** consulta de `clearinghouseState` (peso 2 na API) antes de reservar entrada, registrando snapshot auditável (`kind: "guard"`) e pulando sinais quando houver `> 3` posições, *long/short* simultâneo ou perna menor que **`12%`** (`MIN_LEG_FRACTION = 0.12`) do livro bruto do trader.
 
 ## Netting, diversificação e capacidade
 - **Netting de sinais opostos:** se dois traders da watchlist sinalizarem direções opostas no mesmo ativo (`LONG` e `SHORT`), o motor deve somar a exposição líquida (`+1 − 1 = 0`) em vez de abrir ambos e pagar taxa dupla.
 - **Alocação por fatias (ex.: 20% por trade, máx. 4 simultâneos):** reduz volatilidade e drawdown (aumenta Sharpe) sem derrubar a expectativa média — desde que os traders não estejam concentrados no mesmo ativo.
 - **Teto de capacidade (*crowding*):** em TVL alto, entradas simultâneas em altcoins menores geram *slippage* próprio no `l2Book`, exigindo teto de TVL ou fatiamento de ordem.
 
-## Diagnóstico histórico (`portfolio allTime`) dos 10 do Principal
-Consulta exploratória em 2026-12-20 ao histórico de 1,1 a 3,1 anos dos 10 traders do Principal (mistura spot + perps; contém viés de sobrevivência):
-- **Consistência:** 160 meses positivos contra 94 negativos (**~63%** no verde), com mediana mensal de **+5,97% a.m.** (PnL mensal ÷ `accountValue` médio do mês) — valor bruto *deles*, não projeção líquida do seguidor.
-- **Correlação alta e concentração em `HYPE`:** 9/10 operam `HYPE`; em 2026-08, 10/10 fecharam positivos e em 2026-10, 7/10 fecharam negativos juntos. Em iterações futuras, diversificar ativos/estilos reduz o risco de queda sincronizada.
+## Diagnóstico `allTime` vs `perpAllTime` e evolução v4 → v5 → v5b
+1. **Consulta inicial `allTime` (spot + perps misturados):** os 10 traders do Principal da v4 apresentavam 160 meses positivos contra 94 negativos (~63%), mediana mensal bruta de +5,97% a.m., mas alta correlação e 9/10 concentrados em `HYPE`.
+2. **Por que a v4 enganava e por que a 1ª tentativa da v5 parou ([relatório v5](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5.md)):**
+   - Ao trocar `allTime` exclusivamente por **`perpAllTime`** (histórico puro de perpétuos na API `portfolio`, descartando meses parciais e meses com saldo perp médio < US$ 10 mil) e exigir ≥ 12 meses completos, ≥ 60% de meses positivos, mediana > 0 e melhor mês ≤ 50% do PnL de 12m, **6 dos 10 traders do Principal da v4 reprovaram em consistência pura de perps** (o lucro aparente do leaderboard vinha de valorização *spot* de `HYPE` ou de um único mês de sorte), **1 reprovou nos três filtros anti-hedge** (`#8`) e **1 saiu do teto de US$ 5 mi** por saldo *spot* (`#1`). Apenas 2 da v4 (`0x2a21cc…` e `0x5db22b…`) sobreviveram.
+   - Com `MAX_PORTFOLIO_CANDIDATES = 400` (apenas 20,3% das 1.971 contas do pré-filtro), saíram **5** aprovados (< mínimo pré-registrado de 6), levando à **parada honesta** sem relaxar nenhum filtro.
+3. **Por que a v5b fechou `10 × 10` e subiu em paralelo na OCI ([relatório v5b](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5b.md)):**
+   - Com autorização explícita do fundador para ampliar **apenas o alcance de busca** (`MAX_PORTFOLIO_CANDIDATES` de 400 → 2.000, cobrindo 100% das `1.970` contas elegíveis sem relaxar nenhum limiar de qualidade), 93 contas passaram em consistência perp (4,72%) e **10 Principal + 10 Controle pareados 1-para-1 em `[0,5×, 2,0×]` de `accountValue`** foram congelados em [watchlist v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json) (`SHA-256 847387df…`, 2.455 chamadas, 0 HTTP 429).
+   - **Ganhos estruturais medidos na v5b vs v4:** mediana `accountValue` Principal × Controle caiu de `14,1×` (US$ 1,33 mi × US$ 94 mil) para **`1,25×`** (US$ 196,9 mil × US$ 157,2 mil); concentração em `HYPE` caiu de **90% para 50%**; correlação mensal média par-a-par ficou em **`+0,096`**; overlap *long/short* é **`0,0%` em 9/10** do Principal; e ciclos fechados em 30d subiram de **61 para 159** (~2,6× mais sinais).
+   - **Isolamento e orçamento de IP na OCI:** a v5b roda em `~/maelstrom-v5` (`maelstrom-shadow-v5.service`, 12 livros: `1x_stop`, `1x_mirror` sem stop fixo e `2x_stop` × `3s/5s`) sem tocar em `~/maelstrom` (`maelstrom-shadow.service`, v4). Para respeitar o teto compartilhado de `1.200` peso/min por IP (v4 consome ~804/min), a v5b faz polling primário via `clearinghouseState` (peso 2 a cada 45 s; ~96–110 peso/min em regime), limita rajadas a `220` peso/min efetivos no `ProbeClient` e aplica *backoff* de 65 s em eventual HTTP 429 sem encerrar o processo.
 
 ## Fonte
 - Observações operacionais do *forward shadow* v4 na OCI e consultas públicas em 2026-12-19/20: [síntese da conversa](../raw/processed/2026-12-20-conversa-hyperliquid-vault-defi-rotacao.md).
-- Contexto da watchlist congelada: [relatório v4](../raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md) e [guia de deploy OCI](../plans/2026-12-18-hyperliquid-shadow-oci-deploy.md).
+- Implementação, parada honesta da v5, congelamento da v5b e deploy paralelo: [relatório v5](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5.md), [relatório v5b](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5b.md) e [watchlist v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json).
+- Contexto da v4 congelada: [relatório v4](../raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md) e [guia de deploy OCI](../plans/2026-12-18-hyperliquid-shadow-oci-deploy.md).
 
 ## Páginas relacionadas
 - [Seleção de Carteiras e Anti-Farming](selecao-carteiras-anti-farming.md)

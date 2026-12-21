@@ -40,7 +40,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Premissas Financeiras e Evidência](wiki/premissas-financeiras.md) — retornos, probabilidades e alegações sem comprovação apresentada.
 - [Escala e Monetização](wiki/escala-monetizacao.md) — multi-regime, LP e eventual produto/API como hipóteses futuras.
 - [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) — hipóteses de escada sem capital (Web App + Builder Code → Vault nativo → DeFi/Tranches na HyperEVM), condicionados à validação prévia.
-- [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](wiki/rotacao-filtros-hyperliquid.md) — motor estilo índice, filtros `≤ 2–3` posições + `clearinghouseState`, *netting* e diagnóstico `portfolio` da v4.
+- [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](wiki/rotacao-filtros-hyperliquid.md) — motor estilo índice, separação `perpAllTime` vs *spot*, guarda `clearinghouseState`, *netting* e evolução v4 → v5 → v5b em paralelo na OCI.
 
 ## Rastreabilidade
 - [Histórico documental](log.md) — aprovação, origem e registro da ingestão.
@@ -68,6 +68,8 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Análise parcial W02–W08](raw/processed/2026-12-14-accumulation-partial-audit.md) — sete janelas analisadas; seleção A0 melhor, lucro operacional não validado; W09 preservada.
 - [Diagnóstico inicial de execução e perdas](raw/processed/2026-12-18-diagnostico-execucao-perdas.md) — distribuição de perdas modeladas, heterogeneidade de BuyEvent e validação matemática pendente.
 - [Hyperliquid Gate 1 — relatório v2](raw/processed/2026-12-18-hyperliquid-gate1-report-v2.md) — 50 contas, 83 requisições sem 429; 8 contas com histórico estrito de 30 dias e 7 copiáveis; PARAR; Gate 2 não executado.
+- [Hyperliquid forward shadow — Etapa 1 v5b (congelada e em execução paralela na OCI)](raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5b.md) — varredura integral `perpAllTime` (1.970 contas, 2.455 chamadas, 0 429) → 93 consistentes → 10 Principal + 10 Controle pareados `[0,5×, 2,0×]` ([watchlist v5b](plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json), `SHA-256 847387df…`), 12 livros (`1x_stop`, `1x_mirror`, `2x_stop`).
+- [Hyperliquid forward shadow — Etapa 1 v5 (parada honesta em 400 candidatos)](raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5.md) — 477 chamadas, 0 429; 5 aprovados (< mínimo 6); demonstrou que 8/10 do Principal da v4 caem ao separar `perpAllTime` de *spot* e aplicar filtros anti-hedge.
 - [Hyperliquid forward shadow — Etapa 1 v4](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v4.md) — teto de 300 candidatos, mesmas regras; 133 avaliados → 10 copiáveis + controle de 10 disjunto; congelada, pronta para o shadow.
 - [Deploy na OCI — Hyperliquid forward shadow v4](plans/2026-12-18-hyperliquid-shadow-oci-deploy.md) — guia passo a passo de envio via `rsync`, serviço `systemd` 24/7, `summary` e backup.
 - [Hyperliquid forward shadow — Etapa 1 v3](raw/processed/2026-12-18-hyperliquid-shadow-select-report-v3.md) — faixa US$ 25 mil–5 mi, ≤ 10 posições; 100 candidatos → 4 copiáveis + controle de 10 disjunto; congelada.
