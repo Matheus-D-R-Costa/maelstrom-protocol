@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — hipótese de troca de carteiras (2026-12-21)
+
+A pedido do fundador, registrada como hipótese em [Troca de Carteiras e Traders que Somem](wiki/troca-carteiras-hyperliquid.md): quem saca e migra de carteira escapa da regra de 12 meses e some do *shadow* sem aviso. Diagnóstico barato (separar quebra de saque nas contas "mortas") previsto para o relatório do universo "como era na data".
+
 ## Hyperliquid — hipótese sobre o que é previsível (2026-12-21)
 
 A pedido do fundador, registrada como hipótese em [O Que É Previsível na Cópia de Traders](wiki/o-que-e-previsivel-hyperliquid.md): risco, custos e quebras são previsíveis; vencedores, só fracamente. Referências acadêmicas citadas de memória, marcadas para conferência.

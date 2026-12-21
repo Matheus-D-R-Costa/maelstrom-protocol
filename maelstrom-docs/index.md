@@ -45,6 +45,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Sinal Agregado de Contas Consistentes — Hyperliquid](wiki/sinal-agregado-hyperliquid.md) — hipótese não testada: medir a exposição conjunta de muitas contas consistentes em vez de copiar 10 indivíduos; riscos e teste possível só daqui para frente.
 - [Sinal Contrário das Contas Voláteis — Hyperliquid](wiki/sinal-contrario-volateis-hyperliquid.md) — hipótese não testada: amontoado de contas voláteis e alavancadas numa direção como sinal de excesso; riscos e teste possível.
 - [Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid](wiki/series-promocao-rebaixamento-hyperliquid.md) — hipótese do fundador refinada: séries A–D, consistência como risco, rebaixamento por perda, campeão e desafiante; simulação sem evidência, rebaixamento piorou o resultado.
+- [Troca de Carteiras e Traders que Somem — Hyperliquid](wiki/troca-carteiras-hyperliquid.md) — hipótese do fundador: traders que sacam e migram de carteira escapam da seleção de 12 meses e somem do shadow sem aviso; como detectar.
 - [O Que É Previsível na Cópia de Traders — Hyperliquid](wiki/o-que-e-previsivel-hyperliquid.md) — hipótese: risco, custos e quebras são previsíveis, vencedores só fracamente; motor deve evitar perdedores e controlar risco.
 - [Motor de Pesos do Índice de Traders — Hyperliquid](wiki/motor-pesos-hyperliquid.md) — hipótese: pesar todos por evidência e atualizar aos poucos, livro consolidado e travas; simulação sem evidência, diversificação explicou quase tudo.
 

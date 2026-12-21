@@ -39,6 +39,7 @@ O [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md) aplicou
 - Estimativas e argumentos apresentados pelo assistente ao fundador em 2026-12-21, registrados a pedido do fundador como hipóteses.
 
 ## Páginas relacionadas
+- [Troca de Carteiras e Traders que Somem — Hyperliquid](troca-carteiras-hyperliquid.md)
 - [O Que É Previsível na Cópia de Traders — Hyperliquid](o-que-e-previsivel-hyperliquid.md)
 - [Seleção de Carteiras e Anti-Farming](selecao-carteiras-anti-farming.md)
 - [Protocolo Estatístico de Validação](protocolo-estatistico.md)
