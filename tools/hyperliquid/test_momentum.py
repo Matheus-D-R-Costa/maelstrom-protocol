@@ -16,7 +16,7 @@ class SignalTests(unittest.TestCase):
     def test_m1_sign_and_inverse_vol(self):
         px = {"UP": [100 * (1.01 ** i) * (1 + 0.002 * (i % 2)) for i in range(N)],
               "DN": [100 * (0.99 ** i) * (1 + 0.006 * (i % 2)) for i in range(N)]}
-        b = m1_base(px, 30)
+        b = m1_base(px, 30, sorted(px))
         self.assertGreater(b["UP"], 0)
         self.assertLess(b["DN"], 0)
         self.assertAlmostEqual(sum(abs(v) for v in b.values()), 1.0)
@@ -24,7 +24,7 @@ class SignalTests(unittest.TestCase):
 
     def test_m2_top_and_bottom(self):
         px = {c: trend(g) for c, g in zip("ABCDEFG", (0.03, 0.02, 0.01, 0.0, -0.01, -0.02, -0.03))}
-        self.assertEqual(m2_members(px, 20), (["A", "B", "C"], ["E", "F", "G"]))
+        self.assertEqual(m2_members(px, 20, sorted(px)), (["A", "B", "C"], ["E", "F", "G"]))
 
     def test_exposure_and_band(self):
         self.assertEqual(exposure([0.01] * 5), 0.5)

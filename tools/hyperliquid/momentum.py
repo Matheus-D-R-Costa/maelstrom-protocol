@@ -11,8 +11,9 @@ from __future__ import annotations
 import json
 import math
 import statistics
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from tools.hyperliquid.gate1_probe import _num
 from tools.hyperliquid.gate2_backtest import SLIP_BPS, TAKER_BPS
@@ -66,19 +67,21 @@ def _vol(px: list[float], i: int, n: int) -> float:
     return statistics.pstdev([px[k] / px[k - 1] - 1 for k in range(i - n + 1, i + 1)])
 
 
-def m1_base(px: dict[str, list[float]], i: int) -> dict[str, float]:
+def m1_base(px: dict[str, list[float]], i: int, coins: list[str]) -> dict[str, float]:
     raw = {}
-    for c, p in px.items():
-        s = _ret(p, i, LOOKBACK)
-        v = _vol(p, i, LOOKBACK)
+    for c in coins:
+        s = _ret(px[c], i, LOOKBACK)
+        v = _vol(px[c], i, LOOKBACK)
         if s != 0 and v > 0:
             raw[c] = math.copysign(1 / v, s)
     gross = sum(abs(w) for w in raw.values())
     return {c: w / gross for c, w in raw.items()} if gross else {}
 
 
-def m2_members(px: dict[str, list[float]], i: int) -> tuple[list[str], list[str]]:
-    ranked = sorted(px, key=lambda c: (-_ret(px[c], i, LOOKBACK), c))
+def m2_members(px: dict[str, list[float]], i: int, coins: list[str]) -> tuple[list[str], list[str]]:
+    ranked = sorted(coins, key=lambda c: (-_ret(px[c], i, LOOKBACK), c))
+    if len(ranked) < 2 * M2_N:
+        return [], []
     return ranked[:M2_N], ranked[-M2_N:]
 
 
@@ -95,35 +98,55 @@ def needs_trade(target: float, cur: float) -> bool:
     return cur == 0 or (target > 0) != (cur > 0) or abs(target - cur) > BAND * abs(target)
 
 
-def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[str, list[float]],
-             side_cost: float, lag: int = 0) -> dict[str, Any]:
-    """Retornos líquidos diários dos dias LOOKBACK+1 .. fim; decisões só com fechamentos até o dia anterior.
-    `lag` (diagnóstico) atrasa os sinais em dias; `legs` separa o resultado bruto entre comprado e vendido."""
+def _day_ret(px: list[float | None], i: int) -> float:
+    a, b = px[i], px[i + 1]
+    return b / a - 1 if a and b else 0.0
+
+
+def simulate(name: str, days: list[int], px: dict[str, list[float | None]], fund: dict[str, list[float | None]],
+             side_cost: float, lag: int = 0, universe: Callable[[int], list[str]] | None = None,
+             start: int = LOOKBACK) -> dict[str, Any]:
+    """Retornos líquidos diários dos dias start+1 .. fim; decisões só com fechamentos até o dia da decisão.
+
+    - `universe(i)`: moedas elegíveis na decisão i (point-in-time); sem ele, todas as moedas todos os dias.
+    - Nomes: M1, M2, BTC (compra e segura), EW (cesta igual comprada no início e segurada),
+      EWU (cesta igual do universo do dia, refeita a cada M2_EVERY dias, sem alvo de volatilidade).
+    - `lag` (diagnóstico) atrasa os sinais; `legs` separa o resultado bruto entre comprado e vendido.
+    - Preço ausente no dia seguinte conta retorno 0; *funding* ausente numa moeda mantida conta 0 e é contado."""
     coins = sorted(px)
+    pick = universe or (lambda i: coins)
     w: dict[str, float] = {}
     unscaled: list[float] = []
     members: tuple[list[str], list[str]] = ([], [])
+    ew_base: dict[str, float] = {}
     rets: list[float] = []
     contrib = {c: 0.0 for c in coins}
     turnover = 0.0
     legs = {"long": 0.0, "short": 0.0}
-    for i in range(LOOKBACK, len(days) - 1):
-        j = max(LOOKBACK, i - lag)
+    missing_funding = 0
+    for i in range(start, len(days) - 1):
+        j = max(start, i - lag)
         if name == "M1":
-            base = m1_base(px, j)
+            base = m1_base(px, j, pick(j))
         elif name == "M2":
-            if (i - LOOKBACK) % M2_EVERY == 0:
-                members = m2_members(px, j)
+            if (i - start) % M2_EVERY == 0:
+                members = m2_members(px, j, pick(j))
             base = {**{c: 1 / (2 * M2_N) for c in members[0]}, **{c: -1 / (2 * M2_N) for c in members[1]}}
         elif name == "BTC":
             base = {"BTC": 1.0}
-        else:
+        elif name == "EW":
             base = {c: 1 / len(coins) for c in coins}
+        else:
+            if (i - start) % M2_EVERY == 0:
+                u = pick(i)
+                ew_base = {c: 1 / len(u) for c in u} if u else {}
+            base = ew_base
         hold = name in ("BTC", "EW")
-        target = base if hold else {c: v * exposure(unscaled) for c, v in base.items()}
+        flat = name in ("BTC", "EW", "EWU")
+        target = base if flat else {c: v * exposure(unscaled) for c, v in base.items()}
         cost = 0.0
-        if not hold or i == LOOKBACK:
-            for c in coins:
+        if not hold or i == start:
+            for c in sorted(set(target) | set(w)):
                 t, cur = target.get(c, 0.0), w.get(c, 0.0)
                 if needs_trade(t, cur):
                     cost += abs(t - cur) * side_cost
@@ -131,11 +154,15 @@ def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[
                     turnover += abs(t - cur)
                     w[c] = t
             w = {c: v for c, v in w.items() if v != 0}
-        r = {c: px[c][i + 1] / px[c][i] - 1 for c in coins}
+        r = {c: _day_ret(px[c], i) for c in set(w) | set(base)}
         unscaled.append(sum(v * r[c] for c, v in base.items()))
         pnl = 0.0
         for c, v in w.items():
-            part = v * r[c] - v * fund[c][i + 1]
+            f = fund[c][i + 1]
+            if f is None:
+                missing_funding += 1
+                f = 0.0
+            part = v * r[c] - v * f
             contrib[c] += part
             legs["long" if v > 0 else "short"] += part
             pnl += part
@@ -145,16 +172,21 @@ def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[
     for c, v in w.items():
         contrib[c] -= abs(v) * side_cost
     rets[-1] = (1 + rets[-1]) * (1 - exit_cost) - 1
-    return {"rets": rets, "contrib": contrib, "turnover": turnover, "legs": legs}
+    return {"rets": rets, "contrib": contrib, "turnover": turnover, "legs": legs, "missing_funding": missing_funding}
 
 
-def metrics(rets: list[float], days: list[int], contrib: dict[str, float]) -> dict[str, Any]:
-    eval_days = days[LOOKBACK + 1:]
-    def cagr(xs: list[float]) -> float:
-        eq = math.prod(1 + x for x in xs)
-        return eq ** (365 / len(xs)) - 1 if eq > 0 else -1.0
+def _cagr(xs: list[float]) -> float:
+    eq = math.prod(1 + x for x in xs)
+    return eq ** (365 / len(xs)) - 1 if xs and eq > 0 else -1.0
+
+
+def metrics(rets: list[float], days: list[int], contrib: dict[str, float], start: int = LOOKBACK) -> dict[str, Any]:
+    eval_days = days[start + 1:]
     mid = (eval_days[0] + eval_days[-1]) / 2
     halves = [[x for x, d in zip(rets, eval_days) if d < mid], [x for x, d in zip(rets, eval_days) if d >= mid]]
+    years: dict[str, list[float]] = {}
+    for x, d in zip(rets, eval_days):
+        years.setdefault(datetime.fromtimestamp(d / 1000, timezone.utc).strftime("%Y"), []).append(x)
     eq, peak, dd = 1.0, 1.0, 0.0
     for x in rets:
         eq *= 1 + x
@@ -162,9 +194,10 @@ def metrics(rets: list[float], days: list[int], contrib: dict[str, float]) -> di
         dd = max(dd, 1 - eq / peak)
     sd = statistics.pstdev(rets)
     total = sum(contrib.values())
-    return {"days": len(rets), "cagr": cagr(rets), "total_return": math.prod(1 + x for x in rets) - 1,
+    return {"days": len(rets), "cagr": _cagr(rets), "total_return": math.prod(1 + x for x in rets) - 1,
             "sharpe": statistics.mean(rets) / sd * math.sqrt(365) if sd else 0.0, "max_drawdown": dd,
-            "halves_cagr": [cagr(h) for h in halves], "halves_days": [len(h) for h in halves],
+            "halves_cagr": [_cagr(h) for h in halves], "halves_days": [len(h) for h in halves],
+            "years": {y: {"days": len(xs), "return": math.prod(1 + x for x in xs) - 1} for y, xs in years.items()},
             "max_coin_share": max(contrib.values()) / total if total > 0 else None,
             "contrib": contrib}
 

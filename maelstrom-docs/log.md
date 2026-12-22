@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum fora da amostra autorizado (D-017) (2026-12-22)
+
+O fundador autorizou reabrir a pesquisa só para testar as mesmas M1/M2 de 2023 a 2026 com universo point-in-time ([D-017](DECISIONS.md)). O [plano](plans/2026-12-22-hyperliquid-momentum-oos.md) foi pré-registrado antes da coleta, que roda desta máquina local. Para reaproveitar a simulação, `tools/hyperliquid/momentum.py` passou a aceitar universo por dia; refeita a análise dos 192 dias, os números ficaram idênticos (zero diferenças), só com o detalhamento por ano acrescentado.
+
 ## Hyperliquid — tendência e momentum: PASSAR pela M2, com ressalvas (2026-12-22)
 
 Último teste kill-fast offline pedido pelo fundador (zero consultas, OCI intocada). Plano pré-registrado (`e888f6e`), script e testes commitados antes da rodada (`e1e729b`): `tools/hyperliquid/momentum.py` (7 testes). Janela de 192 dias (2026-06-13 a 2026-12-21, depois de 14 dias de aquecimento), custo base.
