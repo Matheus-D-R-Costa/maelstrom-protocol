@@ -173,7 +173,7 @@ def build_universe() -> dict[str, Any]:
     pages = sum(-(-((b - a) // HOUR_MS) // FUNDING_PAGE) for s in spans.values() for a, b in s)
     start = next(i for i in range(LOOKBACK, len(days)) if len(tops[TOP_MAIN][i]) == TOP_MAIN)
     no_data = [c["name"] for c in meta["coins"] if c["name"] not in px]
-    out = {"days": len(days), "start_day": days[start], "coins_with_candles": len(px),
+    out = {"days": len(days), "start_ms": days[0], "start_day": days[start], "coins_with_candles": len(px),
            "coins_without_candles": no_data,
            "delisted_with_candles": sum(1 for c in meta["coins"] if c["delisted"] and c["name"] in px),
            "delisted_total": sum(1 for c in meta["coins"] if c["delisted"]),
@@ -186,30 +186,50 @@ def build_universe() -> dict[str, Any]:
             for k, v in out.items() if k not in ("top10", "top20", "spans")}
 
 
-def fetch_funding() -> dict[str, Any]:
+def _day_spans(day_set: set[int]) -> list[list[int]]:
+    """Dias (ms) → intervalos [início, fim) de dias consecutivos."""
+    out: list[list[int]] = []
+    for d in sorted(day_set):
+        if out and d == out[-1][1]:
+            out[-1][1] = d + DAY_MS
+        else:
+            out.append([d, d + DAY_MS])
+    return out
+
+
+def _span_days(spans: list[list[int]]) -> set[int]:
+    return {d for a, b in spans for d in range(a, b, DAY_MS)}
+
+
+def fetch_funding(key: str) -> dict[str, Any]:
+    """Etapas: `top10` (oficial) e depois `top20` (diagnóstico), baixando só os dias que ainda faltam."""
     uni = json.loads((OUT / "universe.json").read_text(encoding="utf-8"))
+    days = [uni["start_ms"] + i * DAY_MS for i in range(uni["days"])]
+    need = holding_spans(uni[key], days)
     (OUT / "funding").mkdir(parents=True, exist_ok=True)
     client, stop = _client(), None
     try:
-        for coin, spans in sorted(uni["spans"].items()):
+        for coin, spans in sorted(need.items()):
             path = OUT / "funding" / f"{_safe(coin)}.json"
-            if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"coin": coin, "spans": [],
+                                                                                         "funding": []}
+            missing = _span_days(spans) - _span_days(data["spans"])
+            if not missing:
                 continue
-            rows: list[list[Any]] = []
-            for a, b in spans:
+            for a, b in _day_spans(missing):
                 cursor = a
                 while cursor < b:
                     page = _call(client, {"type": "fundingHistory", "coin": coin, "startTime": cursor, "endTime": b},
                                  f"funding:{coin}")
-                    rows += [[f["time"], f["fundingRate"]] for f in page]
+                    data["funding"] += [[f["time"], f["fundingRate"]] for f in page]
                     if len(page) < FUNDING_PAGE:
                         break
                     cursor = int(max(_num(f["time"]) for f in page)) + 1
-            path.write_text(json.dumps({"coin": coin, "spans": spans, "funding": rows}, separators=(",", ":")) + "\n",
-                            encoding="utf-8")
+                data["spans"] = _day_spans(_span_days(data["spans"]) | _span_days([[a, b]]))
+                path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
     except RuntimeError as exc:
         stop = str(exc)
-    return _log_run("funding", client, stop, {})
+    return _log_run(f"funding-{key}", client, stop, {})
 
 
 # ----------------------------------------------------------------------------- análise (offline)
@@ -252,14 +272,21 @@ def analyze() -> dict[str, Any]:
     uni = json.loads((OUT / "universe.json").read_text(encoding="utf-8"))
     start = days.index(uni["start_day"])
     fund: dict[str, list[float | None]] = {c: [None] * len(days) for c in px}
-    for coin in uni["spans"]:
-        path = OUT / "funding" / f"{_safe(coin)}.json"
+    for path in sorted((OUT / "funding").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        fund[coin] = daily_funding(days, data["spans"], data["funding"])
+        fund[data["coin"]] = daily_funding(days, data["spans"], data["funding"])
+    covered = {c: _span_days(json.loads((OUT / "funding" / f"{_safe(c)}.json").read_text(encoding="utf-8"))["spans"])
+               if (OUT / "funding" / f"{_safe(c)}.json").exists() else set() for c in px}
+    complete = {key: all(_span_days(s) <= covered[c] for c, s in holding_spans(uni[key], days).items())
+                for key in ("top10", "top20")}
     costs = {**SIDE_COST, "maker": MAKER_SIDE}
+    if not complete["top10"]:
+        raise RuntimeError("funding do top10 incompleto: rode `funding --top top10`")
     out: dict[str, Any] = {"start_day": days[start], "last_day": days[-1], "eval_days": len(days) - 1 - start,
-                           "results": {}}
+                           "funding_complete": complete, "results": {}}
     for top, key in ((TOP_MAIN, "top10"), (TOP_DIAG, "top20")):
+        if not complete[key]:
+            continue
         members = uni[key]
         for name in ("M1", "M2", "BTC", "EWU"):
             for scen, cost in costs.items():
@@ -278,6 +305,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cmd", choices=["meta", "candles", "universe", "funding", "analyze"])
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--top", choices=["top10", "top20"], default="top10")
     a = p.parse_args()
     if a.cmd == "meta":
         res: Any = fetch_meta()
@@ -286,7 +314,7 @@ def main() -> None:
     elif a.cmd == "universe":
         res = build_universe()
     elif a.cmd == "funding":
-        res = fetch_funding()
+        res = fetch_funding(a.top)
     else:
         out = analyze()
         res = {"verdict": out["verdict"], "eval_days": out["eval_days"]}

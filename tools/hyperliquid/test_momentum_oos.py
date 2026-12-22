@@ -1,7 +1,9 @@
 import unittest
 
 from tools.hyperliquid.momentum import simulate
-from tools.hyperliquid.momentum_oos import DAY_MS, HOUR_MS, daily_funding, holding_spans, top_n, verdict
+from tools.hyperliquid.momentum_oos import (
+    DAY_MS, HOUR_MS, _day_spans, _span_days, daily_funding, holding_spans, top_n, verdict,
+)
 
 N = 40
 DAYS = [i * DAY_MS for i in range(N)]
@@ -22,6 +24,11 @@ class UniverseTests(unittest.TestCase):
             members[i] = ["X"]
         spans = holding_spans(members, DAYS)
         self.assertEqual(spans["X"], [[DAYS[1], DAYS[8] + DAY_MS], [DAYS[31], DAYS[33] + DAY_MS]])
+
+    def test_day_span_round_trip_and_difference(self):
+        have = [[DAYS[1], DAYS[4]]]
+        need = [[DAYS[0], DAYS[6]]]
+        self.assertEqual(_day_spans(_span_days(need) - _span_days(have)), [[DAYS[0], DAYS[1]], [DAYS[4], DAYS[6]]])
 
     def test_daily_funding_by_day_and_coverage(self):
         rows = [[DAY_MS + h * HOUR_MS + 3, "0.001"] for h in range(1, 25)] + [[2 * DAY_MS + 5 * HOUR_MS, "1.0"]]
