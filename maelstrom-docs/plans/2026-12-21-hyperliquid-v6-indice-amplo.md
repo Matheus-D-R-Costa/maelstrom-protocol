@@ -32,7 +32,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
   - posições abertas dentro do limite.
 - **Ordem de triagem:** embaralhamento com semente `20261221` dos 1.084 endereços em ordem crescente; a triagem avalia nessa ordem e para quando **100** contas passarem ou o universo acabar.
 - **Índice principal:** as **50** primeiras que passarem. **Índice-controle:** as **50** seguintes, disjuntas do principal.
-- **Execução da triagem (decisão do fundador, 2026-12-22):** na OCI, em `~/maelstrom-v6`, separada da v5b; teto de 500 de peso por minuto; checkpoint a cada 25 contas com retomada na mesma janela de 30 dias; para no primeiro erro ou HTTP 429, sem gravar a conta que falhou. Pior caso: as 1.084 contas, ~3,3 horas.
+- **Execução da triagem (decisão do fundador, 2026-12-22):** na OCI, em `~/maelstrom-v6`, separada da v5b; teto de 500 de peso por minuto (700 a partir de 2026-12-22 ~11:00 de Brasília, por decisão do fundador); checkpoint a cada 25 contas com retomada na mesma janela de 30 dias; para no primeiro erro ou HTTP 429, sem gravar a conta que falhou. Pior caso: as 1.084 contas, ~3,3 horas.
 
 ## Motor (fixado antes de rodar)
 - **Capital em papel:** US$ 10.000.

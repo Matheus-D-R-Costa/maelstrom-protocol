@@ -49,7 +49,7 @@ REBALANCE_MIN_USD = 50.0
 POLL_S = 60.0
 FUNDING_S = 3600.0
 MARK_S = 300.0
-TRIAGE_MAX_WEIGHT_PER_MINUTE = 500   # decisão do fundador: triagem na OCI, junto da v5b
+TRIAGE_MAX_WEIGHT_PER_MINUTE = 700   # decisão do fundador: triagem na OCI, junto da v5b (500 -> 700 em 2026-12-22)
 CHECKPOINT_EVERY = 25
 MIN_PASSED = 50                      # decisão do fundador: >= 25 por grupo; abaixo disso não congela
 MIN_TRADER_AV = 10_000.0             # decisão do fundador: saldo perp ao vivo < US$ 10 mil = fora / exposição zero
