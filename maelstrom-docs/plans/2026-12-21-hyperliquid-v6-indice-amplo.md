@@ -1,6 +1,6 @@
 # v6 — índice amplo de traders (Hyperliquid, shadow)
 
-**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e testes localmente. O registro abaixo informa triagem na OCI autorizada e iniciada em 2026-12-22; seu resultado e estado atual não foram verificados nesta revisão. D-010 por si só não a autoriza; subir serviço v6 exige autorização própria. Continua dentro de D-009: shadow em papel, sem capital nem ordens.
+**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e testes localmente. A triagem na OCI terminou em 2026-12-22 com 71 aprovadas; o congelamento ficou pausado (ver próximos passos). D-010 por si só não a autoriza; subir serviço v6 exige autorização própria. Continua dentro de D-009: shadow em papel, sem capital nem ordens.
 
 ## Pergunta
 Um índice amplo de traders copiáveis, sorteados sem ranking individual **após o filtro histórico de PnL de D-010**, com pesos por risco, trava de direção, alvo de volatilidade e livro consolidado, tem resultado líquido positivo e quedas menores que a v5b daqui para frente? O universo congelado reduz algumas fontes de viés futuro, mas mantém seleção anterior ao congelamento.
@@ -93,6 +93,6 @@ Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_i
 ## Próximos passos (cada um exige autorização)
 1. ~~Universo do sorteio~~ — decidido em D-010.
 2. ~~Motor e testes locais~~ — feito em 2026-12-22.
-3. Triagem na OCI — autorizada e iniciada em 2026-12-22.
+3. Triagem na OCI — concluída em 2026-12-22 (16:09 UTC): 1.084 avaliadas, 71 aprovadas, todas as chamadas HTTP 200. O `freeze` deixou 35 com saldo perp ≥ US$ 10 mil (< 50), então **nada foi congelado**. Diagnóstico: 32 das 36 excluídas têm ≥ US$ 10 mil em stablecoins no saldo spot (contas unificadas ou dinheiro parado em spot), e o corte e o motor usam só o saldo perp. Aguarda decisão do fundador sobre como medir o saldo ([log](../log.md)).
 4. ~~Aposentar a v4~~ — feito em 2026-12-22 (D-011).
 5. Subir a v6 na OCI como serviço separado.

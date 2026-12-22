@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid v6 — triagem completa, congelamento pausado (2026-12-22)
+
+Triagem na OCI terminou às 16:09 UTC: 1.084/1.084 contas avaliadas, **71 aprovadas**, 2.606 chamadas, todas HTTP 200, sem 429 ([evaluated.json](raw/processed/2026-12-22-hyperliquid-v6-triage/evaluated.json), [requests.json](raw/processed/2026-12-22-hyperliquid-v6-triage/requests.json)). O `freeze` (71 consultas `clearinghouseState`) manteve só **35** com saldo perp ≥ US$ 10 mil, abaixo do mínimo de 50; pela regra, **nenhuma lista foi congelada** e a decisão volta ao fundador.
+
+Diagnóstico somente leitura logo depois (71 `clearinghouseState` + 36 `spotClearinghouseState`, todas 200): das 36 excluídas, **32 têm ≥ US$ 10 mil em stablecoins no saldo spot** (de US$ 32 mil a US$ 3,6 mi); 30 estão sem posição perp aberta e 6 operam perps com saldo perp pequeno e colateral em spot (conta unificada). Só 4 parecem realmente sem saldo (uma com saldo spot negativo, sinal de empréstimo). O corte por `marginSummary.accountValue` mede a conta errada nessas contas, e o motor (`trader_exposures`) dividiria a posição pelo saldo perp, superestimando a alavancagem delas. Nada foi alterado no código; ver [plano v6](plans/2026-12-21-hyperliquid-v6-indice-amplo.md). v5b intacta.
+
 ## Revisão documental e interpretação de D-012 (2026-12-22)
 
 O fundador solicitou resolver os achados do lint e esclarecer dúvidas. Perguntado sobre resultado inconclusivo da v5b ou v6 após 30 dias por poucos sinais ou dados incompletos, escolheu **“Decidir na ocasião”**: não classificar automaticamente como falha nem autorizar extensão ou v7. Registrado em [D-013](DECISIONS.md), sem alterar D-012. A revisão atualiza status históricos, separa proposta de evidência e preserva lacunas; não modifica os experimentos ou seus dados.
