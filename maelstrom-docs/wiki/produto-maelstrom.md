@@ -2,7 +2,7 @@
 titulo: "Maelstrom — Produto e Escopo"
 tipo: wiki
 status: active
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 decisoes: [D-001, D-007, D-009]
 supersede: []
 ---
@@ -29,7 +29,7 @@ Os detalhes desses mecanismos, stack, fornecedores, limites e universo inicial n
 
 ## Estado vigente: encerrado, com triagem exploratória (D-009)
 
-O fundador determinou em 2026-12-18 manter **D-007 selada**: a atividade atual é somente triagem exploratória gratuita e kill-fast, sem reabertura formal, custo pago, bot ou capital. O [plano](../plans/2026-12-18-copy-carteiras-candidatas.md) prevê até três gates; o grafo fica fora desta fase. Nenhum gate foi executado por sua redação. Nova reabertura formal depende de pedido explícito separado.
+O fundador determinou em 2026-12-18 manter **D-007 selada**: a atividade é limitada à triagem exploratória gratuita e kill-fast, sem reabertura formal, custo pago, bot de execução ou capital. O [plano de candidatas Solana](../plans/2026-12-18-copy-carteiras-candidatas.md) previa até três gates; seu Gate 1 foi executado e ficou inconclusivo, sem Gate 2. A investigação Hyperliquid posterior é separada; ver [índice](../index.md) e D-010–D-013. Nova reabertura formal depende de pedido explícito separado.
 
 ## Reabertura anterior (D-008, 2026-12-18; supersedida por D-009)
 

@@ -2,16 +2,16 @@
 titulo: "Rotação Contínua e Filtros Anti-Hedge — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
 
 # Rotação Contínua e Filtros Anti-Hedge — Hyperliquid
 
-Princípios de perenidade, separação `perpAllTime` vs *spot*, filtragem de carteiras *long/short*, *netting* de sinais opostos e implementação paralela do *forward shadow* v5b ao lado da v4 na OCI.
+Princípios de seleção e risco, separação `perpAllTime` vs *spot*, bloqueio de sinais opostos na v5b e histórico dos shadows Hyperliquid.
 
-**Hub:** conecta seleção de carteiras, validação em *shadow mode*, gestão de risco e monetização na Hyperliquid. **Proposta exploratória em draft; a watchlist v4 congelada permanece intocada em `~/maelstrom` e a v5b roda isolada em `~/maelstrom-v5`; D-007/D-009 permanecem seladas.**
+**Hub:** conecta seleção, validação e risco. **Consulta somente leitura em 2026-12-22 às 14:59 UTC:** v4 inativa, v5b ativa; o serviço `maelstrom-shadow-v6.service` não foi encontrado. O [plano da v6](../plans/2026-12-21-hyperliquid-v6-indice-amplo.md) registra triagem autorizada e iniciada, cujo andamento não foi verificado nessa consulta. D-007/D-009 permanecem seladas.
 
 ## Por que o produto é o motor de rotação (e não 10 carteiras fixas)
 Carteiras individuais têm prazo de validade: traders sacam capital, trocam de subconta, mudam de estilo (viram HFT ou martingale) ou perdem o *edge* em novos regimes. Uma lista fixa de 10 endereços é temporária; um **motor estilo índice / multi-gestor** é perene se combinar regras frias de entrada, pausa e substituição:
@@ -30,8 +30,8 @@ Nos dois primeiros dias do *forward shadow* v4 na OCI, a consulta ao vivo de `cl
 2. **Em tempo real (guarda de abertura):** consulta de `clearinghouseState` (peso 2 na API) antes de reservar entrada, registrando snapshot auditável (`kind: "guard"`) e pulando sinais quando houver `> 3` posições, *long/short* simultâneo ou perna menor que **`12%`** (`MIN_LEG_FRACTION = 0.12`) do livro bruto do trader.
 
 ## Netting, diversificação e capacidade
-- **Netting de sinais opostos:** se dois traders da watchlist sinalizarem direções opostas no mesmo ativo (`LONG` e `SHORT`), o motor deve somar a exposição líquida (`+1 − 1 = 0`) em vez de abrir ambos e pagar taxa dupla.
-- **Alocação por fatias (ex.: 20% por trade, máx. 4 simultâneos):** reduz volatilidade e drawdown (aumenta Sharpe) sem derrubar a expectativa média — desde que os traders não estejam concentrados no mesmo ativo.
+- **Sinais opostos:** na v5b, `try_reserve` rejeita a nova posição contrária (`netting_opposite`); não reduz a posição já aberta. Na v6, a compensação das carteiras-alvo por ativo é uma regra distinta proposta no plano.
+- **Alocação por fatias (ex.: 20% por trade, máx. 4 simultâneos):** pode reduzir concentração, mas volatilidade, drawdown, Sharpe e expectativa dependem de correlação, custos e tamanho das exposições; não há garantia de melhora.
 - **Teto de capacidade (*crowding*):** em TVL alto, entradas simultâneas em altcoins menores geram *slippage* próprio no `l2Book`, exigindo teto de TVL ou fatiamento de ordem.
 
 ## Atenção à latência de ponta a ponta
@@ -44,7 +44,7 @@ Fonte: consulta somente leitura aos eventos do shadow v5b na OCI em 2026-12-21 e
 
 ## Proposta em avaliação: v6 de latência e aposentadoria da v4 (2026-12-21)
 
-**Recomendação de IA, não decisão do fundador.** Nada aqui altera a v4, a v5b, suas watchlists ou a OCI; abrir uma v6 ou parar a v4 depende de ordem explícita do fundador e continua dentro de D-009 (triagem gratuita, sem capital, ordens ou bot).
+**Registro histórico de recomendação de IA, não decisão do fundador.** Em 2026-12-22 D-011 aposentou a v4 e o fundador adotou uma v6 de índice amplo diferente desta proposta de latência; ver [plano da v6](../plans/2026-12-21-hyperliquid-v6-indice-amplo.md). A fotografia e a recomendação abaixo preservam o que era conhecido em 2026-12-21.
 
 **Divergência exposta.** A primeira resposta recomendou esperar antes de abrir uma v6. O fundador questionou: se o gargalo é de engenharia e pode ser corrigido, por que não corrigir? A recomendação foi revista: esperar vale para **nova seleção de traders** (cada reseleção sobre as mesmas 1.970 contas aumenta o risco de ajuste ao acaso), mas **não** para uma v6 que preserve a watchlist v5b e só encurte a detecção.
 
@@ -54,7 +54,7 @@ Fonte: consulta somente leitura aos eventos do shadow v5b na OCI em 2026-12-21 e
 - Posições abertas do Controle, marcadas a mercado no último `mark` (não realizado, sem taxa de saída nem funding): v5b TAO long `0x54eef5fa…` −1,75%, ENA long `0xb7658d7c…` −0,86%, BTC short `0x2fd0115e…` +0,14%; v4 UNI short `0x03ed2f4e…` +3,53% (perna isolada de um *pair trade*, ver acima) e HYPE long `0xaf9eb4f8…` −0,72%.
 - Latência de detecção (amostras, não distribuição): v5b 24,1–42,8 s em 5 sinais (mediana 29,0 s); v4 0,4–24,8 s nos 6 últimos sinais (mediana ~20,7 s). O polling de estado a cada 45 s da v5b é compatível com a ordem de grandeza, mas a contribuição de cada componente continua não medida.
 
-**O que a v6 seria (proposta).** Mesma watchlist congelada da v5b (`SHA-256 847387df…`), sem reselecionar, com detecção mais rápida e métricas definidas antes. Serve para isolar o efeito da latência. O custo é peso de IP: cada `clearinghouseState` pesa 2, então 20 traders a 10 s custam cerca de 240 de peso/min só em estado (mais consultas de fills quando o estado muda, não estimadas), contra ~804/min que a v4 consome hoje no mesmo IP (teto de 1.200). Estimativa grosseira, a validar antes de decidir o intervalo. A assinatura WebSocket de fills por usuário é limitada pela documentação a 10 usuários únicos, o que cobriria só o Principal, e exigiria um serviço novo.
+**O que essa antiga proposta de v6 seria.** Mesma watchlist congelada da v5b (`SHA-256 847387df…`), sem reselecionar, com detecção mais rápida para isolar latência. Na estimativa de 2026-12-21, 20 traders a 10 s custariam cerca de 240 de peso/min só em estado, além de fills, contra ~804/min da v4 naquela época; a v4 foi depois aposentada. A v6 atualmente planejada é diferente, conforme o aviso acima.
 
 **Aposentar a v4 (proposta).** Libera orçamento de IP e o Principal dela nunca abriu posição (6 de 10 traders eram lucro de spot, ver acima). Contra: é o experimento planejado para 14–30 dias (iniciado em 2026-12-19; 14 dias fecham em 2027-01-02) e hoje é a única amostra com saídas fechadas, só do Controle. Se parar, fazer antes o backup dos logs do guia de deploy, preservar os dados e registrar data e motivo.
 
@@ -63,7 +63,7 @@ Fonte: consulta somente leitura aos eventos do shadow v5b na OCI em 2026-12-21 e
 ## Expectativa e avaliação da v5b (registradas em 2026-12-21, antes de qualquer resultado do Principal)
 Registradas a pedido do fundador depois do [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md). São critérios sugeridos pela IA e aceitos para registro, não uma decisão selada; não alteram a v5b, que segue rodando como está.
 
-**Expectativa prévia: Principal − Controle ≈ 0.** O Principal passa por duas camadas que o Controle não passa: o pré-filtro de PnL acumulado ≥ US$ 50 mil e a consistência mensal com ranking. O Gate não encontrou vantagem confiável da consistência nem poder preditivo do ranking; a camada de PnL está em teste. Até esse teste sair, uma diferença grande a favor do Principal deve ser tratada primeiro como sorte ou concentração em um trader.
+**Expectativa prévia: Principal − Controle ≈ 0.** No momento do registro, o Principal passava por duas camadas adicionais: pré-filtro de PnL acumulado e consistência com ranking. O Gate não encontrou vantagem confiável da consistência. O teste posterior da camada de PnL foi favorável na primeira amostra, mas INCONCLUSIVO na amostra “como era na data”; ver [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md). Uma diferença observada não prova habilidade e exige análise de concentração e incerteza.
 
 **Datas.** Leitura intermediária em **2027-01-04** (14 dias), só descritiva, sem veredito, salvo falha operacional. Avaliação em **2027-01-20** (cerca de 30 dias de execução).
 
@@ -74,6 +74,10 @@ Registradas a pedido do fundador depois do [Gate v5b](../raw/processed/2026-12-2
 - Em qualquer caso, registrar sinais perdidos e latência mediana.
 
 **Reteste fora da amostra.** Os meses de dez/2026 a fev/2027 ainda não aconteceram. Variações do filtro só devem ser testadas se forem fixadas antes, e aplicadas a esses meses em março de 2027, junto com a regra atual.
+
+**Fotografia da v5b em 2026-12-22 às 14:59 UTC:** o `state.json` registrava zero posições e zero PnL realizado nos livros do Principal; no Controle, TAO long, ENA long e BTC short seguiam abertos em livros paralelos, com zero PnL realizado. Os eventos lidos não registravam saídas ou erros; três sinais do Controle foram rejeitados pela guarda em cada livro. O PnL das posições abertas e sinais perdidos não foram calculados nesta consulta. São observações simuladas, não resultado líquido de carteira nem evidência de vantagem.
+
+**Lacunas:** avaliar distribuição da latência, reconciliação de sinais perdidos, PnL aberto e realizado com custos e comparação Principal × Controle. Os 46 erros 502/504 da v4 registrados em 19/12 ainda não foram reconciliados com sinais faltantes. D-013 determina decidir na ocasião se uma avaliação de 30 dias for inconclusiva, sem classificar automaticamente como falha ou autorizar extensão.
 
 Estimativa de IA sem base estatística: a chance de edge real após custos, antes estimada em cerca de 1 em 5, ficou **menor** depois do Gate v5b; não há número novo que se sustente.
 
@@ -87,7 +91,7 @@ Fonte: consultas somente leitura aos eventos e `state.json` dos shadows v4 e v5b
 3. **Por que a v5b fechou `10 × 10` e subiu em paralelo na OCI ([relatório v5b](../raw/processed/2026-12-20-hyperliquid-shadow-select-report-v5b.md)):**
    - Com autorização explícita do fundador para ampliar **apenas o alcance de busca** (`MAX_PORTFOLIO_CANDIDATES` de 400 → 2.000, cobrindo 100% das `1.970` contas elegíveis sem relaxar nenhum limiar de qualidade), 93 contas passaram em consistência perp (4,72%) e **10 Principal + 10 Controle pareados 1-para-1 em `[0,5×, 2,0×]` de `accountValue`** foram congelados em [watchlist v5b](../plans/2026-12-20-hyperliquid-shadow-watchlist-v5b.json) (`SHA-256 847387df…`, 2.455 chamadas, 0 HTTP 429).
    - **Ganhos estruturais medidos na v5b vs v4:** mediana `accountValue` Principal × Controle caiu de `14,1×` (US$ 1,33 mi × US$ 94 mil) para **`1,25×`** (US$ 196,9 mil × US$ 157,2 mil); concentração em `HYPE` caiu de **90% para 50%**; correlação mensal média par-a-par ficou em **`+0,096`**; overlap *long/short* é **`0,0%` em 9/10** do Principal; e ciclos fechados em 30d subiram de **61 para 159** (~2,6× mais sinais).
-   - **Isolamento e orçamento de IP na OCI:** a v5b roda em `~/maelstrom-v5` (`maelstrom-shadow-v5.service`, 12 livros: `1x_stop`, `1x_mirror` sem stop fixo e `2x_stop` × `3s/5s`) sem tocar em `~/maelstrom` (`maelstrom-shadow.service`, v4). Para respeitar o teto compartilhado de `1.200` peso/min por IP (v4 consome ~804/min), a v5b faz polling primário via `clearinghouseState` (peso 2 a cada 45 s; ~96–110 peso/min em regime), limita rajadas a `220` peso/min efetivos no `ProbeClient` e aplica *backoff* de 65 s em eventual HTTP 429 sem encerrar o processo.
+   - **Isolamento e orçamento de IP na OCI em 2026-12-21:** a v5b foi implantada em `~/maelstrom-v5` com 12 livros, em paralelo à v4. Naquela fotografia, a v4 consumia ~804 de peso/min; a v5b usava polling primário de 45 s e teto efetivo de 220. A v4 foi posteriormente aposentada por D-011; esses valores não são o orçamento atual medido.
 
 ## Fonte
 - Observações operacionais do *forward shadow* v4 na OCI e consultas públicas em 2026-12-19/20: [síntese da conversa](../raw/processed/2026-12-20-conversa-hyperliquid-vault-defi-rotacao.md).
@@ -101,3 +105,4 @@ Fonte: consultas somente leitura aos eventos e `state.json` dos shadows v4 e v5b
 - [Gestão de Risco](gestao-risco.md)
 - [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)
 - [Execução e Liquidez](execucao-liquidez.md)
+- [Triagem Spot — Compradores de Projetos Novos na Hyperliquid](triagem-spot-hyperliquid.md)

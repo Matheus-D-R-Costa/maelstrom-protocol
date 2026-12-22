@@ -1,0 +1,52 @@
+---
+titulo: "Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid"
+tipo: wiki
+status: draft
+atualizado: 2026-12-22
+decisoes: []
+supersede: []
+---
+
+# Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid
+
+Hipótese arquitetural: evoluir a pesquisa da Hyperliquid para um sistema quantitativo multi-bloco onde cada sensor/estratégia é validado isoladamente antes de entrar num único motor consolidado com *netting* global, orçamento de risco e proteção unificada — potencialmente empacotado como Vault ou ferramenta com Builder Code.
+
+**Visão exploratória discutida entre fundador e assistente em 2026-12-22, registrada como hipótese a pedido do fundador. Não é arquitetura aprovada nem reabre D-007.** Continua estritamente subordinada a D-009 e à regra de parada D-012 (se v5b e v6 falharem em entregar retorno líquido positivo em 30 dias, encerra-se o copy trading direcional sem criar v7).
+
+## Qual problema esta visão tenta resolver
+Substituir o copy trading ingênuo (escolher poucos "gênios" olhando o retrovisor do leaderboard, pagar taxa *taker* atrasada em cada trade e sofrer com hedge externo, troca de carteira ou tombos coletivos) por engenharia quantitativa de portfólio baseada em dados públicos *on-chain* da Hyperliquid.
+
+## Princípio de validação: testar separado, combinar só o aprovado
+Misturar blocos não testados de uma vez esconde qual peça gera valor e qual vaza retorno (um bloco bom misturado a dois ruins pode somar zero). A sequência hipotética prevê validar cada bloco sozinho primeiro:
+- **Bloco 1 (D-012):** a [v5b](rotacao-filtros-hyperliquid.md) copia sinais em livros separados e bloqueia sinais contrários; a [v6](../plans/2026-12-21-hyperliquid-v6-indice-amplo.md) propõe índice de contas filtradas por PnL e copiabilidade, com posições agregadas, peso por risco e travas. São estruturas distintas.
+- **Bloco 2 (hipótese futura):** excesso extremo de manada e reversão pós-cascata de liquidações ([Pós-Cascata de Liquidações e Anti-Copy](pos-cascata-liquidacoes-hyperliquid.md), [Sinal Contrário das Contas Voláteis](sinal-contrario-volateis-hyperliquid.md)).
+- **Bloco 3 (sonda rápida futura):** grafo de migração para localizar carteiras novas de traders lucrativos antes do *crowding* ([Troca de Carteiras e Traders que Somem](troca-carteiras-hyperliquid.md)).
+- **Camada opcional de base mecânica (*yield stacking*):** evitar capital ocioso rendendo zero em semanas sem sinal, alocando a base da margem em fluxo mecânico não direcional (como arbitragem de *funding* delta-neutro ou liquidez/HLP) e rodando apenas os blocos táticos aprovados por cima, com orçamento de risco estrito.
+
+## O que faz o motor consolidado final
+Se mais de um bloco demonstrar valor líquido positivo (ou redução comprovada de risco) em testes limpos fora da amostra, um único livro no topo substitui múltiplos bots independentes:
+1. **Recebe a carteira-alvo de cada bloco aprovado** (por exemplo, Bloco 1 pede `+12%` em BTC e Bloco 2 pede `−8%` em BTC).
+2. ***Netting* global antes de executar:** soma as posições alvo por ativo (`+12% − 8% = +4%`), anulando ordens opostas sem pagar taxa ou *slippage* duplicados.
+3. **Execução mais barata (hipótese futura):** em blocos que não dependem de latência de segundos (como rebalanceamentos periódicos de 5 min), testar ordens limite (*maker*/post-only) para reduzir custos frente à execução *taker*.
+4. **Alocação por risco e escudo global único:** distribui peso conforme volatilidade de cada bloco e aplica limites globais na conta inteira (teto por ativo, trava de direção líquida, alvo de volatilidade e *kill-switch* único).
+5. **Empacotamento em produto (condicional à validação):** caso o conjunto entregue retorno líquido consistente em dólar, pode ser operado como Vault nativo ou interface com Builder Code ([Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)), removendo o teto imposto por uma banca própria pequena.
+
+## Calibração realista de expectativas e rotação
+Discussão registrada para evitar retorno a premissas infladas ([Premissas Financeiras e Evidência](premissas-financeiras.md)):
+- **Por que `+10%/mês` no histórico das 1.084 contas da v6 (`+10,5%/mês` mediano nos últimos 12 meses) não vira `+10%/mês` para frente:** o número histórico sofre de viés de seleção/sobrevivência e pode refletir alavancagem. No teste "como era na data", que reduz parte do viés mas mantém limites de cobertura, contas com `perpAllTime` ≥ US$ 50 mil tiveram medianas trimestrais de −0,7%, +5,8% e −1,8%, e médias negativas nos três cortes quando o ganho é limitado a +100% ([relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
+- **Rotação é hipótese de controle de risco, não garantia de retorno:** rebaixar por perda recente piorou o resultado nas simulações por *whipsaw*. Rotação por mudança de comportamento ou risco pode ser investigada, mas não foi validada como proteção ([Séries](series-promocao-rebaixamento-hyperliquid.md) e [Motor de Pesos](motor-pesos-hyperliquid.md)).
+- **Ordem de grandeza sem comprovação:** `+1%` a `+3%/mês` líquido foi mencionado apenas como referência subjetiva, não meta nem previsão. Retornos táticos podem ser irregulares. Metas elevadas exigem demonstrar suas fontes de retorno, custos, capacidade e riscos; nenhuma regra universal sobre alavancagem é demonstrada aqui.
+
+## Fonte
+- Conversa entre o fundador e o assistente em 2026-12-22 sobre expectativas realistas, rotação comportamental, ideias fora da caixa e arquitetura quantitativa multi-bloco.
+
+## Páginas relacionadas
+- [Maelstrom — Produto e Escopo](produto-maelstrom.md)
+- [Motor de Pesos do Índice de Traders — Hyperliquid](motor-pesos-hyperliquid.md)
+- [Pós-Cascata de Liquidações e Anti-Copy — Hyperliquid](pos-cascata-liquidacoes-hyperliquid.md)
+- [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](confluencia-especialista-ativo-hyperliquid.md)
+- [Troca de Carteiras e Traders que Somem — Hyperliquid](troca-carteiras-hyperliquid.md)
+- [Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid](series-promocao-rebaixamento-hyperliquid.md)
+- [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)
+- [Premissas Financeiras e Evidência](premissas-financeiras.md)
+- [Gestão de Risco](gestao-risco.md)

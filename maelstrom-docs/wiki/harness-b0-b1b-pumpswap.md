@@ -2,7 +2,7 @@
 titulo: "Harness B0/B1/B1b — Dry-Run PumpSwap"
 tipo: wiki
 status: active
-atualizado: 2026-12-08
+atualizado: 2026-12-22
 decisoes: [D-003, D-004]
 supersede: []
 ---
@@ -60,7 +60,7 @@ B1b teve resultado positivo no bruto, mas os top 5% dos trades contribuíram **1
 
 Os 100 bps são um exercício; a execução real pode ser melhor ou pior. O ponto é que B1b não tem margem demonstrada para absorver custos.
 
-## Campanha piloto — três janelas
+## Campanha piloto — três janelas (histórica, pré-correção)
 
 Três janelas de 60 s foram coletadas na mesma sessão, separadas por 60 s. A configuração do harness foi mantida congelada.
 
@@ -134,6 +134,8 @@ Um resultado assim ainda autorizaria apenas um próximo experimento — não cap
 - **Portfólio:** não há capital finito, exposição simultânea ou drawdown de carteira.
 
 ## Próximo gate
+
+**Registro histórico de 2026-12-08:** as etapas sugeridas abaixo foram seguidas por campanhas e auditorias posteriores; não são autorização atual para retomada. D-006 encerrou a campanha de acumulação e D-007/D-009 restabeleceram o encerramento formal. O resultado da campanha micro-fluxo está nas fontes abaixo.
 
 O harness está pronto e a campanha de três janelas confirmou o que ele deve fazer: expor fragilidade. O próximo passo não é “otimizar parâmetros”, mas **obter janelas em períodos realmente distintos**. Sem diversidade temporal e de regime, B0/B1/B1b continua sendo validação de engenharia. O desenho proposto está no [protocolo de avaliação](../plans/2026-12-08-protocolo-avaliacao.md), ainda draft.
 

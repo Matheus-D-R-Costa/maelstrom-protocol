@@ -1,9 +1,9 @@
 # v6 — índice amplo de traders (Hyperliquid, shadow)
 
-**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e os testes localmente, sem consultas. **Ainda não autoriza** triagem, serviço novo nem mudança na OCI. Continua dentro de D-009: shadow em papel, sem capital, ordens ou chaves. A v5b segue intocada.
+**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e testes localmente. O registro abaixo informa triagem na OCI autorizada e iniciada em 2026-12-22; seu resultado e estado atual não foram verificados nesta revisão. D-010 por si só não a autoriza; subir serviço v6 exige autorização própria. Continua dentro de D-009: shadow em papel, sem capital nem ordens.
 
 ## Pergunta
-Um índice amplo de traders copiáveis, **sem escolha por desempenho**, com pesos por risco, trava de direção, alvo de volatilidade e livro consolidado, tem resultado líquido positivo e quedas menores que a v5b, daqui para frente e fora do universo de sobreviventes?
+Um índice amplo de traders copiáveis, sorteados sem ranking individual **após o filtro histórico de PnL de D-010**, com pesos por risco, trava de direção, alvo de volatilidade e livro consolidado, tem resultado líquido positivo e quedas menores que a v5b daqui para frente? O universo congelado reduz algumas fontes de viés futuro, mas mantém seleção anterior ao congelamento.
 
 ## Por que esta forma
 Resultado das simulações de 2026-12-21 ([relatório do Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md), [séries](../wiki/series-promocao-rebaixamento-hyperliquid.md), [motor de pesos](../wiki/motor-pesos-hyperliquid.md)):
@@ -22,8 +22,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Corte de saldo antes de congelar (decisão do fundador, 2026-12-22):** depois da triagem, o comando `freeze` consulta o saldo perp ao vivo (`clearinghouseState`) só das aprovadas e exclui quem tiver menos de US$ 10 mil, o mesmo piso da v5b. Motivo: na triagem apareceram aprovadas com saldo perp perto de zero (dinheiro em spot ou sacado), cuja razão posição ÷ saldo explodiria a carteira-alvo.
 - **Divisão (decisão do fundador, 2026-12-22):** com as aprovadas que sobrarem, o índice e o controle recebem n = mín(50, aprovadas ÷ 2) cada, na ordem sorteada, para A e C terem o mesmo tamanho. O mínimo é 25 por grupo (25 × 5% = 125%, então o teto de 5% ainda fecha). Com menos de 50 aprovadas, nada é congelado e o fundador decide.
 
-## Escolha dos traders (sem desempenho)
-- **Filtros de copiabilidade da v5b, sem os de PnL e consistência:**
+## Escolha dos traders (sem ranking após o pré-filtro de PnL)
+- **Filtros de copiabilidade da v5b**, sem ranking de consistência adicional; o pré-filtro de PnL de D-010 permanece obrigatório:
   - 5 ou mais ciclos fechados em 30 dias;
   - tempo mediano de posição entre 60 minutos e 14 dias;
   - no máximo 100 fills por dia;
@@ -31,7 +31,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
   - sem martingale;
   - posições abertas dentro do limite.
 - **Ordem de triagem:** embaralhamento com semente `20261221` dos 1.084 endereços em ordem crescente; a triagem avalia nessa ordem e para quando **100** contas passarem ou o universo acabar.
-- **Índice principal:** as **50** primeiras que passarem. **Índice-controle:** as **50** seguintes, disjuntas do principal.
+- **Índice principal e controle:** as primeiras `n` e as próximas `n` aprovadas, disjuntas, conforme a regra `n = mín(50, aprovadas ÷ 2)` e mínimo de 25 por grupo acima.
 - **Execução da triagem (decisão do fundador, 2026-12-22):** na OCI, em `~/maelstrom-v6`, separada da v5b; teto de 500 de peso por minuto (700 a partir de 2026-12-22 ~11:00 de Brasília, por decisão do fundador); checkpoint a cada 25 contas com retomada na mesma janela de 30 dias; para no primeiro erro ou HTTP 429, sem gravar a conta que falhou. Pior caso: as 1.084 contas, ~3,3 horas.
 
 ## Motor (fixado antes de rodar)
@@ -64,10 +64,12 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Favorável, não prova:** v6-A com líquido positivo nos cenários base e pessimista, maior queda menor que a da v6-B, e v6-C com o mesmo sinal da v6-A.
 - **Desfavorável:** v6-A com líquido ≤ 0 no cenário base.
 - **Inconclusivo:** qualquer outro caso.
-- **Teste histórico em paralelo, sem viés de sobrevivência:** em março de 2027, aplicar a regra do índice amplo ao universo congelado nos meses de dez/2026 a fev/2027 (~4.800 consultas `portfolio`, grátis, com autorização própria). Quem quebrar nesse período continua contado.
+- **Teste histórico em paralelo com universo congelado:** em março de 2027, aplicar a regra ao universo congelado nos meses de dez/2026 a fev/2027 (~4.800 consultas `portfolio`, grátis, com autorização própria). Quem quebrar nesse período continua contado; permanecem possíveis vieses de seleção e cobertura anteriores ao congelamento.
 
 ## Regra de parada ([D-012](../DECISIONS.md))
 A v6, junto com a observação da v5b, é o último teste estrutural limpo de copy trading direcional na Hyperliquid dentro de D-009. Se as duas falharem em entregar retorno líquido positivo nos 30 dias, não se cria v7 nem camadas extras.
+
+**D-013:** se uma delas for inconclusiva por poucos sinais ou dados incompletos, o encaminhamento será decidido na ocasião; isso não é automaticamente falha nem autorização para extensão, v7 ou novas camadas.
 
 ## Implementação
 Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_index.py`. Escolhas de implementação onde o plano não fixava detalhe:
@@ -80,7 +82,7 @@ Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_i
 
 ## Fora deste plano
 - **[Sinal contrário das contas voláteis](../wiki/sinal-contrario-volateis-hyperliquid.md):** não é filtro nem trava da v6. Seria uma segunda mudança ao mesmo tempo e impediria saber o que funcionou. Pode virar desafiante depois de testada.
-- **Seleção por desempenho, reseleção e rebaixamento:** já sem evidência.
+- **Ranking adicional por desempenho, reseleção e rebaixamento:** as variantes testadas ficaram sem evidência de vantagem; o pré-filtro de PnL de D-010 continua aplicável.
 
 ## Riscos
 - O índice amplo pode só refletir a média dos traders, que pode ser negativa depois de custos.

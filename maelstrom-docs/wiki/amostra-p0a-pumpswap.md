@@ -2,7 +2,7 @@
 titulo: "P0-A — Amostra Limitada de Eventos PumpSwap"
 tipo: wiki
 status: active
-atualizado: 2026-12-08
+atualizado: 2026-12-22
 decisoes: [D-003, D-004]
 supersede: []
 ---
@@ -82,7 +82,7 @@ A validação contra o estado real usou a conta da pool para obter as vaults e `
 
 O harness B0/B1/B1b foi executado offline sobre a amostra. Ele validou o pipeline e mostrou que B1b só teve média positiva antes de custos, com resultado concentrado em poucos trades; com 100 bps ilustrativos, ficou negativo. Ver [Harness B0/B1/B1b](harness-b0-b1b-pumpswap.md).
 
-O próximo gate não é otimizar parâmetros: é obter mais janelas temporais, sem alterar o harness nos dados de avaliação. Deposit real e eventos auxiliares permanecem pendentes, mas não bloqueiam o próximo passo de coleta/validação. Nenhum gasto, capital ou OCI foi liberado.
+**Próximo gate proposto em 2026-12-08:** obter mais janelas sem alterar o harness. Depois foram realizadas campanhas e auditorias; D-006 encerrou a campanha de acumulação sem retomada e D-007/D-009 restabeleceram o encerramento formal. Deposit real e eventos auxiliares continuam limites da amostra. Nenhum capital foi usado nesta execução.
 
 ## Fonte
 

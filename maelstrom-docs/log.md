@@ -1,5 +1,21 @@
 # Maelstrom — histórico documental
 
+## Revisão documental e interpretação de D-012 (2026-12-22)
+
+O fundador solicitou resolver os achados do lint e esclarecer dúvidas. Perguntado sobre resultado inconclusivo da v5b ou v6 após 30 dias por poucos sinais ou dados incompletos, escolheu **“Decidir na ocasião”**: não classificar automaticamente como falha nem autorizar extensão ou v7. Registrado em [D-013](DECISIONS.md), sem alterar D-012. A revisão atualiza status históricos, separa proposta de evidência e preserva lacunas; não modifica os experimentos ou seus dados.
+
+Leitura somente de status na OCI às 14:59 UTC: v4 inativa, v5b ativa, unidade `maelstrom-shadow-v6.service` não encontrada; o andamento da triagem v6 não foi consultado. No estado v5b salvo às 14:59:56 UTC, Principal sem posições e Controle com três posições abertas, sem saídas registradas. Sem ordem, alteração de serviço ou consulta de preços.
+
+Na conversa desta revisão, o fundador relatou que uma busca offline do Claudinho em 434 contas locais não identificou candidata com evidência suficiente de compras antecipadas recorrentes e saídas. É relato não verificado independentemente, limitado ao conjunto e à cobertura declarados; ver [Triagem Spot Hyperliquid](wiki/triagem-spot-hyperliquid.md). A investigação foi encerrada nesta rota, sem concluir sobre outras populações.
+
+## Hyperliquid — hipóteses fora da caixa e visão multi-bloco (2026-12-22)
+
+A pedido do fundador, registradas como hipóteses `draft` na wiki (sem aprovar estratégia, coleta nova, bot ou capital; dentro de D-009 e D-012):
+- [Pós-Cascata de Liquidações e Anti-Copy — Hyperliquid](wiki/pos-cascata-liquidacoes-hyperliquid.md): por que o anti-copy ingênuo 1:1 perde em taxas e tendências, e como explorar *crowding* alavancado e reversão pós-cascata usando `liquidationPx` público.
+- [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](wiki/confluencia-especialista-ativo-hyperliquid.md): foco em convergências raras de contas independentes com "pele em jogo" e filtro de especialista por moeda (`coin`), comparando limites frente a liquidações e migração.
+- [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](wiki/motor-consolidado-multibloco-hyperliquid.md): arquitetura quantitativa de validar cada bloco isoladamente (Bloco 1: v5b/v6; Bloco 2: *crowding*/liquidações; Bloco 3: grafo de migração; base mecânica opcional de *funding*/HLP), unificar só os aprovados em livro consolidado com *netting* global e calibração realista de expectativas (+10%/mês histórico vs retorno futuro e rotação comportamental vs PnL).
+- Atualizada [Troca de Carteiras e Traders que Somem — Hyperliquid](wiki/troca-carteiras-hyperliquid.md) com a hipótese da sonda *kill-fast* do grafo de migração (Bloco 3: verificar transferências internas vs saída via ponte/CEX em ~20 contas lucrativas que zeraram).
+
 ## Hyperliquid — decisões D-010 a D-012, v4 aposentada e motor da v6 (2026-12-22)
 
 Decisões explícitas do fundador, registradas em [DECISIONS.md](DECISIONS.md):

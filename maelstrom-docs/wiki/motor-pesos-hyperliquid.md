@@ -2,7 +2,7 @@
 titulo: "Motor de Pesos do Índice de Traders — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -18,8 +18,8 @@ O Gate v5b e suas extensões não acharam poder preditivo no ranking ([relatóri
 
 ## As quatro peças
 1. **Peso por evidência (encolhimento).** O retorno médio de cada trader é puxado em direção à média do universo, mais forte quando o histórico é curto ou ruidoso. É o estimador de Bayes empírico, também chamado de credibilidade em seguros. O peso é proporcional ao retorno encolhido dividido pela variância.
-2. **Atualização por pesos multiplicativos.** A cada período, o peso de cada trader é multiplicado por `exp(η × retorno)`. Vem do aprendizado online (algoritmo *Hedge*, Freund e Schapire, 1997; portfólio universal, Cover, 1991). A garantia teórica é ficar perto do melhor trader em retrospecto, sem precisar prever qual; não garante lucro.
-3. **Livro consolidado.** Somar as posições dos traders pelos pesos numa carteira-alvo por ativo e operar só a diferença: posições opostas se anulam sem custo e o atraso pesa menos. Ver o *netting* em [Rotação Contínua](rotacao-filtros-hyperliquid.md).
+2. **Atualização por pesos multiplicativos.** A cada período, o peso de cada trader é multiplicado por `exp(η × retorno)`. Métodos relacionados de aprendizado online têm limites de arrependimento sob hipóteses definidas de perdas e comparador; não se demonstrou que a variante com entradas, saídas, tetos e custos aqui tenha a mesma garantia nem que gere lucro.
+3. **Livro consolidado.** Somar posições ponderadas por ativo e operar a diferença pode evitar ordens opostas desnecessárias. Custos das posições líquidas remanescentes e atrasos continuam; a v5b apenas bloqueia a nova posição oposta, conforme [Rotação Contínua](rotacao-filtros-hyperliquid.md).
 4. **Travas no índice.** Limite de exposição líquida por direção e por ativo, para que uma alta forte não atinja todos ao mesmo tempo, como em agosto/2026. Pode usar o [sinal contrário das contas voláteis](sinal-contrario-volateis-hyperliquid.md) como termômetro.
 
 **Limite:** nenhuma peça cria edge. Se os traders não tiverem habilidade, o motor entrega um índice diversificado de traders menos custos.

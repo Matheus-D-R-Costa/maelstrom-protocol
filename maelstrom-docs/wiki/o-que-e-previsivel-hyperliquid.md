@@ -2,7 +2,7 @@
 titulo: "O Que É Previsível na Cópia de Traders — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -19,7 +19,7 @@ O objetivo não é saber o futuro. É encontrar algo que deixe as apostas **um p
 | O quê | Previsível? | Por quê |
 |---|---|---|
 | Volatilidade e correlação | Bem | Períodos agitados vêm em sequência; grupos com a mesma inclinação caem juntos (agosto/2026, ver [mercado ou habilidade](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)) |
-| Custos (taxa, slippage, atraso) | Quase certo | Dependem da mecânica, não do mercado |
+| Custos (taxa, slippage, atraso) | Parcialmente estimáveis | Tarifas podem ser conhecidas; spread, profundidade, latência e execução variam com mercado e infraestrutura |
 | Quebra | Razoavelmente | Alavancagem alta e martingale antecedem falência |
 | Quem vai perder | Melhor que quem vai ganhar | Ver evidência abaixo |
 | Quem vai ganhar mais | Fracamente, só numa minoria | Ver evidência abaixo |
@@ -29,13 +29,13 @@ O objetivo não é saber o futuro. É encontrar algo que deixe as apostas **um p
 - **Day traders em Taiwan:** Barber, Lee, Liu e Odean (2014, *The cross-section of speculator skill*). Uma **minoria pequena** de traders teria habilidade persistente; os melhores do passado continuariam ganhando, mas seriam uma fração pequena do total.
 
 ## O que isso sugere para o motor
-1. **Apoiar-se no previsível:** diversificação, peso por risco, travas de direção e corte de custos. Foram as peças que funcionaram nas simulações de 2026-12-21 ([séries](series-promocao-rebaixamento-hyperliquid.md), [motor de pesos](motor-pesos-hyperliquid.md)).
+1. **Testar controles de risco:** a diversificação e alguns pesos reduziram quedas nas simulações de 2026-12-21, sem demonstrar vantagem econômica. Travas de direção, livro consolidado e efeito de custos não foram testados nessas simulações ([séries](series-promocao-rebaixamento-hyperliquid.md), [motor de pesos](motor-pesos-hyperliquid.md)).
 2. **Usar filtros para evitar perdedores, não para achar vencedores.** É compatível com a pista do Gate v5b de que os aprovados tiveram com mais frequência meses positivos, sem retorno maior.
 3. **Dar peso à habilidade só devagar,** se ela aparecer com evidência acumulada, porque a minoria hábil, se existir, é pequena e difícil de separar da sorte ([H1, H3 e H5](sorte-ruido-selecao-hyperliquid.md)).
 4. **Lembrar que muito lucro em mercados não vem de previsão,** e sim de prestar serviço ou assumir risco: formação de mercado, arbitragem de *funding*, *vaults* de liquidação. Ver [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md).
 
 ## Como saber se vale para a Hyperliquid
-O teste do universo "como era na data" ([protocolo](../plans/2026-12-21-hyperliquid-gate-v5b.md)), que conta quem quebrou, é o primeiro a medir sem viés de sobrevivência:
+O teste do universo "como era na data" ([protocolo](../plans/2026-12-21-hyperliquid-gate-v5b.md)) inclui contas que perderam saldo após o corte e reduz esse viés, sem eliminar limitações de cobertura e seleção. Procura medir:
 - se os filtros evitam perdedores;
 - se há uma minoria com resultado persistente.
 

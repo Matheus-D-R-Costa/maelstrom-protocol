@@ -2,7 +2,7 @@
 titulo: "Escala e Monetização"
 tipo: wiki
 status: draft
-atualizado: 2026-12-18
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -35,7 +35,7 @@ Maximus propõe terminal/bot com taxa de execução de 0,5%–1%, assinatura/API
 Vender software não elimina custos, responsabilidade operacional, competição ou dependência dos provedores. Operação própria, produto para terceiros e LP são escopos diferentes; nenhuma dessas expansões foi aprovada como entrega inicial.
 
 ## Dependência central
-A prioridade proposta pela conversa é demonstrar um sinal útil e resultado executável. A decisão atual é construir o Maelstrom; modelo de cobrança, público, operação de recursos de terceiros e roadmap comercial continuam abertos.
+A prioridade proposta pela conversa era demonstrar um sinal útil e resultado executável. D-001 preserva a direção de produto; D-007/D-009 restabeleceram o encerramento formal, com triagem exploratória limitada. Modelo de cobrança e roadmap comercial continuam hipóteses, não autorização de construção.
 
 A Rodada 1 propõe encerrar ou reformular a operação ao esgotar orçamento de validação ou quando a capacidade não paga custos. O segundo cérebro pede separar suspensão da pesquisa, descarte de uma estratégia e inviabilidade comercial. Um encerramento por orçamento pode ser racional sem constituir prova de inexistência de vantagem. Os limites financeiros e a decisão de encerrar não foram aprovados nesta rodada.
 

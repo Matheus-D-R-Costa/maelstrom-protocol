@@ -2,7 +2,7 @@
 titulo: "Validação em Shadow Mode"
 tipo: wiki
 status: draft
-atualizado: 2026-12-07
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -25,7 +25,7 @@ Registro mínimo proposto nesta ingestão: sinal e justificativa, versão dos fi
 - Incluir ativos sem sucesso, liquidez desaparecida e períodos ruins, reduzindo viés de sobrevivência.
 - Escolher tamanho de amostra, duração, intervalos de incerteza e critérios de avanço/pausa antes de afirmar que existe edge.
 
-Esses critérios são propostas de validação derivadas dos limites da fonte. Ainda não há protocolo estatístico aprovado ou dataset disponível.
+Esses critérios gerais são propostas derivadas dos limites da fonte. Há datasets e protocolos específicos já executados, incluindo PumpSwap e Hyperliquid; isso não implica um protocolo geral aprovado nem cobertura completa. Ver [índice](../index.md).
 
 ## Experimentos propostos na Rodada 1
 Maximus propôs seleção histórica de carteiras (H1), simulação de atraso/custos (H2) e avaliação adversarial seguida de piloto (H3). O exemplo de 30 dias de seleção e 30 de teste é um desenho exploratório, não uma garantia de evidência suficiente. As três hipóteses e qualquer piloto continuam em discussão.
@@ -54,7 +54,7 @@ Esse gate é de dados, não de rentabilidade. **Não há capital real nesta fase
 
 **Status em 2026-12-08:** a [P0](viabilidade-coleta-p0.md) obteve cobertura exata de assinaturas em cinco slots internos e decodificou Buy/Sell em 99,33% das invocações Pump bem-sucedidas. Entretanto, a ordem de chegada no WebSocket não reproduziu a ordem intrasslot (193 inversões), `getTransaction` sofreu HTTP 429 após ~10 amostras e `blockSubscribe` não está disponível. O volume bruto medido foi ≈132 GB/dia.
 
-Não iniciar coleta longa, shadow ou gasto. A rota gratuita testada só apoia uma amostra curta de eventos, com ordem de slot e cobertura parcial explicitamente aceitas. A escolha entre amostra sem custo, teste com conta gratuita e cotação paga continua com o fundador. O primeiro harness B0/B1/B1b foi executado apenas como dry-run; ver [Harness B0/B1/B1b](harness-b0-b1b-pumpswap.md). O próximo passo está no [protocolo de avaliação](../plans/2026-12-08-protocolo-avaliacao.md), ainda draft.
+**Leitura histórica de 2026-12-08:** naquela etapa não se recomendava iniciar coleta longa ou shadow. Depois foram feitas amostras e campanhas PumpSwap; D-006 encerrou a campanha de acumulação sem retomada e D-007/D-009 restabeleceram o encerramento formal. Os shadows Hyperliquid são investigação separada; ver [decisões](../DECISIONS.md) e [índice](../index.md).
 
 ## Integridade temporal e incerteza
 - Construir universo, grafo, rótulos e características com os dados conhecidos em cada instante. O resultado de uma posição ainda aberta não pode entrar antecipadamente no histórico do alvo.
