@@ -3,7 +3,7 @@ titulo: "Troca de Carteiras e Traders que Somem — Hyperliquid"
 tipo: wiki
 status: draft
 atualizado: 2026-12-22
-decisoes: []
+decisoes: [D-014]
 supersede: []
 ---
 
@@ -53,7 +53,16 @@ Autorizada pelo fundador e executada desta máquina local (IPv4 distinto da OCI;
   2. **Position traders / risco de hedge externo:** `0xa3b4d5d5…` e `0xc1da911d…` **não** são HFT (43–59 fills/dia, sem *hedge overlap*), mas tinham `0` ciclos fechados em 30 dias porque carregam posições abertas longas (`SHORT BTC` de US$ 9,22 mi e US$ 8,52 mi). Todas as posições abertas relevantes entre os 6 destinos eram **100% vendidas** (~US$ 31,4 mi em *short* de BTC, ETH, HYPE e BCH), reforçando o risco de *hedge* fora da Hyperliquid ou *basis/funding* (consistente com o beta negativo ao BTC visto no [relatório do Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
   3. **Grafo como filtro antifalsa-confluência:** `0xa3b4d5d5…` e `0xc1da911d…` pertencem ao mesmo originador (`0x6df99d59…`); sem grafo, pareceriam duas baleias independentes vendendo BTC juntas.
 
-**Veredito da sonda:** **técnica confirmada, copiabilidade ainda não demonstrada.** A rota não morre por falta de rastro (justifica investigação futura de amostras maiores fora do top-20 mega-baleias, onde há mais *swing traders* de varejo/médio porte e menos *basis* institucional), mas permanece em espera enquanto v5b e v6 rodam na OCI (D-012).
+**Veredito parcial da sonda top-20:** técnica confirmada, copiabilidade não demonstrada; ficou pendente checar a faixa média, onde se esperava mais *swing* e menos *basis* institucional.
+
+## Fechamento na faixa média (2026-12-22)
+Autorizado pelo fundador e executado desta máquina local (IPv4 distinto da OCI; v5b e v6 intocadas) com o script `tools/hyperliquid/migration_probe.py` (4 testes), mesmos critérios de saída no lucro (pico de saldo ≥ US$ 50 mil, saldo perp final < US$ 1 mil, lucro final ≥ 80% do pico), faixa de PnL perp **US$ 200 mil a US$ 1 milhão**: **123 candidatas**, **20 sorteadas** com semente `20261222`. **73 consultas**, todas HTTP 200, zero 429, R$ 0. Dados em [probe-mid20.json](../raw/processed/2026-12-22-hyperliquid-migration-probe/probe-mid20.json).
+- **Rastro de saída:** 12 de 20 (60%) transferiram ≥ US$ 10 mil para outra carteira interna (39 destinos distintos); 4 só via bridge HyperEVM; 1 só saque externo; 3 sem saída identificável (uma com o ledger cortado em 2.000 linhas).
+- **Destinos:** checados os 15 maiores (90% dos US$ 27,9 mi transferidos, cobrindo 8 das 12 origens). A maioria eram carteiras de passagem, com saldo ≈ 0 hoje. Só **2 ativos e lucrativos**, e **os 2 já estão no leaderboard** (`inLB = True`). **0 ativos e lucrativos fora do leaderboard.**
+- **Copiabilidade v5b:** **0 de 2** passaram (uma com 100 fills/dia e saltos; outra sem ciclos fechados, posições abertas em HYPE e ZEC).
+- **Limite:** 24 destinos menores (10% do valor) não foram checados.
+
+**Veredito do Bloco 3 (2026-12-22):** **rastreável, mas sem *swing* copiável.** Nas duas faixas, o grafo interno encontra para onde o dinheiro vai, mas nenhum destino passou no filtro de copiabilidade (0/6 nas mega-baleias, 0/2 na faixa média), e na faixa média nenhum destino ativo estava fora do leaderboard. Pela regra fixada pelo fundador antes da sonda ([D-014](../DECISIONS.md)), o Bloco 3 está encerrado e não recebe mais tempo de pesquisa.
 
 ## Fonte
 - Pergunta do fundador em 2026-12-21 sobre traders que "sacam o dinheiro e somem, trocam de carteira", e explicação do assistente, registradas como hipótese a pedido do fundador.

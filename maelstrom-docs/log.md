@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — Bloco 3 encerrado: faixa média da sonda de migração (2026-12-22)
+
+A pedido do fundador, a mesma sonda *kill-fast* rodou desta máquina local (IPv4 distinto da OCI) em 20 contas sorteadas (semente `20261222`) de 123 com PnL perp entre US$ 200 mil e US$ 1 milhão que saíram no lucro; 73 consultas, todas HTTP 200, sem 429, R$ 0, v5b e v6 intocadas. 12/20 transferiram internamente, mas dos 15 maiores destinos (90% do valor) só 2 estão ativos e lucrativos, ambos já no leaderboard, e 0/2 passaram na copiabilidade da v5b. Com 0 aprovados nas duas faixas, o Bloco 3 foi encerrado como "rastreável mas sem *swing* copiável", conforme regra do fundador. Script `tools/hyperliquid/migration_probe.py`; dados em [probe-mid20.json](raw/processed/2026-12-22-hyperliquid-migration-probe/probe-mid20.json); ver [Troca de Carteiras](wiki/troca-carteiras-hyperliquid.md).
+
 ## Hyperliquid — sonda *kill-fast* do grafo de migração (2026-12-22)
 
 Autorizada pelo fundador e executada desta máquina local (IPv4 distinto da OCI; 107 consultas, todas HTTP 200, zero 429, R$ 0; v5b e v6 intocadas):

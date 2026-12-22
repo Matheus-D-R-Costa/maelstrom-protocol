@@ -1,0 +1,1261 @@
+{
+ "utc_start": "2026-12-22T17:04:15Z",
+ "seed": 20261222,
+ "band": [
+  200000.0,
+  1000000.0
+ ],
+ "candidates": 123,
+ "sampled": 20,
+ "stop": null,
+ "accounts": [
+  {
+   "address": "0x1337c163a5d5b60618ffceaf3a7f2130e607f39b",
+   "perp_pnl": 745099.29,
+   "peak_pnl": 846577.314222,
+   "peak_av": 451626.773893,
+   "last_av": 0.0,
+   "ledger_rows": 282,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1751462639631,
+     "type": "spotTransfer",
+     "usd": 199807.774589,
+     "dest": "0x3c5856920267893dceaa8db0a9fbf1915ad1a8e4"
+    },
+    {
+     "t": 1756157353393,
+     "type": "spotTransfer",
+     "usd": 109822.109384,
+     "dest": "0x628d5e3beea9631e4551ab5bba6f99efbe8b37ac"
+    },
+    {
+     "t": 1760139481343,
+     "type": "spotTransfer",
+     "usd": 101948.506819,
+     "dest": "0x3c5856920267893dceaa8db0a9fbf1915ad1a8e4"
+    },
+    {
+     "t": 1761747973618,
+     "type": "send",
+     "usd": 224942.291388,
+     "dest": "0x628d5e3beea9631e4551ab5bba6f99efbe8b37ac"
+    },
+    {
+     "t": 1762154683928,
+     "type": "send",
+     "usd": 10000.0,
+     "dest": "0x558685a1b98aed31dc01ff0ea696bcc9e9bab114"
+    },
+    {
+     "t": 1762192071721,
+     "type": "send",
+     "usd": 46456.69,
+     "dest": "0x558685a1b98aed31dc01ff0ea696bcc9e9bab114"
+    },
+    {
+     "t": 1762723582569,
+     "type": "send",
+     "usd": 29996.95,
+     "dest": "0x558685a1b98aed31dc01ff0ea696bcc9e9bab114"
+    },
+    {
+     "t": 1762772314708,
+     "type": "send",
+     "usd": 15008.92,
+     "dest": "0x558685a1b98aed31dc01ff0ea696bcc9e9bab114"
+    },
+    {
+     "t": 1776515490232,
+     "type": "send",
+     "usd": 60000.0,
+     "dest": "0x5e00b693eb2ba040caed7e21a374395527ad38d8"
+    },
+    {
+     "t": 1778256975633,
+     "type": "send",
+     "usd": 61187.0,
+     "dest": "0x5e00b693eb2ba040caed7e21a374395527ad38d8"
+    },
+    {
+     "t": 1778872041174,
+     "type": "send",
+     "usd": 50000.0,
+     "dest": "0x5e00b693eb2ba040caed7e21a374395527ad38d8"
+    },
+    {
+     "t": 1779445240093,
+     "type": "send",
+     "usd": 72990.0,
+     "dest": "0x5e00b693eb2ba040caed7e21a374395527ad38d8"
+    },
+    {
+     "t": 1779637600616,
+     "type": "send",
+     "usd": 100000.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779638882945,
+     "type": "send",
+     "usd": 30000.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779649598167,
+     "type": "send",
+     "usd": 55000.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779650457462,
+     "type": "send",
+     "usd": 25100.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779650474305,
+     "type": "send",
+     "usd": 15400.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779690906682,
+     "type": "send",
+     "usd": 36800.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1779787444376,
+     "type": "send",
+     "usd": 10600.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1785770375730,
+     "type": "send",
+     "usd": 76229.462183,
+     "dest": "0x5e00b693eb2ba040caed7e21a374395527ad38d8"
+    },
+    {
+     "t": 1785770521471,
+     "type": "send",
+     "usd": 22715.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    },
+    {
+     "t": 1786115656051,
+     "type": "send",
+     "usd": 90000.0,
+     "dest": "0x12732a091474485e45d76527f80f518331143055"
+    }
+   ],
+   "bridge_usd": 1639691.956634,
+   "withdraw_usd": 3482487.306069
+  },
+  {
+   "address": "0x14641a6c5b6e7f8a73a02a9bab7dae1efae595a3",
+   "perp_pnl": 378778.43,
+   "peak_pnl": 378778.43,
+   "peak_av": 461268.243117,
+   "last_av": 0.0,
+   "ledger_rows": 4,
+   "route": "unknown",
+   "internal": [],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 0.0
+  },
+  {
+   "address": "0x1bf629cd9f4dbcc9fca616ccf7a19891007f5bfa",
+   "perp_pnl": 879188.13,
+   "peak_pnl": 998591.724659,
+   "peak_av": 1275239.600798,
+   "last_av": 0.0,
+   "ledger_rows": 137,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1788693274788,
+     "type": "send",
+     "usd": 239964.0,
+     "dest": "0x54ae69637b7b7742d550cb5b9757db73a27d3456"
+    },
+    {
+     "t": 1789113914396,
+     "type": "send",
+     "usd": 771690.0,
+     "dest": "0x54ae69637b7b7742d550cb5b9757db73a27d3456"
+    },
+    {
+     "t": 1790677696790,
+     "type": "send",
+     "usd": 135428.6,
+     "dest": "0xf54bc31c245044e01fe68b1c1db562b3c256a8e8"
+    },
+    {
+     "t": 1795577155276,
+     "type": "send",
+     "usd": 237768.0,
+     "dest": "0x854da7918e13c83b83f2f6c02d2e8ca51140446a"
+    },
+    {
+     "t": 1796114701048,
+     "type": "send",
+     "usd": 182279.8472,
+     "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d"
+    },
+    {
+     "t": 1796645540767,
+     "type": "send",
+     "usd": 189024.0,
+     "dest": "0x854da7918e13c83b83f2f6c02d2e8ca51140446a"
+    },
+    {
+     "t": 1797497407002,
+     "type": "send",
+     "usd": 65300.634,
+     "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d"
+    },
+    {
+     "t": 1797574682687,
+     "type": "send",
+     "usd": 170889.884,
+     "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d"
+    },
+    {
+     "t": 1797576616975,
+     "type": "send",
+     "usd": 89691.132,
+     "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d"
+    },
+    {
+     "t": 1797576748104,
+     "type": "send",
+     "usd": 44873.0,
+     "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d"
+    }
+   ],
+   "bridge_usd": 8068854.855084,
+   "withdraw_usd": 249998.0
+  },
+  {
+   "address": "0x2312171890250347dbf1b082bdf7950504909e92",
+   "perp_pnl": 978197.17,
+   "peak_pnl": 981606.92806,
+   "peak_av": 970312.183464,
+   "last_av": 0.0,
+   "ledger_rows": 124,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1710920698416,
+     "type": "subAccountTransfer",
+     "usd": 20000.0,
+     "dest": "0x51c90fd8172f806cad29096171c185cb98df647e"
+    },
+    {
+     "t": 1711981640141,
+     "type": "subAccountTransfer",
+     "usd": 25000.0,
+     "dest": "0x51c90fd8172f806cad29096171c185cb98df647e"
+    },
+    {
+     "t": 1713083453443,
+     "type": "subAccountTransfer",
+     "usd": 10000.0,
+     "dest": "0x51c90fd8172f806cad29096171c185cb98df647e"
+    },
+    {
+     "t": 1719232921398,
+     "type": "subAccountTransfer",
+     "usd": 70249.0,
+     "dest": "0x51c90fd8172f806cad29096171c185cb98df647e"
+    },
+    {
+     "t": 1720264820705,
+     "type": "subAccountTransfer",
+     "usd": 22770.0,
+     "dest": "0x51c90fd8172f806cad29096171c185cb98df647e"
+    }
+   ],
+   "bridge_usd": 44.916,
+   "withdraw_usd": 2074211.449108
+  },
+  {
+   "address": "0x2b804617c6f63c040377e95bb276811747006f4b",
+   "perp_pnl": 925899.51,
+   "peak_pnl": 925899.51,
+   "peak_av": 201450.536877,
+   "last_av": 0.0,
+   "ledger_rows": 2000,
+   "route": "unknown",
+   "internal": [],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 0.0
+  },
+  {
+   "address": "0x32536c98f7fd6b47637452275a2297abcc4ff6ee",
+   "perp_pnl": 280546.59,
+   "peak_pnl": 291400.524275,
+   "peak_av": 516125.105395,
+   "last_av": 0.0,
+   "ledger_rows": 231,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1750512870133,
+     "type": "internalTransfer",
+     "usd": 30000.0,
+     "dest": "0xee7ff62e4f8bba7f51999e274b127663b2d1bf0a"
+    },
+    {
+     "t": 1783204956104,
+     "type": "send",
+     "usd": 31656.182168,
+     "dest": "0x17b23091574bf092633e500b346db3c8dc6dce4b"
+    },
+    {
+     "t": 1796428760736,
+     "type": "send",
+     "usd": 21137.81002,
+     "dest": "0xb798bcc4b3e11946947cc7435c3739e851ffe35d"
+    },
+    {
+     "t": 1796512875169,
+     "type": "send",
+     "usd": 50000.0,
+     "dest": "0x9a6d0e64835477359a3c70a09b28fc8fe5a22555"
+    },
+    {
+     "t": 1797333409727,
+     "type": "send",
+     "usd": 21005.239014,
+     "dest": "0xb798bcc4b3e11946947cc7435c3739e851ffe35d"
+    }
+   ],
+   "bridge_usd": 831399.371658,
+   "withdraw_usd": 2495454.273098001
+  },
+  {
+   "address": "0x3a732cb2ab4495ec52f1ca4c42b5f6b6c83ef6dd",
+   "perp_pnl": 200082.66,
+   "peak_pnl": 234163.069051,
+   "peak_av": 110352.968393,
+   "last_av": 0.0,
+   "ledger_rows": 315,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1766477040071,
+     "type": "send",
+     "usd": 26003.751036,
+     "dest": "0x5f2d22bc5a5a3fc1392306408994b4ba59b06df6"
+    },
+    {
+     "t": 1772361575476,
+     "type": "send",
+     "usd": 33129.948,
+     "dest": "0x1fdc06ba7c89b7f0dd22a3eca18cda6cf7592c79"
+    },
+    {
+     "t": 1772363927148,
+     "type": "send",
+     "usd": 13319.0,
+     "dest": "0x164d995a41025fcb20b3d258c764f5bcbc3d8b7d"
+    },
+    {
+     "t": 1778136396940,
+     "type": "send",
+     "usd": 65142.074405,
+     "dest": "0x759d1ba9bca42d3451854ef6f076e62d56e304c0"
+    },
+    {
+     "t": 1782858721770,
+     "type": "send",
+     "usd": 17550.9,
+     "dest": "0xe6452440ca02d86a6def29e1d271c01901d837a5"
+    },
+    {
+     "t": 1782862899962,
+     "type": "send",
+     "usd": 47968.36,
+     "dest": "0x9439505835d0d8e0f13d6cfeb6fc5947c014d328"
+    },
+    {
+     "t": 1782863924543,
+     "type": "send",
+     "usd": 17315.39306,
+     "dest": "0xa55da1c7fbbfb19c5f3841fc55b72754efeaedf1"
+    }
+   ],
+   "bridge_usd": 33814.433294999995,
+   "withdraw_usd": 137399.88619299998
+  },
+  {
+   "address": "0x5cb20485ede692b76ad1f12ee70d089437b99de8",
+   "perp_pnl": 313153.39,
+   "peak_pnl": 375599.23959,
+   "peak_av": 1061410.83959,
+   "last_av": 0.0,
+   "ledger_rows": 53,
+   "route": "bridge",
+   "internal": [],
+   "bridge_usd": 1295423.306096,
+   "withdraw_usd": 1000046.0
+  },
+  {
+   "address": "0x656c54089502d4ab36a35166b514ec761c33f4b7",
+   "perp_pnl": 407595.51,
+   "peak_pnl": 416001.82,
+   "peak_av": 1094268.990238,
+   "last_av": 0.0,
+   "ledger_rows": 222,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1737580793968,
+     "type": "spotTransfer",
+     "usd": 24047.456,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1737597401511,
+     "type": "spotTransfer",
+     "usd": 11650.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1737599488369,
+     "type": "spotTransfer",
+     "usd": 1909338.068513,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1738376971179,
+     "type": "spotTransfer",
+     "usd": 27211.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1738377080523,
+     "type": "spotTransfer",
+     "usd": 611167.5,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1738377421506,
+     "type": "spotTransfer",
+     "usd": 609727.5,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1738483509881,
+     "type": "internalTransfer",
+     "usd": 10000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738483525022,
+     "type": "internalTransfer",
+     "usd": 990000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738490524888,
+     "type": "internalTransfer",
+     "usd": 1000000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738495209480,
+     "type": "internalTransfer",
+     "usd": 1110000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738502133370,
+     "type": "internalTransfer",
+     "usd": 200000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738502613478,
+     "type": "internalTransfer",
+     "usd": 100000.0,
+     "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b"
+    },
+    {
+     "t": 1738667738093,
+     "type": "spotTransfer",
+     "usd": 25702.0,
+     "dest": "0x0013e99ddcfb678fcd383895ed50250eb85e5d22"
+    },
+    {
+     "t": 1738667747763,
+     "type": "spotTransfer",
+     "usd": 578516.309249,
+     "dest": "0x0013e99ddcfb678fcd383895ed50250eb85e5d22"
+    },
+    {
+     "t": 1739529841288,
+     "type": "spotTransfer",
+     "usd": 136250.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739529941875,
+     "type": "spotTransfer",
+     "usd": 136300.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739530076600,
+     "type": "spotTransfer",
+     "usd": 136395.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739530280207,
+     "type": "spotTransfer",
+     "usd": 272920.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739540074311,
+     "type": "spotTransfer",
+     "usd": 275230.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739540175893,
+     "type": "spotTransfer",
+     "usd": 275260.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739540664391,
+     "type": "spotTransfer",
+     "usd": 602646.0,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1739540876533,
+     "type": "spotTransfer",
+     "usd": 1285167.597409,
+     "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c"
+    },
+    {
+     "t": 1779929062966,
+     "type": "send",
+     "usd": 100000.0,
+     "dest": "0x3734095e5f39e425dfdeb1f995ecf06768221ce8"
+    },
+    {
+     "t": 1779931409935,
+     "type": "send",
+     "usd": 517937.505452,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779931432850,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779942489740,
+     "type": "send",
+     "usd": 500000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779948834800,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779948848624,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779948872193,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779949003788,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1779972114399,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780066959500,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780066979237,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780067042390,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780120911138,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780120928036,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780144739317,
+     "type": "send",
+     "usd": 300000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780144757867,
+     "type": "send",
+     "usd": 400000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780144773526,
+     "type": "send",
+     "usd": 110000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780148467526,
+     "type": "send",
+     "usd": 25000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780170428558,
+     "type": "send",
+     "usd": 160000.0,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1780185691695,
+     "type": "send",
+     "usd": 37360.244224,
+     "dest": "0x9ffdf919da72213588f7517598394cc5535bce40"
+    },
+    {
+     "t": 1784299251484,
+     "type": "send",
+     "usd": 10000.0,
+     "dest": "0x3734095e5f39e425dfdeb1f995ecf06768221ce8"
+    }
+   ],
+   "bridge_usd": 5429844.025799001,
+   "withdraw_usd": 5739407.565629999
+  },
+  {
+   "address": "0x8c50b477e61f4c8f8bf22c9e00627ef24c35e4db",
+   "perp_pnl": 751662.37,
+   "peak_pnl": 837558.161127,
+   "peak_av": 1781838.361127,
+   "last_av": 0.0,
+   "ledger_rows": 16,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1735733201480,
+     "type": "internalTransfer",
+     "usd": 272442.76,
+     "dest": "0xc9a1b2d45fe59dd681f157cd5ae715f3a5ebae7c"
+    },
+    {
+     "t": 1738291852846,
+     "type": "internalTransfer",
+     "usd": 159960.46,
+     "dest": "0xc9a1b2d45fe59dd681f157cd5ae715f3a5ebae7c"
+    },
+    {
+     "t": 1740737632516,
+     "type": "internalTransfer",
+     "usd": 259584.19,
+     "dest": "0xc9a1b2d45fe59dd681f157cd5ae715f3a5ebae7c"
+    },
+    {
+     "t": 1744010306690,
+     "type": "internalTransfer",
+     "usd": 528849.0,
+     "dest": "0xee8f1ae6a0c57ba3d3492dc0693819af18f614c2"
+    }
+   ],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 1032805.369409
+  },
+  {
+   "address": "0x8f25818ff64be1abee91abca70c306b33b602062",
+   "perp_pnl": 551699.96,
+   "peak_pnl": 554839.434474,
+   "peak_av": 103519.826073,
+   "last_av": 0.0,
+   "ledger_rows": 790,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1734752342082,
+     "type": "spotTransfer",
+     "usd": 2402470.7778,
+     "dest": "0x4406b5dc738573cb7c87084e8ea99a89a4601fbf"
+    }
+   ],
+   "bridge_usd": 7437145.971391,
+   "withdraw_usd": 4432334.241343999
+  },
+  {
+   "address": "0x942f2d75e01fa5eaf9e127b22326c12311ac5bc1",
+   "perp_pnl": 393646.69,
+   "peak_pnl": 393646.703442,
+   "peak_av": 286024.152338,
+   "last_av": 0.0,
+   "ledger_rows": 139,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1729391669002,
+     "type": "spotTransfer",
+     "usd": 100000.00968,
+     "dest": "0x48ec0004494081e8332589faf0747d568da79faf"
+    },
+    {
+     "t": 1729391689165,
+     "type": "spotTransfer",
+     "usd": 53815.661544,
+     "dest": "0x48ec0004494081e8332589faf0747d568da79faf"
+    },
+    {
+     "t": 1730982911875,
+     "type": "internalTransfer",
+     "usd": 306725.43,
+     "dest": "0x48ec0004494081e8332589faf0747d568da79faf"
+    },
+    {
+     "t": 1730983822559,
+     "type": "internalTransfer",
+     "usd": 25587.07,
+     "dest": "0x48ec0004494081e8332589faf0747d568da79faf"
+    },
+    {
+     "t": 1732884689132,
+     "type": "spotTransfer",
+     "usd": 483524.60327,
+     "dest": "0x48ec0004494081e8332589faf0747d568da79faf"
+    }
+   ],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 173080.650188
+  },
+  {
+   "address": "0x982acee024d2a283f1f9c853cd374f1f06165083",
+   "perp_pnl": 228192.24,
+   "peak_pnl": 228192.247998,
+   "peak_av": 73390.052586,
+   "last_av": 0.0,
+   "ledger_rows": 45,
+   "route": "withdraw",
+   "internal": [],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 274311.377998
+  },
+  {
+   "address": "0xa5c58190ee269cebd9c206b61101d075f46d4758",
+   "perp_pnl": 387660.56,
+   "peak_pnl": 437642.0,
+   "peak_av": 162676.8,
+   "last_av": 0.0,
+   "ledger_rows": 82,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1793088911987,
+     "type": "send",
+     "usd": 39939.367488,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1793144313238,
+     "type": "send",
+     "usd": 48953.161482,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1793144445773,
+     "type": "send",
+     "usd": 39954.566426,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1793157591262,
+     "type": "send",
+     "usd": 166277.582343,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1793158266691,
+     "type": "send",
+     "usd": 184756.5747,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1797138060316,
+     "type": "send",
+     "usd": 612708.723,
+     "dest": "0x9563e7c59a1f7f5775a0729963da7d865d9f57b7"
+    },
+    {
+     "t": 1797140317883,
+     "type": "send",
+     "usd": 133198.41257,
+     "dest": "0x9563e7c59a1f7f5775a0729963da7d865d9f57b7"
+    },
+    {
+     "t": 1797243122346,
+     "type": "send",
+     "usd": 141000.0,
+     "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d"
+    },
+    {
+     "t": 1797243961757,
+     "type": "send",
+     "usd": 136033.0322,
+     "dest": "0x9563e7c59a1f7f5775a0729963da7d865d9f57b7"
+    }
+   ],
+   "bridge_usd": 69293.902791,
+   "withdraw_usd": 0.0
+  },
+  {
+   "address": "0xb269326d7c94e2fcbdeaa1712a80d1fd8a2e51de",
+   "perp_pnl": 417907.98,
+   "peak_pnl": 418989.358713,
+   "peak_av": 282378.59449,
+   "last_av": 0.0,
+   "ledger_rows": 126,
+   "route": "bridge",
+   "internal": [],
+   "bridge_usd": 79900.964803,
+   "withdraw_usd": 1753191.9334510001
+  },
+  {
+   "address": "0xb34c45bb4a0d93e7b1e2b3eb667e120c0d3c6454",
+   "perp_pnl": 773985.47,
+   "peak_pnl": 806485.013362,
+   "peak_av": 1915694.769648,
+   "last_av": 0.0,
+   "ledger_rows": 118,
+   "route": "bridge",
+   "internal": [],
+   "bridge_usd": 395717.739159,
+   "withdraw_usd": 7995263.122706999
+  },
+  {
+   "address": "0xcea4e535d03086dbaa04c71675129654e92cc055",
+   "perp_pnl": 298444.96,
+   "peak_pnl": 311335.604531,
+   "peak_av": 642977.911563,
+   "last_av": 0.0,
+   "ledger_rows": 324,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1733568613670,
+     "type": "spotTransfer",
+     "usd": 237261.88944,
+     "dest": "0xf63867ea18a33318fbc1d4b0eaf908875f796b66"
+    },
+    {
+     "t": 1756214128440,
+     "type": "spotTransfer",
+     "usd": 110290.72188,
+     "dest": "0x57741d5449985af738e7307bc6833ba47d9c151b"
+    },
+    {
+     "t": 1777325713326,
+     "type": "send",
+     "usd": 163903.5,
+     "dest": "0x447231acdda5ec17afacc27375ce94203f1ab162"
+    },
+    {
+     "t": 1777936134680,
+     "type": "send",
+     "usd": 131908.053561,
+     "dest": "0x70e8d2957228cf400aa41a3fa6dac887e83b6a9d"
+    },
+    {
+     "t": 1777967675653,
+     "type": "send",
+     "usd": 29935.22,
+     "dest": "0x70e8d2957228cf400aa41a3fa6dac887e83b6a9d"
+    }
+   ],
+   "bridge_usd": 2565386.1094699996,
+   "withdraw_usd": 4621675.719792
+  },
+  {
+   "address": "0xe245cb4b55e4bb045df39c9221f97509fddc8b80",
+   "perp_pnl": 675529.63,
+   "peak_pnl": 675529.637851,
+   "peak_av": 495097.539697,
+   "last_av": 0.0,
+   "ledger_rows": 138,
+   "route": "internal",
+   "internal": [
+    {
+     "t": 1708963207599,
+     "type": "subAccountTransfer",
+     "usd": 10000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709024712364,
+     "type": "subAccountTransfer",
+     "usd": 20000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709087919456,
+     "type": "subAccountTransfer",
+     "usd": 30000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709087943645,
+     "type": "subAccountTransfer",
+     "usd": 30000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709286640224,
+     "type": "subAccountTransfer",
+     "usd": 20000.0,
+     "dest": "0x617a67806abc0dd1b8d62be06bd999ed9c24cb2c"
+    },
+    {
+     "t": 1709307370515,
+     "type": "subAccountTransfer",
+     "usd": 30000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709311720338,
+     "type": "subAccountTransfer",
+     "usd": 20000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709565144369,
+     "type": "subAccountTransfer",
+     "usd": 30000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709600949390,
+     "type": "subAccountTransfer",
+     "usd": 36001.491896,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1709664850737,
+     "type": "subAccountTransfer",
+     "usd": 59997.77,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1711692339753,
+     "type": "subAccountTransfer",
+     "usd": 10000.0,
+     "dest": "0x7bcdb1859465247c3e1929b8f35f12f120fc56c8"
+    },
+    {
+     "t": 1732977261916,
+     "type": "spotTransfer",
+     "usd": 737685.76,
+     "dest": "0x540ecb99f9d145768ebafb010911bcd63d5f09cd"
+    },
+    {
+     "t": 1732977299276,
+     "type": "spotTransfer",
+     "usd": 259461.4367,
+     "dest": "0x540ecb99f9d145768ebafb010911bcd63d5f09cd"
+    }
+   ],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 1758886.8188520002
+  },
+  {
+   "address": "0xe4f44bc4520d3161bef03f62967bc361082b3ae0",
+   "perp_pnl": 353384.55,
+   "peak_pnl": 356399.668781,
+   "peak_av": 275809.475735,
+   "last_av": 0.0,
+   "ledger_rows": 120,
+   "route": "bridge",
+   "internal": [],
+   "bridge_usd": 2071.518946,
+   "withdraw_usd": 589734.0107529999
+  },
+  {
+   "address": "0xf47a13b928e4ab593a4fbb738a4c979c9b179cae",
+   "perp_pnl": 263755.040002,
+   "peak_pnl": 305291.387466,
+   "peak_av": 1259394.214117,
+   "last_av": 2e-06,
+   "ledger_rows": 36,
+   "route": "unknown",
+   "internal": [],
+   "bridge_usd": 0.0,
+   "withdraw_usd": 0.0
+  }
+ ],
+ "destinations": [
+  {
+   "dest": "0xb865a5ffa2f7ec53123301fc969461afe499964c",
+   "received_usd": 6313310.121921999,
+   "from": [
+    "0x656c54089502d4ab36a35166b514ec761c33f4b7"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.0,
+   "perp_pnl": 0.0,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x9ffdf919da72213588f7517598394cc5535bce40",
+   "received_usd": 5350297.749675999,
+   "from": [
+    "0x656c54089502d4ab36a35166b514ec761c33f4b7"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 0.041044460000000005,
+   "perp_pnl": -4390967.23,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x63a1c8b1a07ae4e103b385f0cb26f33f9b76467b",
+   "received_usd": 3410000.0,
+   "from": [
+    "0x656c54089502d4ab36a35166b514ec761c33f4b7"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 0.00050607,
+   "perp_pnl": -200657.01,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x4406b5dc738573cb7c87084e8ea99a89a4601fbf",
+   "received_usd": 2402470.7778,
+   "from": [
+    "0x8f25818ff64be1abee91abca70c306b33b602062"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.006258,
+   "perp_pnl": 1809.45,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x54ae69637b7b7742d550cb5b9757db73a27d3456",
+   "received_usd": 1011654.0,
+   "from": [
+    "0x1bf629cd9f4dbcc9fca616ccf7a19891007f5bfa"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.0,
+   "perp_pnl": 0.0,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x540ecb99f9d145768ebafb010911bcd63d5f09cd",
+   "received_usd": 997147.1967,
+   "from": [
+    "0xe245cb4b55e4bb045df39c9221f97509fddc8b80"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 11.91318727,
+   "perp_pnl": -16450.182164,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x48ec0004494081e8332589faf0747d568da79faf",
+   "received_usd": 969652.774494,
+   "from": [
+    "0x942f2d75e01fa5eaf9e127b22326c12311ac5bc1"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 193359.04260436,
+   "perp_pnl": 541345.245348,
+   "open_positions": 0,
+   "active_profitable": true
+  },
+  {
+   "dest": "0x9563e7c59a1f7f5775a0729963da7d865d9f57b7",
+   "received_usd": 881940.16777,
+   "from": [
+    "0xa5c58190ee269cebd9c206b61101d075f46d4758"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 0.0,
+   "perp_pnl": -1724.57,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0xc9a1b2d45fe59dd681f157cd5ae715f3a5ebae7c",
+   "received_usd": 691987.4099999999,
+   "from": [
+    "0x8c50b477e61f4c8f8bf22c9e00627ef24c35e4db"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.0,
+   "perp_pnl": 0.0,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d",
+   "received_usd": 620881.252439,
+   "from": [
+    "0xa5c58190ee269cebd9c206b61101d075f46d4758"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 0.06257477,
+   "perp_pnl": 78334.65,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x0013e99ddcfb678fcd383895ed50250eb85e5d22",
+   "received_usd": 604218.309249,
+   "from": [
+    "0x656c54089502d4ab36a35166b514ec761c33f4b7"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 0.02759188,
+   "perp_pnl": 606261.645156,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d",
+   "received_usd": 553034.4972,
+   "from": [
+    "0x1bf629cd9f4dbcc9fca616ccf7a19891007f5bfa"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 354690.39097179,
+   "perp_pnl": 33814.47274,
+   "open_positions": 2,
+   "active_profitable": true
+  },
+  {
+   "dest": "0xee8f1ae6a0c57ba3d3492dc0693819af18f614c2",
+   "received_usd": 528849.0,
+   "from": [
+    "0x8c50b477e61f4c8f8bf22c9e00627ef24c35e4db"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.09872682,
+   "perp_pnl": 0.0,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x854da7918e13c83b83f2f6c02d2e8ca51140446a",
+   "received_usd": 426792.0,
+   "from": [
+    "0x1bf629cd9f4dbcc9fca616ccf7a19891007f5bfa"
+   ],
+   "in_leaderboard": false,
+   "effective_av": 0.0,
+   "perp_pnl": 0.0,
+   "open_positions": 0,
+   "active_profitable": false
+  },
+  {
+   "dest": "0x12732a091474485e45d76527f80f518331143055",
+   "received_usd": 385615.0,
+   "from": [
+    "0x1337c163a5d5b60618ffceaf3a7f2130e607f39b"
+   ],
+   "in_leaderboard": true,
+   "effective_av": 130488.64389348,
+   "perp_pnl": -44735.440853,
+   "open_positions": 0,
+   "active_profitable": false
+  }
+ ],
+ "copiability": [
+  {
+   "dest": "0x48ec0004494081e8332589faf0747d568da79faf",
+   "in_leaderboard": true,
+   "passed": false,
+   "reasons": [
+    "hft",
+    "jumps"
+   ],
+   "closed_cycles": 41,
+   "hold_median_min": 110.3033,
+   "fills_per_day": 100.36666666666666,
+   "opposite_overlap": 0.03137273008513942,
+   "open_positions_now": []
+  },
+  {
+   "dest": "0xaa8e4423ac93b26c5c897f5c9b053352a7b6876d",
+   "in_leaderboard": true,
+   "passed": false,
+   "reasons": [
+    "hft",
+    "swing",
+    "jumps"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 66.13333333333334,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [
+    "HYPE",
+    "ZEC"
+   ]
+  }
+ ],
+ "utc_end": "2026-12-22T17:07:33Z",
+ "calls": 73,
+ "weight": 1773,
+ "status_counts": {
+  "200": 73
+ }
+}
