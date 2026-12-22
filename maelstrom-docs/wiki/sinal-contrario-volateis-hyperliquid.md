@@ -2,7 +2,7 @@
 titulo: "Sinal Contrário das Contas Voláteis — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -39,6 +39,9 @@ Hipótese: quando muitas contas voláteis e alavancadas se amontoam na mesma dir
 4. **Versão barata, só como indício:** com os dados já baixados, ver se o PnL mensal conjunto das contas voláteis antecipa o retorno do BTC no mês seguinte. Mede o resultado delas, não a posição, então é fraca.
 
 A coleta nova exige autorização explícita e cuidado com o orçamento de IP dos *shadows* na OCI.
+
+## Protocolo proposto
+O teste *kill-fast* está desenhado, sem coleta autorizada, no [plano do Bloco 2](../plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md).
 
 ## Fonte
 - Proposta do assistente ao fundador em 2026-12-21, registrada como hipótese a pedido do fundador.

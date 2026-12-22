@@ -40,6 +40,9 @@ Em vez de operar o tempo todo, o algoritmo ficaria em caixa na maior parte do te
 2. **Comparação obrigatória:** vencer um gatilho simples baseado apenas em queda brusca de preço (para provar que o mapa de carteiras/liquidações agrega valor além do preço puro).
 3. **Orçamento de IP:** qualquer coleta nova exige autorização explícita e respeito ao teto de peso compartilhado com a v5b e a v6 na OCI.
 
+## Protocolo proposto
+O teste *kill-fast* está desenhado, sem coleta autorizada, no [plano do Bloco 2](../plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md).
+
 ## Fonte
 - Discussão de ideias fora da caixa entre o fundador e o assistente em 2026-12-22, registrada como hipótese a pedido do fundador.
 
