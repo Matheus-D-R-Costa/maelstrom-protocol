@@ -1,0 +1,48 @@
+{
+ "accounts": 100,
+ "universe": 1970,
+ "complete": false,
+ "with_perp": 100,
+ "cutoffs": [
+  {
+   "cutoff": "2026-02",
+   "forward": [
+    "2026-03",
+    "2026-04",
+    "2026-05"
+   ],
+   "absent": 0,
+   "ineligible": 77,
+   "A": 1,
+   "B": 22,
+   "A_projected_full": 20
+  },
+  {
+   "cutoff": "2026-05",
+   "forward": [
+    "2026-06",
+    "2026-07",
+    "2026-08"
+   ],
+   "absent": 0,
+   "ineligible": 72,
+   "A": 2,
+   "B": 26,
+   "A_projected_full": 39
+  },
+  {
+   "cutoff": "2026-08",
+   "forward": [
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ],
+   "absent": 0,
+   "ineligible": 66,
+   "A": 6,
+   "B": 28,
+   "A_projected_full": 118
+  }
+ ],
+ "pilot_decision": "seguir para a fase 2 (exige autoriza\u00e7\u00e3o)"
+}
