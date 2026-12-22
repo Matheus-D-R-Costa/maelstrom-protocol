@@ -15,6 +15,7 @@ Rodar só desta máquina local, com IPv4 distinto da OCI (v5b e v6 rodam lá). R
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import time
@@ -232,6 +233,21 @@ def fetch_funding(key: str) -> dict[str, Any]:
     return _log_run(f"funding-{key}", client, stop, {})
 
 
+def write_manifest() -> dict[str, Any]:
+    """Os dados brutos (candles/, funding/) ficam fora do git; o manifesto registra contagem e SHA-256 de cada um."""
+    files = {}
+    for sub in ("candles", "funding"):
+        for path in sorted((OUT / sub).glob("*.json")):
+            files[f"{sub}/{path.name}"] = {"bytes": path.stat().st_size,
+                                           "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    agg = hashlib.sha256("".join(f"{k}:{v['sha256']}\n" for k, v in files.items()).encode()).hexdigest()
+    out = {"utc": datetime.now(timezone.utc).isoformat(), "git_ignored": ["candles/", "funding/"],
+           "counts": {sub: sum(k.startswith(sub + "/") for k in files) for sub in ("candles", "funding")},
+           "total_bytes": sum(v["bytes"] for v in files.values()), "aggregate_sha256": agg, "files": files}
+    (OUT / "manifest.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    return {k: v for k, v in out.items() if k != "files"}
+
+
 # ----------------------------------------------------------------------------- análise (offline)
 
 def daily_funding(days: list[int], spans: list[list[int]], rows: list[list[Any]]) -> list[float | None]:
@@ -303,7 +319,7 @@ def analyze() -> dict[str, Any]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("cmd", choices=["meta", "candles", "universe", "funding", "analyze"])
+    p.add_argument("cmd", choices=["meta", "candles", "universe", "funding", "analyze", "manifest"])
     p.add_argument("--pilot", action="store_true")
     p.add_argument("--top", choices=["top10", "top20"], default="top10")
     a = p.parse_args()
@@ -315,6 +331,8 @@ def main() -> None:
         res = build_universe()
     elif a.cmd == "funding":
         res = fetch_funding(a.top)
+    elif a.cmd == "manifest":
+        res = write_manifest()
     else:
         out = analyze()
         res = {"verdict": out["verdict"], "eval_days": out["eval_days"]}
