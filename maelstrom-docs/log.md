@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — carry de funding encerrado (D-016) e plano de momentum (2026-12-22)
+
+O fundador registrou o encerramento do carry de *funding* delta-neutro neste regime como [D-016](DECISIONS.md). Também pediu um último teste kill-fast 100% offline, de tendência e momentum nos mesmos 10 perps já salvos. O [plano](plans/2026-12-22-hyperliquid-momentum.md) foi pré-registrado antes da análise, com zero consultas à API; v5b e v6 intocadas.
+
 ## Hyperliquid — carry de funding delta-neutro: PARAR (2026-12-22)
 
 A pedido do fundador, depois de D-015, foi feito um teste kill-fast 100% offline (zero consultas, OCI intocada) sobre o *funding* já salvo das 10 moedas da etapa A do Bloco 2. O plano foi pré-registrado (`94b1a9c`); a emenda ao F1 contra o vaivém foi feita antes da rodada (`ad6e018`). Script `tools/hyperliquid/funding_carry.py` (5 testes).
