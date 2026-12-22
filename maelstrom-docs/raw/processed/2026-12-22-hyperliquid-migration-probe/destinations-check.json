@@ -1,0 +1,343 @@
+[
+ {
+  "dest": "0x703c65097b0caeeb6742bebd12b04b337d931b94",
+  "in_leaderboard": false,
+  "perp_av": 79.167835,
+  "spot_stables": 0.0,
+  "eff_av": 79.167835,
+  "open_pos": 0,
+  "perp_pnl_all": -308182.182165,
+  "perp_pnl_recent": -276124.69583,
+  "from": [
+   [
+    1,
+    "0x162cc7c8",
+    "subAccountTransfer",
+    "2026-07-03",
+    "$200,000"
+   ],
+   [
+    1,
+    "0x162cc7c8",
+    "subAccountTransfer",
+    "2026-07-06",
+    "$40,000"
+   ]
+  ]
+ },
+ {
+  "dest": "0xa6fab1996dac91ad42c4ad55ec7132f4750a4f8a",
+  "in_leaderboard": false,
+  "perp_av": 110000.0,
+  "spot_stables": 17829.30870846,
+  "eff_av": 127829.30870846,
+  "open_pos": 0,
+  "perp_pnl_all": 45360.52,
+  "perp_pnl_recent": -9.000003046821803e-06,
+  "from": [
+   [
+    1,
+    "0x162cc7c8",
+    "subAccountTransfer",
+    "2026-07-27",
+    "$200,000"
+   ]
+  ]
+ },
+ {
+  "dest": "0xc6ac58a7a63339898aeda32499a8238a46d88e84",
+  "in_leaderboard": false,
+  "perp_av": 11792.258562,
+  "spot_stables": 0.0,
+  "eff_av": 11792.258562,
+  "open_pos": 0,
+  "perp_pnl_all": 1178781.988562,
+  "perp_pnl_recent": -4640.561755999923,
+  "from": [
+   [
+    1,
+    "0x162cc7c8",
+    "subAccountTransfer",
+    "2026-07-14",
+    "$32,000"
+   ]
+  ]
+ },
+ {
+  "dest": "0x58b27998b4ff896949d5f57466b259e50ee211f3",
+  "in_leaderboard": true,
+  "perp_av": 1535710.260231,
+  "spot_stables": 1537826.7533464998,
+  "eff_av": 3073537.0135774994,
+  "open_pos": 3,
+  "perp_pnl_all": 269763.444006,
+  "perp_pnl_recent": -560596.8851040001,
+  "from": [
+   [
+    2,
+    "0x350e33a7",
+    "send",
+    "2026-11-30",
+    "10141.122457 HYPE"
+   ],
+   [
+    2,
+    "0x350e33a7",
+    "send",
+    "2026-11-30",
+    "9011.1596395 USDC"
+   ]
+  ]
+ },
+ {
+  "dest": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+  "in_leaderboard": true,
+  "perp_av": 3097975.01607,
+  "spot_stables": 0.0,
+  "eff_av": 3097975.01607,
+  "open_pos": 0,
+  "perp_pnl_all": 91552618.973127,
+  "perp_pnl_recent": 3102423.3768129945,
+  "from": [
+   [
+    2,
+    "0x350e33a7",
+    "vaultDeposit",
+    "2026-02-18",
+    "$200,000"
+   ],
+   [
+    17,
+    "0xf1c0dab1",
+    "vaultDeposit",
+    "2025-10-10",
+    "$3,013,368"
+   ]
+  ]
+ },
+ {
+  "dest": "0x12f7022790b308a6e57deb32eca5c6b4cf31992f",
+  "in_leaderboard": false,
+  "perp_av": 0.0,
+  "spot_stables": 0.0,
+  "eff_av": 0.0,
+  "open_pos": 0,
+  "perp_pnl_all": 0.0,
+  "perp_pnl_recent": 0.0,
+  "from": [
+   [
+    4,
+    "0x4016f161",
+    "spotTransfer",
+    "2025-09-29",
+    "$48"
+   ]
+  ]
+ },
+ {
+  "dest": "0x8ae4c5b303bc77c3aa68f2b71f37c9fa6d3b3d60",
+  "in_leaderboard": true,
+  "perp_av": 0.0,
+  "spot_stables": 5e-07,
+  "eff_av": 5e-07,
+  "open_pos": 0,
+  "perp_pnl_all": -6543844.62,
+  "perp_pnl_recent": -3661168.0142860003,
+  "from": [
+   [
+    4,
+    "0x4016f161",
+    "send",
+    "2026-01-06",
+    "91.18962016 USDC"
+   ]
+  ]
+ },
+ {
+  "dest": "0xb7dbb7fb699151ae5fb167d6d3d3c577fd923a61",
+  "in_leaderboard": false,
+  "perp_av": 0.0,
+  "spot_stables": 0.0,
+  "eff_av": 0.0,
+  "open_pos": 0,
+  "perp_pnl_all": 0.0,
+  "perp_pnl_recent": 0.0,
+  "from": [
+   [
+    4,
+    "0x4016f161",
+    "spotTransfer",
+    "2025-10-01",
+    "$800"
+   ],
+   [
+    4,
+    "0x4016f161",
+    "spotTransfer",
+    "2025-10-01",
+    "$3,037,238"
+   ]
+  ]
+ },
+ {
+  "dest": "0xded5f0d822022b099c3d4a71a0f33c37bdaf694d",
+  "in_leaderboard": false,
+  "perp_av": 0.0,
+  "spot_stables": 0.0,
+  "eff_av": 0.0,
+  "open_pos": 0,
+  "perp_pnl_all": 0.0,
+  "perp_pnl_recent": 0.0,
+  "from": [
+   [
+    4,
+    "0x4016f161",
+    "spotTransfer",
+    "2025-10-01",
+    "100.0 UXPL"
+   ],
+   [
+    4,
+    "0x4016f161",
+    "spotTransfer",
+    "2025-10-01",
+    "3036938.4983000001 UXPL"
+   ]
+  ]
+ },
+ {
+  "dest": "0x22986e51516d7e6baa3f5f2bde7c78d35f72945d",
+  "in_leaderboard": false,
+  "perp_av": 24813.07794,
+  "spot_stables": 26835.15808,
+  "eff_av": 51648.23602,
+  "open_pos": 1,
+  "perp_pnl_all": -5179.71206,
+  "perp_pnl_recent": 2450.759849,
+  "from": [
+   [
+    9,
+    "0x6df99d59",
+    "subAccountTransfer",
+    "2025-08-27",
+    "$25,000"
+   ]
+  ]
+ },
+ {
+  "dest": "0xa3b4d5d50ad9b2b72245344dc9d365c0653909bc",
+  "in_leaderboard": false,
+  "perp_av": 875096.49839,
+  "spot_stables": 887569.5560890699,
+  "eff_av": 1762666.05447907,
+  "open_pos": 1,
+  "perp_pnl_all": 1578609.734326,
+  "perp_pnl_recent": 527138.0995090001,
+  "from": [
+   [
+    9,
+    "0x6df99d59",
+    "send",
+    "2026-12-09",
+    "604998.6 USDC"
+   ]
+  ]
+ },
+ {
+  "dest": "0xc1da911d88e66c2664ba316f6ba3b516751c5270",
+  "in_leaderboard": false,
+  "perp_av": 782925.068072,
+  "spot_stables": 793004.72854428,
+  "eff_av": 1575929.79661628,
+  "open_pos": 1,
+  "perp_pnl_all": 345357.068072,
+  "perp_pnl_recent": -79027.00156200002,
+  "from": [
+   [
+    9,
+    "0x6df99d59",
+    "send",
+    "2026-12-06",
+    "449999.94069 USDC"
+   ],
+   [
+    9,
+    "0x6df99d59",
+    "send",
+    "2026-12-09",
+    "550000.0 USDC"
+   ]
+  ]
+ },
+ {
+  "dest": "0xd8cfca9c327bc8ee552aa0e63406628fa21f50bb",
+  "in_leaderboard": false,
+  "perp_av": 6273.592319,
+  "spot_stables": 30710.118978,
+  "eff_av": 36983.711297,
+  "open_pos": 1,
+  "perp_pnl_all": 93710.182319,
+  "perp_pnl_recent": 5496.809395999997,
+  "from": [
+   [
+    9,
+    "0x6df99d59",
+    "subAccountTransfer",
+    "2025-10-16",
+    "$1,000,000"
+   ]
+  ]
+ },
+ {
+  "dest": "0xbdb1006812f7b24b1758a83f7aa9daa3e529c086",
+  "in_leaderboard": false,
+  "perp_av": 0.0,
+  "spot_stables": 0.0,
+  "eff_av": 0.0,
+  "open_pos": 0,
+  "perp_pnl_all": 0.0,
+  "perp_pnl_recent": 0.0,
+  "from": [
+   [
+    12,
+    "0x3f7bac9e",
+    "spotTransfer",
+    "2025-08-25",
+    "4041.5228436 UETH"
+   ],
+   [
+    12,
+    "0x3f7bac9e",
+    "spotTransfer",
+    "2025-08-25",
+    "$4,042"
+   ]
+  ]
+ },
+ {
+  "dest": "0xe70d9077e13b992cdcac634b75b70314b99961a3",
+  "in_leaderboard": false,
+  "perp_av": 0.0,
+  "spot_stables": 0.00047653,
+  "eff_av": 0.00047653,
+  "open_pos": 0,
+  "perp_pnl_all": 0.0,
+  "perp_pnl_recent": 0.0,
+  "from": [
+   [
+    14,
+    "0x906d31b2",
+    "send",
+    "2026-06-26",
+    "0.0005 UBTC"
+   ],
+   [
+    14,
+    "0x906d31b2",
+    "send",
+    "2026-06-26",
+    "8.218541068 UBTC"
+   ]
+  ]
+ }
+]

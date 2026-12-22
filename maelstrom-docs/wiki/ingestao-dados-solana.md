@@ -2,7 +2,7 @@
 titulo: "Ingestão de Dados Solana"
 tipo: wiki
 status: draft
-atualizado: 2026-12-07
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -67,7 +67,7 @@ Os programas ilustrativos on-chain não fazem análise de grafos nem garantem an
 - [Primeira conversa com Maximus](../raw/processed/first-conversation-maximus.md), linhas 19, 35, 515–518 e 540–549. Lacunas operacionais acima são análise documental desta ingestão.
 - [Rodada 2 — síntese](../raw/processed/2026-12-07-maximus-rodada-2-sintese.md), convenções/população; [Rodada 4 — síntese](../raw/processed/2026-12-07-maximus-rodada-4-sintese.md), resposta 17; [revisões](../plans/2026-12-07-revisoes-rodadas-2-a-4.md), R4-05/R4-06. Especificações e custos ainda não validados.
 - [Solana — logsSubscribe](https://solana.com/docs/rpc/websocket/logssubscribe), [blockSubscribe](https://solana.com/docs/rpc/websocket/blocksubscribe) e [getBlock](https://solana.com/docs/rpc/http/getblock), consultados em 2026-12-08 para desenhar a sonda; não comprovam cobertura do free tier.
-- [PumpSwap README](https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_README.md) e [instruções v2](https://github.com/pump-fun/pump-public-docs/blob/main/docs/instructions/PUMP_SWAP_TRADE_V2.md), consultados para reconhecer estado e taxas; o adaptador ainda não foi implementado.
+- [PumpSwap README](https://raw.githubusercontent.com/pump-fun/pump-public-docs/main/docs/PUMP_SWAP_README.md) e [instruções v2](https://github.com/pump-fun/pump-public-docs/blob/main/docs/instructions/PUMP_SWAP_TRADE_V2.md), consultados para reconhecer estado e taxas. Posteriormente, um adaptador offline foi implementado e avaliado na [amostra P0-A](amostra-p0a-pumpswap.md); isso não prova cobertura completa de todos os eventos.
 
 ## Páginas relacionadas
 - [Funding Graph](funding-graph.md)

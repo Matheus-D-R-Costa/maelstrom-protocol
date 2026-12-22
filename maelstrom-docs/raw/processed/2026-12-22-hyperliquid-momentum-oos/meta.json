@@ -1,0 +1,945 @@
+{
+ "end_ms": 1797897600000,
+ "coins": [
+  {
+   "name": "BTC",
+   "delisted": false
+  },
+  {
+   "name": "ETH",
+   "delisted": false
+  },
+  {
+   "name": "ATOM",
+   "delisted": false
+  },
+  {
+   "name": "MATIC",
+   "delisted": true
+  },
+  {
+   "name": "DYDX",
+   "delisted": false
+  },
+  {
+   "name": "SOL",
+   "delisted": false
+  },
+  {
+   "name": "AVAX",
+   "delisted": false
+  },
+  {
+   "name": "BNB",
+   "delisted": false
+  },
+  {
+   "name": "APE",
+   "delisted": false
+  },
+  {
+   "name": "OP",
+   "delisted": false
+  },
+  {
+   "name": "LTC",
+   "delisted": false
+  },
+  {
+   "name": "ARB",
+   "delisted": false
+  },
+  {
+   "name": "DOGE",
+   "delisted": false
+  },
+  {
+   "name": "INJ",
+   "delisted": false
+  },
+  {
+   "name": "SUI",
+   "delisted": false
+  },
+  {
+   "name": "kPEPE",
+   "delisted": false
+  },
+  {
+   "name": "CRV",
+   "delisted": false
+  },
+  {
+   "name": "LDO",
+   "delisted": false
+  },
+  {
+   "name": "LINK",
+   "delisted": false
+  },
+  {
+   "name": "STX",
+   "delisted": false
+  },
+  {
+   "name": "RNDR",
+   "delisted": true
+  },
+  {
+   "name": "CFX",
+   "delisted": false
+  },
+  {
+   "name": "FTM",
+   "delisted": true
+  },
+  {
+   "name": "GMX",
+   "delisted": false
+  },
+  {
+   "name": "SNX",
+   "delisted": false
+  },
+  {
+   "name": "XRP",
+   "delisted": false
+  },
+  {
+   "name": "BCH",
+   "delisted": false
+  },
+  {
+   "name": "APT",
+   "delisted": false
+  },
+  {
+   "name": "AAVE",
+   "delisted": false
+  },
+  {
+   "name": "COMP",
+   "delisted": false
+  },
+  {
+   "name": "MKR",
+   "delisted": true
+  },
+  {
+   "name": "WLD",
+   "delisted": false
+  },
+  {
+   "name": "FXS",
+   "delisted": true
+  },
+  {
+   "name": "HPOS",
+   "delisted": true
+  },
+  {
+   "name": "RLB",
+   "delisted": true
+  },
+  {
+   "name": "UNIBOT",
+   "delisted": true
+  },
+  {
+   "name": "YGG",
+   "delisted": false
+  },
+  {
+   "name": "TRX",
+   "delisted": false
+  },
+  {
+   "name": "kSHIB",
+   "delisted": false
+  },
+  {
+   "name": "UNI",
+   "delisted": false
+  },
+  {
+   "name": "SEI",
+   "delisted": false
+  },
+  {
+   "name": "RUNE",
+   "delisted": false
+  },
+  {
+   "name": "OX",
+   "delisted": true
+  },
+  {
+   "name": "FRIEND",
+   "delisted": true
+  },
+  {
+   "name": "SHIA",
+   "delisted": true
+  },
+  {
+   "name": "CYBER",
+   "delisted": true
+  },
+  {
+   "name": "ZRO",
+   "delisted": false
+  },
+  {
+   "name": "BLZ",
+   "delisted": true
+  },
+  {
+   "name": "DOT",
+   "delisted": false
+  },
+  {
+   "name": "BANANA",
+   "delisted": false
+  },
+  {
+   "name": "TRB",
+   "delisted": false
+  },
+  {
+   "name": "FTT",
+   "delisted": true
+  },
+  {
+   "name": "LOOM",
+   "delisted": true
+  },
+  {
+   "name": "OGN",
+   "delisted": true
+  },
+  {
+   "name": "RDNT",
+   "delisted": true
+  },
+  {
+   "name": "ARK",
+   "delisted": true
+  },
+  {
+   "name": "BNT",
+   "delisted": true
+  },
+  {
+   "name": "CANTO",
+   "delisted": true
+  },
+  {
+   "name": "REQ",
+   "delisted": true
+  },
+  {
+   "name": "BIGTIME",
+   "delisted": false
+  },
+  {
+   "name": "KAS",
+   "delisted": false
+  },
+  {
+   "name": "ORBS",
+   "delisted": true
+  },
+  {
+   "name": "BLUR",
+   "delisted": false
+  },
+  {
+   "name": "TIA",
+   "delisted": false
+  },
+  {
+   "name": "BSV",
+   "delisted": false
+  },
+  {
+   "name": "ADA",
+   "delisted": false
+  },
+  {
+   "name": "TON",
+   "delisted": true
+  },
+  {
+   "name": "MINA",
+   "delisted": false
+  },
+  {
+   "name": "POLYX",
+   "delisted": false
+  },
+  {
+   "name": "GAS",
+   "delisted": false
+  },
+  {
+   "name": "PENDLE",
+   "delisted": false
+  },
+  {
+   "name": "STG",
+   "delisted": true
+  },
+  {
+   "name": "FET",
+   "delisted": false
+  },
+  {
+   "name": "STRAX",
+   "delisted": true
+  },
+  {
+   "name": "NEAR",
+   "delisted": false
+  },
+  {
+   "name": "MEME",
+   "delisted": false
+  },
+  {
+   "name": "ORDI",
+   "delisted": false
+  },
+  {
+   "name": "BADGER",
+   "delisted": true
+  },
+  {
+   "name": "NEO",
+   "delisted": false
+  },
+  {
+   "name": "ZEN",
+   "delisted": false
+  },
+  {
+   "name": "FIL",
+   "delisted": false
+  },
+  {
+   "name": "PYTH",
+   "delisted": false
+  },
+  {
+   "name": "SUSHI",
+   "delisted": false
+  },
+  {
+   "name": "ILV",
+   "delisted": true
+  },
+  {
+   "name": "IMX",
+   "delisted": false
+  },
+  {
+   "name": "kBONK",
+   "delisted": false
+  },
+  {
+   "name": "GMT",
+   "delisted": false
+  },
+  {
+   "name": "SUPER",
+   "delisted": false
+  },
+  {
+   "name": "USTC",
+   "delisted": true
+  },
+  {
+   "name": "NFTI",
+   "delisted": true
+  },
+  {
+   "name": "JUP",
+   "delisted": false
+  },
+  {
+   "name": "kLUNC",
+   "delisted": false
+  },
+  {
+   "name": "RSR",
+   "delisted": false
+  },
+  {
+   "name": "GALA",
+   "delisted": false
+  },
+  {
+   "name": "JTO",
+   "delisted": false
+  },
+  {
+   "name": "NTRN",
+   "delisted": true
+  },
+  {
+   "name": "ACE",
+   "delisted": false
+  },
+  {
+   "name": "MAV",
+   "delisted": true
+  },
+  {
+   "name": "WIF",
+   "delisted": false
+  },
+  {
+   "name": "CAKE",
+   "delisted": false
+  },
+  {
+   "name": "PEOPLE",
+   "delisted": false
+  },
+  {
+   "name": "ENS",
+   "delisted": false
+  },
+  {
+   "name": "ETC",
+   "delisted": false
+  },
+  {
+   "name": "XAI",
+   "delisted": false
+  },
+  {
+   "name": "MANTA",
+   "delisted": false
+  },
+  {
+   "name": "UMA",
+   "delisted": false
+  },
+  {
+   "name": "ONDO",
+   "delisted": false
+  },
+  {
+   "name": "ALT",
+   "delisted": false
+  },
+  {
+   "name": "ZETA",
+   "delisted": false
+  },
+  {
+   "name": "DYM",
+   "delisted": false
+  },
+  {
+   "name": "MAVIA",
+   "delisted": true
+  },
+  {
+   "name": "W",
+   "delisted": false
+  },
+  {
+   "name": "PANDORA",
+   "delisted": true
+  },
+  {
+   "name": "STRK",
+   "delisted": false
+  },
+  {
+   "name": "PIXEL",
+   "delisted": true
+  },
+  {
+   "name": "AI",
+   "delisted": true
+  },
+  {
+   "name": "TAO",
+   "delisted": false
+  },
+  {
+   "name": "AR",
+   "delisted": false
+  },
+  {
+   "name": "MYRO",
+   "delisted": true
+  },
+  {
+   "name": "kFLOKI",
+   "delisted": false
+  },
+  {
+   "name": "BOME",
+   "delisted": false
+  },
+  {
+   "name": "ETHFI",
+   "delisted": false
+  },
+  {
+   "name": "ENA",
+   "delisted": false
+  },
+  {
+   "name": "MNT",
+   "delisted": false
+  },
+  {
+   "name": "TNSR",
+   "delisted": false
+  },
+  {
+   "name": "SAGA",
+   "delisted": false
+  },
+  {
+   "name": "MERL",
+   "delisted": false
+  },
+  {
+   "name": "HBAR",
+   "delisted": false
+  },
+  {
+   "name": "POPCAT",
+   "delisted": false
+  },
+  {
+   "name": "OMNI",
+   "delisted": true
+  },
+  {
+   "name": "EIGEN",
+   "delisted": false
+  },
+  {
+   "name": "REZ",
+   "delisted": false
+  },
+  {
+   "name": "NOT",
+   "delisted": false
+  },
+  {
+   "name": "TURBO",
+   "delisted": false
+  },
+  {
+   "name": "BRETT",
+   "delisted": false
+  },
+  {
+   "name": "IO",
+   "delisted": false
+  },
+  {
+   "name": "ZK",
+   "delisted": false
+  },
+  {
+   "name": "BLAST",
+   "delisted": true
+  },
+  {
+   "name": "LISTA",
+   "delisted": true
+  },
+  {
+   "name": "MEW",
+   "delisted": true
+  },
+  {
+   "name": "RENDER",
+   "delisted": false
+  },
+  {
+   "name": "kDOGS",
+   "delisted": true
+  },
+  {
+   "name": "POL",
+   "delisted": false
+  },
+  {
+   "name": "CATI",
+   "delisted": true
+  },
+  {
+   "name": "CELO",
+   "delisted": false
+  },
+  {
+   "name": "HMSTR",
+   "delisted": false
+  },
+  {
+   "name": "SCR",
+   "delisted": true
+  },
+  {
+   "name": "NEIROETH",
+   "delisted": true
+  },
+  {
+   "name": "kNEIRO",
+   "delisted": false
+  },
+  {
+   "name": "GOAT",
+   "delisted": false
+  },
+  {
+   "name": "MOODENG",
+   "delisted": false
+  },
+  {
+   "name": "GRASS",
+   "delisted": false
+  },
+  {
+   "name": "PURR",
+   "delisted": false
+  },
+  {
+   "name": "PNUT",
+   "delisted": true
+  },
+  {
+   "name": "XLM",
+   "delisted": false
+  },
+  {
+   "name": "CHILLGUY",
+   "delisted": true
+  },
+  {
+   "name": "SAND",
+   "delisted": false
+  },
+  {
+   "name": "IOTA",
+   "delisted": false
+  },
+  {
+   "name": "ALGO",
+   "delisted": false
+  },
+  {
+   "name": "HYPE",
+   "delisted": false
+  },
+  {
+   "name": "ME",
+   "delisted": false
+  },
+  {
+   "name": "MOVE",
+   "delisted": false
+  },
+  {
+   "name": "VIRTUAL",
+   "delisted": false
+  },
+  {
+   "name": "PENGU",
+   "delisted": false
+  },
+  {
+   "name": "USUAL",
+   "delisted": false
+  },
+  {
+   "name": "FARTCOIN",
+   "delisted": false
+  },
+  {
+   "name": "AI16Z",
+   "delisted": true
+  },
+  {
+   "name": "AIXBT",
+   "delisted": false
+  },
+  {
+   "name": "ZEREBRO",
+   "delisted": true
+  },
+  {
+   "name": "BIO",
+   "delisted": false
+  },
+  {
+   "name": "GRIFFAIN",
+   "delisted": false
+  },
+  {
+   "name": "SPX",
+   "delisted": false
+  },
+  {
+   "name": "S",
+   "delisted": false
+  },
+  {
+   "name": "MORPHO",
+   "delisted": false
+  },
+  {
+   "name": "TRUMP",
+   "delisted": false
+  },
+  {
+   "name": "MELANIA",
+   "delisted": false
+  },
+  {
+   "name": "ANIME",
+   "delisted": false
+  },
+  {
+   "name": "VINE",
+   "delisted": true
+  },
+  {
+   "name": "VVV",
+   "delisted": false
+  },
+  {
+   "name": "JELLY",
+   "delisted": true
+  },
+  {
+   "name": "BERA",
+   "delisted": false
+  },
+  {
+   "name": "TST",
+   "delisted": true
+  },
+  {
+   "name": "LAYER",
+   "delisted": false
+  },
+  {
+   "name": "IP",
+   "delisted": true
+  },
+  {
+   "name": "OM",
+   "delisted": true
+  },
+  {
+   "name": "KAITO",
+   "delisted": false
+  },
+  {
+   "name": "NIL",
+   "delisted": false
+  },
+  {
+   "name": "PAXG",
+   "delisted": false
+  },
+  {
+   "name": "PROMPT",
+   "delisted": true
+  },
+  {
+   "name": "BABY",
+   "delisted": false
+  },
+  {
+   "name": "WCT",
+   "delisted": false
+  },
+  {
+   "name": "HYPER",
+   "delisted": false
+  },
+  {
+   "name": "ZORA",
+   "delisted": false
+  },
+  {
+   "name": "INIT",
+   "delisted": false
+  },
+  {
+   "name": "DOOD",
+   "delisted": true
+  },
+  {
+   "name": "LAUNCHCOIN",
+   "delisted": true
+  },
+  {
+   "name": "NXPC",
+   "delisted": false
+  },
+  {
+   "name": "SOPH",
+   "delisted": false
+  },
+  {
+   "name": "RESOLV",
+   "delisted": false
+  },
+  {
+   "name": "SYRUP",
+   "delisted": false
+  },
+  {
+   "name": "PUMP",
+   "delisted": false
+  },
+  {
+   "name": "PROVE",
+   "delisted": false
+  },
+  {
+   "name": "YZY",
+   "delisted": true
+  },
+  {
+   "name": "XPL",
+   "delisted": false
+  },
+  {
+   "name": "WLFI",
+   "delisted": false
+  },
+  {
+   "name": "LINEA",
+   "delisted": false
+  },
+  {
+   "name": "SKY",
+   "delisted": false
+  },
+  {
+   "name": "ASTER",
+   "delisted": false
+  },
+  {
+   "name": "AVNT",
+   "delisted": false
+  },
+  {
+   "name": "STBL",
+   "delisted": false
+  },
+  {
+   "name": "0G",
+   "delisted": false
+  },
+  {
+   "name": "HEMI",
+   "delisted": false
+  },
+  {
+   "name": "APEX",
+   "delisted": true
+  },
+  {
+   "name": "2Z",
+   "delisted": false
+  },
+  {
+   "name": "ZEC",
+   "delisted": false
+  },
+  {
+   "name": "MON",
+   "delisted": false
+  },
+  {
+   "name": "MET",
+   "delisted": false
+  },
+  {
+   "name": "MEGA",
+   "delisted": false
+  },
+  {
+   "name": "CC",
+   "delisted": false
+  },
+  {
+   "name": "ICP",
+   "delisted": false
+  },
+  {
+   "name": "AERO",
+   "delisted": false
+  },
+  {
+   "name": "STABLE",
+   "delisted": false
+  },
+  {
+   "name": "FOGO",
+   "delisted": false
+  },
+  {
+   "name": "LIT",
+   "delisted": false
+  },
+  {
+   "name": "XMR",
+   "delisted": false
+  },
+  {
+   "name": "AXS",
+   "delisted": false
+  },
+  {
+   "name": "DASH",
+   "delisted": false
+  },
+  {
+   "name": "SKR",
+   "delisted": false
+  },
+  {
+   "name": "AZTEC",
+   "delisted": false
+  },
+  {
+   "name": "CHIP",
+   "delisted": false
+  },
+  {
+   "name": "GRAM",
+   "delisted": false
+  },
+  {
+   "name": "CASHCAT",
+   "delisted": false
+  },
+  {
+   "name": "PONS",
+   "delisted": false
+  },
+  {
+   "name": "USELESS",
+   "delisted": false
+  },
+  {
+   "name": "XTEN",
+   "delisted": false
+  }
+ ]
+}

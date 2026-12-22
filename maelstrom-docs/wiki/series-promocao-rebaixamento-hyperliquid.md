@@ -2,7 +2,7 @@
 titulo: "Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-21
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -26,7 +26,7 @@ A consistência deveria dar pontos. O [Gate v5b](../raw/processed/2026-12-21-hyp
 
 ## Refinamentos propostos pelo assistente
 1. **Consistência como medida de risco.** Trader mais volátil recebe menos peso; nenhum passa de uma fatia fixa.
-2. **Rebaixamento por perda, não por ranking.** O titular só cai se perder muito, no mês ou desde que entrou, ou se deixar de passar no filtro. Cortar perdas funciona sem precisar prever nada; é o que fundos multigestores fazem com seus gestores.
+2. **Rebaixamento por perda, não por ranking.** O titular só cai se perder muito, no mês ou desde que entrou, ou se deixar de passar no filtro. A hipótese é limitar exposição ao gestor; pode também retirar uma conta antes da recuperação, como observado na simulação abaixo.
 3. **Permanência em vez de rodízio.** Trocar todo mês pelo ranking corre atrás de ruído ([H3 e H5](sorte-ruido-selecao-hyperliquid.md)) e aumenta custo. O titular fica enquanto não disparar uma regra.
 4. **Quarentena.** Quem é rebaixado fica fora por alguns meses, para não voltar logo depois de um mês de sorte.
 5. **Freio da carteira.** Num mês em que a carteira inteira perde muito, como agosto/2026, a exposição do mês seguinte cai à metade.
@@ -73,7 +73,7 @@ O resultado é um indício, não prova; o teste limpo é o de março de 2027.
 | V1 séries | +13,5% | −29,9% | −33,6% | 4 | 6 / 21 | sem evidência |
 | V2 séries + peso por risco | +20,5% | −18,8% | −18,8% | 7 | 7,5 / 58,5 | sem evidência |
 | V3 séries + risco + freio | igual a V2 | | | | | sem evidência |
-| T todas as aprovadas | +146% | −15,3% | −15,3% | 9 | — | referência |
+| T todas as aprovadas | +146% | −15,3% | −15,3% | 8 | — | referência |
 | R 10 sorteadas (mediana) | +249% | | −21,6% | | — | referência |
 
 - **Nenhuma variante foi promissora.** As regras de séries foram **piores** que a reseleção simples: o rebaixamento por perda tirou 34 titulares, em geral logo antes da recuperação (V1 perdeu 29,9% em agosto e ganhou 55,1% em setembro já com outra formação).

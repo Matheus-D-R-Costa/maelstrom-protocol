@@ -2,7 +2,7 @@
 titulo: "Infraestrutura e Custos"
 tipo: wiki
 status: draft
-atualizado: 2026-12-14
+atualizado: 2026-12-22
 decisoes: []
 supersede: []
 ---
@@ -61,7 +61,7 @@ A [auditoria de capacidade econômica](../raw/processed/2026-12-14-capacity-audi
 - Em **R$500 de banca** (posição R$50), OPEX de R$100/mês exige **+20%/mês** líquidos só para empatar, R$600/mês (~US$110) exige **+120%/mês** e R$2.750/mês (~US$500) exige **+550%/mês**; além disso, um custo de rede/tip de R$1,80/ciclo já equivale a **3,60% por operação**.
 - Em **R$5.000 de banca** (posição R$500), o break-even cai para 2%/mês (VPS R$100) ou 12%/mês (R$600), mas acima de R$1.500/posição o *price impact* na curva PumpSwap já torna negativa a mediana de A0.
 
-Isso confirma que, na banca de referência atual (R$500), qualquer infraestrutura paga inviabiliza a conta antes mesmo de testar lucro líquido.
+Esses valores mostram que OPEX pode exigir retornos altos para a banca de referência; não demonstram que toda infraestrutura paga seja inviável em qualquer estratégia. As conclusões são condicionadas aos custos, frequência, tamanhos e cenários auditados.
 
 ## Fonte
 - [Primeira conversa com Maximus](../raw/processed/first-conversation-maximus.md), linhas 540–561 e 1115–1138.

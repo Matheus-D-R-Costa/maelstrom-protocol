@@ -2,7 +2,7 @@
 titulo: "Gestão de Risco"
 tipo: wiki
 status: draft
-atualizado: 2026-12-09
+atualizado: 2026-12-22
 decisoes: [D-001, D-005]
 supersede: []
 ---
@@ -11,7 +11,7 @@ supersede: []
 
 A gestão de risco deve limitar exposição e capacidade de execução, distinguindo claramente gasto, perda e liquidez disponível.
 
-**Hub:** D-001 inclui gestão de risco no produto; as regras numéricas abaixo continuam propostas.
+**Hub:** D-001 inclui gestão de risco; D-005 sela a política inicial abaixo, enquanto regras adicionais continuam propostas.
 
 ## Dimensionamento sugerido
 Na primeira conversa, Maximus propôs usar o menor valor entre um quarto de Kelly e 1%–1,5% da liquidez real da pool, com histórico de 30 dias para a carteira-alvo. Antes disso, cita entradas de 0,25–1 SOL e 2%–5% da banca, além de uma escada posterior de tamanhos por regime. São sugestões históricas, não política vigente aprovada.
@@ -29,7 +29,7 @@ A Rodada 5 trouxe propostas de sizing simples, limites agregados, separação ga
 
 Em 2026-12-08, D-004 fixou: **R$ 100 de perda máxima aceita** num eventual teste técnico futuro, **sem autorização para gastar agora**; **R$ 500 como referência**, não verba comprometida; coleta em OCI free/VPS barata; aportes adicionais somente com evidência. Não há banca real em operação nesta fase.
 
-Isso não define `q_min`, tamanho por trade, perda diária, drawdown de piloto, `K_max` ou um “mínimo viável” universal. Esses valores dependem de custos, profundidade, frequência e resultados medidos. Mesmo que os R$ 100 sejam aceitos como perda, seu uso exige viabilidade técnica e aprovação explícita de cada envio real no futuro.
+Em 2026-12-08, D-004 não definia `q_min`, tamanho por trade, perda diária ou `K_max`; D-005 posteriormente selou os parâmetros descritos abaixo, sem demonstrar um mínimo econômico universal. Qualquer envio real exige viabilidade técnica e aprovação explícita.
 
 
 ## Política inicial D-005 — 2026-12-09

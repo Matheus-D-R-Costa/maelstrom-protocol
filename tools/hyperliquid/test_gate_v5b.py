@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 from tools.hyperliquid.gate_v5b import (
     CUTOFFS, _next_ym, analyze, analyze_layer1, analyze_monthly, as_of_rows, assign_groups, cum_perp_pnl, forward_change, forward_rows,
-    analyze_pit, cutoff_av, dead_split, layer1_groups, load_cache, permutation_p, save_cache, pilot_sample, spearman, strip_perp,
+    analyze_pit, cutoff_av, dead_split, _pit_sensitivity, layer1_groups, load_cache, permutation_p, save_cache, pilot_sample, spearman, strip_perp,
 )
 
 
@@ -169,6 +169,14 @@ class PitTests(unittest.TestCase):
         self.assertEqual(row["dead_by_end_frac"], 1.0)
         self.assertEqual(row["dead_split"], {"broke": 1, "withdrew": 0, "unknown": 0})
         self.assertFalse(out["complete"])
+
+    def test_sensitivity_caps_gain_and_flags_deposits(self):
+        flat = perp([100] * 18, av=lambda y, m: 50_000)
+        deposit = perp([100] * 18, av=lambda y, m: 50_000 if (y, m) <= (2026, 2) else 400_000)
+        out = _pit_sensitivity({"f": flat, "d": deposit}, ["f", "d"], {"f": 0.0, "d": 5.0}, "2026-02", "2026-05")
+        self.assertEqual(out["mean_gain_capped"], 0.5)          # +500% vira +100%
+        self.assertEqual(out["frac_av_grew_3x"], 0.5)
+        self.assertEqual(out["mean_without_av_grew_3x"], 0.0)
 
     def test_dead_without_loss_is_withdrawal(self):
         withdrew = perp([100] * 18, av=lambda y, m: 50_000 if (y, m) <= (2026, 2) else 0)

@@ -2,7 +2,7 @@
 titulo: "P0 — Viabilidade da Coleta PumpSwap"
 tipo: wiki
 status: active
-atualizado: 2026-12-08
+atualizado: 2026-12-22
 decisoes: [D-003, D-004]
 supersede: []
 ---
@@ -86,7 +86,7 @@ Isso não refuta a estratégia. Refuta a suposição de que um free tier banca s
 3. **Pago:** pedir cotação, verificar filtros server-side e suporte a `tx_index`/ordem. R$ 500 continuam referência, não verba comprometida.
 4. **Encerrar coleta contínua:** manter apenas pesquisa limitada e não avançar para shadow.
 
-Nenhuma dessas opções foi aprovada. Não enviar Rodada 6 como substituto da decisão técnica.
+**Estado em 2026-12-08:** essas eram opções apresentadas à época. Depois foi executada a amostra limitada P0-A e houve campanhas posteriores; D-006 encerrou a campanha de acumulação sem retomada e D-007/D-009 restabeleceram o encerramento formal. Ver [decisões](../DECISIONS.md) e [amostra P0-A](amostra-p0a-pumpswap.md).
 
 ## Fonte
 

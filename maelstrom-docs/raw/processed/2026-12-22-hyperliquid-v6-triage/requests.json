@@ -1,0 +1,25 @@
+{
+ "runs": [
+  {
+   "utc_start": "2026-12-22T12:10:14.971017+00:00",
+   "utc_last": "2026-12-22T14:18:21.283284+00:00",
+   "calls": 1196,
+   "rate_limited": false,
+   "weight": 52086,
+   "status_counts": {
+    "200": 1196
+   }
+  },
+  {
+   "utc_start": "2026-12-22T14:23:45.394274+00:00",
+   "utc_last": "2026-12-22T16:09:22.980736+00:00",
+   "calls": 1410,
+   "rate_limited": false,
+   "weight": 63544,
+   "status_counts": {
+    "200": 1410
+   },
+   "stop": null
+  }
+ ]
+}

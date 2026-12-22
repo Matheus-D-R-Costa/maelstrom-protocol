@@ -1,5 +1,115 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum fora da amostra: relatório completo com Top 20 (2026-12-22)
+
+Coletado o complemento de *funding* do Top 20 (929 consultas, todas HTTP 200, sem 429; 120 moedas sem dia faltante) e fechado o [relatório](raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md). O veredito oficial do Top 10 não mudou: **PARAR** (M1 −5,7% a.a., M2 +1,1% a.a. no custo base). No Top 20 (diagnóstico), M1 −13,1% e M2 −26,1% a.a.; a ponta vendida da M2 passa a render +14,4 pp em 4 anos, enquanto a comprada perde −22,6 pp, ambas antes dos custos. Dados brutos (235 velas e 120 *funding*, 27,2 MB) fora do git; `manifest.json` registra SHA-256 por arquivo. Nenhum ajuste rodado; momentum lento aguarda decisão do fundador. Total de consultas do teste: 1.927 (1 + 2 + 233 + 762 + 929).
+
+## Hyperliquid — momentum fora da amostra: veredito oficial PARAR (2026-12-22)
+
+Coleta desta máquina local, toda com HTTP 200 e sem 429: `meta` (1 consulta), velas diárias de 235 perps (2 no piloto e 233 no restante; as 58 delistadas devolveram histórico) e *funding* do Top 10 (762 consultas, de ~812 páginas estimadas para 76 moedas). Universo point-in-time a partir de 2023-01-30, avaliado em 1.421 dias. No custo base: M1 −5,7% a.a. (Sharpe 0,07), M2 +1,1% a.a. (Sharpe 0,20). **PARAR.** No diagnóstico com custo maker, a M2 deu +14,8% a.a. (Sharpe 0,57), positiva nos 4 anos. O complemento do Top 20 (diagnóstico, ~800 páginas estimadas) está em coleta; o relatório sai depois dele. Por decisão do fundador, os dados brutos (`candles/`, `funding/`) ficam fora do git, rastreados por `manifest.json`.
+
+## Hyperliquid — panorama ao vivo dos Vaults de referência (2026-12-22)
+
+A pedido do fundador, registrada em [Vaults de Referência na Hyperliquid](wiki/vaults-referencia-hyperliquid.md) a radiografia somente leitura dos vaults públicos em 2026-12-22 (`stats-data.hyperliquid.xyz/Mainnet/vaults` + `vaultDetails`/`clearinghouseState` dos 4 maiores independentes positivos): 9.482 criados, 3.013 abertos, 66 com TVL ≥ US$ 100 mil (mediana de APR +0,9%, metade ≤ 0%, HLP a +8,4%). Os maiores independentes lucrativos operam com alavancagem bruta baixa (0,01×–1,41×), combinando força relativa *long/short* (líderes comprados contra cesta pulverizada de 35–40 altcoins fracas em *short*) ou tendência *long/short* em BTC.
+
+## Hyperliquid — momentum fora da amostra autorizado (D-017) (2026-12-22)
+
+O fundador autorizou reabrir a pesquisa só para testar as mesmas M1/M2 de 2023 a 2026 com universo point-in-time ([D-017](DECISIONS.md)). O [plano](plans/2026-12-22-hyperliquid-momentum-oos.md) foi pré-registrado antes da coleta, que roda desta máquina local. Para reaproveitar a simulação, `tools/hyperliquid/momentum.py` passou a aceitar universo por dia; refeita a análise dos 192 dias, os números ficaram idênticos (zero diferenças), só com o detalhamento por ano acrescentado.
+
+## Hyperliquid — tendência e momentum: PASSAR pela M2, com ressalvas (2026-12-22)
+
+Último teste kill-fast offline pedido pelo fundador (zero consultas, OCI intocada). Plano pré-registrado (`e888f6e`), script e testes commitados antes da rodada (`e1e729b`): `tools/hyperliquid/momentum.py` (7 testes). Janela de 192 dias (2026-06-13 a 2026-12-21, depois de 14 dias de aquecimento), custo base.
+- **M2 (força relativa):** +62,9% a.a. (+29,3% no período), Sharpe 1,53, metades +9,9% / +141,5%, maior moeda 28%. **PASSAR.**
+- **M1 (tendência por moeda):** +77,6% a.a., mas a primeira metade foi −14,0%; não passa.
+- **Referências:** BTC −54,7% a.a.; cesta das 10 +37,5% (metades +238,8% / −44,2%).
+- **Ressalvas:** o ganho está concentrado na segunda metade e, na M2, na ponta comprada (+40,4 contra −3,2). O custo pessimista derruba a M2 para Sharpe 0,77. O universo tem viés de sobrevivência e a janela é curta. Com 1 dia de atraso o resultado não piora, o que pesa contra informação do futuro no teste.
+
+PASSAR, pelo plano, só justifica um teste fora da amostra numa janela maior ou em shadow, que exige autorização. Ver [relatório](raw/processed/2026-12-22-hyperliquid-momentum-report.md).
+
+## Hyperliquid — carry de funding encerrado (D-016) e plano de momentum (2026-12-22)
+
+O fundador registrou o encerramento do carry de *funding* delta-neutro neste regime como [D-016](DECISIONS.md). Também pediu um último teste kill-fast 100% offline, de tendência e momentum nos mesmos 10 perps já salvos. O [plano](plans/2026-12-22-hyperliquid-momentum.md) foi pré-registrado antes da análise, com zero consultas à API; v5b e v6 intocadas.
+
+## Hyperliquid — carry de funding delta-neutro: PARAR (2026-12-22)
+
+A pedido do fundador, depois de D-015, foi feito um teste kill-fast 100% offline (zero consultas, OCI intocada) sobre o *funding* já salvo das 10 moedas da etapa A do Bloco 2. O plano foi pré-registrado (`94b1a9c`); a emenda ao F1 contra o vaivém foi feita antes da rodada (`ad6e018`). Script `tools/hyperliquid/funding_carry.py` (5 testes).
+- **Resultado no custo maker, sobre o capital total:** melhor de 5,9% a.a. (F2 nas 10 moedas, 0,67×) e 5,0% no Core 4 (F0, 0,67×). Nenhuma combinação passou de 8%. **PARAR.**
+- **Leitura:** o *funding* médio das moedas principais ficou entre 5% e 11% a.a. sobre o nocional, e a eficiência de capital de 0,50 a 0,67× derruba esse valor. O custo de giro pesa pouco no F0. O INIT (−102% a.a.) mostra o risco de cauda.
+
+Ver [relatório](raw/processed/2026-12-22-hyperliquid-funding-carry-report.md). Por D-015, as demais frentes seguem pausadas; v5b e v6 intocadas.
+
+## Hyperliquid — Bloco 2 encerrado e pesquisa pausada (2026-12-22)
+
+O fundador aprovou o encerramento formal do Bloco 2 sem abrir a etapa B, registrado em [D-015](DECISIONS.md), e pausou novas frentes de pesquisa: com o Bloco 3 (D-014) e o Bloco 2 (D-015) encerrados, só a v5b e a v6 seguem rodando, intactas, na OCI até as leituras programadas (D-012/D-013).
+
+## Hyperliquid — Bloco 2, etapa A: PARAR (2026-12-22)
+
+O fundador aprovou o plano do Bloco 2 e a etapa A desta máquina local (IPv4 distinto da OCI), com dois diagnósticos descritivos extras: horizonte de 1 h e separação entre choques de queda e de alta. Também fixou a etapa B, se viesse, em 150 voláteis + 150 de controle, na OCI. Script `tools/hyperliquid/bloco2_events.py` (5 testes).
+- **A0** (0 consultas): voláteis × BTC do mês seguinte com correlação +0,17 em 18 meses; sem sinal contrário.
+- **A1** (121 consultas, todas 200, sem 429, R$ 0): choques de 1 h ≥ 3σ em 10 perps de 2026-06-27 a 2026-12-22. Média líquida base em 24 h de −49 bps (B0, 529 eventos) e −92 bps (B1, 137 eventos). **Veredito PARAR.** A etapa B não é aberta.
+- **Diagnóstico:** queda +83 bps (IC com zero, um dia = 53% do ganho), alta −159 bps (IC abaixo de zero).
+
+Ver [relatório](raw/processed/2026-12-22-hyperliquid-bloco2-stage-a-report.md). v5b e v6 intocadas.
+
+## Hyperliquid — Bloco 2: protocolo kill-fast em draft (2026-12-22)
+
+A pedido do fundador, desenhado sem coleta o [plano do Bloco 2](plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md) (pós-cascata de liquidações e manada de contas voláteis). Etapa A offline e barata: estudo de eventos de choques de 1 h em 10 perps com velas e *funding* (~110 consultas locais), contra B0 (só preço) e B1 (*funding* extremo), com PASSAR/PARAR pré-registrado. Etapa B, só se A passar: 21 dias de fotos de `clearinghouseState` de até 300 contas voláteis (~130 de peso/min; pior caso somado com v5b e v6 ~700/min). Nada foi coletado; aguarda aprovação.
+
+## Hyperliquid — Bloco 3 encerrado: faixa média da sonda de migração (2026-12-22)
+
+A pedido do fundador, a mesma sonda *kill-fast* rodou desta máquina local (IPv4 distinto da OCI) em 20 contas sorteadas (semente `20261222`) de 123 com PnL perp entre US$ 200 mil e US$ 1 milhão que saíram no lucro; 73 consultas, todas HTTP 200, sem 429, R$ 0, v5b e v6 intocadas. 12/20 transferiram internamente, mas dos 15 maiores destinos (90% do valor) só 2 estão ativos e lucrativos, ambos já no leaderboard, e 0/2 passaram na copiabilidade da v5b. Com 0 aprovados nas duas faixas, o Bloco 3 foi encerrado como "rastreável mas sem *swing* copiável", conforme regra do fundador. Script `tools/hyperliquid/migration_probe.py`; dados em [probe-mid20.json](raw/processed/2026-12-22-hyperliquid-migration-probe/probe-mid20.json); ver [Troca de Carteiras](wiki/troca-carteiras-hyperliquid.md).
+
+## Hyperliquid — sonda *kill-fast* do grafo de migração (2026-12-22)
+
+Autorizada pelo fundador e executada desta máquina local (IPv4 distinto da OCI; 107 consultas, todas HTTP 200, zero 429, R$ 0; v5b e v6 intocadas):
+- Selecionadas as top 20 entre 155 contas do cache local com lucro perp ≥ US$ 200 mil que zeraram o saldo perp sem quebrar.
+- **9 de 20 (45%)** enviaram capital diretamente para outras carteiras internas da Hyperliquid (`send`, `subAccountTransfer`, `spotTransfer`); 3 foram para a bridge HyperEVM (`0x2000…`); 8 fizeram saque externo (`withdraw`).
+- Entre 15 destinos checados (fora o HLP Vault), **6 estavam ativos e lucrativos**, sendo **5 fora do leaderboard público (`inLB = False`)** — destaque para `0xa3b4d5d5…` (US$ 1,76 mi, +US$ 1,58 mi) e `0xc1da911d…` (US$ 1,58 mi, +US$ 345 mil), ambas financiadas por `0x6df99d59…` em dezembro/2026.
+- Na checagem de copiabilidade da v5b, **0 de 6 passaram** (sem ciclos fechados de *swing* em 30 dias; as posições abertas relevantes eram 100% *short*, ~US$ 31,4 mi em BTC/ETH/HYPE/BCH, sugerindo *position trading* longo ou *hedge/basis* externo).
+- Ver detalhes em [Troca de Carteiras e Traders que Somem](wiki/troca-carteiras-hyperliquid.md) e dados brutos em [probe-top20.json](raw/processed/2026-12-22-hyperliquid-migration-probe/probe-top20.json).
+
+## Hyperliquid v6 — serviço no ar (2026-12-22)
+
+Com autorização do fundador, `maelstrom-shadow-v6.service` foi instalado e habilitado na OCI (`~/maelstrom-v6`, `python3 -m tools.hyperliquid.v6_index run`, `Restart=always`), iniciando às 16:29 UTC com a [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) `8d0f502e…` (66 traders). Antes de subir, o log de requisições em memória do motor passou a ter limite de 2.000 entradas, para não crescer em 30 dias. Primeiro ciclo: spot lido às 16:30, 38 trades simulados, primeiro rebalanceamento e `mark` às 16:31; segundo ciclo (spot 16:36, rebalanceamento e `mark` 16:37) sem trades por estar dentro dos limiares. Sem erros nem HTTP 429. Exposição inicial 50% (aquecimento): bruto/líquido de US$ 934/−564 (A), US$ 1.922/−740 (B) e US$ 1.560/+813 (C) sobre US$ 10 mil. v5b intacta (mesmo PID, 0 reinícios, sem eventos de erro).
+
+## Hyperliquid v6 — saldo efetivo e lista congelada (2026-12-22)
+
+O fundador escolheu medir o saldo de cada trader como `accountValue` perp + stablecoins USD do spot (USDC, USDT0, USDE, USDH; com sinal, empréstimo reduz) no corte de US$ 10 mil e na exposição do motor, mantendo o teto de 3× sobre esse saldo. O motor relê o spot a cada 5 minutos, com cache entre leituras; teto do cliente da v6 subiu de 360 para 420 (v5b + v6 longe de 1.200). O peso de `spotClearinghouseState` no `ProbeClient` foi corrigido para 2. Segundo `freeze` às 16:26 UTC, 142 consultas sem erro: 67 de 71 mantidas, **33 no índice e 33 no controle**, [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) selada (`8d0f502e…`). O serviço da v6 não foi iniciado; v5b intacta.
+
+## Hyperliquid v6 — triagem completa, congelamento pausado (2026-12-22)
+
+Triagem na OCI terminou às 16:09 UTC: 1.084/1.084 contas avaliadas, **71 aprovadas**, 2.606 chamadas, todas HTTP 200, sem 429 ([evaluated.json](raw/processed/2026-12-22-hyperliquid-v6-triage/evaluated.json), [requests.json](raw/processed/2026-12-22-hyperliquid-v6-triage/requests.json)). O `freeze` (71 consultas `clearinghouseState`) manteve só **35** com saldo perp ≥ US$ 10 mil, abaixo do mínimo de 50; pela regra, **nenhuma lista foi congelada** e a decisão volta ao fundador.
+
+Diagnóstico somente leitura logo depois (71 `clearinghouseState` + 36 `spotClearinghouseState`, todas 200): das 36 excluídas, **32 têm ≥ US$ 10 mil em stablecoins no saldo spot** (de US$ 32 mil a US$ 3,6 mi); 30 estão sem posição perp aberta e 6 operam perps com saldo perp pequeno e colateral em spot (conta unificada). Só 4 parecem realmente sem saldo (uma com saldo spot negativo, sinal de empréstimo). O corte por `marginSummary.accountValue` mede a conta errada nessas contas, e o motor (`trader_exposures`) dividiria a posição pelo saldo perp, superestimando a alavancagem delas. Nada foi alterado no código; ver [plano v6](plans/2026-12-21-hyperliquid-v6-indice-amplo.md). v5b intacta.
+
+## Revisão documental e interpretação de D-012 (2026-12-22)
+
+O fundador solicitou resolver os achados do lint e esclarecer dúvidas. Perguntado sobre resultado inconclusivo da v5b ou v6 após 30 dias por poucos sinais ou dados incompletos, escolheu **“Decidir na ocasião”**: não classificar automaticamente como falha nem autorizar extensão ou v7. Registrado em [D-013](DECISIONS.md), sem alterar D-012. A revisão atualiza status históricos, separa proposta de evidência e preserva lacunas; não modifica os experimentos ou seus dados.
+
+Leitura somente de status na OCI às 14:59 UTC: v4 inativa, v5b ativa, unidade `maelstrom-shadow-v6.service` não encontrada; o andamento da triagem v6 não foi consultado. No estado v5b salvo às 14:59:56 UTC, Principal sem posições e Controle com três posições abertas, sem saídas registradas. Sem ordem, alteração de serviço ou consulta de preços.
+
+Na conversa desta revisão, o fundador relatou que uma busca offline do Claudinho em 434 contas locais não identificou candidata com evidência suficiente de compras antecipadas recorrentes e saídas. É relato não verificado independentemente, limitado ao conjunto e à cobertura declarados; ver [Triagem Spot Hyperliquid](wiki/triagem-spot-hyperliquid.md). A investigação foi encerrada nesta rota, sem concluir sobre outras populações.
+
+## Hyperliquid — hipóteses fora da caixa e visão multi-bloco (2026-12-22)
+
+A pedido do fundador, registradas como hipóteses `draft` na wiki (sem aprovar estratégia, coleta nova, bot ou capital; dentro de D-009 e D-012):
+- [Pós-Cascata de Liquidações e Anti-Copy — Hyperliquid](wiki/pos-cascata-liquidacoes-hyperliquid.md): por que o anti-copy ingênuo 1:1 perde em taxas e tendências, e como explorar *crowding* alavancado e reversão pós-cascata usando `liquidationPx` público.
+- [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](wiki/confluencia-especialista-ativo-hyperliquid.md): foco em convergências raras de contas independentes com "pele em jogo" e filtro de especialista por moeda (`coin`), comparando limites frente a liquidações e migração.
+- [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](wiki/motor-consolidado-multibloco-hyperliquid.md): arquitetura quantitativa de validar cada bloco isoladamente (Bloco 1: v5b/v6; Bloco 2: *crowding*/liquidações; Bloco 3: grafo de migração; base mecânica opcional de *funding*/HLP), unificar só os aprovados em livro consolidado com *netting* global e calibração realista de expectativas (+10%/mês histórico vs retorno futuro e rotação comportamental vs PnL).
+- Atualizada [Troca de Carteiras e Traders que Somem — Hyperliquid](wiki/troca-carteiras-hyperliquid.md) com a hipótese da sonda *kill-fast* do grafo de migração (Bloco 3: verificar transferências internas vs saída via ponte/CEX em ~20 contas lucrativas que zeraram).
+
+## Hyperliquid — decisões D-010 a D-012, v4 aposentada e motor da v6 (2026-12-22)
+
+Decisões explícitas do fundador, registradas em [DECISIONS.md](DECISIONS.md):
+- **D-010:** a v6 sorteia só contas do universo congelado com `perpAllTime` ≥ US$ 50 mil (1.084, sem consultas), não `allTime`, apesar do teste "como era na data" INCONCLUSIVO.
+- **D-011:** v4 aposentada. `maelstrom-shadow.service` desabilitado (`disabled`, `inactive`). `~/maelstrom-gate` apagado depois de conferir o cache local (SHA-256 igual ao remoto; 4.619 de 4.619 contas). Backups mantidos em `~/backups`. v5b intacta: mesmo processo, 0 reinícios.
+- **D-012:** v6 e v5b são o último teste estrutural de copy trading direcional na Hyperliquid dentro de D-009.
+
+Também:
+- **Sensibilidade da média do teste "como era na data"**, pedida pelo fundador: com ganho limitado a +100%, a média fica negativa nos três cortes (−4,9%, −1,3%, −12,6%). Ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+- **Motor da v6** implementado localmente (`tools/hyperliquid/v6_index.py`, com testes), sem consultas. Ver [plano](plans/2026-12-21-hyperliquid-v6-indice-amplo.md).
+- **Ponto em aberto:** 1.084 contas talvez não rendam 100 aprovadas na triagem.
+
 ## Hyperliquid — universo "como era na data": camada 1 INCONCLUSIVO (2026-12-21)
 
 Coleta de 4.619 consultas `portfolio` na OCI (todas HTTP 200, 18:50–22:26 UTC; v5b intacta, v4 segue parada) e análise pré-registrada em amostra de 5.000 contas do leaderboard completo, sem viés de sobrevivência:
