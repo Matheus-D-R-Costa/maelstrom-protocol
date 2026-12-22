@@ -1,6 +1,6 @@
 # Momentum fora da amostra, 2023–2026, com universo point-in-time (Hyperliquid)
 
-**Status:** plano em **draft**, pré-registrado em 2026-12-22 **antes** de qualquer coleta. O fundador autorizou reabrir a pesquisa **só** para este teste ([D-017](../DECISIONS.md)). D-012 segue intacta para copy trading direcional; v5b e v6 não são tocadas. Execução desta máquina local (IPv4 distinto da OCI), só com POST `/info` gratuito. Papel, R$ 0, sem capital nem ordens (D-009).
+**Status:** **executado em 2026-12-22, veredito PARAR** ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md)): Top 10 no custo base, M1 −5,7% a.a. e M2 +1,1% a.a. Plano pré-registrado em 2026-12-22 **antes** de qualquer coleta. O fundador autorizou reabrir a pesquisa **só** para este teste ([D-017](../DECISIONS.md)). D-012 segue intacta para copy trading direcional; v5b e v6 não são tocadas. Execução desta máquina local (IPv4 distinto da OCI), só com POST `/info` gratuito. Papel, R$ 0, sem capital nem ordens (D-009).
 
 ## Pergunta
 As mesmas M1 e M2 que passaram em 192 dias dos 10 perps de hoje ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-report.md)) continuam passando de 2023 a 2026, num universo escolhido **na data**, sem saber quais moedas sobreviveriam?

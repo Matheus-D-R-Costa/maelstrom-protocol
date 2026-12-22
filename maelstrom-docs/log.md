@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum fora da amostra: relatório completo com Top 20 (2026-12-22)
+
+Coletado o complemento de *funding* do Top 20 (929 consultas, todas HTTP 200, sem 429; 120 moedas sem dia faltante) e fechado o [relatório](raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md). O veredito oficial do Top 10 não mudou: **PARAR** (M1 −5,7% a.a., M2 +1,1% a.a. no custo base). No Top 20 (diagnóstico), M1 −13,1% e M2 −26,1% a.a.; a ponta vendida da M2 passa a render +14,4 pp em 4 anos, enquanto a comprada perde −22,6 pp, ambas antes dos custos. Dados brutos (235 velas e 120 *funding*, 27,2 MB) fora do git; `manifest.json` registra SHA-256 por arquivo. Nenhum ajuste rodado; momentum lento aguarda decisão do fundador. Total de consultas do teste: 1.927 (1 + 2 + 233 + 762 + 929).
+
 ## Hyperliquid — momentum fora da amostra: veredito oficial PARAR (2026-12-22)
 
 Coleta desta máquina local, toda com HTTP 200 e sem 429: `meta` (1 consulta), velas diárias de 235 perps (2 no piloto e 233 no restante; as 58 delistadas devolveram histórico) e *funding* do Top 10 (762 consultas, de ~812 páginas estimadas para 76 moedas). Universo point-in-time a partir de 2023-01-30, avaliado em 1.421 dias. No custo base: M1 −5,7% a.a. (Sharpe 0,07), M2 +1,1% a.a. (Sharpe 0,20). **PARAR.** No diagnóstico com custo maker, a M2 deu +14,8% a.a. (Sharpe 0,57), positiva nos 4 anos. O complemento do Top 20 (diagnóstico, ~800 páginas estimadas) está em coleta; o relatório sai depois dele. Por decisão do fundador, os dados brutos (`candles/`, `funding/`) ficam fora do git, rastreados por `manifest.json`.
