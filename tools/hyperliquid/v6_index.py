@@ -23,6 +23,7 @@ import os
 import random
 import statistics
 import time
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
@@ -580,8 +581,8 @@ def main() -> None:
         watch = json.loads(WATCHLIST.read_text(encoding="utf-8"))
         session = requests.Session()
         session.headers["User-Agent"] = "maelstrom-hyperliquid-forward-shadow/6"
-        client = ProbeClient(session, max_info_calls=10**9, max_weight_per_minute=RUN_MAX_WEIGHT_PER_MINUTE,
-                             min_pause=MIN_PAUSE)
+        client = ProbeClient(session, max_info_calls=10**9, request_log=deque(maxlen=2_000),  # 30 dias sem crescer
+                             max_weight_per_minute=RUN_MAX_WEIGHT_PER_MINUTE, min_pause=MIN_PAUSE)
         shadow = V6Shadow(watch, a.out_dir, client)
         resumed = shadow.load_state()
         shadow.log("start", version="v6", resumed=resumed, watchlist_sha256=watch.get("sha256"),

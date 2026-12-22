@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid v6 — serviço no ar (2026-12-22)
+
+Com autorização do fundador, `maelstrom-shadow-v6.service` foi instalado e habilitado na OCI (`~/maelstrom-v6`, `python3 -m tools.hyperliquid.v6_index run`, `Restart=always`), iniciando às 16:29 UTC com a [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) `8d0f502e…` (66 traders). Antes de subir, o log de requisições em memória do motor passou a ter limite de 2.000 entradas, para não crescer em 30 dias. Primeiro ciclo: spot lido às 16:30, 38 trades simulados, primeiro rebalanceamento e `mark` às 16:31; segundo ciclo (spot 16:36, rebalanceamento e `mark` 16:37) sem trades por estar dentro dos limiares. Sem erros nem HTTP 429. Exposição inicial 50% (aquecimento): bruto/líquido de US$ 934/−564 (A), US$ 1.922/−740 (B) e US$ 1.560/+813 (C) sobre US$ 10 mil. v5b intacta (mesmo PID, 0 reinícios, sem eventos de erro).
+
 ## Hyperliquid v6 — saldo efetivo e lista congelada (2026-12-22)
 
 O fundador escolheu medir o saldo de cada trader como `accountValue` perp + stablecoins USD do spot (USDC, USDT0, USDE, USDH; com sinal, empréstimo reduz) no corte de US$ 10 mil e na exposição do motor, mantendo o teto de 3× sobre esse saldo. O motor relê o spot a cada 5 minutos, com cache entre leituras; teto do cliente da v6 subiu de 360 para 420 (v5b + v6 longe de 1.200). O peso de `spotClearinghouseState` no `ProbeClient` foi corrigido para 2. Segundo `freeze` às 16:26 UTC, 142 consultas sem erro: 67 de 71 mantidas, **33 no índice e 33 no controle**, [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) selada (`8d0f502e…`). O serviço da v6 não foi iniciado; v5b intacta.
