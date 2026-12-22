@@ -1,0 +1,153 @@
+{
+ "utc": "2026-12-22T16:57:51.523151+00:00",
+ "calls": 22,
+ "rate_limited": false,
+ "results": [
+  {
+   "address": "0xa6fab1996dac91ad42c4ad55ec7132f4750a4f8a",
+   "in_leaderboard": false,
+   "eff_av": 127829.30870846,
+   "perp_pnl_all": 45360.52,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "hft",
+    "swing",
+    "no_native_fills"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 0.0,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [],
+   "open_positions_detail": []
+  },
+  {
+   "address": "0xc6ac58a7a63339898aeda32499a8238a46d88e84",
+   "in_leaderboard": false,
+   "eff_av": 11792.258562,
+   "perp_pnl_all": 1178781.988562,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "swing",
+    "no_native_fills"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 0.0,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [],
+   "open_positions_detail": []
+  },
+  {
+   "address": "0x58b27998b4ff896949d5f57466b259e50ee211f3",
+   "in_leaderboard": true,
+   "eff_av": 3073537.0135774994,
+   "perp_pnl_all": 269763.444006,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "hft",
+    "hedge_overlap",
+    "swing"
+   ],
+   "closed_cycles": 3,
+   "hold_median_min": 131.3774,
+   "fills_per_day": 169.03333333333333,
+   "opposite_overlap": 0.9986954718364197,
+   "open_positions_now": [
+    "BTC",
+    "ETH",
+    "HYPE"
+   ],
+   "open_positions_detail": [
+    {
+     "coin": "BTC",
+     "side": "SHORT",
+     "notional": 4536300.0
+    },
+    {
+     "coin": "ETH",
+     "side": "SHORT",
+     "notional": 2939800.0
+    },
+    {
+     "coin": "HYPE",
+     "side": "SHORT",
+     "notional": 6159128.14062
+    }
+   ]
+  },
+  {
+   "address": "0xa3b4d5d50ad9b2b72245344dc9d365c0653909bc",
+   "in_leaderboard": false,
+   "eff_av": 1762666.05447907,
+   "perp_pnl_all": 1578609.734326,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "swing"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 58.833333333333336,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [
+    "BTC"
+   ],
+   "open_positions_detail": [
+    {
+     "coin": "BTC",
+     "side": "SHORT",
+     "notional": 9220961.38368
+    }
+   ]
+  },
+  {
+   "address": "0xc1da911d88e66c2664ba316f6ba3b516751c5270",
+   "in_leaderboard": false,
+   "eff_av": 1575929.79661628,
+   "perp_pnl_all": 345357.068072,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "swing"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 43.166666666666664,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [
+    "BTC"
+   ],
+   "open_positions_detail": [
+    {
+     "coin": "BTC",
+     "side": "SHORT",
+     "notional": 8521926.6565
+    }
+   ]
+  },
+  {
+   "address": "0xd8cfca9c327bc8ee552aa0e63406628fa21f50bb",
+   "in_leaderboard": false,
+   "eff_av": 36983.711297,
+   "perp_pnl_all": 93710.182319,
+   "passed_v5b_copiability": false,
+   "reasons": [
+    "swing",
+    "no_native_fills"
+   ],
+   "closed_cycles": 0,
+   "hold_median_min": null,
+   "fills_per_day": 0.0,
+   "opposite_overlap": 0.0,
+   "open_positions_now": [
+    "BCH"
+   ],
+   "open_positions_detail": [
+    {
+     "coin": "BCH",
+     "side": "SHORT",
+     "notional": 17740.67088
+    }
+   ]
+  }
+ ]
+}

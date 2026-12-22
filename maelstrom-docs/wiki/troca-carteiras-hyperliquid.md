@@ -31,10 +31,29 @@ Hipótese: parte dos bons traders saca o dinheiro e passa a operar em outra cart
 - **A seleção exigiria ligar carteiras do mesmo dono** antes de contar o histórico, ou aceitaria históricos mais curtos com mais incerteza.
 - **O motor precisaria tratar trader sumido como vaga aberta,** não como trader ativo sem posição.
 
-## Sonda *kill-fast* proposta — Grafo de Migração (Bloco 3, não autorizado)
-Hipótese registrada em 2026-12-22 como possível Bloco 3 de [Motor Consolidado Multi-Bloco](motor-consolidado-multibloco-hyperliquid.md): se parte dos melhores traders migra para carteiras novas justamente para evitar *crowding* e bots de leaderboard, descobrir a carteira de destino antes de ela ganhar destaque reduziria o atraso e a disputa no book.
-- **Teste barato sugerido (só após a v6 estabilizar na OCI):** selecionar ~20 contas do cache já coletado que acumulavam lucro perp relevante (ex.: `> US$ 200 mil`) e zeraram o saldo sem quebrar ("sacaram"), consultar `userNonFundingLedgerUpdates` e medir qual fração transferiu saldo internamente na Hyperliquid (rastreável) versus sacou para ponte/CEX externa (rastro quebrado).
-- **Critério de descarte rápido:** se quase todas sumirem por ponte/CEX sem ligação verificável, a rota de grafo de migração é descartada em minutos sem gastar engenharia.
+## Sonda *kill-fast* executada — Grafo de Migração (2026-12-22)
+Autorizada pelo fundador e executada desta máquina local (IPv4 distinto da OCI; zero interferência em v5b e v6; **107 consultas totais**, todas HTTP 200, nenhum 429, R$ 0). Arquivos brutos em [probe-top20.json](../raw/processed/2026-12-22-hyperliquid-migration-probe/probe-top20.json), [destinations-check.json](../raw/processed/2026-12-22-hyperliquid-migration-probe/destinations-check.json) e [copiability-check.json](../raw/processed/2026-12-22-hyperliquid-migration-probe/copiability-check.json).
+
+**Amostra:** a partir do cache local (`portfolio-perp.json.gz` + `portfolio-perp-pit.json.gz`), foram filtradas **155 contas** com lucro perp acumulado `≥ US$ 200 mil`, pico de saldo `≥ US$ 50 mil`, saldo perp final `< US$ 1 mil` e lucro final `≥ 80%` do pico (saíram no lucro, sem quebrar). A sonda avaliou as **top 20** por lucro perp (US$ 2,3 mi a US$ 19,5 mi).
+
+**Etapa 1 — Rastreabilidade interna (40 consultas: `spotClearinghouseState` + `userNonFundingLedgerUpdates`):**
+- **9 de 20 (45%)** enviaram capital diretamente para outras carteiras internas da Hyperliquid (`send`, `subAccountTransfer`, `spotTransfer`, `internalTransfer`), gerando 17 destinos de usuários distintos (excluindo endereços de sistema/bridge `0x2000…`).
+- **3 de 20** migraram via bridge HyperEVM (`0x2000…`).
+- **8 de 20** fizeram apenas saque externo comum (`withdraw`).
+
+**Etapa 2 — Status ao vivo das 15 principais carteiras destino (45 consultas):**
+- Excluindo o HLP Vault (`0xdfc24b07…`), **6 destinos estavam ativos e lucrativos** (saldo efetivo ≥ US$ 10 mil e `perpAllTime > 0`), dos quais **5 não constavam no leaderboard público de 2026-12-21 (`inLB = False`)**:
+  - `0xa3b4d5d5…` (`inLB = False`, saldo US$ 1,76 mi, perp PnL +US$ 1,58 mi) e `0xc1da911d…` (`inLB = False`, saldo US$ 1,58 mi, perp PnL +US$ 345 mil): ambas receberam transferências `send` de `0x6df99d59…` em 06/12 e 09/12/2026 (US$ 450 mil e US$ 605 mil).
+  - `0xc6ac58a7…` (`inLB = False`, US$ 11,8 mil, +US$ 1,18 mi), `0xd8cfca9c…` (`inLB = False`, US$ 37 mil, +US$ 94 mil), `0xa6fab199…` (`inLB = False`, US$ 128 mil, +US$ 45 mil) e `0x58b27998…` (`inLB = True`, US$ 3,07 mi, +US$ 270 mil).
+- Também apareceram destinos no prejuízo (`0x703c6509…` com −US$ 308 mil; `0x8ae4c5b3…` com −US$ 6,54 mi), indicando subcontas de perna perdedora ou estratégia separada.
+
+**Etapa 3 — Checagem de copiabilidade v5b nos 6 destinos ativos (22 consultas):**
+- **0 de 6 passaram** no filtro estrito de *swing* da v5b (`≥ 5 ciclos fechados em 30 dias`), mas o diagnóstico revelou três achados relevantes:
+  1. **Rastreabilidade confirmada (passou no *kill-fast* técnico):** o grafo interno descobre carteiras/subcontas milionárias ativas que são invisíveis no leaderboard público.
+  2. **Position traders / risco de hedge externo:** `0xa3b4d5d5…` e `0xc1da911d…` **não** são HFT (43–59 fills/dia, sem *hedge overlap*), mas tinham `0` ciclos fechados em 30 dias porque carregam posições abertas longas (`SHORT BTC` de US$ 9,22 mi e US$ 8,52 mi). Todas as posições abertas relevantes entre os 6 destinos eram **100% vendidas** (~US$ 31,4 mi em *short* de BTC, ETH, HYPE e BCH), reforçando o risco de *hedge* fora da Hyperliquid ou *basis/funding* (consistente com o beta negativo ao BTC visto no [relatório do Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
+  3. **Grafo como filtro antifalsa-confluência:** `0xa3b4d5d5…` e `0xc1da911d…` pertencem ao mesmo originador (`0x6df99d59…`); sem grafo, pareceriam duas baleias independentes vendendo BTC juntas.
+
+**Veredito da sonda:** **técnica confirmada, copiabilidade ainda não demonstrada.** A rota não morre por falta de rastro (justifica investigação futura de amostras maiores fora do top-20 mega-baleias, onde há mais *swing traders* de varejo/médio porte e menos *basis* institucional), mas permanece em espera enquanto v5b e v6 rodam na OCI (D-012).
 
 ## Fonte
 - Pergunta do fundador em 2026-12-21 sobre traders que "sacam o dinheiro e somem, trocam de carteira", e explicação do assistente, registradas como hipótese a pedido do fundador.

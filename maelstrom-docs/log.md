@@ -1,5 +1,14 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — sonda *kill-fast* do grafo de migração (2026-12-22)
+
+Autorizada pelo fundador e executada desta máquina local (IPv4 distinto da OCI; 107 consultas, todas HTTP 200, zero 429, R$ 0; v5b e v6 intocadas):
+- Selecionadas as top 20 entre 155 contas do cache local com lucro perp ≥ US$ 200 mil que zeraram o saldo perp sem quebrar.
+- **9 de 20 (45%)** enviaram capital diretamente para outras carteiras internas da Hyperliquid (`send`, `subAccountTransfer`, `spotTransfer`); 3 foram para a bridge HyperEVM (`0x2000…`); 8 fizeram saque externo (`withdraw`).
+- Entre 15 destinos checados (fora o HLP Vault), **6 estavam ativos e lucrativos**, sendo **5 fora do leaderboard público (`inLB = False`)** — destaque para `0xa3b4d5d5…` (US$ 1,76 mi, +US$ 1,58 mi) e `0xc1da911d…` (US$ 1,58 mi, +US$ 345 mil), ambas financiadas por `0x6df99d59…` em dezembro/2026.
+- Na checagem de copiabilidade da v5b, **0 de 6 passaram** (sem ciclos fechados de *swing* em 30 dias; as posições abertas relevantes eram 100% *short*, ~US$ 31,4 mi em BTC/ETH/HYPE/BCH, sugerindo *position trading* longo ou *hedge/basis* externo).
+- Ver detalhes em [Troca de Carteiras e Traders que Somem](wiki/troca-carteiras-hyperliquid.md) e dados brutos em [probe-top20.json](raw/processed/2026-12-22-hyperliquid-migration-probe/probe-top20.json).
+
 ## Hyperliquid v6 — serviço no ar (2026-12-22)
 
 Com autorização do fundador, `maelstrom-shadow-v6.service` foi instalado e habilitado na OCI (`~/maelstrom-v6`, `python3 -m tools.hyperliquid.v6_index run`, `Restart=always`), iniciando às 16:29 UTC com a [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) `8d0f502e…` (66 traders). Antes de subir, o log de requisições em memória do motor passou a ter limite de 2.000 entradas, para não crescer em 30 dias. Primeiro ciclo: spot lido às 16:30, 38 trades simulados, primeiro rebalanceamento e `mark` às 16:31; segundo ciclo (spot 16:36, rebalanceamento e `mark` 16:37) sem trades por estar dentro dos limiares. Sem erros nem HTTP 429. Exposição inicial 50% (aquecimento): bruto/líquido de US$ 934/−564 (A), US$ 1.922/−740 (B) e US$ 1.560/+813 (C) sobre US$ 10 mil. v5b intacta (mesmo PID, 0 reinícios, sem eventos de erro).
