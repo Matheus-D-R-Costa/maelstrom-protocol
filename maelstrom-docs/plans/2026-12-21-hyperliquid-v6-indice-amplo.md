@@ -1,6 +1,6 @@
 # v6 — índice amplo de traders (Hyperliquid, shadow)
 
-**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e testes localmente. A triagem na OCI terminou em 2026-12-22 com 71 aprovadas; o congelamento ficou pausado (ver próximos passos). D-010 por si só não a autoriza; subir serviço v6 exige autorização própria. Continua dentro de D-009: shadow em papel, sem capital nem ordens.
+**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e testes localmente. A triagem na OCI terminou em 2026-12-22 com 71 aprovadas e a lista foi congelada com 33 + 33 (ver próximos passos); o serviço ainda não foi autorizado. D-010 por si só não a autoriza; subir serviço v6 exige autorização própria. Continua dentro de D-009: shadow em papel, sem capital nem ordens.
 
 ## Pergunta
 Um índice amplo de traders copiáveis, sorteados sem ranking individual **após o filtro histórico de PnL de D-010**, com pesos por risco, trava de direção, alvo de volatilidade e livro consolidado, tem resultado líquido positivo e quedas menores que a v5b daqui para frente? O universo congelado reduz algumas fontes de viés futuro, mas mantém seleção anterior ao congelamento.
@@ -19,7 +19,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Universo do sorteio ([D-010](../DECISIONS.md), 2026-12-22):** só as contas do universo congelado com PnL perp acumulado (`perpAllTime`, último ponto do cache `portfolio-perp.json.gz` do Gate v5b) ≥ US$ 50 mil: **1.084** das 4.827, sem nenhuma consulta nova.
   - Usa `perpAllTime`, o que a camada 1 testou, e **não** o `allTime` do leaderboard, que mistura spot, HYPE e outros ganhos e já contaminou a v4. Pelo `allTime` seriam 1.941 contas; cerca de 870 delas só passavam por ganhos fora de perps.
   - **Decisão do fundador sobre o INCONCLUSIVO:** a camada 1 deu PASSAR (+1,55 p.p. por mês, p = 0,014) e o teste "como era na data" deu INCONCLUSIVO (+3,7 p.p. em 3 meses, p = 0,060). O filtro fica mesmo assim, porque o grupo sem filtro ficou atrás e quebrou mais nos 3 cortes (17–19% × 12–14%), e sem filtro a premissa do índice amplo não se sustenta: o trader elegível típico tem mediana perto de zero ou negativa ([relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
-- **Corte de saldo antes de congelar (decisão do fundador, 2026-12-22):** depois da triagem, o comando `freeze` consulta o saldo perp ao vivo (`clearinghouseState`) só das aprovadas e exclui quem tiver menos de US$ 10 mil, o mesmo piso da v5b. Motivo: na triagem apareceram aprovadas com saldo perp perto de zero (dinheiro em spot ou sacado), cuja razão posição ÷ saldo explodiria a carteira-alvo.
+- **Corte de saldo antes de congelar (decisão do fundador, 2026-12-22):** depois da triagem, o comando `freeze` consulta o saldo efetivo ao vivo só das aprovadas e exclui quem tiver menos de US$ 10 mil, o mesmo piso da v5b. Motivo: na triagem apareceram aprovadas com saldo perp perto de zero, cuja razão posição ÷ saldo explodiria a carteira-alvo.
+- **Saldo efetivo = conta unificada (decisão do fundador, 2026-12-22):** `accountValue` perp (`clearinghouseState`) + stablecoins USD do spot (`spotClearinghouseState`), lista explícita USDC, USDT0, USDE e USDH, nunca tokens voláteis (HYPE, BTC, ETH spot). A soma é com sinal: saldo spot negativo (empréstimo) reduz o saldo efetivo. Motivo: o primeiro `freeze`, só com o saldo perp, deixou 35 de 71; 32 das 36 excluídas tinham ≥ US$ 10 mil em stablecoins no spot (dinheiro parado em spot ou colateral de conta unificada). Limite conhecido: se em alguma conta unificada parte do colateral aparecer nos dois saldos, o efetivo fica um pouco superestimado.
 - **Divisão (decisão do fundador, 2026-12-22):** com as aprovadas que sobrarem, o índice e o controle recebem n = mín(50, aprovadas ÷ 2) cada, na ordem sorteada, para A e C terem o mesmo tamanho. O mínimo é 25 por grupo (25 × 5% = 125%, então o teto de 5% ainda fecha). Com menos de 50 aprovadas, nada é congelado e o fundador decide.
 
 ## Escolha dos traders (sem ranking após o pré-filtro de PnL)
@@ -38,9 +39,9 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Capital em papel:** US$ 10.000.
 - **Pesos:** proporcionais a 1/desvio dos retornos mensais perp dos últimos 12 meses válidos (piso 0,005), com **teto de 5%** por trader. Contas sem 12 meses recebem o peso mediano.
 - **Travas por trader (decisão do fundador, 2026-12-22):**
-  - saldo perp ao vivo abaixo de US$ 10 mil conta como exposição zero, para quem sacar durante os 30 dias;
-  - alavancagem bruta lida de um trader (soma de |posição| ÷ saldo) acima de 3 é reescalada proporcionalmente para 3, para nenhum trader isolado sequestrar o índice.
-- **Carteira-alvo por ativo:** soma, por trader, de peso × (posição nocional do trader ÷ saldo do trader) × capital × exposição.
+  - saldo efetivo ao vivo (perp + stablecoins do spot, como no corte) abaixo de US$ 10 mil conta como exposição zero, para quem sacar durante os 30 dias;
+  - alavancagem bruta lida de um trader (soma de |posição| ÷ saldo efetivo) acima de 3 é reescalada proporcionalmente para 3, para nenhum trader isolado sequestrar o índice.
+- **Carteira-alvo por ativo:** soma, por trader, de peso × (posição nocional do trader ÷ saldo efetivo do trader) × capital × exposição.
 - **Trava de direção:** a exposição líquida, comprada menos vendida, não passa de **50% do capital**. O excesso é cortado proporcionalmente no lado dominante.
 - **Teto por ativo:** 20% do capital em nocional bruto.
 - **Alvo de volatilidade:** exposição = mín(1, 2,1% ÷ volatilidade diária realizada do índice nos últimos 14 dias). O alvo de 2,1% ao dia equivale a ~40% ao ano. Nos primeiros 14 dias, a exposição é de 50%.
@@ -55,8 +56,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **v5b Principal e Controle:** os livros atuais, só como referência. A estrutura é diferente (cópia de trades com margem fixa), então a comparação é por retorno sobre o capital e maior queda.
 
 ## Dados e orçamento de IP
-- **Estado:** `clearinghouseState` dos 100 traders (índice e controle) a cada 60 s, peso 2 cada, ~200 de peso por minuto. Preços por `allMids` a cada minuto, peso 2. Não precisa de fills, porque o motor segue posições, não trades.
-- **Orçamento na OCI:** a v4 foi aposentada em 2026-12-22 ([D-011](../DECISIONS.md)); v5b ~100–220 + v6 ~200 de peso por minuto cabem no teto de 1.200. Subir a v6 exige autorização própria.
+- **Estado:** `clearinghouseState` dos 100 traders (índice e controle) a cada 60 s, peso 2 cada, ~200 de peso por minuto. `spotClearinghouseState` (peso 2) no ritmo do rebalanceamento, a cada 5 minutos, ~40 de peso por minuto em média; o saldo spot fica em cache entre as leituras e, em erro, vale o último conhecido. Preços por `allMids` a cada minuto, peso 2. Não precisa de fills, porque o motor segue posições, não trades.
+- **Orçamento na OCI:** a v4 foi aposentada em 2026-12-22 ([D-011](../DECISIONS.md)); v5b ~100–220 + v6 ~250 de peso por minuto (teto do cliente da v6: 420, ~300 efetivos) cabem com folga no teto de 1.200. Subir a v6 exige autorização própria.
 - **Funding:** `metaAndAssetCtxs` uma vez por hora (peso 20); cada livro paga ou recebe a taxa horária sobre o nocional aberto.
 
 ## Avaliação
@@ -93,6 +94,6 @@ Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_i
 ## Próximos passos (cada um exige autorização)
 1. ~~Universo do sorteio~~ — decidido em D-010.
 2. ~~Motor e testes locais~~ — feito em 2026-12-22.
-3. Triagem na OCI — concluída em 2026-12-22 (16:09 UTC): 1.084 avaliadas, 71 aprovadas, todas as chamadas HTTP 200. O `freeze` deixou 35 com saldo perp ≥ US$ 10 mil (< 50), então **nada foi congelado**. Diagnóstico: 32 das 36 excluídas têm ≥ US$ 10 mil em stablecoins no saldo spot (contas unificadas ou dinheiro parado em spot), e o corte e o motor usam só o saldo perp. Aguarda decisão do fundador sobre como medir o saldo ([log](../log.md)).
+3. Triagem na OCI — concluída em 2026-12-22 (16:09 UTC): 1.084 avaliadas, 71 aprovadas, todas as chamadas HTTP 200. O `freeze` deixou 35 com saldo perp ≥ US$ 10 mil (< 50), então **nada foi congelado**. Diagnóstico: 32 das 36 excluídas têm ≥ US$ 10 mil em stablecoins no saldo spot (contas unificadas ou dinheiro parado em spot), e o corte e o motor usam só o saldo perp. O fundador escolheu medir o saldo efetivo (perp + stablecoins do spot) no corte e no motor; o segundo `freeze` (16:26 UTC, 142 consultas sem erro) manteve 67 e congelou **33 no índice e 33 no controle** na [watchlist da v6](2026-12-22-hyperliquid-v6-watchlist.json) (SHA-256 `8d0f502e…`). Excluídas 4: três com saldo ≈ 0 e uma com stablecoins negativas (−US$ 481 mil).
 4. ~~Aposentar a v4~~ — feito em 2026-12-22 (D-011).
 5. Subir a v6 na OCI como serviço separado.

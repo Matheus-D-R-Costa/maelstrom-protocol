@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid v6 — saldo efetivo e lista congelada (2026-12-22)
+
+O fundador escolheu medir o saldo de cada trader como `accountValue` perp + stablecoins USD do spot (USDC, USDT0, USDE, USDH; com sinal, empréstimo reduz) no corte de US$ 10 mil e na exposição do motor, mantendo o teto de 3× sobre esse saldo. O motor relê o spot a cada 5 minutos, com cache entre leituras; teto do cliente da v6 subiu de 360 para 420 (v5b + v6 longe de 1.200). O peso de `spotClearinghouseState` no `ProbeClient` foi corrigido para 2. Segundo `freeze` às 16:26 UTC, 142 consultas sem erro: 67 de 71 mantidas, **33 no índice e 33 no controle**, [watchlist](plans/2026-12-22-hyperliquid-v6-watchlist.json) selada (`8d0f502e…`). O serviço da v6 não foi iniciado; v5b intacta.
+
 ## Hyperliquid v6 — triagem completa, congelamento pausado (2026-12-22)
 
 Triagem na OCI terminou às 16:09 UTC: 1.084/1.084 contas avaliadas, **71 aprovadas**, 2.606 chamadas, todas HTTP 200, sem 429 ([evaluated.json](raw/processed/2026-12-22-hyperliquid-v6-triage/evaluated.json), [requests.json](raw/processed/2026-12-22-hyperliquid-v6-triage/requests.json)). O `freeze` (71 consultas `clearinghouseState`) manteve só **35** com saldo perp ≥ US$ 10 mil, abaixo do mínimo de 50; pela regra, **nenhuma lista foi congelada** e a decisão volta ao fundador.

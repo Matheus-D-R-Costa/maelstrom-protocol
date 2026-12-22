@@ -1,11 +1,15 @@
 """v6 — índice amplo de traders da Hyperliquid (shadow em papel, SOMENTE LEITURA).
 
 Plano: maelstrom-docs/plans/2026-12-21-hyperliquid-v6-indice-amplo.md; universo em D-010. Sem chave, assinatura,
-ordem ou capital: só POST /info (clearinghouseState, allMids, metaAndAssetCtxs e, na triagem, userFillsByTime).
+ordem ou capital: só POST /info (clearinghouseState, spotClearinghouseState, allMids, metaAndAssetCtxs e, na
+triagem, userFillsByTime).
+
+Saldo efetivo de um trader = `accountValue` perp + stablecoins USD do spot, com sinal (conta unificada: o colateral
+pode estar no spot; empréstimo negativo reduz o saldo). Vale para o corte de US$ 10 mil e para a exposição.
 
 - `universe` / `weights`: offline, a partir do universo congelado e do cache `portfolio-perp.json.gz` do Gate v5b.
 - `triage`: avalia a copiabilidade da v5b na ordem sorteada até 100 aprovadas, com checkpoint e retomada.
-- `freeze` tira quem tem saldo perp ao vivo < US$ 10 mil e sela índice e controle de mesmo tamanho
+- `freeze` tira quem tem saldo efetivo ao vivo < US$ 10 mil e sela índice e controle de mesmo tamanho
   (nada com menos de 50 aprovadas).
 - `run`: segue as posições dos traders da lista e mantém 6 livros (A, B, C × custos base e pessimista).
 - `summary`: lê os eventos e resume patrimônio, resultado e maior queda de cada livro (offline).
@@ -52,9 +56,11 @@ MARK_S = 300.0
 TRIAGE_MAX_WEIGHT_PER_MINUTE = 700   # decisão do fundador: triagem na OCI, junto da v5b (500 -> 700 em 2026-12-22)
 CHECKPOINT_EVERY = 25
 MIN_PASSED = 50                      # decisão do fundador: >= 25 por grupo; abaixo disso não congela
-MIN_TRADER_AV = 10_000.0             # decisão do fundador: saldo perp ao vivo < US$ 10 mil = fora / exposição zero
-MAX_TRADER_LEVERAGE = 3.0            # decisão do fundador: alavancagem bruta lida de um trader limitada a 3x
-RUN_MAX_WEIGHT_PER_MINUTE = 360   # o ProbeClient reserva 120: ~240 efetivos; com a v5b (~220) fica longe de 1.200
+MIN_TRADER_AV = 10_000.0             # decisão do fundador: saldo efetivo ao vivo < US$ 10 mil = fora / exposição zero
+MAX_TRADER_LEVERAGE = 3.0            # decisão do fundador: alavancagem bruta sobre o saldo efetivo limitada a 3x
+STABLECOINS = ("USDC", "USDT0", "USDE", "USDH")   # decisão do fundador: só stablecoins USD do spot, nunca tokens voláteis
+SPOT_S = REBALANCE_S                 # saldo spot relido no ritmo do rebalanceamento, em cache entre ciclos
+RUN_MAX_WEIGHT_PER_MINUTE = 420   # ProbeClient reserva 120: ~300 efetivos; com a v5b (~220) fica longe de 1.200
 MIN_PAUSE = 0.6
 RATE_LIMIT_BACKOFF_S = 65.0
 
@@ -109,12 +115,12 @@ def equal_weights(addrs: list[str]) -> dict[str, float]:
 
 # ----------------------------------------------------------------------------- carteira-alvo (funções puras)
 
-def trader_exposures(state: Any) -> dict[str, float] | None:
-    """Nocional com sinal ÷ saldo, por moeda, de uma resposta `clearinghouseState`. None se ilegível.
-    Saldo perp < US$ 10 mil conta como exposição zero; soma de |posição| ÷ saldo acima de 3 é reescalada para 3."""
+def trader_exposures(state: Any, stables: float) -> dict[str, float] | None:
+    """Nocional com sinal ÷ saldo efetivo (perp de `clearinghouseState` + `stables` do spot), por moeda. None se
+    ilegível. Saldo efetivo < US$ 10 mil conta como exposição zero; alavancagem bruta acima de 3 é reescalada para 3."""
     if not isinstance(state, dict):
         return None
-    av = account_value(state)
+    av = account_value(state) + stables
     if av < MIN_TRADER_AV:
         return {}
     out: dict[str, float] = {}
@@ -131,6 +137,13 @@ def trader_exposures(state: Any) -> dict[str, float] | None:
 
 def account_value(state: dict[str, Any]) -> float:
     return _num((state.get("marginSummary") or {}).get("accountValue"))
+
+
+def spot_stables(spot: Any) -> float | None:
+    """Soma com sinal do `total` das stablecoins USD de uma resposta `spotClearinghouseState`. None se ilegível."""
+    if not isinstance(spot, dict) or not isinstance(spot.get("balances"), list):
+        return None
+    return sum(_num(b.get("total")) for b in spot["balances"] if isinstance(b, dict) and b.get("coin") in STABLECOINS)
 
 
 def combine(weights: dict[str, float], exposures: dict[str, dict[str, float]]) -> dict[str, float]:
@@ -305,7 +318,8 @@ class V6Shadow:
         self.books = make_books()
         self.vol = {"index": IndexVol(), "control": IndexVol()}
         self.exposures: dict[str, dict[str, float]] = {}
-        self.last = {"rebalance": 0.0, "funding": 0.0, "mark": 0.0}
+        self.stables: dict[str, float] = {}
+        self.last = {"rebalance": 0.0, "funding": 0.0, "mark": 0.0, "spot": 0.0}
         self.start_ms = int(clock() * 1000)
 
     def log(self, kind: str, **data: Any) -> None:
@@ -320,17 +334,31 @@ class V6Shadow:
             return {}
         return {k: _num(v) for k, v in res.items() if not k.startswith("@")}
 
+    def poll_spot(self) -> None:
+        """Atualiza o saldo de stablecoins no spot de cada trader; em erro mantém o último conhecido."""
+        for a in self.traders:
+            res, err = self.client.info({"type": "spotClearinghouseState", "user": a}, f"spot:{a[:8]}")
+            stables = None if err else spot_stables(res)
+            if stables is None:
+                self.log("error", where="spotClearinghouseState", trader=a, error=err)
+                continue
+            self.stables[a] = stables
+
     def poll_states(self) -> None:
-        """Atualiza a exposição de cada trader; em erro mantém a última conhecida."""
+        """Atualiza a exposição de cada trader sobre o saldo efetivo; em erro mantém a última conhecida.
+        Sem saldo spot conhecido ainda, conta só o perp."""
         for a in self.traders:
             res, err = self.client.info({"type": "clearinghouseState", "user": a}, f"state:{a[:8]}")
-            exp = None if err else trader_exposures(res)
+            exp = None if err else trader_exposures(res, self.stables.get(a, 0.0))
             if exp is None:
                 self.log("error", where="clearinghouseState", trader=a, error=err)
                 continue
             self.exposures[a] = exp
 
     def step(self) -> None:
+        if self.clock() - self.last["spot"] >= SPOT_S:
+            self.poll_spot()
+            self.last["spot"] = self.clock()
         self.poll_states()
         mids = self.mids()
         if not mids:
@@ -368,7 +396,8 @@ class V6Shadow:
 
     def save_state(self) -> None:
         state = {"saved_utc": utc_now(), "start_ms": self.start_ms, "last": self.last, "exposures": self.exposures,
-                 "books": {b.key: b.to_dict() for b in self.books}, "vol": {g: v.to_dict() for g, v in self.vol.items()}}
+                 "stables": self.stables, "books": {b.key: b.to_dict() for b in self.books},
+                 "vol": {g: v.to_dict() for g, v in self.vol.items()}}
         tmp = self.out_dir / "state.json.tmp"
         tmp.write_text(json.dumps(state), encoding="utf-8")
         os.replace(tmp, self.out_dir / "state.json")
@@ -379,6 +408,7 @@ class V6Shadow:
             return False
         state = json.loads(path.read_text(encoding="utf-8"))
         self.start_ms, self.last, self.exposures = state["start_ms"], state["last"], state["exposures"]
+        self.stables = state["stables"]
         for b in self.books:
             b.load(state["books"][b.key])
         for g, v in self.vol.items():
@@ -463,15 +493,21 @@ def run_triage() -> dict[str, Any]:
             "stop": stop, "finished": stop is None}
 
 
-def live_balance_filter(client: Any, addrs: list[str]) -> tuple[list[str], dict[str, float | None], str | None]:
-    """Saldo perp ao vivo dos aprovados, na ordem; sai quem tiver < US$ 10 mil. Para no primeiro erro."""
-    balances: dict[str, float | None] = {}
+def live_balance_filter(client: Any, addrs: list[str]) -> tuple[list[str], dict[str, dict[str, float]], str | None]:
+    """Saldo efetivo ao vivo (perp + stablecoins do spot) dos aprovados, na ordem; sai quem tiver < US$ 10 mil.
+    Para no primeiro erro."""
+    balances: dict[str, dict[str, float]] = {}
     for a in addrs:
         res, err = client.info({"type": "clearinghouseState", "user": a}, f"state:{a[:8]}")
         if err or not isinstance(res, dict) or client.rate_limited:
             return [], balances, f"{a}: {err or 'HTTP 429'}"
-        balances[a] = account_value(res)
-    return [a for a in addrs if balances[a] >= MIN_TRADER_AV], balances, None
+        spot, err = client.info({"type": "spotClearinghouseState", "user": a}, f"spot:{a[:8]}")
+        stables = None if err else spot_stables(spot)
+        if stables is None or client.rate_limited:
+            return [], balances, f"{a}: {err or ('HTTP 429' if client.rate_limited else 'spot ilegível')}"
+        perp = account_value(res)
+        balances[a] = {"perp": perp, "spot_stables": stables, "effective": perp + stables}
+    return [a for a in addrs if balances[a]["effective"] >= MIN_TRADER_AV], balances, None
 
 
 def freeze() -> dict[str, Any]:
@@ -496,7 +532,8 @@ def freeze() -> dict[str, Any]:
         return out
     body = {"version": "v6", "frozen_utc": utc_now(), "window_end_ms": now_ms, "universe": data["universe"],
             "evaluated": len(evaluated), "passed": len(passed), "kept_after_balance": len(kept),
-            "excluded_low_balance": out["excluded_low_balance"], "balances_live": balances,
+            "excluded_low_balance": out["excluded_low_balance"], "stablecoins": list(STABLECOINS),
+            "balances_live": balances,
             "index": groups["index"], "control": groups["control"],
             "weights": {g: inv_vol_weights(addrs, cache, now_ms) for g, addrs in groups.items()},
             "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}}

@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.hyperliquid.test_gate_v5b import perp
 from tools.hyperliquid.v6_index import (
     CAPITAL, Book, IndexVol, V6Shadow, book_target, cap_assets, cap_direction, inv_vol_weights, parse_ctxs,
-    live_balance_filter, rebalance_orders, select, summarize, triage, trader_exposures, triage_order, universe, vol_exposure,
+    live_balance_filter, rebalance_orders, select, spot_stables, summarize, triage, trader_exposures, triage_order, universe, vol_exposure,
 )
 
 NOW = int(datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp() * 1000)
@@ -18,13 +18,19 @@ def state(av, positions):
             "assetPositions": [{"position": {"coin": c, "szi": str(s), "positionValue": str(v)}} for c, s, v in positions]}
 
 
+def spot(**balances):
+    return {"balances": [{"coin": c, "total": str(v)} for c, v in balances.items()]}
+
+
 class FakeClient:
-    def __init__(self, states, mids, ctxs=None):
-        self.states, self.mids_, self.ctxs = states, mids, ctxs
+    def __init__(self, states, mids, ctxs=None, spots=None):
+        self.states, self.mids_, self.ctxs, self.spots = states, mids, ctxs, spots or {}
         self.rate_limited = False
 
     def info(self, payload, label):
         kind = payload["type"]
+        if kind == "spotClearinghouseState":
+            return self.spots.get(payload["user"], spot()), None
         if kind == "clearinghouseState":
             s = self.states.get(payload["user"])
             return (s, None) if s is not None else (None, "HTTP 500")
@@ -62,16 +68,31 @@ class WeightTests(unittest.TestCase):
 
 class TargetTests(unittest.TestCase):
     def test_exposures_are_signed_and_relative_to_balance(self):
-        e = trader_exposures(state(10_000, [("BTC", 0.1, 20_000), ("ETH", -1, 5_000)]))
+        e = trader_exposures(state(10_000, [("BTC", 0.1, 20_000), ("ETH", -1, 5_000)]), 0.0)
         self.assertEqual(e, {"BTC": 2.0, "ETH": -0.5})
-        self.assertEqual(trader_exposures(state(0, [("BTC", 1, 10)])), {})
+        self.assertEqual(trader_exposures(state(0, [("BTC", 1, 10)]), 0.0), {})
 
     def test_low_balance_is_zero_and_leverage_capped_at_3x(self):
-        self.assertEqual(trader_exposures(state(9_999, [("BTC", 1, 5_000)])), {})
-        e = trader_exposures(state(10_000, [("BTC", 1, 40_000), ("ETH", -1, 20_000)]))   # 6x bruto -> 3x
+        self.assertEqual(trader_exposures(state(9_999, [("BTC", 1, 5_000)]), 0.0), {})
+        e = trader_exposures(state(10_000, [("BTC", 1, 40_000), ("ETH", -1, 20_000)]), 0.0)   # 6x bruto -> 3x
         self.assertAlmostEqual(e["BTC"], 2.0)
         self.assertAlmostEqual(e["ETH"], -1.0)
-        self.assertIsNone(trader_exposures(None))
+        self.assertIsNone(trader_exposures(None, 0.0))
+
+    def test_unified_account_uses_effective_balance(self):
+        # conta unificada: perp US$ 3.432, posição US$ 22.040, US$ 64.446 em stablecoins no spot -> ~0,32x, não 3x
+        e = trader_exposures(state(3_432, [("ETH", 1, 22_040)]), 64_446)
+        self.assertAlmostEqual(e["ETH"], 22_040 / 67_878)
+        self.assertEqual(trader_exposures(state(0, [("BTC", 1, 1_000)]), 9_999), {})       # efetivo < 10 mil
+        self.assertEqual(trader_exposures(state(20_000, [("BTC", 1, 1_000)]), -15_000), {})  # empréstimo reduz
+        e = trader_exposures(state(2_000, [("BTC", 1, 60_000)]), 18_000)                    # 3x bruto sobre 20 mil
+        self.assertAlmostEqual(e["BTC"], 3.0)
+
+    def test_spot_stables_signed_and_only_usd(self):
+        self.assertEqual(spot_stables(spot(USDC=100, HYPE=1_000, USDT0=-30, USDE=5, USDH=1, BTC=2)), 76.0)
+        self.assertEqual(spot_stables(spot()), 0.0)
+        self.assertIsNone(spot_stables(None))
+        self.assertIsNone(spot_stables({"error": "x"}))
 
     def test_asset_cap_then_direction_cap(self):
         self.assertEqual(cap_assets({"BTC": 0.9, "ETH": -0.3}), {"BTC": 0.2, "ETH": -0.2})
@@ -162,6 +183,31 @@ class ShadowTests(unittest.TestCase):
             self.assertEqual(out["marks"], 1)
             self.assertLess(out["books"]["A|pess"]["equity"], out["books"]["A|base"]["equity"])
 
+    def test_spot_refreshed_on_rebalance_pace_and_cached(self):
+        watch = {"weights": {"index": {"t1": 1.0}, "control": {"t1": 1.0}}}
+        clock = [1_766_400_000.0]
+        st = {"t1": state(0, [("BTC", 1, 10_000)])}
+        with tempfile.TemporaryDirectory() as d:
+            client = FakeClient(st, {"BTC": 1.0}, spots={"t1": spot(USDC=20_000)})
+            calls = []
+            orig = client.info
+            client.info = lambda p, l: (calls.append(p["type"]), orig(p, l))[1]
+            sh = V6Shadow(watch, Path(d), client, clock=lambda: clock[0])
+            sh.step()
+            self.assertEqual(sh.exposures["t1"], {"BTC": 0.5})                  # 10 mil ÷ (0 + 20 mil)
+            clock[0] += 60
+            client.spots = {"t1": {"error": "x"}}                             # antes de 5 min o spot não é relido
+            sh.step()
+            self.assertEqual(calls.count("spotClearinghouseState"), 1)
+            self.assertEqual(sh.exposures["t1"], {"BTC": 0.5})
+            clock[0] += 300
+            sh.step()                                                         # spot ilegível: mantém o cache
+            self.assertEqual(calls.count("spotClearinghouseState"), 2)
+            self.assertEqual(sh.stables["t1"], 20_000)
+            again = V6Shadow(watch, Path(d), FakeClient({}, {}), clock=lambda: clock[0])
+            again.load_state()
+            self.assertEqual(again.stables, {"t1": 20_000})
+
     def test_failed_state_keeps_last_exposure(self):
         watch = {"weights": {"index": {"t1": 1.0}, "control": {"t1": 1.0}}}
         with tempfile.TemporaryDirectory() as d:
@@ -195,11 +241,17 @@ class SelectTests(unittest.TestCase):
 
             def info(self, payload, label):
                 av = self.avs.get(payload["user"])
-                return (state(av, []), None) if av is not None else (None, "HTTP 500")
-        kept, bal, stop = live_balance_filter(C({"a": 50_000, "b": 2_000, "c": 10_000}), ["a", "b", "c"])
-        self.assertEqual((kept, stop), (["a", "c"], None))
-        self.assertEqual(bal["b"], 2_000)
-        kept, _, stop = live_balance_filter(C({"a": 50_000}), ["a", "x"])
+                if av is None:
+                    return None, "HTTP 500"
+                if payload["type"] == "spotClearinghouseState":
+                    return spot(USDC=av[1], HYPE=1_000_000), None
+                return state(av[0], []), None
+        avs = {"a": (50_000, 0), "b": (2_000, 0), "c": (0, 10_000), "d": (30_000, -25_000)}
+        kept, bal, stop = live_balance_filter(C(avs), ["a", "b", "c", "d"])
+        self.assertEqual((kept, stop), (["a", "c"], None))                    # c: só spot; d: empréstimo
+        self.assertEqual(bal["b"], {"perp": 2_000, "spot_stables": 0, "effective": 2_000})
+        self.assertEqual(bal["d"]["effective"], 5_000)
+        kept, _, stop = live_balance_filter(C({"a": (50_000, 0)}), ["a", "x"])
         self.assertEqual(kept, [])
         self.assertIn("x", stop)
 

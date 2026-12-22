@@ -363,7 +363,7 @@ class ProbeClient:
 
     def _weight(self, payload: dict[str, Any], result: Any) -> int:
         kind = payload.get("type")
-        if kind in ("l2Book", "clearinghouseState", "allMids"):
+        if kind in ("l2Book", "clearinghouseState", "spotClearinghouseState", "allMids"):
             return 2
         if isinstance(result, list):
             return min(120, 20 + math.ceil(len(result) / 20))
