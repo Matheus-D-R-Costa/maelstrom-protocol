@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.hyperliquid.test_gate_v5b import perp
 from tools.hyperliquid.v6_index import (
     CAPITAL, Book, IndexVol, V6Shadow, book_target, cap_assets, cap_direction, inv_vol_weights, parse_ctxs,
-    rebalance_orders, select, summarize, trader_exposures, triage_order, universe, vol_exposure,
+    rebalance_orders, select, summarize, triage, trader_exposures, triage_order, universe, vol_exposure,
 )
 
 NOW = int(datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp() * 1000)
@@ -167,15 +167,44 @@ class ShadowTests(unittest.TestCase):
 
 
 class SelectTests(unittest.TestCase):
-    def test_index_then_control(self):
+    def test_split_rules(self):
         ev = [{"address": f"a{i}", "passed": i % 2 == 0} for i in range(250)]
         g = select(ev)
-        self.assertEqual(len(g["index"]), 50)
-        self.assertEqual(len(g["control"]), 50)
+        self.assertEqual((len(g["index"]), len(g["control"])), (50, 50))
         self.assertFalse(set(g["index"]) & set(g["control"]))
         self.assertEqual(g["index"][0], "a0")
-        short = select(ev[:120])                                     # só 60 aprovadas
-        self.assertEqual(len(short["control"]), 10)
+        g87 = select(ev[:174])                                        # 87 aprovadas -> 43 + 43
+        self.assertEqual((len(g87["index"]), len(g87["control"])), (43, 43))
+        self.assertEqual(g87["control"][0], "a86")
+        self.assertIsNone(select(ev[:118]))                           # 59 aprovadas -> nada congelado
+
+
+class TriageTests(unittest.TestCase):
+    def _client(self, fail_on=None):
+        class C:
+            rate_limited = False
+            calls = 0
+
+            def info(self, payload, label):
+                self.calls += 1
+                if payload.get("user") == fail_on:
+                    self.rate_limited = True
+                    return None, "HTTP 429"
+                if payload["type"] == "clearinghouseState":
+                    return state(1_000, []), None
+                return [], None
+        return C()
+
+    def test_stops_on_error_without_recording_and_resumes(self):
+        order = ["a", "b", "c", "d"]
+        saved = []
+        ev, stop = triage(self._client(fail_on="c"), order, NOW, [], lambda e: saved.append(list(e)))
+        self.assertEqual([e["address"] for e in ev], ["a", "b"])
+        self.assertIn("c", stop)
+        self.assertEqual(saved[-1], ev)
+        ev2, stop2 = triage(self._client(), order, NOW, ev, lambda e: None)
+        self.assertIsNone(stop2)
+        self.assertEqual([e["address"] for e in ev2], order)
 
 
 if __name__ == "__main__":

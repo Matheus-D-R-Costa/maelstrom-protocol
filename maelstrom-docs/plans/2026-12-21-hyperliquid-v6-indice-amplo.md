@@ -19,7 +19,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Universo do sorteio ([D-010](../DECISIONS.md), 2026-12-22):** só as contas do universo congelado com PnL perp acumulado (`perpAllTime`, último ponto do cache `portfolio-perp.json.gz` do Gate v5b) ≥ US$ 50 mil: **1.084** das 4.827, sem nenhuma consulta nova.
   - Usa `perpAllTime`, o que a camada 1 testou, e **não** o `allTime` do leaderboard, que mistura spot, HYPE e outros ganhos e já contaminou a v4. Pelo `allTime` seriam 1.941 contas; cerca de 870 delas só passavam por ganhos fora de perps.
   - **Decisão do fundador sobre o INCONCLUSIVO:** a camada 1 deu PASSAR (+1,55 p.p. por mês, p = 0,014) e o teste "como era na data" deu INCONCLUSIVO (+3,7 p.p. em 3 meses, p = 0,060). O filtro fica mesmo assim, porque o grupo sem filtro ficou atrás e quebrou mais nos 3 cortes (17–19% × 12–14%), e sem filtro a premissa do índice amplo não se sustenta: o trader elegível típico tem mediana perto de zero ou negativa ([relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
-- **Ponto em aberto:** com ~8% de aprovação na copiabilidade (taxa do Controle da v5b), 1.084 contas renderiam ~87 aprovadas, menos que as 100 do índice e do controle. A triagem para quando o universo acabar e relata quantas passaram; o que fazer se faltarem contas fica para o fundador decidir antes de montar o índice-controle.
+- **Se faltarem aprovadas (decisão do fundador, 2026-12-22):** com ~8% de aprovação, 1.084 contas renderiam ~87. Com 60 a 99 aprovadas, o índice e o controle recebem n = mín(50, aprovadas ÷ 2) cada, na ordem sorteada, para A e C terem o mesmo tamanho. Com menos de 60, a triagem não congela a lista e o fundador decide.
 
 ## Escolha dos traders (sem desempenho)
 - **Filtros de copiabilidade da v5b, sem os de PnL e consistência:**
@@ -31,7 +31,7 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
   - posições abertas dentro do limite.
 - **Ordem de triagem:** embaralhamento com semente `20261221` dos 1.084 endereços em ordem crescente; a triagem avalia nessa ordem e para quando **100** contas passarem ou o universo acabar.
 - **Índice principal:** as **50** primeiras que passarem. **Índice-controle:** as **50** seguintes, disjuntas do principal.
-- **Custo estimado da triagem:** no pior caso, as 1.084 contas avaliadas, cada uma com estado (peso 2) e até 3 páginas de fills de 30 dias (peso ~20 cada): até ~65 mil de peso, umas 2 horas a ≤ 600 por minuto, desta máquina. **Exige autorização própria.**
+- **Execução da triagem (decisão do fundador, 2026-12-22):** na OCI, em `~/maelstrom-v6`, separada da v5b; teto de 500 de peso por minuto; checkpoint a cada 25 contas com retomada na mesma janela de 30 dias; para no primeiro erro ou HTTP 429, sem gravar a conta que falhou. Pior caso: as 1.084 contas, ~3,3 horas.
 
 ## Motor (fixado antes de rodar)
 - **Capital em papel:** US$ 10.000.
@@ -87,6 +87,6 @@ Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_i
 ## Próximos passos (cada um exige autorização)
 1. ~~Universo do sorteio~~ — decidido em D-010.
 2. ~~Motor e testes locais~~ — feito em 2026-12-22.
-3. Triagem dos 100 traders desta máquina.
+3. Triagem na OCI — autorizada e iniciada em 2026-12-22.
 4. ~~Aposentar a v4~~ — feito em 2026-12-22 (D-011).
 5. Subir a v6 na OCI como serviço separado.

@@ -4,7 +4,8 @@ Plano: maelstrom-docs/plans/2026-12-21-hyperliquid-v6-indice-amplo.md; universo 
 ordem ou capital: só POST /info (clearinghouseState, allMids, metaAndAssetCtxs e, na triagem, userFillsByTime).
 
 - `universe` / `weights`: offline, a partir do universo congelado e do cache `portfolio-perp.json.gz` do Gate v5b.
-- `triage`: avalia a copiabilidade da v5b na ordem sorteada até 100 aprovadas e grava a lista selada (exige autorização).
+- `triage`: avalia a copiabilidade da v5b na ordem sorteada até 100 aprovadas, com checkpoint e retomada, e grava a
+  lista selada (índice e controle de mesmo tamanho; nada com menos de 60 aprovadas).
 - `run`: segue as posições dos 100 traders e mantém 6 livros (A, B, C × custos base e pessimista).
 - `summary`: lê os eventos e resume patrimônio, resultado e maior queda de cada livro (offline).
 """
@@ -47,7 +48,9 @@ REBALANCE_MIN_USD = 50.0
 POLL_S = 60.0
 FUNDING_S = 3600.0
 MARK_S = 300.0
-TRIAGE_MAX_WEIGHT_PER_MINUTE = 600
+TRIAGE_MAX_WEIGHT_PER_MINUTE = 500   # decisão do fundador: triagem na OCI, junto da v5b
+CHECKPOINT_EVERY = 25
+MIN_PASSED = 60                      # abaixo disso a triagem não congela a lista; o fundador decide
 RUN_MAX_WEIGHT_PER_MINUTE = 360   # o ProbeClient reserva 120: ~240 efetivos; com a v5b (~220) fica longe de 1.200
 MIN_PAUSE = 0.6
 RATE_LIMIT_BACKOFF_S = 65.0
@@ -374,49 +377,92 @@ class V6Shadow:
 
 # ----------------------------------------------------------------------------- triagem (exige autorização)
 
-def select(evaluated: list[dict[str, Any]]) -> dict[str, list[str]]:
+def select(evaluated: list[dict[str, Any]]) -> dict[str, list[str]] | None:
+    """Decisão do fundador (2026-12-22): n = mín(50, aprovadas // 2) para o índice e n para o controle, na ordem
+    sorteada; com menos de 60 aprovadas não congela nada."""
     passed = [e["address"] for e in evaluated if e["passed"]]
-    return {"index": passed[:INDEX_SIZE], "control": passed[INDEX_SIZE:2 * INDEX_SIZE]}
+    if len(passed) < MIN_PASSED:
+        return None
+    n = min(INDEX_SIZE, len(passed) // 2)
+    return {"index": passed[:n], "control": passed[n:2 * n]}
 
 
-def triage(client: Any, order: list[str], now_ms: int) -> list[dict[str, Any]]:
-    """Copiabilidade da v5b na ordem sorteada; para com 100 aprovadas, no fim do universo ou em HTTP 429."""
-    evaluated: list[dict[str, Any]] = []
+def _evaluation_error(ev: dict[str, Any]) -> str | None:
+    return ev.get("state_error") or ev.get("history_error")
+
+
+def triage(client: Any, order: list[str], now_ms: int, done: list[dict[str, Any]],
+           checkpoint: Callable[[list[dict[str, Any]]], None]) -> tuple[list[dict[str, Any]], str | None]:
+    """Copiabilidade da v5b na ordem sorteada, retomando de `done`. Para com 100 aprovadas, no fim do universo ou
+    no primeiro erro (HTTP 429 incluso); a conta com erro não é gravada, para ser refeita na retomada."""
+    evaluated = list(done)
+    seen = {e["address"] for e in evaluated}
+    stop = None
     for a in order:
-        if sum(e["passed"] for e in evaluated) >= 2 * INDEX_SIZE or client.rate_limited:
+        if sum(e["passed"] for e in evaluated) >= 2 * INDEX_SIZE:
             break
+        if a in seen:
+            continue
         ev = evaluate_copiability(client, {"address": a}, now_ms - 30 * DAY_MS, now_ms, {})
+        err = _evaluation_error(ev) or ("HTTP 429" if client.rate_limited else None)
+        if err:
+            stop = f"{a}: {err}"
+            break
         evaluated.append({k: ev[k] for k in ("address", "passed", "reasons", "closed_cycles", "hold_median_min",
-                                             "fills_per_day", "opposite_overlap", "open_positions_now",
-                                             "state_error", "history_error")})
-    return evaluated
+                                             "fills_per_day", "opposite_overlap", "open_positions_now")})
+        if len(evaluated) % CHECKPOINT_EVERY == 0:
+            checkpoint(evaluated)
+    checkpoint(evaluated)
+    return evaluated, stop
+
+
+def _write_json(path: Path, data: Any) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, path)
 
 
 def run_triage() -> dict[str, Any]:
     cache = load_cache()
     frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
     order = triage_order(universe(frozen, cache))
+    TRIAGE_DIR.mkdir(parents=True, exist_ok=True)
+    ev_path, req_path = TRIAGE_DIR / "evaluated.json", TRIAGE_DIR / "requests.json"
+    prev = json.loads(ev_path.read_text(encoding="utf-8")) if ev_path.exists() else {}
+    now_ms = prev.get("window_end_ms") or int(time.time() * 1000)   # retomada mantém a mesma janela de 30 dias
+    reqs = json.loads(req_path.read_text(encoding="utf-8")) if req_path.exists() else {"runs": []}
     session = requests.Session()
     session.headers["User-Agent"] = "maelstrom-hyperliquid-v6-triage/1"
     client = ProbeClient(session, max_info_calls=20_000, max_weight_per_minute=TRIAGE_MAX_WEIGHT_PER_MINUTE,
                          min_pause=MIN_PAUSE)
-    now_ms = int(time.time() * 1000)
-    evaluated = triage(client, order, now_ms)
-    groups = select(evaluated)
-    body = {"version": "v6", "frozen_utc": utc_now(), "universe": len(order), "evaluated": len(evaluated),
-            "passed": sum(e["passed"] for e in evaluated), "rate_limited": client.rate_limited,
-            "index": groups["index"], "control": groups["control"],
-            "weights": {g: inv_vol_weights(addrs, cache, now_ms) if addrs else {} for g, addrs in groups.items()},
-            "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}}
-    sealed = {**body, "sha256": sha_of(body)}
-    WATCHLIST.write_text(json.dumps(sealed, indent=1) + "\n", encoding="utf-8")
-    TRIAGE_DIR.mkdir(parents=True, exist_ok=True)
-    (TRIAGE_DIR / "evaluated.json").write_text(json.dumps(evaluated, indent=1) + "\n", encoding="utf-8")
-    (TRIAGE_DIR / "requests.json").write_text(json.dumps({
-        "calls": client.calls, "rate_limited": client.rate_limited,
-        "status_counts": {str(s): sum(r["status"] == s for r in client.request_log)
-                          for s in {r["status"] for r in client.request_log}}}, indent=1) + "\n", encoding="utf-8")
-    return {k: v for k, v in sealed.items() if k not in ("index", "control", "weights", "params")}
+    run = {"utc_start": utc_now()}
+
+    def checkpoint(evaluated: list[dict[str, Any]]) -> None:
+        _write_json(ev_path, {"window_end_ms": now_ms, "universe": len(order), "evaluated": evaluated})
+        statuses = [r["status"] for r in client.request_log]
+        run.update(utc_last=utc_now(), calls=client.calls, rate_limited=client.rate_limited,
+                   weight=sum(r["weight_estimate"] for r in client.request_log),
+                   status_counts={str(s): statuses.count(s) for s in set(statuses)})
+        _write_json(req_path, {"runs": reqs["runs"] + [run]})
+
+    evaluated, stop = triage(client, order, now_ms, prev.get("evaluated", []), checkpoint)
+    run["stop"] = stop
+    checkpoint(evaluated)
+    passed = sum(e["passed"] for e in evaluated)
+    finished = stop is None
+    groups = select(evaluated) if finished else None
+    out = {"universe": len(order), "evaluated": len(evaluated), "passed": passed, "stop": stop,
+           "finished": finished, "watchlist": None}
+    if groups:
+        body = {"version": "v6", "frozen_utc": utc_now(), "window_end_ms": now_ms, "universe": len(order),
+                "evaluated": len(evaluated), "passed": passed, "index": groups["index"], "control": groups["control"],
+                "weights": {g: inv_vol_weights(addrs, cache, now_ms) for g, addrs in groups.items()},
+                "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}}
+        sealed = {**body, "sha256": sha_of(body)}
+        _write_json(WATCHLIST, sealed)
+        out.update(watchlist=str(WATCHLIST), index=len(groups["index"]), control=len(groups["control"]),
+                   sha256=sealed["sha256"])
+    return out
 
 
 # ----------------------------------------------------------------------------- resumo (offline)
