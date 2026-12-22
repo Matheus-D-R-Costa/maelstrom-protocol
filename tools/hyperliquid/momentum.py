@@ -96,8 +96,9 @@ def needs_trade(target: float, cur: float) -> bool:
 
 
 def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[str, list[float]],
-             side_cost: float) -> dict[str, Any]:
-    """Retornos líquidos diários dos dias LOOKBACK+1 .. fim; decisões só com fechamentos até o dia anterior."""
+             side_cost: float, lag: int = 0) -> dict[str, Any]:
+    """Retornos líquidos diários dos dias LOOKBACK+1 .. fim; decisões só com fechamentos até o dia anterior.
+    `lag` (diagnóstico) atrasa os sinais em dias; `legs` separa o resultado bruto entre comprado e vendido."""
     coins = sorted(px)
     w: dict[str, float] = {}
     unscaled: list[float] = []
@@ -105,12 +106,14 @@ def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[
     rets: list[float] = []
     contrib = {c: 0.0 for c in coins}
     turnover = 0.0
+    legs = {"long": 0.0, "short": 0.0}
     for i in range(LOOKBACK, len(days) - 1):
+        j = max(LOOKBACK, i - lag)
         if name == "M1":
-            base = m1_base(px, i)
+            base = m1_base(px, j)
         elif name == "M2":
             if (i - LOOKBACK) % M2_EVERY == 0:
-                members = m2_members(px, i)
+                members = m2_members(px, j)
             base = {**{c: 1 / (2 * M2_N) for c in members[0]}, **{c: -1 / (2 * M2_N) for c in members[1]}}
         elif name == "BTC":
             base = {"BTC": 1.0}
@@ -134,6 +137,7 @@ def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[
         for c, v in w.items():
             part = v * r[c] - v * fund[c][i + 1]
             contrib[c] += part
+            legs["long" if v > 0 else "short"] += part
             pnl += part
         rets.append((1 - cost) * (1 + pnl) - 1)
         w = {c: v * (1 + r[c]) / (1 + pnl) for c, v in w.items()}
@@ -141,7 +145,7 @@ def simulate(name: str, days: list[int], px: dict[str, list[float]], fund: dict[
     for c, v in w.items():
         contrib[c] -= abs(v) * side_cost
     rets[-1] = (1 + rets[-1]) * (1 - exit_cost) - 1
-    return {"rets": rets, "contrib": contrib, "turnover": turnover}
+    return {"rets": rets, "contrib": contrib, "turnover": turnover, "legs": legs}
 
 
 def metrics(rets: list[float], days: list[int], contrib: dict[str, float]) -> dict[str, Any]:
@@ -188,6 +192,13 @@ def analyze() -> dict[str, Any]:
             sim = simulate(name, days, px, fund, cost)
             out["results"][f"{name}|{scen}"] = {**metrics(sim["rets"], days, sim["contrib"]), "turnover": sim["turnover"]}
     out["verdict"] = verdict(out["results"]["M1|base"], out["results"]["M2|base"])
+    out["diagnostics"] = {}                            # só descritivo: não muda o veredito
+    for name in ("M1", "M2"):
+        base = simulate(name, days, px, fund, SIDE_COST["base"])
+        late = simulate(name, days, px, fund, SIDE_COST["base"], lag=1)
+        out["diagnostics"][name] = {"legs_base": base["legs"],
+                                    "lag1_base": {k: v for k, v in metrics(late["rets"], days, late["contrib"]).items()
+                                                  if k != "contrib"}}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "analysis.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return out

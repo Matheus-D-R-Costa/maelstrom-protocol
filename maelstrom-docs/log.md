@@ -1,5 +1,15 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — tendência e momentum: PASSAR pela M2, com ressalvas (2026-12-22)
+
+Último teste kill-fast offline pedido pelo fundador (zero consultas, OCI intocada). Plano pré-registrado (`e888f6e`), script e testes commitados antes da rodada (`e1e729b`): `tools/hyperliquid/momentum.py` (7 testes). Janela de 192 dias (2026-06-13 a 2026-12-21, depois de 14 dias de aquecimento), custo base.
+- **M2 (força relativa):** +62,9% a.a. (+29,3% no período), Sharpe 1,53, metades +9,9% / +141,5%, maior moeda 28%. **PASSAR.**
+- **M1 (tendência por moeda):** +77,6% a.a., mas a primeira metade foi −14,0%; não passa.
+- **Referências:** BTC −54,7% a.a.; cesta das 10 +37,5% (metades +238,8% / −44,2%).
+- **Ressalvas:** o ganho está concentrado na segunda metade e, na M2, na ponta comprada (+40,4 contra −3,2). O custo pessimista derruba a M2 para Sharpe 0,77. O universo tem viés de sobrevivência e a janela é curta. Com 1 dia de atraso o resultado não piora, o que pesa contra informação do futuro no teste.
+
+PASSAR, pelo plano, só justifica um teste fora da amostra numa janela maior ou em shadow, que exige autorização. Ver [relatório](raw/processed/2026-12-22-hyperliquid-momentum-report.md).
+
 ## Hyperliquid — carry de funding encerrado (D-016) e plano de momentum (2026-12-22)
 
 O fundador registrou o encerramento do carry de *funding* delta-neutro neste regime como [D-016](DECISIONS.md). Também pediu um último teste kill-fast 100% offline, de tendência e momentum nos mesmos 10 perps já salvos. O [plano](plans/2026-12-22-hyperliquid-momentum.md) foi pré-registrado antes da análise, com zero consultas à API; v5b e v6 intocadas.

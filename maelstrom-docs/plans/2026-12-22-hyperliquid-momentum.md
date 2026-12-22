@@ -1,6 +1,6 @@
 # Tendência e momentum sistemáticos nos 10 perps: teste kill-fast offline (Hyperliquid)
 
-**Status:** plano em **draft**, pedido pelo fundador em 2026-12-22 como **último** teste kill-fast offline, com regras fixadas **antes** da análise. Usa **somente** os `data-*.json` já salvos em [2026-12-22-hyperliquid-bloco2-stage-a/](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a/): **zero consultas à API**, sem tocar na OCI (v5b e v6 intactas). Dentro de D-009: papel, R$ 0.
+**Status:** executado em 2026-12-22; **veredito PASSAR pela M2**, com ressalvas de amostra curta e concentração no tempo ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-report.md)); o próximo passo exige autorização. Plano pedido pelo fundador em 2026-12-22 como **último** teste kill-fast offline, com regras fixadas **antes** da análise. Usa **somente** os `data-*.json` já salvos em [2026-12-22-hyperliquid-bloco2-stage-a/](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a/): **zero consultas à API**, sem tocar na OCI (v5b e v6 intactas). Dentro de D-009: papel, R$ 0.
 
 ## Pergunta
 Seguir tendência, o oposto da reversão testada no Bloco 2, rende de forma líquida nos 10 perps com rebalanceamento lento e alvo de volatilidade?
