@@ -28,6 +28,7 @@ Ficar comprado no spot e vendido no perp da mesma moeda, recebendo o *funding* q
 - **F1 (liga e desliga por média passada), decidido a cada hora só com dados já fechados:**
   - entra quando a média anualizada das últimas 72 h passar de **+10% a.a.**;
   - sai quando a média das últimas 24 h ficar em **≤ 0% a.a.**
+  - **Emenda antes da rodada (2026-12-22):** um teste sintético mostrou que, logo depois da saída, a média de 72 h ainda costuma estar acima de 10% e o F1 reentrava na hora seguinte, girando à toa. A entrada passa a exigir também que a condição de saída não esteja ativa (média de 24 h > 0). A mudança foi feita antes de olhar qualquer resultado com dados reais.
 - **F2 (rotação entre as 3 melhores), decidido uma vez por dia às 00:00 UTC, com 3 vagas de 1/3 do capital cada:**
   - **alvo:** as até 3 moedas com média de 72 h acima de +10% a.a., em ordem decrescente;
   - **moeda mantida que saiu do alvo:** fecha se a média de 72 h estiver em ≤ 0% a.a.; caso contrário, só é trocada por uma moeda do alvo ainda não mantida se a diferença esperada até a próxima decisão (diferença das taxas horárias × 24 h) cobrir uma ida e volta de custo; senão, fica;
