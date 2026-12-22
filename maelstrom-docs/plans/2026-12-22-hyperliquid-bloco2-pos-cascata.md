@@ -1,6 +1,6 @@
 # Bloco 2 — pós-cascata de liquidações e manada de contas voláteis: protocolo kill-fast (Hyperliquid)
 
-**Status:** plano em **draft**, escrito a pedido do fundador em 2026-12-22. **Nenhuma coleta autorizada.** Cada etapa abaixo exige autorização própria. Continua dentro de D-009: somente leitura, R$ 0, sem capital, ordens nem bot. Não altera a v5b nem a v6, que seguem rodando na OCI até a leitura de 30 dias (D-012/D-013).
+**Status:** plano em **draft**, escrito a pedido do fundador em 2026-12-22. Em 2026-12-22 o fundador **aprovou o plano e a execução da etapa A** desta máquina local; a etapa B continua sujeita a autorização própria, depois do relatório de A. **Resultado da etapa A (2026-12-22): PARAR** ([relatório](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a-report.md)); pela regra abaixo, a etapa B não é aberta. Continua dentro de D-009: somente leitura, R$ 0, sem capital, ordens nem bot. Não altera a v5b nem a v6, que seguem rodando na OCI até a leitura de 30 dias (D-012/D-013).
 
 Hipóteses de origem: [Pós-Cascata de Liquidações e Anti-Copy](../wiki/pos-cascata-liquidacoes-hyperliquid.md) e [Sinal Contrário das Contas Voláteis](../wiki/sinal-contrario-volateis-hyperliquid.md).
 
@@ -29,6 +29,7 @@ Nada de serviço contínuo. Dados públicos de preço e *funding* e o cache loca
 - **Baselines:**
   - **B0 (só preço):** reverte todos os choques.
   - **B1 (manada pública):** reverte só os choques em que o *funding* das 8 h anteriores estava no decil extremo dos 30 dias anteriores, do lado que acabou de perder. É o indicador público e barato de manada.
+- **Diagnósticos extras (decisão do fundador, 2026-12-22; só descritivos, não mudam o critério):** horizonte de 1 h além de 4 h e 24 h, e resultado separado entre choques de queda (liquidação de comprados) e de alta (*short squeeze*).
 - **Estatística:**
   - média líquida por evento;
   - IC 95% por *bootstrap* em blocos por dia, porque choques de moedas diferentes no mesmo dia são correlacionados;
@@ -46,7 +47,7 @@ Nada de serviço contínuo. Dados públicos de preço e *funding* e o cache loca
 ## Etapa B — observação ao vivo do mapa (resposta a (b)); só se a etapa A passar
 O histórico público não guarda posições nem `liquidationPx` de terceiros, então o valor do mapa só pode ser medido daqui para frente.
 
-- **Amostra congelada antes de começar:** até 300 contas voláteis (definição de A0), ainda vivas no congelamento (saldo efetivo perp + stablecoins ≥ US$ 10 mil, como na v6), sorteadas com semente fixa. Um sorteio de mesmo tamanho entre as demais contas do universo serve de controle de manada.
+- **Amostra congelada antes de começar (decisão do fundador, 2026-12-22):** até **150 contas voláteis** (definição de A0) mais **150 de controle** sorteadas entre as demais contas do universo, **300 no total**, todas ainda vivas no congelamento (saldo efetivo perp + stablecoins ≥ US$ 10 mil, como na v6), com semente fixa.
 - **Leitura:**
   - `clearinghouseState` de cada conta a cada 5 min, espalhado ao longo dos 5 min: ~1 consulta por segundo, peso 2;
   - `allMids` a cada minuto;
@@ -62,7 +63,7 @@ O histórico público não guarda posições nem `liquidationPx` de terceiros, e
   - Teto do cliente: 300, ou seja, ~180 efetivos depois da reserva de 120 do `ProbeClient`.
   - Pior caso na OCI, somando os tetos efetivos: v5b 220 + v6 300 + Bloco 2 180 = **700/min**, com 500 de folga até 1.200.
   - Para no primeiro HTTP 429, como a v5b e a v6.
-  - Alternativa sem nenhum risco para a OCI: rodar na máquina local, que tem outro IP. A desvantagem é depender dela ficar ligada 21 dias. A escolha fica com o fundador.
+  - **Onde roda (decisão do fundador, 2026-12-22):** na OCI, para garantir 21 dias seguidos sem depender da máquina local, se a etapa B for autorizada.
 
 **Critério pré-registrado da etapa B (resposta a (c))**
 - A comparação é feita nos mesmos choques da janela ao vivo, com os mesmos custos e saídas da etapa A. Grupos:

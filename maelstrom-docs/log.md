@@ -1,5 +1,14 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — Bloco 2, etapa A: PARAR (2026-12-22)
+
+O fundador aprovou o plano do Bloco 2 e a etapa A desta máquina local (IPv4 distinto da OCI), com dois diagnósticos descritivos extras: horizonte de 1 h e separação entre choques de queda e de alta. Também fixou a etapa B, se viesse, em 150 voláteis + 150 de controle, na OCI. Script `tools/hyperliquid/bloco2_events.py` (5 testes).
+- **A0** (0 consultas): voláteis × BTC do mês seguinte com correlação +0,17 em 18 meses; sem sinal contrário.
+- **A1** (121 consultas, todas 200, sem 429, R$ 0): choques de 1 h ≥ 3σ em 10 perps de 2026-06-27 a 2026-12-22. Média líquida base em 24 h de −49 bps (B0, 529 eventos) e −92 bps (B1, 137 eventos). **Veredito PARAR.** A etapa B não é aberta.
+- **Diagnóstico:** queda +83 bps (IC com zero, um dia = 53% do ganho), alta −159 bps (IC abaixo de zero).
+
+Ver [relatório](raw/processed/2026-12-22-hyperliquid-bloco2-stage-a-report.md). v5b e v6 intocadas.
+
 ## Hyperliquid — Bloco 2: protocolo kill-fast em draft (2026-12-22)
 
 A pedido do fundador, desenhado sem coleta o [plano do Bloco 2](plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md) (pós-cascata de liquidações e manada de contas voláteis). Etapa A offline e barata: estudo de eventos de choques de 1 h em 10 perps com velas e *funding* (~110 consultas locais), contra B0 (só preço) e B1 (*funding* extremo), com PASSAR/PARAR pré-registrado. Etapa B, só se A passar: 21 dias de fotos de `clearinghouseState` de até 300 contas voláteis (~130 de peso/min; pior caso somado com v5b e v6 ~700/min). Nada foi coletado; aguarda aprovação.

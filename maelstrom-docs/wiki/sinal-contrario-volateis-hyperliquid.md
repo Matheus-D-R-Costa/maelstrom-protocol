@@ -40,8 +40,8 @@ Hipótese: quando muitas contas voláteis e alavancadas se amontoam na mesma dir
 
 A coleta nova exige autorização explícita e cuidado com o orçamento de IP dos *shadows* na OCI.
 
-## Protocolo proposto
-O teste *kill-fast* está desenhado, sem coleta autorizada, no [plano do Bloco 2](../plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md).
+## Versão barata testada (2026-12-22)
+A versão com dados já baixados (item 4 acima) rodou no [Bloco 2](../plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md) sem consultas, com o grupo volátil redefinido a cada mês só com dados anteriores. Em 18 meses, o resultado mediano das voláteis teve correlação de **+0,17** com o BTC do mês seguinte, e o lado contrário acertou só 10 de 18 meses (56%). Não houve sinal contrário. O *funding* extremo, usado como indicador público de manada, também não ajudou a reverter choques. Com a etapa A em PARAR, a coleta de posições ao vivo não é aberta. Ver o [relatório](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a-report.md).
 
 ## Fonte
 - Proposta do assistente ao fundador em 2026-12-21, registrada como hipótese a pedido do fundador.

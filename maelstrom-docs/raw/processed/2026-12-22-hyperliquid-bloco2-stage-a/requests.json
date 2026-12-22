@@ -1,0 +1,24 @@
+{
+ "runs": [
+  {
+   "utc": "2026-12-22T17:17:43.243138+00:00",
+   "pilot": true,
+   "calls": 13,
+   "weight": 611,
+   "status_counts": {
+    "200": 13
+   },
+   "stop": null
+  },
+  {
+   "utc": "2026-12-22T17:27:30.302555+00:00",
+   "pilot": false,
+   "calls": 108,
+   "weight": 5310,
+   "status_counts": {
+    "200": 108
+   },
+   "stop": null
+  }
+ ]
+}
