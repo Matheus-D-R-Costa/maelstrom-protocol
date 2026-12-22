@@ -3,7 +3,7 @@ titulo: "Pós-Cascata de Liquidações e Anti-Copy — Hyperliquid"
 tipo: wiki
 status: draft
 atualizado: 2026-12-22
-decisoes: []
+decisoes: [D-015]
 supersede: []
 ---
 
@@ -44,6 +44,8 @@ Em vez de operar o tempo todo, o algoritmo ficaria em caixa na maior parte do te
 O teste *kill-fast* do [plano do Bloco 2](../plans/2026-12-22-hyperliquid-bloco2-pos-cascata.md) rodou offline com velas de 1 h e *funding* de 10 perps (~6 meses, 121 consultas locais). Reverter choques de 1 h ≥ 3σ não pagou os custos: em 24 h, −49 bps por evento líquido no gatilho só de preço (529 eventos) e −92 bps quando filtrado por *funding* extremo (137 eventos). O filtro de manada pública não melhorou nada. Pela regra pré-registrada, a observação ao vivo do mapa de carteiras não é aberta.
 
 Diagnóstico, só descritivo e escolhido depois de ver os dados: comprar depois de queda brusca ficou em +83 bps em 24 h (IC incluindo zero, um dia explicando 53% do ganho), enquanto vender depois de alta brusca perdeu −159 bps. Ou seja, *short squeeze* tende a continuar. Ver o [relatório](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a-report.md).
+
+**Encerrado em 2026-12-22 por [D-015](../DECISIONS.md):** o Bloco 2 não abre a etapa B; novas frentes de pesquisa ficam pausadas.
 
 ## Fonte
 - Discussão de ideias fora da caixa entre o fundador e o assistente em 2026-12-22, registrada como hipótese a pedido do fundador.

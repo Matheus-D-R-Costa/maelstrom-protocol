@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — Bloco 2 encerrado e pesquisa pausada (2026-12-22)
+
+O fundador aprovou o encerramento formal do Bloco 2 sem abrir a etapa B, registrado em [D-015](DECISIONS.md), e pausou novas frentes de pesquisa: com o Bloco 3 (D-014) e o Bloco 2 (D-015) encerrados, só a v5b e a v6 seguem rodando, intactas, na OCI até as leituras programadas (D-012/D-013).
+
 ## Hyperliquid — Bloco 2, etapa A: PARAR (2026-12-22)
 
 O fundador aprovou o plano do Bloco 2 e a etapa A desta máquina local (IPv4 distinto da OCI), com dois diagnósticos descritivos extras: horizonte de 1 h e separação entre choques de queda e de alta. Também fixou a etapa B, se viesse, em 150 voláteis + 150 de controle, na OCI. Script `tools/hyperliquid/bloco2_events.py` (5 testes).
