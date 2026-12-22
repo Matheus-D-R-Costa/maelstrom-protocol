@@ -1,5 +1,13 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum fora da amostra: veredito oficial PARAR (2026-12-22)
+
+Coleta desta máquina local, toda com HTTP 200 e sem 429: `meta` (1 consulta), velas diárias de 235 perps (2 no piloto e 233 no restante; as 58 delistadas devolveram histórico) e *funding* do Top 10 (762 consultas, de ~812 páginas estimadas para 76 moedas). Universo point-in-time a partir de 2023-01-30, avaliado em 1.421 dias. No custo base: M1 −5,7% a.a. (Sharpe 0,07), M2 +1,1% a.a. (Sharpe 0,20). **PARAR.** No diagnóstico com custo maker, a M2 deu +14,8% a.a. (Sharpe 0,57), positiva nos 4 anos. O complemento do Top 20 (diagnóstico, ~800 páginas estimadas) está em coleta; o relatório sai depois dele. Por decisão do fundador, os dados brutos (`candles/`, `funding/`) ficam fora do git, rastreados por `manifest.json`.
+
+## Hyperliquid — panorama ao vivo dos Vaults de referência (2026-12-22)
+
+A pedido do fundador, registrada em [Vaults de Referência na Hyperliquid](wiki/vaults-referencia-hyperliquid.md) a radiografia somente leitura dos vaults públicos em 2026-12-22 (`stats-data.hyperliquid.xyz/Mainnet/vaults` + `vaultDetails`/`clearinghouseState` dos 4 maiores independentes positivos): 9.482 criados, 3.013 abertos, 66 com TVL ≥ US$ 100 mil (mediana de APR +0,9%, metade ≤ 0%, HLP a +8,4%). Os maiores independentes lucrativos operam com alavancagem bruta baixa (0,01×–1,41×), combinando força relativa *long/short* (líderes comprados contra cesta pulverizada de 35–40 altcoins fracas em *short*) ou tendência *long/short* em BTC.
+
 ## Hyperliquid — momentum fora da amostra autorizado (D-017) (2026-12-22)
 
 O fundador autorizou reabrir a pesquisa só para testar as mesmas M1/M2 de 2023 a 2026 com universo point-in-time ([D-017](DECISIONS.md)). O [plano](plans/2026-12-22-hyperliquid-momentum-oos.md) foi pré-registrado antes da coleta, que roda desta máquina local. Para reaproveitar a simulação, `tools/hyperliquid/momentum.py` passou a aceitar universo por dia; refeita a análise dos 192 dias, os números ficaram idênticos (zero diferenças), só com o detalhamento por ano acrescentado.

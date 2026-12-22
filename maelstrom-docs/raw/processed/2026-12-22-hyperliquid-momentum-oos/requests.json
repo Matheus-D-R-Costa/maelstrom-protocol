@@ -1,0 +1,44 @@
+{
+ "runs": [
+  {
+   "utc": "2026-12-22T17:55:59.063151+00:00",
+   "kind": "meta",
+   "calls": 1,
+   "weight": 20,
+   "status_counts": {
+    "200": 1
+   },
+   "stop": null
+  },
+  {
+   "utc": "2026-12-22T17:56:00.899024+00:00",
+   "kind": "candles-pilot",
+   "calls": 2,
+   "weight": 144,
+   "status_counts": {
+    "200": 2
+   },
+   "stop": null
+  },
+  {
+   "utc": "2026-12-22T18:25:47.249127+00:00",
+   "kind": "candles",
+   "calls": 233,
+   "weight": 15250,
+   "status_counts": {
+    "200": 233
+   },
+   "stop": null
+  },
+  {
+   "utc": "2026-12-22T19:30:30.201266+00:00",
+   "kind": "funding-top10",
+   "calls": 762,
+   "weight": 31529,
+   "status_counts": {
+    "200": 762
+   },
+   "stop": null
+  }
+ ]
+}
