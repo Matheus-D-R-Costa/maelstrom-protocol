@@ -1,5 +1,13 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — carry de funding delta-neutro: PARAR (2026-12-22)
+
+A pedido do fundador, depois de D-015, foi feito um teste kill-fast 100% offline (zero consultas, OCI intocada) sobre o *funding* já salvo das 10 moedas da etapa A do Bloco 2. O plano foi pré-registrado (`94b1a9c`); a emenda ao F1 contra o vaivém foi feita antes da rodada (`ad6e018`). Script `tools/hyperliquid/funding_carry.py` (5 testes).
+- **Resultado no custo maker, sobre o capital total:** melhor de 5,9% a.a. (F2 nas 10 moedas, 0,67×) e 5,0% no Core 4 (F0, 0,67×). Nenhuma combinação passou de 8%. **PARAR.**
+- **Leitura:** o *funding* médio das moedas principais ficou entre 5% e 11% a.a. sobre o nocional, e a eficiência de capital de 0,50 a 0,67× derruba esse valor. O custo de giro pesa pouco no F0. O INIT (−102% a.a.) mostra o risco de cauda.
+
+Ver [relatório](raw/processed/2026-12-22-hyperliquid-funding-carry-report.md). Por D-015, as demais frentes seguem pausadas; v5b e v6 intocadas.
+
 ## Hyperliquid — Bloco 2 encerrado e pesquisa pausada (2026-12-22)
 
 O fundador aprovou o encerramento formal do Bloco 2 sem abrir a etapa B, registrado em [D-015](DECISIONS.md), e pausou novas frentes de pesquisa: com o Bloco 3 (D-014) e o Bloco 2 (D-015) encerrados, só a v5b e a v6 seguem rodando, intactas, na OCI até as leituras programadas (D-012/D-013).

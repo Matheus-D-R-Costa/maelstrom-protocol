@@ -1,0 +1,2462 @@
+{
+ "window": [
+  1780218000000,
+  1797958800000
+ ],
+ "hours": 4928,
+ "missing_hours": {
+  "BTC": 1,
+  "ETH": 1,
+  "HYPE": 1,
+  "ZEC": 1,
+  "SOL": 1,
+  "ONDO": 1,
+  "NEAR": 1,
+  "INIT": 1,
+  "XRP": 1,
+  "WLD": 1
+ },
+ "mean_funding_apr": {
+  "BTC": 0.07974442058279221,
+  "ETH": 0.07226841082792207,
+  "HYPE": 0.1067337964237013,
+  "ZEC": 0.0904360380900974,
+  "SOL": 0.04817777640340909,
+  "ONDO": 0.07373645244155845,
+  "NEAR": 0.11597526028003247,
+  "INIT": -1.0251492882004871,
+  "XRP": 0.05269645388717533,
+  "WLD": 0.01444789964123377
+ },
+ "cost_bps": {
+  "maker": 11.0,
+  "taker": 38.0
+ },
+ "verdict": "PARAR",
+ "cases": [
+  {
+   "universe": "core4",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03738787195829749,
+   "halves_apr_capital": [
+    0.03788978713940462,
+    0.036885956777188755
+   ],
+   "apr_notional": 0.07477574391659499,
+   "total_notional": 0.04206562397499773,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.07577957427880924,
+    0.07377191355437751
+   ],
+   "max_coin_share": 0.350308916343607,
+   "by_coin": {
+    "BTC": 0.010940197049999394,
+    "ETH": 0.009888776499999476,
+    "HYPE": 0.01473596314999911,
+    "SOL": 0.006500687274999751
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04985049594439665,
+   "halves_apr_capital": [
+    0.05051971618587282,
+    0.04918127570291834
+   ],
+   "apr_notional": 0.07477574391659499,
+   "total_notional": 0.04206562397499773,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.07577957427880924,
+    0.07377191355437751
+   ],
+   "max_coin_share": 0.350308916343607,
+   "by_coin": {
+    "BTC": 0.010940197049999394,
+    "ETH": 0.009888776499999476,
+    "HYPE": 0.01473596314999911,
+    "SOL": 0.006500687274999751
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.034988115464791116,
+   "halves_apr_capital": [
+    0.03549003064589817,
+    0.03448620028368224
+   ],
+   "apr_notional": 0.06997623092958223,
+   "total_notional": 0.03936562397499786,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.07098006129179633,
+    0.06897240056736448
+   ],
+   "max_coin_share": 0.3571888803014944,
+   "by_coin": {
+    "BTC": 0.010265197049999418,
+    "ETH": 0.00921377649999951,
+    "HYPE": 0.014060963149999151,
+    "SOL": 0.005825687274999785
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.046650820619721485,
+   "halves_apr_capital": [
+    0.04732004086119755,
+    0.04598160037824298
+   ],
+   "apr_notional": 0.06997623092958223,
+   "total_notional": 0.03936562397499786,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.07098006129179633,
+    0.06897240056736448
+   ],
+   "max_coin_share": 0.3571888803014944,
+   "by_coin": {
+    "BTC": 0.010265197049999418,
+    "ETH": 0.00921377649999951,
+    "HYPE": 0.014060963149999151,
+    "SOL": 0.005825687274999785
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.023703572966821344,
+   "halves_apr_capital": [
+    0.02738299461099647,
+    0.02002415132264465
+   ],
+   "apr_notional": 0.04740714593364269,
+   "total_notional": 0.026669225474998993,
+   "opens": 25,
+   "halves_apr_notional": [
+    0.05476598922199294,
+    0.0400483026452893
+   ],
+   "max_coin_share": 0.3829795220177749,
+   "by_coin": {
+    "BTC": 0.007144832874999699,
+    "ETH": 0.0055616374749998376,
+    "HYPE": 0.01021376722499938,
+    "SOL": 0.003748987900000076
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.03160476395576179,
+   "halves_apr_capital": [
+    0.036510659481328624,
+    0.026698868430192868
+   ],
+   "apr_notional": 0.04740714593364269,
+   "total_notional": 0.026669225474998993,
+   "opens": 25,
+   "halves_apr_notional": [
+    0.05476598922199294,
+    0.0400483026452893
+   ],
+   "max_coin_share": 0.3829795220177749,
+   "by_coin": {
+    "BTC": 0.007144832874999699,
+    "ETH": 0.0055616374749998376,
+    "HYPE": 0.01021376722499938,
+    "SOL": 0.003748987900000076
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.00870509488240693,
+   "halves_apr_capital": [
+    0.0123845165265818,
+    0.005025673238231021
+   ],
+   "apr_notional": 0.01741018976481386,
+   "total_notional": 0.009794225475000308,
+   "opens": 25,
+   "halves_apr_notional": [
+    0.0247690330531636,
+    0.010051346476462043
+   ],
+   "max_coin_share": 0.42257218149247444,
+   "by_coin": {
+    "BTC": 0.0030948328750001488,
+    "ETH": 0.0015116374750000856,
+    "HYPE": 0.004138767225000047,
+    "SOL": 0.001048987900000027
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.011606793176542573,
+   "halves_apr_capital": [
+    0.016512688702109066,
+    0.006700897650974695
+   ],
+   "apr_notional": 0.01741018976481386,
+   "total_notional": 0.009794225475000308,
+   "opens": 25,
+   "halves_apr_notional": [
+    0.0247690330531636,
+    0.010051346476462043
+   ],
+   "max_coin_share": 0.42257218149247444,
+   "by_coin": {
+    "BTC": 0.0030948328750001488,
+    "ETH": 0.0015116374750000856,
+    "HYPE": 0.004138767225000047,
+    "SOL": 0.001048987900000027
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F2",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03512846323092445,
+   "halves_apr_capital": [
+    0.03465346245210936,
+    0.0356034640097386
+   ],
+   "apr_notional": 0.0702569264618489,
+   "total_notional": 0.039523531233332354,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.06930692490421872,
+    0.0712069280194772
+   ],
+   "max_coin_share": 0.4937101719176041,
+   "by_coin": {
+    "ETH": 0.0036335326999999778,
+    "HYPE": 0.019513169399999312,
+    "BTC": 0.013446801466666417,
+    "SOL": 0.002930027666666651
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F2",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04683795097456593,
+   "halves_apr_capital": [
+    0.04620461660281248,
+    0.04747128534631813
+   ],
+   "apr_notional": 0.0702569264618489,
+   "total_notional": 0.039523531233332354,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.06930692490421872,
+    0.0712069280194772
+   ],
+   "max_coin_share": 0.4937101719176041,
+   "by_coin": {
+    "ETH": 0.0036335326999999778,
+    "HYPE": 0.019513169399999312,
+    "BTC": 0.013446801466666417,
+    "SOL": 0.002930027666666651
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F2",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.027129274919236217,
+   "halves_apr_capital": [
+    0.02505443647808414,
+    0.029204113360388015
+   ],
+   "apr_notional": 0.054258549838472434,
+   "total_notional": 0.030523531233332436,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.05010887295616828,
+    0.05840822672077603
+   ],
+   "max_coin_share": 0.6097973808375506,
+   "by_coin": {
+    "ETH": -0.0008664673000000254,
+    "HYPE": 0.018613169399999293,
+    "BTC": 0.011646801466666513,
+    "SOL": 0.001130027666666655
+   }
+  },
+  {
+   "universe": "core4",
+   "variant": "F2",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.03617236655898162,
+   "halves_apr_capital": [
+    0.03340591530411219,
+    0.03893881781385068
+   ],
+   "apr_notional": 0.054258549838472434,
+   "total_notional": 0.030523531233332436,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.05010887295616828,
+    0.05840822672077603
+   ],
+   "max_coin_share": 0.6097973808375506,
+   "by_coin": {
+    "ETH": -0.0008664673000000254,
+    "HYPE": 0.018613169399999293,
+    "BTC": 0.011646801466666513,
+    "SOL": 0.001130027666666655
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": -0.01952431755255557,
+   "halves_apr_capital": [
+    0.03837227788710293,
+    -0.07742091299220331
+   ],
+   "apr_notional": -0.03904863510511114,
+   "total_notional": -0.021967086049998596,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.07674455577420586,
+    -0.15484182598440663
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "BTC": 0.004376078820000024,
+    "ETH": 0.003955510599999894,
+    "HYPE": 0.0058943852600003965,
+    "ZEC": 0.004977543330000218,
+    "SOL": 0.0026002749099999275,
+    "ONDO": 0.004038096320000365,
+    "NEAR": 0.0064142703500005265,
+    "INIT": -0.05778049876999975,
+    "XRP": 0.002854476309999907,
+    "WLD": 0.0007027768199998949
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": -0.026032423403407425,
+   "halves_apr_capital": [
+    0.051163037182803905,
+    -0.10322788398960442
+   ],
+   "apr_notional": -0.03904863510511114,
+   "total_notional": -0.021967086049998596,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.07674455577420586,
+    -0.15484182598440663
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "BTC": 0.004376078820000024,
+    "ETH": 0.003955510599999894,
+    "HYPE": 0.0058943852600003965,
+    "ZEC": 0.004977543330000218,
+    "SOL": 0.0026002749099999275,
+    "ONDO": 0.004038096320000365,
+    "NEAR": 0.0064142703500005265,
+    "INIT": -0.05778049876999975,
+    "XRP": 0.002854476309999907,
+    "WLD": 0.0007027768199998949
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": -0.021924074046062197,
+   "halves_apr_capital": [
+    0.035972521393595414,
+    -0.07982066948571237
+   ],
+   "apr_notional": -0.043848148092124395,
+   "total_notional": -0.024667086049998746,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.07194504278719083,
+    -0.15964133897142474
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "BTC": 0.004106078819999986,
+    "ETH": 0.003685510599999879,
+    "HYPE": 0.005624385260000354,
+    "ZEC": 0.004707543330000177,
+    "SOL": 0.002330274909999929,
+    "ONDO": 0.003768096320000326,
+    "NEAR": 0.006144270350000528,
+    "INIT": -0.05805049876999974,
+    "XRP": 0.0025844763099999108,
+    "WLD": 0.00043277681999990154
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": -0.02923209872808293,
+   "halves_apr_capital": [
+    0.04796336185812722,
+    -0.10642755931428316
+   ],
+   "apr_notional": -0.043848148092124395,
+   "total_notional": -0.024667086049998746,
+   "opens": 10,
+   "halves_apr_notional": [
+    0.07194504278719083,
+    -0.15964133897142474
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "BTC": 0.004106078819999986,
+    "ETH": 0.003685510599999879,
+    "HYPE": 0.005624385260000354,
+    "ZEC": 0.004707543330000177,
+    "SOL": 0.002330274909999929,
+    "ONDO": 0.003768096320000326,
+    "NEAR": 0.006144270350000528,
+    "INIT": -0.05805049876999974,
+    "XRP": 0.0025844763099999108,
+    "WLD": 0.00043277681999990154
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.027295179708360453,
+   "halves_apr_capital": [
+    0.03065260021753231,
+    0.02393775919918617
+   ],
+   "apr_notional": 0.054590359416720906,
+   "total_notional": 0.030710193060000068,
+   "opens": 63,
+   "halves_apr_notional": [
+    0.06130520043506462,
+    0.04787551839837234
+   ],
+   "max_coin_share": 0.1722962717838507,
+   "by_coin": {
+    "BTC": 0.0028579331499999083,
+    "ETH": 0.002224654989999929,
+    "HYPE": 0.004085506889999942,
+    "ZEC": 0.005291251770000297,
+    "SOL": 0.0014995951599999567,
+    "ONDO": 0.0034843572799999204,
+    "NEAR": 0.0051487195500003165,
+    "INIT": 0.0020550923999999083,
+    "XRP": 0.0017606772299999488,
+    "WLD": 0.0023024046399999394
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.036393572944480604,
+   "halves_apr_capital": [
+    0.04087013362337641,
+    0.03191701226558156
+   ],
+   "apr_notional": 0.054590359416720906,
+   "total_notional": 0.030710193060000068,
+   "opens": 63,
+   "halves_apr_notional": [
+    0.06130520043506462,
+    0.04787551839837234
+   ],
+   "max_coin_share": 0.1722962717838507,
+   "by_coin": {
+    "BTC": 0.0028579331499999083,
+    "ETH": 0.002224654989999929,
+    "HYPE": 0.004085506889999942,
+    "ZEC": 0.005291251770000297,
+    "SOL": 0.0014995951599999567,
+    "ONDO": 0.0034843572799999204,
+    "NEAR": 0.0051487195500003165,
+    "INIT": 0.0020550923999999083,
+    "XRP": 0.0017606772299999488,
+    "WLD": 0.0023024046399999394
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.01217671379926926,
+   "halves_apr_capital": [
+    0.014814207360388082,
+    0.009539220238152327
+   ],
+   "apr_notional": 0.02435342759853852,
+   "total_notional": 0.013700193059999753,
+   "opens": 63,
+   "halves_apr_notional": [
+    0.029628414720776163,
+    0.019078440476304654
+   ],
+   "max_coin_share": 0.28767855699108097,
+   "by_coin": {
+    "BTC": 0.0012379331499999193,
+    "ETH": 0.0006046549899999573,
+    "HYPE": 0.0016555068899998676,
+    "ZEC": 0.003941251769999951,
+    "SOL": 0.00041959515999999175,
+    "ONDO": 0.0015943572799999347,
+    "NEAR": 0.0035287195500002372,
+    "INIT": 0.0007050923999999245,
+    "XRP": 0.00014067722999998506,
+    "WLD": -0.0001275953600000149
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.01623561839902568,
+   "halves_apr_capital": [
+    0.01975227648051744,
+    0.012718960317536436
+   ],
+   "apr_notional": 0.02435342759853852,
+   "total_notional": 0.013700193059999753,
+   "opens": 63,
+   "halves_apr_notional": [
+    0.029628414720776163,
+    0.019078440476304654
+   ],
+   "max_coin_share": 0.28767855699108097,
+   "by_coin": {
+    "BTC": 0.0012379331499999193,
+    "ETH": 0.0006046549899999573,
+    "HYPE": 0.0016555068899998676,
+    "ZEC": 0.003941251769999951,
+    "SOL": 0.00041959515999999175,
+    "ONDO": 0.0015943572799999347,
+    "NEAR": 0.0035287195500002372,
+    "INIT": 0.0007050923999999245,
+    "XRP": 0.00014067722999998506,
+    "WLD": -0.0001275953600000149
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F2",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.04451081501339201,
+   "halves_apr_capital": [
+    0.047889746607952234,
+    0.04113188341882818
+   ],
+   "apr_notional": 0.08902163002678402,
+   "total_notional": 0.050079748033332386,
+   "opens": 14,
+   "halves_apr_notional": [
+    0.09577949321590447,
+    0.08226376683765636
+   ],
+   "max_coin_share": 0.36715919619033466,
+   "by_coin": {
+    "ETH": -2.8644966666666505e-05,
+    "HYPE": 0.014118610966666412,
+    "WLD": 0.00334241793333331,
+    "NEAR": 0.01838724003333281,
+    "ONDO": 0.00027922823333333124,
+    "INIT": 0.000819322399999991,
+    "ZEC": 0.012275461466666538,
+    "XRP": 0.0008861119666666616
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F2",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.059347753351189345,
+   "halves_apr_capital": [
+    0.06385299547726964,
+    0.05484251122510424
+   ],
+   "apr_notional": 0.08902163002678402,
+   "total_notional": 0.050079748033332386,
+   "opens": 14,
+   "halves_apr_notional": [
+    0.09577949321590447,
+    0.08226376683765636
+   ],
+   "max_coin_share": 0.36715919619033466,
+   "by_coin": {
+    "ETH": -2.8644966666666505e-05,
+    "HYPE": 0.014118610966666412,
+    "WLD": 0.00334241793333331,
+    "NEAR": 0.01838724003333281,
+    "ONDO": 0.00027922823333333124,
+    "INIT": 0.000819322399999991,
+    "ZEC": 0.012275461466666538,
+    "XRP": 0.0008861119666666616
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F2",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03467407796022641,
+   "halves_apr_capital": [
+    0.038610874754868345,
+    0.030737281165581474
+   ],
+   "apr_notional": 0.06934815592045282,
+   "total_notional": 0.039012295933332365,
+   "opens": 12,
+   "halves_apr_notional": [
+    0.07722174950973669,
+    0.06147456233116295
+   ],
+   "max_coin_share": 0.4771103303380839,
+   "by_coin": {
+    "ETH": -0.0009286449666666688,
+    "HYPE": 0.018613169399999293,
+    "WLD": -0.00028379716666667966,
+    "NEAR": 0.015687240033332776,
+    "ONDO": -0.0006207717666666687,
+    "INIT": 0.005010633766667001,
+    "XRP": 8.611196666666147e-05,
+    "ZEC": 0.0014483546666666544
+   }
+  },
+  {
+   "universe": "all10",
+   "variant": "F2",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04623210394696854,
+   "halves_apr_capital": [
+    0.051481166339824455,
+    0.04098304155410863
+   ],
+   "apr_notional": 0.06934815592045282,
+   "total_notional": 0.039012295933332365,
+   "opens": 12,
+   "halves_apr_notional": [
+    0.07722174950973669,
+    0.06147456233116295
+   ],
+   "max_coin_share": 0.4771103303380839,
+   "by_coin": {
+    "ETH": -0.0009286449666666688,
+    "HYPE": 0.018613169399999293,
+    "WLD": -0.00028379716666667966,
+    "NEAR": 0.015687240033332776,
+    "ONDO": -0.0006207717666666687,
+    "INIT": 0.005010633766667001,
+    "XRP": 8.611196666666147e-05,
+    "ZEC": 0.0014483546666666544
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.038894531719965375,
+   "halves_apr_capital": [
+    0.038845675877434496,
+    0.03894338756249928
+   ],
+   "apr_notional": 0.07778906343993075,
+   "total_notional": 0.043760788199997576,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07769135175486899,
+    0.07788677512499856
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.043760788199997576
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.0518593756266205,
+   "halves_apr_capital": [
+    0.051794234503245995,
+    0.05192451674999904
+   ],
+   "apr_notional": 0.07778906343993075,
+   "total_notional": 0.043760788199997576,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07769135175486899,
+    0.07788677512499856
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.043760788199997576
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03649477522645897,
+   "halves_apr_capital": [
+    0.03644591938392815,
+    0.03654363106899279
+   ],
+   "apr_notional": 0.07298955045291794,
+   "total_notional": 0.04106078819999767,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0728918387678563,
+    0.07308726213798558
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.04106078819999767
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04865970030194529,
+   "halves_apr_capital": [
+    0.04859455917857087,
+    0.04872484142532372
+   ],
+   "apr_notional": 0.07298955045291794,
+   "total_notional": 0.04106078819999767,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0728918387678563,
+    0.07308726213798558
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.04106078819999767
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.025401272721183994,
+   "halves_apr_capital": [
+    0.02656550009659137,
+    0.02423704534577978
+   ],
+   "apr_notional": 0.05080254544236799,
+   "total_notional": 0.028579331499998795,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.05313100019318274,
+    0.04847409069155956
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.028579331499998795
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.03386836362824532,
+   "halves_apr_capital": [
+    0.03542066679545516,
+    0.0323160604610397
+   ],
+   "apr_notional": 0.05080254544236799,
+   "total_notional": 0.028579331499998795,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.05313100019318274,
+    0.04847409069155956
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.028579331499998795
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.011002733760146632,
+   "halves_apr_capital": [
+    0.01216696113555223,
+    0.009838506384740542
+   ],
+   "apr_notional": 0.022005467520293264,
+   "total_notional": 0.012379331500000595,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.02433392227110446,
+    0.019677012769481084
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.012379331500000595
+   }
+  },
+  {
+   "universe": "BTC",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.01467031168019551,
+   "halves_apr_capital": [
+    0.01622261484740297,
+    0.013118008512987389
+   ],
+   "apr_notional": 0.022005467520293264,
+   "total_notional": 0.012379331500000595,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.02433392227110446,
+    0.019677012769481084
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "BTC": 0.012379331500000595
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0351565268425306,
+   "halves_apr_capital": [
+    0.036620526377434556,
+    0.03369252730762979
+   ],
+   "apr_notional": 0.0703130536850612,
+   "total_notional": 0.039555105999997904,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07324105275486911,
+    0.06738505461525958
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.039555105999997904
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04687536912337413,
+   "halves_apr_capital": [
+    0.04882736850324607,
+    0.044923369743506386
+   ],
+   "apr_notional": 0.0703130536850612,
+   "total_notional": 0.039555105999997904,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07324105275486911,
+    0.06738505461525958
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.039555105999997904
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03275677034902423,
+   "halves_apr_capital": [
+    0.0342207698839283,
+    0.03129277081412329
+   ],
+   "apr_notional": 0.06551354069804846,
+   "total_notional": 0.03685510599999804,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0684415397678566,
+    0.06258554162824657
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.03685510599999804
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04367569379869897,
+   "halves_apr_capital": [
+    0.04562769317857106,
+    0.041723694418831045
+   ],
+   "apr_notional": 0.06551354069804846,
+   "total_notional": 0.03685510599999804,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0684415397678566,
+    0.06258554162824657
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.03685510599999804
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.019772704659496175,
+   "halves_apr_capital": [
+    0.026490705019480996,
+    0.013054704299513279
+   ],
+   "apr_notional": 0.03954540931899235,
+   "total_notional": 0.02224654989999935,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.05298141003896199,
+    0.026109408599026558
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.02224654989999935
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.026363606212661567,
+   "halves_apr_capital": [
+    0.03532094002597466,
+    0.01740627239935104
+   ],
+   "apr_notional": 0.03954540931899235,
+   "total_notional": 0.02224654989999935,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.05298141003896199,
+    0.026109408599026558
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.02224654989999935
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.005374165698458096,
+   "halves_apr_capital": [
+    0.009692409564935214,
+    0.0010559218319807794
+   ],
+   "apr_notional": 0.010748331396916192,
+   "total_notional": 0.0060465499000003425,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.019384819129870428,
+    0.002111843663961559
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.0060465499000003425
+   }
+  },
+  {
+   "universe": "ETH",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.007165554264610794,
+   "halves_apr_capital": [
+    0.01292321275324695,
+    0.0014078957759743726
+   ],
+   "apr_notional": 0.010748331396916192,
+   "total_notional": 0.0060465499000003425,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.019384819129870428,
+    0.002111843663961559
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ETH": 0.0060465499000003425
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.052389219640418906,
+   "halves_apr_capital": [
+    0.055779327374998154,
+    0.048999111905842295
+   ],
+   "apr_notional": 0.10477843928083781,
+   "total_notional": 0.05894385259999644,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.11155865474999631,
+    0.09799822381168459
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.05894385259999644
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.06985229285389187,
+   "halves_apr_capital": [
+    0.07437243649999753,
+    0.06533214920778972
+   ],
+   "apr_notional": 0.10477843928083781,
+   "total_notional": 0.05894385259999644,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.11155865474999631,
+    0.09799822381168459
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.05894385259999644
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.04998946314691256,
+   "halves_apr_capital": [
+    0.053379570881491936,
+    0.046599355412335806
+   ],
+   "apr_notional": 0.09997892629382513,
+   "total_notional": 0.056243852599996605,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.10675914176298387,
+    0.09319871082467161
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.056243852599996605
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.06665261752921675,
+   "halves_apr_capital": [
+    0.07117276117532258,
+    0.06213247388311441
+   ],
+   "apr_notional": 0.09997892629382513,
+   "total_notional": 0.056243852599996605,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.10675914176298387,
+    0.09319871082467161
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.056243852599996605
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03631193217978676,
+   "halves_apr_capital": [
+    0.04228503816964194,
+    0.03033882618993524
+   ],
+   "apr_notional": 0.07262386435957352,
+   "total_notional": 0.04085506889999752,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.08457007633928389,
+    0.06067765237987048
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.04085506889999752
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04841590957304901,
+   "halves_apr_capital": [
+    0.05638005089285592,
+    0.040451768253246985
+   ],
+   "apr_notional": 0.07262386435957352,
+   "total_notional": 0.04085506889999752,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.08457007633928389,
+    0.06067765237987048
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.04085506889999752
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.014714123738230687,
+   "halves_apr_capital": [
+    0.023086986221591423,
+    0.006341261254870142
+   ],
+   "apr_notional": 0.029428247476461375,
+   "total_notional": 0.016555068900000188,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.046173972443182845,
+    0.012682522509740285
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.016555068900000188
+   }
+  },
+  {
+   "universe": "HYPE",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.01961883165097425,
+   "halves_apr_capital": [
+    0.03078264829545523,
+    0.008455015006493522
+   ],
+   "apr_notional": 0.029428247476461375,
+   "total_notional": 0.016555068900000188,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.046173972443182845,
+    0.012682522509740285
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "HYPE": 0.016555068900000188
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.044240340473617634,
+   "halves_apr_capital": [
+    0.03556539237662332,
+    0.05291528857061481
+   ],
+   "apr_notional": 0.08848068094723527,
+   "total_notional": 0.049775433299997195,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07113078475324663,
+    0.10583057714122962
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.049775433299997195
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.05898712063149018,
+   "halves_apr_capital": [
+    0.04742052316883109,
+    0.07055371809415308
+   ],
+   "apr_notional": 0.08848068094723527,
+   "total_notional": 0.049775433299997195,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.07113078475324663,
+    0.10583057714122962
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.049775433299997195
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.041840583980111194,
+   "halves_apr_capital": [
+    0.033165635883116926,
+    0.05051553207710831
+   ],
+   "apr_notional": 0.08368116796022239,
+   "total_notional": 0.047075433299997256,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.06633127176623385,
+    0.10103106415421662
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.047075433299997256
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.055787445306814926,
+   "halves_apr_capital": [
+    0.0442208478441559,
+    0.06735404276947773
+   ],
+   "apr_notional": 0.08368116796022239,
+   "total_notional": 0.047075433299997256,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.06633127176623385,
+    0.10103106415421662
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.047075433299997256
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.04702857701420181,
+   "halves_apr_capital": [
+    0.04114186545779171,
+    0.05291528857061481
+   ],
+   "apr_notional": 0.09405715402840362,
+   "total_notional": 0.05291251769999692,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.08228373091558341,
+    0.10583057714122962
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.05291251769999692
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.06270476935226907,
+   "halves_apr_capital": [
+    0.05485582061038894,
+    0.07055371809415308
+   ],
+   "apr_notional": 0.09405715402840362,
+   "total_notional": 0.05291251769999692,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.08228373091558341,
+    0.10583057714122962
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.05291251769999692
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03502979454667017,
+   "halves_apr_capital": [
+    0.019544057016234073,
+    0.05051553207710831
+   ],
+   "apr_notional": 0.07005958909334034,
+   "total_notional": 0.03941251769999785,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.039088114032468146,
+    0.10103106415421662
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.03941251769999785
+   }
+  },
+  {
+   "universe": "ZEC",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.046706392728893556,
+   "halves_apr_capital": [
+    0.026058742688312098,
+    0.06735404276947773
+   ],
+   "apr_notional": 0.07005958909334034,
+   "total_notional": 0.03941251769999785,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.039088114032468146,
+    0.10103106415421662
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ZEC": 0.03941251769999785
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.02311120963027509,
+   "halves_apr_capital": [
+    0.02031361892775995,
+    0.025908800332792747
+   ],
+   "apr_notional": 0.04622241926055018,
+   "total_notional": 0.026002749099999004,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0406272378555199,
+    0.051817600665585495
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.026002749099999004
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.03081494617370012,
+   "halves_apr_capital": [
+    0.027084825237013267,
+    0.03454506711039033
+   ],
+   "apr_notional": 0.04622241926055018,
+   "total_notional": 0.026002749099999004,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0406272378555199,
+    0.051817600665585495
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.026002749099999004
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.020711453136768716,
+   "halves_apr_capital": [
+    0.017913862434253428,
+    0.023509043839286255
+   ],
+   "apr_notional": 0.04142290627353743,
+   "total_notional": 0.02330274909999914,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.035827724868506855,
+    0.04701808767857251
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.02330274909999914
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.027615270849024952,
+   "halves_apr_capital": [
+    0.0238851499123379,
+    0.03134539178571501
+   ],
+   "apr_notional": 0.04142290627353743,
+   "total_notional": 0.02330274909999914,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.035827724868506855,
+    0.04701808767857251
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.02330274909999914
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.013328382306818452,
+   "halves_apr_capital": [
+    0.014190735158279358,
+    0.012466029455357342
+   ],
+   "apr_notional": 0.026656764613636905,
+   "total_notional": 0.014995951600000303,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.028381470316558716,
+    0.024932058910714684
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.014995951600000303
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.017771176409091267,
+   "halves_apr_capital": [
+    0.01892098021103914,
+    0.016621372607143123
+   ],
+   "apr_notional": 0.026656764613636905,
+   "total_notional": 0.014995951600000303,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.028381470316558716,
+    0.024932058910714684
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.014995951600000303
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0037293563327923033,
+   "halves_apr_capital": [
+    0.00459170918425324,
+    0.0028670034813311268
+   ],
+   "apr_notional": 0.007458712665584607,
+   "total_notional": 0.004195951600000108,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.00918341836850648,
+    0.0057340069626622536
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.004195951600000108
+   }
+  },
+  {
+   "universe": "SOL",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.004972475110389738,
+   "halves_apr_capital": [
+    0.006122278912337653,
+    0.003822671308441502
+   ],
+   "apr_notional": 0.007458712665584607,
+   "total_notional": 0.004195951600000108,
+   "opens": 4,
+   "halves_apr_notional": [
+    0.00918341836850648,
+    0.0057340069626622536
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "SOL": 0.004195951600000108
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03589054764934869,
+   "halves_apr_capital": [
+    0.04916245888636326,
+    0.022618636412335764
+   ],
+   "apr_notional": 0.07178109529869738,
+   "total_notional": 0.040380963199997795,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.09832491777272652,
+    0.04523727282467153
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.040380963199997795
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.047854063532464915,
+   "halves_apr_capital": [
+    0.06554994518181767,
+    0.03015818188311435
+   ],
+   "apr_notional": 0.07178109529869738,
+   "total_notional": 0.040380963199997795,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.09832491777272652,
+    0.04523727282467153
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.040380963199997795
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03349079115584218,
+   "halves_apr_capital": [
+    0.04676270239285677,
+    0.020218879918829268
+   ],
+   "apr_notional": 0.06698158231168436,
+   "total_notional": 0.03768096319999778,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.09352540478571354,
+    0.040437759837658536
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.03768096319999778
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.044654388207789567,
+   "halves_apr_capital": [
+    0.06235026985714236,
+    0.026958506558439024
+   ],
+   "apr_notional": 0.06698158231168436,
+   "total_notional": 0.03768096319999778,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.09352540478571354,
+    0.040437759837658536
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.03768096319999778
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.03096892225324568,
+   "halves_apr_capital": [
+    0.038265073458603624,
+    0.02367277104788992
+   ],
+   "apr_notional": 0.06193784450649136,
+   "total_notional": 0.03484357279999879,
+   "opens": 7,
+   "halves_apr_notional": [
+    0.07653014691720725,
+    0.04734554209577984
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.03484357279999879
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.04129189633766091,
+   "halves_apr_capital": [
+    0.05102009794480483,
+    0.03156369473051989
+   ],
+   "apr_notional": 0.06193784450649136,
+   "total_notional": 0.03484357279999879,
+   "opens": 7,
+   "halves_apr_notional": [
+    0.07653014691720725,
+    0.04734554209577984
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.03484357279999879
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.01417062679870085,
+   "halves_apr_capital": [
+    0.021466778004058888,
+    0.0068744755933444705
+   ],
+   "apr_notional": 0.0283412535974017,
+   "total_notional": 0.015943572799999497,
+   "opens": 7,
+   "halves_apr_notional": [
+    0.042933556008117775,
+    0.013748951186688941
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.015943572799999497
+   }
+  },
+  {
+   "universe": "ONDO",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.018894169064934466,
+   "halves_apr_capital": [
+    0.028622370672078516,
+    0.009165967457792627
+   ],
+   "apr_notional": 0.0283412535974017,
+   "total_notional": 0.015943572799999497,
+   "opens": 7,
+   "halves_apr_notional": [
+    0.042933556008117775,
+    0.013748951186688941
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "ONDO": 0.015943572799999497
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.05700995156858467,
+   "halves_apr_capital": [
+    0.06304700182548512,
+    0.05097290131168572
+   ],
+   "apr_notional": 0.11401990313716934,
+   "total_notional": 0.06414270349999664,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.12609400365097023,
+    0.10194580262337144
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.06414270349999664
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.07601326875811289,
+   "halves_apr_capital": [
+    0.08406266910064682,
+    0.06796386841558096
+   ],
+   "apr_notional": 0.11401990313716934,
+   "total_notional": 0.06414270349999664,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.12609400365097023,
+    0.10194580262337144
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.06414270349999664
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.05461019507507836,
+   "halves_apr_capital": [
+    0.06064724533197892,
+    0.04857314481817923
+   ],
+   "apr_notional": 0.10922039015015672,
+   "total_notional": 0.06144270349999684,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.12129449066395784,
+    0.09714628963635846
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.06144270349999684
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.07281359343343781,
+   "halves_apr_capital": [
+    0.08086299377597189,
+    0.06476419309090564
+   ],
+   "apr_notional": 0.10922039015015672,
+   "total_notional": 0.06144270349999684,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.12129449066395784,
+    0.09714628963635846
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.06144270349999684
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0457617524939101,
+   "halves_apr_capital": [
+    0.05886902630356988,
+    0.03265447868425201
+   ],
+   "apr_notional": 0.0915235049878202,
+   "total_notional": 0.05148719549999749,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.11773805260713976,
+    0.06530895736850402
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.05148719549999749
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.061015669991880135,
+   "halves_apr_capital": [
+    0.0784920350714265,
+    0.04353930491233601
+   ],
+   "apr_notional": 0.0915235049878202,
+   "total_notional": 0.05148719549999749,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.11773805260713976,
+    0.06530895736850402
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.05148719549999749
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.031363213532871734,
+   "halves_apr_capital": [
+    0.051669756823051534,
+    0.011056670242694766
+   ],
+   "apr_notional": 0.06272642706574347,
+   "total_notional": 0.035287195499998154,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.10333951364610307,
+    0.022113340485389533
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.035287195499998154
+   }
+  },
+  {
+   "universe": "NEAR",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.041817618043828976,
+   "halves_apr_capital": [
+    0.06889300909740204,
+    0.014742226990259687
+   ],
+   "apr_notional": 0.06272642706574347,
+   "total_notional": 0.035287195499998154,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.10333951364610307,
+    0.022113340485389533
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "NEAR": 0.035287195499998154
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": -0.5135523226716662,
+   "halves_apr_capital": [
+    0.02845118662013042,
+    -1.0555558319634588
+   ],
+   "apr_notional": -1.0271046453433323,
+   "total_notional": -0.5778049876999933,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.05690237324026084,
+    -2.1111116639269176
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "INIT": -0.5778049876999933
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": -0.6847364302288882,
+   "halves_apr_capital": [
+    0.03793491549350722,
+    -1.4074077759512784
+   ],
+   "apr_notional": -1.0271046453433323,
+   "total_notional": -0.5778049876999933,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.05690237324026084,
+    -2.1111116639269176
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "INIT": -0.5778049876999933
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": -0.5159520791651725,
+   "halves_apr_capital": [
+    0.026051430126623816,
+    -1.0579555884569651
+   ],
+   "apr_notional": -1.031904158330345,
+   "total_notional": -0.5805049876999933,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.05210286025324763,
+    -2.1159111769139303
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "INIT": -0.5805049876999933
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": -0.6879361055535633,
+   "halves_apr_capital": [
+    0.034735240168831755,
+    -1.4106074512759534
+   ],
+   "apr_notional": -1.031904158330345,
+   "total_notional": -0.5805049876999933,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.05210286025324763,
+    -2.1159111769139303
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "INIT": -0.5805049876999933
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.018265634561687383,
+   "halves_apr_capital": [
+    0.02501728812905892,
+    0.011513980994318673
+   ],
+   "apr_notional": 0.03653126912337477,
+   "total_notional": 0.020550923999998954,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.05003457625811784,
+    0.023027961988637345
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "INIT": 0.020550923999998954
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.024354179415583176,
+   "halves_apr_capital": [
+    0.033356384172078556,
+    0.015351974659091563
+   ],
+   "apr_notional": 0.03653126912337477,
+   "total_notional": 0.020550923999998954,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.05003457625811784,
+    0.023027961988637345
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "INIT": 0.020550923999998954
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0062668520941553335,
+   "halves_apr_capital": [
+    0.01781801864853921,
+    -0.00528431446022681
+   ],
+   "apr_notional": 0.012533704188310667,
+   "total_notional": 0.007050923999999425,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.03563603729707842,
+    -0.01056862892045362
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "INIT": 0.007050923999999425
+   }
+  },
+  {
+   "universe": "INIT",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.008355802792207111,
+   "halves_apr_capital": [
+    0.02375735819805228,
+    -0.007045752613635746
+   ],
+   "apr_notional": 0.012533704188310667,
+   "total_notional": 0.007050923999999425,
+   "opens": 5,
+   "halves_apr_notional": [
+    0.03563603729707842,
+    -0.01056862892045362
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "INIT": 0.007050923999999425
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.025370548372157926,
+   "halves_apr_capital": [
+    0.02339039454545485,
+    0.027350702198863725
+   ],
+   "apr_notional": 0.05074109674431585,
+   "total_notional": 0.028544763099998687,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0467807890909097,
+    0.05470140439772745
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.028544763099998687
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.0338273978295439,
+   "halves_apr_capital": [
+    0.031187192727273133,
+    0.0364676029318183
+   ],
+   "apr_notional": 0.05074109674431585,
+   "total_notional": 0.028544763099998687,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.0467807890909097,
+    0.05470140439772745
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.028544763099998687
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.02297079187865141,
+   "halves_apr_capital": [
+    0.02099063805194829,
+    0.024950945705357233
+   ],
+   "apr_notional": 0.04594158375730282,
+   "total_notional": 0.025844763099998662,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.04198127610389658,
+    0.049901891410714466
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.025844763099998662
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.030627722504868546,
+   "halves_apr_capital": [
+    0.027987517402597716,
+    0.03326792760714298
+   ],
+   "apr_notional": 0.04594158375730282,
+   "total_notional": 0.025844763099998662,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.04198127610389658,
+    0.049901891410714466
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.025844763099998662
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.015648876354301993,
+   "halves_apr_capital": [
+    0.011869902567370279,
+    0.019427850141234153
+   ],
+   "apr_notional": 0.031297752708603986,
+   "total_notional": 0.017606772300000052,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.023739805134740558,
+    0.038855700282468306
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.017606772300000052
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.020865168472402655,
+   "halves_apr_capital": [
+    0.015826536756493703,
+    0.025903800188312204
+   ],
+   "apr_notional": 0.031297752708603986,
+   "total_notional": 0.017606772300000052,
+   "opens": 6,
+   "halves_apr_notional": [
+    0.023739805134740558,
+    0.038855700282468306
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.017606772300000052
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.001250337393263102,
+   "halves_apr_capital": [
+    -0.007328149380681583,
+    0.009828824167208046
+   ],
+   "apr_notional": 0.002500674786526204,
+   "total_notional": 0.0014067723000001293,
+   "opens": 6,
+   "halves_apr_notional": [
+    -0.014656298761363167,
+    0.019657648334416092
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.0014067723000001293
+   }
+  },
+  {
+   "universe": "XRP",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.0016671165243508025,
+   "halves_apr_capital": [
+    -0.009770865840908777,
+    0.013105098889610728
+   ],
+   "apr_notional": 0.002500674786526204,
+   "total_notional": 0.0014067723000001293,
+   "opens": 6,
+   "halves_apr_notional": [
+    -0.014656298761363167,
+    0.019657648334416092
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "XRP": 0.0014067723000001293
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0062462712491874245,
+   "halves_apr_capital": [
+    0.03254719605925359,
+    -0.020054653560876726
+   ],
+   "apr_notional": 0.012492542498374849,
+   "total_notional": 0.007027768199999001,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.06509439211850718,
+    -0.04010930712175345
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.007027768199999001
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F0",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.008328361665583232,
+   "halves_apr_capital": [
+    0.043396261412338114,
+    -0.026739538081168968
+   ],
+   "apr_notional": 0.012492542498374849,
+   "total_notional": 0.007027768199999001,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.06509439211850718,
+    -0.04010930712175345
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.007027768199999001
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.0038465147556809394,
+   "halves_apr_capital": [
+    0.030147439565747107,
+    -0.02245441005438322
+   ],
+   "apr_notional": 0.007693029511361879,
+   "total_notional": 0.004327768199999011,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.060294879131494214,
+    -0.04490882010876644
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.004327768199999011
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F0",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.005128686340907919,
+   "halves_apr_capital": [
+    0.04019658608766281,
+    -0.029939213405844295
+   ],
+   "apr_notional": 0.007693029511361879,
+   "total_notional": 0.004327768199999011,
+   "opens": 1,
+   "halves_apr_notional": [
+    0.060294879131494214,
+    -0.04490882010876644
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.004327768199999011
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.50x",
+   "apr_capital": 0.02046374253896071,
+   "halves_apr_capital": [
+    0.02183086781493547,
+    0.019096617262987305
+   ],
+   "apr_notional": 0.04092748507792142,
+   "total_notional": 0.02302404639999963,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.04366173562987094,
+    0.03819323452597461
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.02302404639999963
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F1",
+   "cost": "maker",
+   "efficiency": "0.67x",
+   "apr_capital": 0.02728499005194761,
+   "halves_apr_capital": [
+    0.029107823753247292,
+    0.025462156350649738
+   ],
+   "apr_notional": 0.04092748507792142,
+   "total_notional": 0.02302404639999963,
+   "opens": 9,
+   "halves_apr_notional": [
+    0.04366173562987094,
+    0.03819323452597461
+   ],
+   "max_coin_share": 1.0,
+   "by_coin": {
+    "WLD": 0.02302404639999963
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.50x",
+   "apr_capital": -0.0011340659025972685,
+   "halves_apr_capital": [
+    -0.0045664536136362935,
+    0.0022983218084418142
+   ],
+   "apr_notional": -0.002268131805194537,
+   "total_notional": -0.001275953599999849,
+   "opens": 9,
+   "halves_apr_notional": [
+    -0.009132907227272587,
+    0.0045966436168836285
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "WLD": -0.001275953599999849
+   }
+  },
+  {
+   "universe": "WLD",
+   "variant": "F1",
+   "cost": "taker",
+   "efficiency": "0.67x",
+   "apr_capital": -0.0015120878701296912,
+   "halves_apr_capital": [
+    -0.006088604818181725,
+    0.003064429077922419
+   ],
+   "apr_notional": -0.002268131805194537,
+   "total_notional": -0.001275953599999849,
+   "opens": 9,
+   "halves_apr_notional": [
+    -0.009132907227272587,
+    0.0045966436168836285
+   ],
+   "max_coin_share": null,
+   "by_coin": {
+    "WLD": -0.001275953599999849
+   }
+  }
+ ]
+}

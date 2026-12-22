@@ -1,6 +1,6 @@
 # Carry de funding delta-neutro na Hyperliquid: teste kill-fast offline
 
-**Status:** plano em **draft**, pedido pelo fundador em 2026-12-22 depois de D-015, com regras fixadas **antes** de rodar a análise. Usa **somente** os arquivos `data-*.json` já salvos em [2026-12-22-hyperliquid-bloco2-stage-a/](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a/): **zero consultas à API**, sem tocar na OCI (v5b e v6 intactas). Continua dentro de D-009: papel, R$ 0, sem capital, ordens nem bot.
+**Status:** executado em 2026-12-22; **veredito PARAR** ([relatório](../raw/processed/2026-12-22-hyperliquid-funding-carry-report.md)). Plano pedido pelo fundador em 2026-12-22 depois de D-015, com regras fixadas **antes** de rodar a análise. Usa **somente** os arquivos `data-*.json` já salvos em [2026-12-22-hyperliquid-bloco2-stage-a/](../raw/processed/2026-12-22-hyperliquid-bloco2-stage-a/): **zero consultas à API**, sem tocar na OCI (v5b e v6 intactas). Continua dentro de D-009: papel, R$ 0, sem capital, ordens nem bot.
 
 ## Pergunta
 Ficar comprado no spot e vendido no perp da mesma moeda, recebendo o *funding* quando ele é positivo e pagando quando é negativo, rende o bastante sobre o **capital total** para justificar investigar a liquidez real do spot e o risco de *basis*?
