@@ -4,9 +4,10 @@ Plano: maelstrom-docs/plans/2026-12-21-hyperliquid-v6-indice-amplo.md; universo 
 ordem ou capital: só POST /info (clearinghouseState, allMids, metaAndAssetCtxs e, na triagem, userFillsByTime).
 
 - `universe` / `weights`: offline, a partir do universo congelado e do cache `portfolio-perp.json.gz` do Gate v5b.
-- `triage`: avalia a copiabilidade da v5b na ordem sorteada até 100 aprovadas, com checkpoint e retomada, e grava a
-  lista selada (índice e controle de mesmo tamanho; nada com menos de 60 aprovadas).
-- `run`: segue as posições dos 100 traders e mantém 6 livros (A, B, C × custos base e pessimista).
+- `triage`: avalia a copiabilidade da v5b na ordem sorteada até 100 aprovadas, com checkpoint e retomada.
+- `freeze` tira quem tem saldo perp ao vivo < US$ 10 mil e sela índice e controle de mesmo tamanho
+  (nada com menos de 50 aprovadas).
+- `run`: segue as posições dos traders da lista e mantém 6 livros (A, B, C × custos base e pessimista).
 - `summary`: lê os eventos e resume patrimônio, resultado e maior queda de cada livro (offline).
 """
 
@@ -50,7 +51,9 @@ FUNDING_S = 3600.0
 MARK_S = 300.0
 TRIAGE_MAX_WEIGHT_PER_MINUTE = 500   # decisão do fundador: triagem na OCI, junto da v5b
 CHECKPOINT_EVERY = 25
-MIN_PASSED = 60                      # abaixo disso a triagem não congela a lista; o fundador decide
+MIN_PASSED = 50                      # decisão do fundador: >= 25 por grupo; abaixo disso não congela
+MIN_TRADER_AV = 10_000.0             # decisão do fundador: saldo perp ao vivo < US$ 10 mil = fora / exposição zero
+MAX_TRADER_LEVERAGE = 3.0            # decisão do fundador: alavancagem bruta lida de um trader limitada a 3x
 RUN_MAX_WEIGHT_PER_MINUTE = 360   # o ProbeClient reserva 120: ~240 efetivos; com a v5b (~220) fica longe de 1.200
 MIN_PAUSE = 0.6
 RATE_LIMIT_BACKOFF_S = 65.0
@@ -107,11 +110,12 @@ def equal_weights(addrs: list[str]) -> dict[str, float]:
 # ----------------------------------------------------------------------------- carteira-alvo (funções puras)
 
 def trader_exposures(state: Any) -> dict[str, float] | None:
-    """Nocional com sinal ÷ saldo, por moeda, de uma resposta `clearinghouseState`. None se ilegível; {} se saldo <= 0."""
+    """Nocional com sinal ÷ saldo, por moeda, de uma resposta `clearinghouseState`. None se ilegível.
+    Saldo perp < US$ 10 mil conta como exposição zero; soma de |posição| ÷ saldo acima de 3 é reescalada para 3."""
     if not isinstance(state, dict):
         return None
-    av = _num((state.get("marginSummary") or {}).get("accountValue"))
-    if av <= 0:
+    av = account_value(state)
+    if av < MIN_TRADER_AV:
         return {}
     out: dict[str, float] = {}
     for item in state.get("assetPositions") or []:
@@ -119,7 +123,14 @@ def trader_exposures(state: Any) -> dict[str, float] | None:
         szi, coin = _num(pos.get("szi")), pos.get("coin")
         if coin and szi != 0:
             out[str(coin)] = out.get(str(coin), 0.0) + (1 if szi > 0 else -1) * abs(_num(pos.get("positionValue"))) / av
+    gross = sum(abs(e) for e in out.values())
+    if gross > MAX_TRADER_LEVERAGE:
+        out = {c: e * MAX_TRADER_LEVERAGE / gross for c, e in out.items()}
     return out
+
+
+def account_value(state: dict[str, Any]) -> float:
+    return _num((state.get("marginSummary") or {}).get("accountValue"))
 
 
 def combine(weights: dict[str, float], exposures: dict[str, dict[str, float]]) -> dict[str, float]:
@@ -379,7 +390,7 @@ class V6Shadow:
 
 def select(evaluated: list[dict[str, Any]]) -> dict[str, list[str]] | None:
     """Decisão do fundador (2026-12-22): n = mín(50, aprovadas // 2) para o índice e n para o controle, na ordem
-    sorteada; com menos de 60 aprovadas não congela nada."""
+    sorteada; com menos de 50 aprovadas (25 por grupo) não congela nada."""
     passed = [e["address"] for e in evaluated if e["passed"]]
     if len(passed) < MIN_PASSED:
         return None
@@ -448,20 +459,51 @@ def run_triage() -> dict[str, Any]:
     evaluated, stop = triage(client, order, now_ms, prev.get("evaluated", []), checkpoint)
     run["stop"] = stop
     checkpoint(evaluated)
-    passed = sum(e["passed"] for e in evaluated)
-    finished = stop is None
-    groups = select(evaluated) if finished else None
-    out = {"universe": len(order), "evaluated": len(evaluated), "passed": passed, "stop": stop,
-           "finished": finished, "watchlist": None}
-    if groups:
-        body = {"version": "v6", "frozen_utc": utc_now(), "window_end_ms": now_ms, "universe": len(order),
-                "evaluated": len(evaluated), "passed": passed, "index": groups["index"], "control": groups["control"],
-                "weights": {g: inv_vol_weights(addrs, cache, now_ms) for g, addrs in groups.items()},
-                "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}}
-        sealed = {**body, "sha256": sha_of(body)}
-        _write_json(WATCHLIST, sealed)
-        out.update(watchlist=str(WATCHLIST), index=len(groups["index"]), control=len(groups["control"]),
-                   sha256=sealed["sha256"])
+    return {"universe": len(order), "evaluated": len(evaluated), "passed": sum(e["passed"] for e in evaluated),
+            "stop": stop, "finished": stop is None}
+
+
+def live_balance_filter(client: Any, addrs: list[str]) -> tuple[list[str], dict[str, float | None], str | None]:
+    """Saldo perp ao vivo dos aprovados, na ordem; sai quem tiver < US$ 10 mil. Para no primeiro erro."""
+    balances: dict[str, float | None] = {}
+    for a in addrs:
+        res, err = client.info({"type": "clearinghouseState", "user": a}, f"state:{a[:8]}")
+        if err or not isinstance(res, dict) or client.rate_limited:
+            return [], balances, f"{a}: {err or 'HTTP 429'}"
+        balances[a] = account_value(res)
+    return [a for a in addrs if balances[a] >= MIN_TRADER_AV], balances, None
+
+
+def freeze() -> dict[str, Any]:
+    """Congela a lista depois da triagem completa: corte de saldo ao vivo, divisão meio a meio, pesos e selo."""
+    cache = load_cache()
+    data = json.loads((TRIAGE_DIR / "evaluated.json").read_text(encoding="utf-8"))
+    evaluated, now_ms = data["evaluated"], data["window_end_ms"]
+    passed = [e["address"] for e in evaluated if e["passed"]]
+    if len(evaluated) < data["universe"] and len(passed) < 2 * INDEX_SIZE:
+        raise RuntimeError("triagem incompleta: retome `triage` antes de congelar")
+    session = requests.Session()
+    session.headers["User-Agent"] = "maelstrom-hyperliquid-v6-triage/1"
+    client = ProbeClient(session, max_info_calls=500, max_weight_per_minute=TRIAGE_MAX_WEIGHT_PER_MINUTE,
+                         min_pause=MIN_PAUSE)
+    kept, balances, stop = live_balance_filter(client, passed)
+    out: dict[str, Any] = {"passed": len(passed), "stop": stop, "calls": client.calls, "watchlist": None}
+    if stop:
+        return out
+    groups = select([{"address": a, "passed": True} for a in kept])
+    out.update(kept=len(kept), excluded_low_balance=[a for a in passed if a not in set(kept)])
+    if groups is None:
+        return out
+    body = {"version": "v6", "frozen_utc": utc_now(), "window_end_ms": now_ms, "universe": data["universe"],
+            "evaluated": len(evaluated), "passed": len(passed), "kept_after_balance": len(kept),
+            "excluded_low_balance": out["excluded_low_balance"], "balances_live": balances,
+            "index": groups["index"], "control": groups["control"],
+            "weights": {g: inv_vol_weights(addrs, cache, now_ms) for g, addrs in groups.items()},
+            "params": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}}
+    sealed = {**body, "sha256": sha_of(body)}
+    _write_json(WATCHLIST, sealed)
+    out.update(watchlist=str(WATCHLIST), index=len(groups["index"]), control=len(groups["control"]),
+               sha256=sealed["sha256"])
     return out
 
 
@@ -484,7 +526,7 @@ def summarize(out_dir: Path) -> dict[str, Any]:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("cmd", choices=["universe", "triage", "run", "summary"])
+    p.add_argument("cmd", choices=["universe", "triage", "freeze", "run", "summary"])
     p.add_argument("--out-dir", type=Path, default=LIVE_DIR)
     a = p.parse_args()
     if a.cmd == "universe":
@@ -493,6 +535,8 @@ def main() -> None:
         print(json.dumps({"universe": len(u), "first_in_order": triage_order(u)[:3]}, indent=1))
     elif a.cmd == "triage":
         print(json.dumps(run_triage(), indent=1))
+    elif a.cmd == "freeze":
+        print(json.dumps(freeze(), indent=1))
     elif a.cmd == "summary":
         print(json.dumps(summarize(a.out_dir), indent=1))
     else:

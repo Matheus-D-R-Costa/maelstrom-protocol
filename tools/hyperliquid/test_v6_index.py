@@ -7,7 +7,7 @@ from pathlib import Path
 from tools.hyperliquid.test_gate_v5b import perp
 from tools.hyperliquid.v6_index import (
     CAPITAL, Book, IndexVol, V6Shadow, book_target, cap_assets, cap_direction, inv_vol_weights, parse_ctxs,
-    rebalance_orders, select, summarize, triage, trader_exposures, triage_order, universe, vol_exposure,
+    live_balance_filter, rebalance_orders, select, summarize, triage, trader_exposures, triage_order, universe, vol_exposure,
 )
 
 NOW = int(datetime(2026, 12, 21, tzinfo=timezone.utc).timestamp() * 1000)
@@ -62,9 +62,15 @@ class WeightTests(unittest.TestCase):
 
 class TargetTests(unittest.TestCase):
     def test_exposures_are_signed_and_relative_to_balance(self):
-        e = trader_exposures(state(1_000, [("BTC", 0.1, 2_000), ("ETH", -1, 500)]))
+        e = trader_exposures(state(10_000, [("BTC", 0.1, 20_000), ("ETH", -1, 5_000)]))
         self.assertEqual(e, {"BTC": 2.0, "ETH": -0.5})
         self.assertEqual(trader_exposures(state(0, [("BTC", 1, 10)])), {})
+
+    def test_low_balance_is_zero_and_leverage_capped_at_3x(self):
+        self.assertEqual(trader_exposures(state(9_999, [("BTC", 1, 5_000)])), {})
+        e = trader_exposures(state(10_000, [("BTC", 1, 40_000), ("ETH", -1, 20_000)]))   # 6x bruto -> 3x
+        self.assertAlmostEqual(e["BTC"], 2.0)
+        self.assertAlmostEqual(e["ETH"], -1.0)
         self.assertIsNone(trader_exposures(None))
 
     def test_asset_cap_then_direction_cap(self):
@@ -132,8 +138,8 @@ class IndexVolTests(unittest.TestCase):
 class ShadowTests(unittest.TestCase):
     def test_step_rebalances_logs_and_resumes(self):
         watch = {"weights": {"index": {"t1": 0.5, "t2": 0.5}, "control": {"t3": 1.0}}}
-        states = {"t1": state(1_000, [("BTC", 1, 1_000)]), "t2": state(1_000, [("ETH", -1, 500)]),
-                  "t3": state(1_000, [("BTC", 1, 100)])}
+        states = {"t1": state(10_000, [("BTC", 1, 10_000)]), "t2": state(10_000, [("ETH", -1, 5_000)]),
+                  "t3": state(10_000, [("BTC", 1, 1_000)])}
         ctxs = [{"universe": [{"name": "BTC"}, {"name": "ETH"}]}, [{"funding": "0", "markPx": "100"},
                                                                   {"funding": "0", "markPx": "10"}]]
         clock = [1_766_400_000.0]
@@ -159,7 +165,7 @@ class ShadowTests(unittest.TestCase):
     def test_failed_state_keeps_last_exposure(self):
         watch = {"weights": {"index": {"t1": 1.0}, "control": {"t1": 1.0}}}
         with tempfile.TemporaryDirectory() as d:
-            sh = V6Shadow(watch, Path(d), FakeClient({"t1": state(1_000, [("BTC", 1, 1_000)])}, {"BTC": 1.0}))
+            sh = V6Shadow(watch, Path(d), FakeClient({"t1": state(10_000, [("BTC", 1, 10_000)])}, {"BTC": 1.0}))
             sh.poll_states()
             sh.client = FakeClient({}, {"BTC": 1.0})
             sh.poll_states()
@@ -176,7 +182,26 @@ class SelectTests(unittest.TestCase):
         g87 = select(ev[:174])                                        # 87 aprovadas -> 43 + 43
         self.assertEqual((len(g87["index"]), len(g87["control"])), (43, 43))
         self.assertEqual(g87["control"][0], "a86")
-        self.assertIsNone(select(ev[:118]))                           # 59 aprovadas -> nada congelado
+        g50 = select(ev[:100])                                        # 50 aprovadas -> 25 + 25
+        self.assertEqual((len(g50["index"]), len(g50["control"])), (25, 25))
+        self.assertIsNone(select(ev[:98]))                            # 49 aprovadas -> nada congelado
+
+    def test_live_balance_filter_keeps_order_and_stops_on_error(self):
+        class C:
+            rate_limited = False
+
+            def __init__(self, avs):
+                self.avs = avs
+
+            def info(self, payload, label):
+                av = self.avs.get(payload["user"])
+                return (state(av, []), None) if av is not None else (None, "HTTP 500")
+        kept, bal, stop = live_balance_filter(C({"a": 50_000, "b": 2_000, "c": 10_000}), ["a", "b", "c"])
+        self.assertEqual((kept, stop), (["a", "c"], None))
+        self.assertEqual(bal["b"], 2_000)
+        kept, _, stop = live_balance_filter(C({"a": 50_000}), ["a", "x"])
+        self.assertEqual(kept, [])
+        self.assertIn("x", stop)
 
 
 class TriageTests(unittest.TestCase):
@@ -191,7 +216,7 @@ class TriageTests(unittest.TestCase):
                     self.rate_limited = True
                     return None, "HTTP 429"
                 if payload["type"] == "clearinghouseState":
-                    return state(1_000, []), None
+                    return state(10_000, []), None
                 return [], None
         return C()
 

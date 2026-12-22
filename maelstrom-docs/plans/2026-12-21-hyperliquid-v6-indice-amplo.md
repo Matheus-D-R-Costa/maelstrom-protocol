@@ -19,7 +19,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Universo do sorteio ([D-010](../DECISIONS.md), 2026-12-22):** só as contas do universo congelado com PnL perp acumulado (`perpAllTime`, último ponto do cache `portfolio-perp.json.gz` do Gate v5b) ≥ US$ 50 mil: **1.084** das 4.827, sem nenhuma consulta nova.
   - Usa `perpAllTime`, o que a camada 1 testou, e **não** o `allTime` do leaderboard, que mistura spot, HYPE e outros ganhos e já contaminou a v4. Pelo `allTime` seriam 1.941 contas; cerca de 870 delas só passavam por ganhos fora de perps.
   - **Decisão do fundador sobre o INCONCLUSIVO:** a camada 1 deu PASSAR (+1,55 p.p. por mês, p = 0,014) e o teste "como era na data" deu INCONCLUSIVO (+3,7 p.p. em 3 meses, p = 0,060). O filtro fica mesmo assim, porque o grupo sem filtro ficou atrás e quebrou mais nos 3 cortes (17–19% × 12–14%), e sem filtro a premissa do índice amplo não se sustenta: o trader elegível típico tem mediana perto de zero ou negativa ([relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
-- **Se faltarem aprovadas (decisão do fundador, 2026-12-22):** com ~8% de aprovação, 1.084 contas renderiam ~87. Com 60 a 99 aprovadas, o índice e o controle recebem n = mín(50, aprovadas ÷ 2) cada, na ordem sorteada, para A e C terem o mesmo tamanho. Com menos de 60, a triagem não congela a lista e o fundador decide.
+- **Corte de saldo antes de congelar (decisão do fundador, 2026-12-22):** depois da triagem, o comando `freeze` consulta o saldo perp ao vivo (`clearinghouseState`) só das aprovadas e exclui quem tiver menos de US$ 10 mil, o mesmo piso da v5b. Motivo: na triagem apareceram aprovadas com saldo perp perto de zero (dinheiro em spot ou sacado), cuja razão posição ÷ saldo explodiria a carteira-alvo.
+- **Divisão (decisão do fundador, 2026-12-22):** com as aprovadas que sobrarem, o índice e o controle recebem n = mín(50, aprovadas ÷ 2) cada, na ordem sorteada, para A e C terem o mesmo tamanho. O mínimo é 25 por grupo (25 × 5% = 125%, então o teto de 5% ainda fecha). Com menos de 50 aprovadas, nada é congelado e o fundador decide.
 
 ## Escolha dos traders (sem desempenho)
 - **Filtros de copiabilidade da v5b, sem os de PnL e consistência:**
@@ -36,6 +37,9 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 ## Motor (fixado antes de rodar)
 - **Capital em papel:** US$ 10.000.
 - **Pesos:** proporcionais a 1/desvio dos retornos mensais perp dos últimos 12 meses válidos (piso 0,005), com **teto de 5%** por trader. Contas sem 12 meses recebem o peso mediano.
+- **Travas por trader (decisão do fundador, 2026-12-22):**
+  - saldo perp ao vivo abaixo de US$ 10 mil conta como exposição zero, para quem sacar durante os 30 dias;
+  - alavancagem bruta lida de um trader (soma de |posição| ÷ saldo) acima de 3 é reescalada proporcionalmente para 3, para nenhum trader isolado sequestrar o índice.
 - **Carteira-alvo por ativo:** soma, por trader, de peso × (posição nocional do trader ÷ saldo do trader) × capital × exposição.
 - **Trava de direção:** a exposição líquida, comprada menos vendida, não passa de **50% do capital**. O excesso é cortado proporcionalmente no lado dominante.
 - **Teto por ativo:** 20% do capital em nocional bruto.
