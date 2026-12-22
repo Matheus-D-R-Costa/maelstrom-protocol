@@ -442,6 +442,22 @@ def dead_split(perp: dict[str, Any], cut: str) -> str | None:
     return "broke" if (pts[-1][1] - at_cut[-1]) / av <= BROKE_LOSS else "withdrew"
 
 
+GAIN_CAP = 1.0      # sensibilidade pós-desenho: ganho limitado a +100% do saldo do corte
+AV_GROWTH = 3.0     # sensibilidade pós-desenho: saldo no fim da janela > 3x o do corte (provável depósito)
+
+
+def _pit_sensitivity(data: dict[str, Any], elig: list[str], fc: dict[str, float], cut: str,
+                     last: str) -> dict[str, Any]:
+    """A métrica divide o PnL pelo saldo do corte: depósitos depois do corte inflam ganhos que um seguidor
+    proporcional ao saldo não captura. Mede quanto a média depende disso."""
+    grew = {a for a in elig if cutoff_av(data[a], last) > AV_GROWTH * cutoff_av(data[a], cut)}
+    rest = [fc[a] for a in elig if a not in grew]
+    return {"mean_gain_capped": statistics.mean(min(fc[a], GAIN_CAP) for a in elig),
+            "frac_av_grew_3x": len(grew) / len(elig),
+            "mean_without_av_grew_3x": statistics.mean(rest) if rest else None,
+            "median_without_av_grew_3x": statistics.median(rest) if rest else None}
+
+
 def _bootstrap_ci(vals: list[float], stat: Any) -> list[float]:
     rng = random.Random(SEED)
     est = sorted(stat([rng.choice(vals) for _ in vals]) for _ in range(BOOTSTRAP))
@@ -483,6 +499,7 @@ def analyze_pit(cache: dict[str, dict[str, Any] | None], sample: list[str]) -> d
                               "median_ci95": _bootstrap_ci(vals, statistics.median),
                               "mean_ci95": _bootstrap_ci(vals, statistics.mean),
                               "frac_total_loss": sum(v <= -1.0 for v in vals) / len(vals),
+                              **_pit_sensitivity(data, elig, fc, cut, last),
                               "frac_positive": sum(v > 0 for v in vals) / len(vals)} if vals else None)}
         for name, (g1, g2) in {"consistency": (a_grp, b_grp), "layer1": (p_grp, n_grp)}.items():
             x, y = [fc[a] for a in g1], [fc[a] for a in g2]

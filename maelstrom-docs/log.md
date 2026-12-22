@@ -1,5 +1,17 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — decisões D-010 a D-012, v4 aposentada e motor da v6 (2026-12-22)
+
+Decisões explícitas do fundador, registradas em [DECISIONS.md](DECISIONS.md):
+- **D-010:** a v6 sorteia só contas do universo congelado com `perpAllTime` ≥ US$ 50 mil (1.084, sem consultas), não `allTime`, apesar do teste "como era na data" INCONCLUSIVO.
+- **D-011:** v4 aposentada. `maelstrom-shadow.service` desabilitado (`disabled`, `inactive`). `~/maelstrom-gate` apagado depois de conferir o cache local (SHA-256 igual ao remoto; 4.619 de 4.619 contas). Backups mantidos em `~/backups`. v5b intacta: mesmo processo, 0 reinícios.
+- **D-012:** v6 e v5b são o último teste estrutural de copy trading direcional na Hyperliquid dentro de D-009.
+
+Também:
+- **Sensibilidade da média do teste "como era na data"**, pedida pelo fundador: com ganho limitado a +100%, a média fica negativa nos três cortes (−4,9%, −1,3%, −12,6%). Ver [relatório](raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md).
+- **Motor da v6** implementado localmente (`tools/hyperliquid/v6_index.py`, com testes), sem consultas. Ver [plano](plans/2026-12-21-hyperliquid-v6-indice-amplo.md).
+- **Ponto em aberto:** 1.084 contas talvez não rendam 100 aprovadas na triagem.
+
 ## Hyperliquid — universo "como era na data": camada 1 INCONCLUSIVO (2026-12-21)
 
 Coleta de 4.619 consultas `portfolio` na OCI (todas HTTP 200, 18:50–22:26 UTC; v5b intacta, v4 segue parada) e análise pré-registrada em amostra de 5.000 contas do leaderboard completo, sem viés de sobrevivência:

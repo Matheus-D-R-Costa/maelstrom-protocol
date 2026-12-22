@@ -1,6 +1,6 @@
 # v6 — índice amplo de traders (Hyperliquid, shadow)
 
-**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. **Não autoriza** implementação, consultas, triagem, serviço novo nem qualquer mudança na OCI. Continua dentro de D-009: shadow em papel, sem capital, ordens ou chaves. A v4 e a v5b seguem intocadas.
+**Status:** plano em draft, escrito a pedido do fundador em 2026-12-21. Em 2026-12-22 o fundador decidiu o universo ([D-010](../DECISIONS.md)), aposentou a v4 ([D-011](../DECISIONS.md)), fixou a regra de parada ([D-012](../DECISIONS.md)) e autorizou implementar o motor e os testes localmente, sem consultas. **Ainda não autoriza** triagem, serviço novo nem mudança na OCI. Continua dentro de D-009: shadow em papel, sem capital, ordens ou chaves. A v5b segue intocada.
 
 ## Pergunta
 Um índice amplo de traders copiáveis, **sem escolha por desempenho**, com pesos por risco, trava de direção, alvo de volatilidade e livro consolidado, tem resultado líquido positivo e quedas menores que a v5b, daqui para frente e fora do universo de sobreviventes?
@@ -16,11 +16,10 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 
 ## Universo
 - **Congelado:** [universo de 2026-12-21](2026-12-21-hyperliquid-universe-frozen.json), com 4.827 contas do filtro de tamanho e atividade da v5b e SHA-256 `25bd83a3…`. A lista não muda durante o experimento.
-- **Resultado da camada 1 (2026-12-21): PASSAR** (+1,55 p.p. por mês, p = 0,014; [relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)). Pela regra abaixo, o sorteio usa só contas com `allTime` ≥ US$ 50 mil no congelamento (1.941 das 4.827), a confirmar pelo teste do universo "como era na data".
-- **Teste "como era na data" (2026-12-21): INCONCLUSIVO** (P − N = +3,7 p.p. em 3 meses, p = 0,060; P quebra menos, 12–14% × 17–19%). Não confirma nem contradiz com a força exigida, e esta regra não previu esse caso: **pendente de decisão do fundador**. O mesmo teste mostrou que o trader elegível típico tem mediana perto de zero ou negativa em 3 meses, o que enfraquece a premissa de um índice amplo sem filtro.
-- **Condicional à camada 1, decidida agora:**
-  - Se o teste da camada 1 do Gate v5b der **PASSAR**, o sorteio usa só as contas com `allTime` ≥ US$ 50 mil no congelamento.
-  - Caso contrário (PARAR ou INCONCLUSIVO), usa todas as 4.827.
+- **Universo do sorteio ([D-010](../DECISIONS.md), 2026-12-22):** só as contas do universo congelado com PnL perp acumulado (`perpAllTime`, último ponto do cache `portfolio-perp.json.gz` do Gate v5b) ≥ US$ 50 mil: **1.084** das 4.827, sem nenhuma consulta nova.
+  - Usa `perpAllTime`, o que a camada 1 testou, e **não** o `allTime` do leaderboard, que mistura spot, HYPE e outros ganhos e já contaminou a v4. Pelo `allTime` seriam 1.941 contas; cerca de 870 delas só passavam por ganhos fora de perps.
+  - **Decisão do fundador sobre o INCONCLUSIVO:** a camada 1 deu PASSAR (+1,55 p.p. por mês, p = 0,014) e o teste "como era na data" deu INCONCLUSIVO (+3,7 p.p. em 3 meses, p = 0,060). O filtro fica mesmo assim, porque o grupo sem filtro ficou atrás e quebrou mais nos 3 cortes (17–19% × 12–14%), e sem filtro a premissa do índice amplo não se sustenta: o trader elegível típico tem mediana perto de zero ou negativa ([relatório](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md)).
+- **Ponto em aberto:** com ~8% de aprovação na copiabilidade (taxa do Controle da v5b), 1.084 contas renderiam ~87 aprovadas, menos que as 100 do índice e do controle. A triagem para quando o universo acabar e relata quantas passaram; o que fazer se faltarem contas fica para o fundador decidir antes de montar o índice-controle.
 
 ## Escolha dos traders (sem desempenho)
 - **Filtros de copiabilidade da v5b, sem os de PnL e consistência:**
@@ -30,9 +29,9 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
   - sobreposição comprado e vendido de no máximo 10%;
   - sem martingale;
   - posições abertas dentro do limite.
-- **Ordem de triagem:** sorteio com semente `20261221` sobre o universo; a triagem para quando **50** contas passarem.
-- **Índice-controle:** as **50** seguintes que passarem na mesma ordem, disjuntas do índice principal.
-- **Custo estimado da triagem:** com a taxa de aprovação do Controle da v5b (~8%), cerca de 1.200 contas avaliadas, com fills e estado. Ordem de 25–35 mil de peso, uns 60 minutos a ≤ 600 por minuto, desta máquina. **Exige autorização própria.**
+- **Ordem de triagem:** embaralhamento com semente `20261221` dos 1.084 endereços em ordem crescente; a triagem avalia nessa ordem e para quando **100** contas passarem ou o universo acabar.
+- **Índice principal:** as **50** primeiras que passarem. **Índice-controle:** as **50** seguintes, disjuntas do principal.
+- **Custo estimado da triagem:** no pior caso, as 1.084 contas avaliadas, cada uma com estado (peso 2) e até 3 páginas de fills de 30 dias (peso ~20 cada): até ~65 mil de peso, umas 2 horas a ≤ 600 por minuto, desta máquina. **Exige autorização própria.**
 
 ## Motor (fixado antes de rodar)
 - **Capital em papel:** US$ 10.000.
@@ -53,7 +52,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 
 ## Dados e orçamento de IP
 - **Estado:** `clearinghouseState` dos 100 traders (índice e controle) a cada 60 s, peso 2 cada, ~200 de peso por minuto. Preços por `allMids` a cada minuto, peso 2. Não precisa de fills, porque o motor segue posições, não trades.
-- **Orçamento na OCI:** v4 ~804 + v5b ~100–220 + v6 ~200 passa do teto de 1.200. **A v6 só pode começar depois da aposentadoria da v4**, cujos 14 dias fecham em 2027-01-02, e com autorização explícita do fundador para as duas coisas.
+- **Orçamento na OCI:** a v4 foi aposentada em 2026-12-22 ([D-011](../DECISIONS.md)); v5b ~100–220 + v6 ~200 de peso por minuto cabem no teto de 1.200. Subir a v6 exige autorização própria.
+- **Funding:** `metaAndAssetCtxs` uma vez por hora (peso 20); cada livro paga ou recebe a taxa horária sobre o nocional aberto.
 
 ## Avaliação
 - **Datas:** leitura intermediária aos 14 dias, só descritiva; avaliação aos 30 dias.
@@ -61,6 +61,18 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - **Desfavorável:** v6-A com líquido ≤ 0 no cenário base.
 - **Inconclusivo:** qualquer outro caso.
 - **Teste histórico em paralelo, sem viés de sobrevivência:** em março de 2027, aplicar a regra do índice amplo ao universo congelado nos meses de dez/2026 a fev/2027 (~4.800 consultas `portfolio`, grátis, com autorização própria). Quem quebrar nesse período continua contado.
+
+## Regra de parada ([D-012](../DECISIONS.md))
+A v6, junto com a observação da v5b, é o último teste estrutural limpo de copy trading direcional na Hyperliquid dentro de D-009. Se as duas falharem em entregar retorno líquido positivo nos 30 dias, não se cria v7 nem camadas extras.
+
+## Implementação
+Motor em `tools/hyperliquid/v6_index.py`, testes em `tools/hyperliquid/test_v6_index.py`. Escolhas de implementação onde o plano não fixava detalhe:
+- **Capital** de cada livro é o patrimônio marcado a mercado (US$ 10.000 iniciais mais resultado).
+- **Ordem das travas:** teto por ativo, depois trava de direção, depois alvo de volatilidade. Como as três escalam para baixo, nenhuma desfaz a anterior.
+- **Volatilidade do índice:** desvio dos retornos diários UTC da carteira-alvo sem o alvo de volatilidade, marcada pelo `allMids`.
+- **v6-B** mantém o teto por ativo e a regra de rebalanceamento; tira só a trava de direção e o alvo de volatilidade (exposição sempre 1).
+- **Custos:** taxa taker de 4,5 bps mais *slippage* de 15 bps (base) ou 50 bps (pessimista) sobre cada nocional negociado, os mesmos de `tools/hyperliquid/gate2_backtest.py`. Cada livro roda nos dois cenários (6 livros).
+- **Trader sem estado** numa rodada mantém a última posição conhecida; saldo ≤ 0 não contribui.
 
 ## Fora deste plano
 - **[Sinal contrário das contas voláteis](../wiki/sinal-contrario-volateis-hyperliquid.md):** não é filtro nem trava da v6. Seria uma segunda mudança ao mesmo tempo e impediria saber o que funcionou. Pode virar desafiante depois de testada.
@@ -73,8 +85,8 @@ A v6 aposta na estrutura que reduz erros grandes, não em prever quem é melhor.
 - Os parâmetros do motor não foram testados e podem ser ruins; mudá-los no meio invalida o experimento.
 
 ## Próximos passos (cada um exige autorização)
-1. Decisão do fundador sobre o universo do sorteio, depois da camada 1 (PASSAR) e do teste "como era na data" (INCONCLUSIVO).
-2. Implementar o motor e os testes localmente, sem consultas.
+1. ~~Universo do sorteio~~ — decidido em D-010.
+2. ~~Motor e testes locais~~ — feito em 2026-12-22.
 3. Triagem dos 100 traders desta máquina.
-4. Aposentar a v4 após 2027-01-02, com backup.
+4. ~~Aposentar a v4~~ — feito em 2026-12-22 (D-011).
 5. Subir a v6 na OCI como serviço separado.

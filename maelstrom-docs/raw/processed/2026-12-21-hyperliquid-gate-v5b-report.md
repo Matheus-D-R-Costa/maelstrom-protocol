@@ -136,6 +136,15 @@ Desenho registrado no [protocolo](../../plans/2026-12-21-hyperliquid-gate-v5b.md
 - **Consistência: INCONCLUSIVO por falta de dados.** Os aprovados na regra da v5b eram só 10 / 16 / 18 por corte, abaixo do mínimo de 30. Medianas descritivas: −4% × 0%, +24% × 0%, +8% × −0,7%. A amostra de 10% do leaderboard é pequena demais para esse teste.
 - **Quebrou ou sacou (diagnóstico acrescentado depois do desenho):** "morta" = saldo < US$ 1 mil em 2026-12-21 (o protocolo dizia fim de novembro; usou-se o último ponto disponível). Quebrou = PnL perp desde o corte ≤ −50% do saldo do corte; o resto sacou. Cerca de um terço das mortas quebrou; dois terços saíram sem perda grande. Contas P quebraram menos que N nos três cortes (12–14% × 17–19%).
 - **Médias muito acima das medianas:** poucas contas com ganhos enormes puxam a média; a conta típica fica perto de zero ou negativa.
+- **Sensibilidade da média (pedido do fundador em 2026-12-22, depois do desenho):** a métrica limita a perda a −100% mas deixa o ganho ilimitado, dividido pelo saldo do corte. Depósitos feitos depois do corte e contas pequenas com alavancagem alta inflam a média, e um seguidor que copia proporcionalmente ao saldo não pega essa carona.
+
+  | Corte | Média | Média com ganho limitado a +100% | Saldo > 3× o do corte no fim | Média sem essas contas |
+  |---|---|---|---|---|
+  | 2026-02 | −0,7% | −4,9% | 2,8% | −4,4% |
+  | 2026-05 | +16,0% | −1,3% | 2,5% | +14,5% |
+  | 2026-08 | +20,4% | −12,6% | 3,7% | +1,0% |
+
+  Com o ganho limitado a +100%, a média fica **negativa nos três cortes**: os "+16%" e "+20%" vêm de poucas contas que mais que dobraram, não de retorno típico capturável. Os depósitos explicam parte disso em ago, mas pouco em mai, onde a média continua alta sem as contas que triplicaram o saldo. **Leitura correta: a média não é retorno capturável; a mediana e a média limitada são as referências.**
 
 **Leitura:**
 - Copiar um trader elegível **qualquer**, no universo honesto, dá mediana perto de zero ou negativa em 3 meses, antes de custos, e cerca de 1 em 6 quebra. Um índice amplo sem filtro não tem retorno típico a colher; a média positiva depende de poucos vencedores.
