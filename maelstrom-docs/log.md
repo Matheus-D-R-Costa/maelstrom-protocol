@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Sonda exploratória dos mercados HIP-3 (2026-12-23)
+
+A pedido do fundador, sem plano pré-registrado e sem decisão nova: 93 consultas gratuitas `/info` desta máquina local, todas 200, peso 5.142. Os brutos ficam fora do git, com `manifest.json`. Resultado em [Mercados HIP-3](wiki/hip3-mercados-hyperliquid.md): 6 de 10 criadores mortos; o xyz domina (US$ 2,5 bi por dia, spread de 0,1 a 0,7 bps); a taxa é ~2× e a margem é separada por criador. As três teses (*funding* torto, mesmo ativo entre criadores, bolsa fechada) não deixam ineficiência que pague custo e liquidez. O efeito de fim de semana se inverteu fora da amostra. Na mesma rodada, com zero consultas, foram descartados os picos de *funding* por hora (lado negativo já precificado, lado positivo pequeno) e o pré-lançamento.
+
 ## Índice curado de *User Vaults* encerrado (D-024) (2026-12-23)
 
 O fundador aceitou o PARAR do [índice curado de vaults](raw/processed/2026-12-23-hyperliquid-vault-index-report.md) e encerrou a frente ([D-024](DECISIONS.md)). Os brutos (52,2 MB) seguem fora do git, com `manifest.json`. Na mesma resposta, autorizou uma sonda exploratória de só leitura dos mercados HIP-3 (~50–100 consultas desta máquina local), depois da checagem em disco que descartou os picos de *funding* por hora (lado negativo já precificado, lado positivo pequeno demais) e a sondagem de pré-lançamento.
