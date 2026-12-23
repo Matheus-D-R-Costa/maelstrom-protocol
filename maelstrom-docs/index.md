@@ -2,12 +2,14 @@
 
 Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão de risco. Leia primeiro as [decisões](DECISIONS.md) e o [guia de uso](README.md).
 
-**Estado:** projeto **formalmente encerrado por D-007, restabelecida em D-009** após a reabertura histórica D-008; a pesquisa Hyperliquid é exploratória e gratuita. D-011 aposentou a v4; em 2026-12-22 às 14:59 UTC a v4 estava inativa, a v5b ativa e a unidade `maelstrom-shadow-v6.service` ausente. O plano registra triagem v6 iniciada, cujo andamento não foi consultado. D-012/D-013 tratam da parada e do resultado inconclusivo. Não há bot de execução ou programa on-chain implementado, rentabilidade comprovada ou capital liberado. A wiki contém 40 páginas; cada uma aparece uma única vez no índice.
+**Estado:** projeto **formalmente encerrado por D-007, restabelecida em D-009** após a reabertura histórica D-008; a pesquisa Hyperliquid é exploratória e gratuita. D-011 aposentou a v4; em 2026-12-22 às 14:59 UTC a v4 estava inativa, a v5b ativa e a unidade `maelstrom-shadow-v6.service` ausente. O plano registra triagem v6 iniciada, cujo andamento não foi consultado. D-012/D-013 tratam da parada e do resultado inconclusivo. Não há bot de execução ou programa on-chain implementado, rentabilidade comprovada ou capital liberado. A wiki contém 42 páginas; cada uma aparece uma única vez no índice.
 
 **Triagem kill-fast:** o Gate 1 foi executado em 2026-12-18 com 11 chamadas públicas gratuitas, sem 429, e terminou **INCONCLUSIVO** — a primeira candidata tinha ~11 dias recuperáveis, o universo tem só três endereços escolhidos após destaque e faltavam transferências/liquidez para medir hold e impacto. Gate 2 não foi executado. Ver [plano das candidatas](plans/2026-12-18-copy-carteiras-candidatas.md). A campanha encerrada em D-006 não foi retomada; reabertura formal futura requer novo pedido explícito.
 
 ## Produto e estratégia
 - [Maelstrom — Produto e Escopo](wiki/produto-maelstrom.md) — direção aprovada em D-001 e estado real do projeto.
+- [Estratégia de Negócio — Cascata de Escolhas e Monopólio](wiki/estrategia-negocio-cascata-escolhas.md) — hipótese estratégica (*Playing to Win* + *Zero to One*): meta de ≥ US$ 20k/mês, nicho de cofres quantitativos auditáveis, vantagem competitiva, competências e sistemas de gestão.
+- [Camada DeFi Realtime na HyperEVM — Wrapper Líquido vs. Splitter Contínuo](wiki/camada-defi-realtime-hyperliquid.md) — hipótese de Estágios 2–3: comparação entre cota líquida `ERC-4626` + crédito/*looping* (preferida) e splitter contínuo sem vencimento estilo *f(x) Protocol*, descartando `PT/YT` por temporada em Vaults perpétuos.
 - [Estratégia de Acumulação](wiki/estrategia-acumulacao.md) — evolução de seguir trades para acompanhar fluxo sustentado; universo inicial em aberto.
 - [AFLC — Sinal Candidato de Acumulação](wiki/sinal-aflc.md) — núcleo A0, retenção revisada e sequência de ablações.
 - [Funding Graph](wiki/funding-graph.md) — financiamento e clusters como evidência probabilística de relacionamento.
