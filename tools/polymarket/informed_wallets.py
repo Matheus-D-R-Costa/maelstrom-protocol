@@ -9,7 +9,8 @@ biblioteca padrão, para rodar na OCI sem instalar nada.
 Regra de parada (aprovada pelo fundador): 4xx de parâmetro → registra e segue; 429 → para; 5xx ou falha de
 rede → uma nova tentativa após 5 s, e se repetir, para. Emenda 3: 503 `request_timeout` → novas tentativas após
 10, 30 e 60 s; se ainda falhar, o item é gravado como falho e pulado; 3 itens falhos seguidos → para.
-Teto global de consultas: CALL_CAP.
+Teto global de consultas: CALL_CAP. Emenda 4: itens de uma etapa em paralelo (--workers), com limite global
+de PAUSE segundos entre o início de duas consultas quaisquer (≤ 2 por segundo) e parada compartilhada.
 """
 from __future__ import annotations
 
@@ -17,7 +18,9 @@ import argparse
 import json
 import random
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -78,11 +81,36 @@ class ItemFailed(Exception):
 
 
 class Client:
-    def __init__(self, root: Path, cap: int = CALL_CAP, pause: float = PAUSE):
+    def __init__(self, root: Path, cap: int = CALL_CAP, pause: float = PAUSE, workers: int = 1):
         self.log = root / "requests.jsonl"
         self.n = sum(1 for _ in self.log.open()) if self.log.exists() else 0
-        self.cap, self.pause = cap, pause
+        self.cap, self.pause, self.workers = cap, pause, workers
         self.streak = 0
+        self.stopped: str | None = None
+        self._lock = threading.Lock()
+        self._next = 0.0
+
+    def _slot(self) -> None:
+        """Reserva o próximo horário de início (global entre workers) e conta a consulta."""
+        with self._lock:
+            if self.stopped:
+                raise SystemExit(self.stopped)
+            if self.n >= self.cap:
+                self.stopped = f"STOP: teto de {self.cap} consultas atingido"
+                raise SystemExit(self.stopped)
+            now = time.monotonic()
+            start = max(now, self._next)
+            self._next = start + self.pause
+            self.n += 1
+            n = self.n
+        time.sleep(max(0.0, start - now))
+        return n
+
+    def _record(self, n: int, label: str, url: str, params: dict, status: int) -> None:
+        with self._lock:
+            with self.log.open("a") as f:
+                f.write(json.dumps({"n": n, "label": label, "url": url, "params": params,
+                                    "status": status, "utc": int(time.time())}) + "\n")
 
     def _fetch(self, url: str, params: dict[str, Any]) -> tuple[int, str]:
         q = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}, doseq=True)
@@ -99,14 +127,9 @@ class Client:
         timeouts = 0
         other5xx = 0
         while True:
-            if self.n >= self.cap:
-                raise SystemExit(f"STOP: teto de {self.cap} consultas atingido")
-            time.sleep(self.pause)
+            n = self._slot()
             status, body = self._fetch(url, params)
-            self.n += 1
-            with self.log.open("a") as f:
-                f.write(json.dumps({"n": self.n, "label": label, "url": url, "params": params,
-                                    "status": status, "utc": int(time.time())}) + "\n")
+            self._record(n, label, url, params, status)
             if status == 200:
                 return json.loads(body)
             if status == 429:
@@ -130,14 +153,38 @@ class Client:
         """Grava fetch() em path; se falhar por timeout persistente, grava {'failed': True} e segue (Emenda 3)."""
         try:
             obj = fetch()
-            self.streak = 0
+            with self._lock:
+                self.streak = 0
         except ItemFailed as e:
-            self.streak += 1
-            print(f"  FALHOU {e} (seguidos: {self.streak})", flush=True)
-            if self.streak >= MAX_FAIL_STREAK:
-                raise SystemExit(f"STOP: {MAX_FAIL_STREAK} itens falhos seguidos")
+            with self._lock:
+                self.streak += 1
+                streak = self.streak
+                if streak >= MAX_FAIL_STREAK:
+                    self.stopped = f"STOP: {MAX_FAIL_STREAK} itens falhos seguidos"
+            print(f"  FALHOU {e} (seguidos: {streak})", flush=True)
+            if streak >= MAX_FAIL_STREAK:
+                raise SystemExit(self.stopped)
             obj = {"failed": True}
         _write(path, obj)
+
+    def run(self, jobs: list[tuple[Path, Any]], label: str, every: int = 50) -> None:
+        """Executa (path, fetch) pendentes em paralelo; a primeira parada interrompe todos."""
+        jobs = [(p, f) for p, f in jobs if not p.exists()]
+        done = 0
+        with ThreadPoolExecutor(max_workers=self.workers) as ex:
+            futs = [ex.submit(self.item, p, f) for p, f in jobs]
+            for fut in as_completed(futs):
+                try:
+                    fut.result()
+                except BaseException as e:
+                    with self._lock:
+                        self.stopped = self.stopped or str(e)
+                    for other in futs:
+                        other.cancel()
+                    raise SystemExit(self.stopped)
+                done += 1
+                if done % every == 0:
+                    print(f"{label} {done}/{len(jobs)}, consultas {self.n}", flush=True)
 
     def pages(self, url: str, params: dict[str, Any], label: str, max_pages: int,
               stop=None) -> tuple[list[dict], bool]:
@@ -258,10 +305,8 @@ def formation_sample(markets: dict[str, dict], n: int = FORMATION_SAMPLE) -> lis
 def cmd_formation(root: Path, c: Client) -> None:
     sample = formation_sample(load_markets(root))
     print(f"formação: {len(sample)} mercados sorteados", flush=True)
+    jobs = []
     for i, cond in enumerate(sample):
-        path = root / "formation" / f"{cond}.json"
-        if path.exists():
-            continue
         def fetch(cond=cond, i=i):
             out: dict[str, Any] = {}
             for status in ("CLOSED", "OPEN"):
@@ -270,9 +315,8 @@ def cmd_formation(root: Path, c: Client) -> None:
                 out[status] = slim(rows, POS_KEYS)
                 out[f"{status}_cap"] = cap
             return out
-        c.item(path, fetch)
-        if i % 50 == 0:
-            print(f"formação {i}/{len(sample)}, consultas {c.n}", flush=True)
+        jobs.append((root / "formation" / f"{cond}.json", fetch))
+    c.run(jobs, "formação")
 
 
 def dedupe_positions(*lists: list[dict]) -> list[dict]:
@@ -311,10 +355,8 @@ def cmd_history(root: Path, c: Client) -> None:
     cands = candidates(root, load_markets(root))
     _write(root / "history" / "_candidates.json", cands)
     print(f"histórico: {len(cands)} candidatas", flush=True)
+    jobs = []
     for i, w in enumerate(cands):
-        path = root / "history" / f"{w}.json"
-        if path.exists():
-            continue
         def fetch(w=w, i=i):
             out: dict[str, Any] = {}
             for status in HISTORY_STATUSES:
@@ -324,9 +366,8 @@ def cmd_history(root: Path, c: Client) -> None:
                 out[status] = slim(rows, POS_KEYS)
                 out[f"{status}_cap"] = cap
             return out
-        c.item(path, fetch)
-        if i % 50 == 0:
-            print(f"histórico {i}/{len(cands)}, consultas {c.n}", flush=True)
+        jobs.append((root / "history" / f"{w}.json", fetch))
+    c.run(jobs, "histórico")
 
 
 def wallet_stats(positions: list[dict], markets: dict[str, dict], keep) -> dict[str, Any]:
@@ -406,43 +447,52 @@ def maker_file(root: Path, w: str) -> Path:
     return root / "maker" / f"{w}.json"
 
 
-def fetch_maker(root: Path, c: Client, w: str, i: int) -> float | None:
-    path = maker_file(root, w)
-    if not path.exists():
-        def fetch():
-            out = {}
-            for flag in ("true", "false"):
-                r = c.get(f"{DATA}/v2/trades", {"user": w, "taker_only": flag, "limit": 1000,
-                                                 "start": FORM_START, "end": FORM_END - 1}, f"maker:{i}:{flag}")
-                rows = (r or {}).get("data") or []
-                out[flag] = slim(rows, ("timestamp",))
-                out[f"{flag}_more"] = bool(((r or {}).get("pagination") or {}).get("has_more"))
-            return out
-        c.item(path, fetch)
-    d = _read(path)
+def maker_job(c: Client, w: str, i: int):
+    def fetch():
+        out = {}
+        for flag in ("true", "false"):
+            r = c.get(f"{DATA}/v2/trades", {"user": w, "taker_only": flag, "limit": 1000,
+                                             "start": FORM_START, "end": FORM_END - 1}, f"maker:{i}:{flag}")
+            rows = (r or {}).get("data") or []
+            out[flag] = slim(rows, ("timestamp",))
+            out[f"{flag}_more"] = bool(((r or {}).get("pagination") or {}).get("has_more"))
+        return out
+    return fetch
+
+
+def read_maker(root: Path, w: str) -> float | None:
+    d = _read(maker_file(root, w))
     if d.get("failed"):
         return None
     return maker_fraction(d["true"], d["false"], d["false_more"])
 
 
-def select_groups(root: Path, markets: dict[str, dict], c: Client) -> dict[str, Any]:
+def select_groups(root: Path, markets: dict[str, dict], pending: list[str] | None = None) -> dict[str, Any]:
     """Aplica os filtros (dois lados, maker) na ordem de verificação até GROUP aprovadas ou MAX_CHECK verificadas.
-    O mesmo filtro vale para informadas e controle."""
+    O mesmo filtro vale para informadas e controle. Carteira sem fração maker gravada entra em `pending` e conta
+    provisoriamente como aprovada; o chamador baixa as pendentes e repete até não sobrar nenhuma."""
     ranked = ranking(root, markets)
     top, middle = check_orders(ranked)
     groups: dict[str, Any] = {"ranked": len(ranked)}
     taken: set[str] = set()
     for name, order in (("informed", top), ("control", middle)):
-        chosen, excl = [], {"two_side": 0, "maker": 0, "maker_unknown": 0}
+        chosen, tentative, excl = [], 0, {"two_side": 0, "maker": 0, "maker_unknown": 0}
         for k, r in enumerate(order[:MAX_CHECK]):
-            if len(chosen) >= GROUP:
+            if len(chosen) + tentative >= GROUP:
                 break
             if r["wallet"] in taken:
                 continue
             if r["two_side"] > MAX_TWO_SIDE:
                 excl["two_side"] += 1
                 continue
-            mf = fetch_maker(root, c, r["wallet"], k)
+            if not maker_file(root, r["wallet"]).exists():
+                if pending is None:
+                    raise ValueError(f"fração maker ausente: {r['wallet']}")
+                pending.append((r["wallet"], k))
+                tentative += 1
+                taken.add(r["wallet"])
+                continue
+            mf = read_maker(root, r["wallet"])
             if mf is None:
                 excl["maker_unknown"] += 1
                 continue
@@ -457,7 +507,13 @@ def select_groups(root: Path, markets: dict[str, dict], c: Client) -> dict[str, 
 
 
 def cmd_maker(root: Path, c: Client) -> None:
-    g = select_groups(root, load_markets(root), c)
+    markets = load_markets(root)
+    while True:
+        pending: list[tuple[str, int]] = []
+        g = select_groups(root, markets, pending)
+        if not pending:
+            break
+        c.run([(maker_file(root, w), maker_job(c, w, k)) for w, k in pending], "maker", every=25)
     _write(root / "maker" / "_groups.json", g)
     print(f"grupos: ranqueadas {g['ranked']}, informadas {len(g['informed'])}, controle {len(g['control'])}, "
           f"excluídas {g['informed_excluded']} / {g['control_excluded']}, consultas {c.n}", flush=True)
@@ -503,19 +559,16 @@ def cmd_follower(root: Path, c: Client) -> None:
             t_min[e["condition"]] = min(t_min.get(e["condition"], e["t0"]), e["t0"])
     conds = sorted(t_min)
     print(f"seguidor: {sum(len(p['sample']) for p in plan.values())} entradas em {len(conds)} mercados", flush=True)
+    jobs = []
     for i, cond in enumerate(conds):
-        path = root / "follower" / f"{cond}.json"
-        if path.exists():
-            continue
         def fetch(cond=cond, i=i):
             target = t_min[cond] + min(DELAYS)
             rows, cap = c.pages(f"{DATA}/v2/trades", {"condition": cond, "side": "BUY", "limit": 1000},
                                 f"follow:{i}", FOLLOWER_PAGES,
                                 stop=lambda page: min(int(r["timestamp"]) for r in page) <= target)
             return {"rows": slim(rows, TRADE_KEYS), "capped": cap, "t_min": t_min[cond]}
-        c.item(path, fetch)
-        if i % 50 == 0:
-            print(f"seguidor {i}/{len(conds)}, consultas {c.n}", flush=True)
+        jobs.append((root / "follower" / f"{cond}.json", fetch))
+    c.run(jobs, "seguidor")
 
 
 def follower_price(rows: list[dict], capped: bool, e: dict, delay: int) -> tuple[str, float | None]:
@@ -554,16 +607,15 @@ def cmd_insiders(root: Path, c: Client) -> None:
                     big[k] = {**r, "condition": f.stem, "usd": usd}
     wallets = sorted(big)
     pick = random.Random(f"{SEED}:insiders").sample(wallets, min(INSIDER_MAX, len(wallets)))
+    jobs = []
     for i, w in enumerate(pick):
-        path = root / "insiders" / f"{w}.json"
-        if path.exists():
-            continue
         def fetch(w=w, i=i):
             r = c.get(f"{DATA}/v2/activity", {"user": w, "sort_direction": "ASC", "start": 1, "limit": 1},
                       f"insider:{i}")
             first = ((r or {}).get("data") or [{}])[0].get("timestamp") if r else None
             return {"bet": big[w], "first_activity": first}
-        c.item(path, fetch)
+        jobs.append((root / "insiders" / f"{w}.json", fetch))
+    c.run(jobs, "carteiras novas")
     print(f"carteiras novas: {len(pick)} de {len(wallets)} apostas grandes, consultas {c.n}", flush=True)
 
 
@@ -680,6 +732,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("cmd", choices=("markets", "formation", "history", "maker", "follower", "insiders", "collect",
                                     "analyze", "manifest"))
     ap.add_argument("--root", type=Path, default=OUT)
+    ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
     a.root.mkdir(parents=True, exist_ok=True)
     if a.cmd == "analyze":
@@ -688,7 +741,7 @@ def main(argv: list[str] | None = None) -> None:
     if a.cmd == "manifest":
         print(cmd_manifest(a.root))
         return
-    c = Client(a.root)
+    c = Client(a.root, workers=a.workers)
     steps = {"markets": cmd_markets, "formation": cmd_formation, "history": cmd_history, "maker": cmd_maker,
              "follower": cmd_follower, "insiders": cmd_insiders}
     for name in (list(steps) if a.cmd == "collect" else [a.cmd]):

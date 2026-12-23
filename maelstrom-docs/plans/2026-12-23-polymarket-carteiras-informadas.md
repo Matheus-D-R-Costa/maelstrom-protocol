@@ -197,6 +197,23 @@ O resto continua igual: 429 para na hora; outro 5xx tem uma nova tentativa depoi
 
 **Na análise:** itens falhos ficam fora das candidatas e do ranking. Na fração *maker*, contam como "desconhecida" e excluem a carteira. No seguidor, aparecem com status "falhou". O relatório informa quantos falharam por etapa e se a falha se concentra em mercados gigantes.
 
+## Emenda 4: coleta em paralelo (2026-12-23, aprovada pelo fundador)
+
+Cada consulta leva ~2 s para responder, então a coleta sequencial rendia ~25 consultas/min (~8 h no total). O fundador aprovou rodar em paralelo, mantendo:
+- o teto de **≤ 2 consultas por segundo** no total;
+- a mesma regra de parada: 429 para na hora; 503 `request_timeout` com novas tentativas e trava de 3 itens falhos seguidos; outros 5xx com uma nova tentativa.
+
+**Como funciona:**
+- os itens de cada etapa rodam em até 5 *workers* (`--workers 5`);
+- um limitador global espaça o **início** de quaisquer duas consultas em pelo menos 0,5 s, o que dá ≤ 120 por minuto;
+- log, contagem e trava de falhas seguidas são compartilhados;
+- qualquer parada interrompe todos os *workers*;
+- se os 503 subirem, baixo para 2–3 *workers*.
+
+**Fração *maker* em ondas:** as carteiras ainda sem fração *maker* contam provisoriamente como aprovadas. Baixo as pendentes em paralelo e repito a seleção até não sobrar nenhuma. A ordem e os filtros são os mesmos da Emenda 2; só muda a ordem de busca.
+
+O desenho, os critérios e as amostras não mudam. O que foi gravado antes continua valendo, porque a coleta retoma de onde parou.
+
 ## Limites esperados
 - **Viés de sobrevivência:** carteiras que pararam de operar ficam com poucas entradas no teste. A medida é por entrada, não por carteira.
 - **Proxies:** a Polymarket usa carteiras proxy. Uma pessoa pode ter várias carteiras, o que dilui a recorrência.

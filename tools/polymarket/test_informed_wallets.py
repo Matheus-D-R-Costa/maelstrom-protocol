@@ -228,5 +228,32 @@ class StopRule(unittest.TestCase):
             self.assertIsNone(self.client(d, [(422, "bad")]).get("u", {}, "l"))
 
 
+class Parallel(unittest.TestCase):
+    def test_run_writes_all_and_respects_global_spacing(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = iw.Client(Path(d), pause=0.02, workers=4)
+            starts = []
+            def fake(url, params):
+                starts.append(iw.time.monotonic())
+                return 200, "{}"
+            c._fetch = fake
+            jobs = [(Path(d) / f"j{k}.json", lambda k=k: c.get("u", {"k": k}, f"l{k}")) for k in range(12)]
+            c.run(jobs, "t")
+            self.assertEqual(len(list(Path(d).glob("j*.json"))), 12)
+            self.assertEqual(c.n, 12)
+            starts.sort()
+            self.assertGreaterEqual(min(b - a for a, b in zip(starts, starts[1:])), 0.015)
+
+    def test_stop_propagates(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = iw.Client(Path(d), pause=0, workers=3)
+            c._fetch = lambda url, params: (429, "")
+            jobs = [(Path(d) / f"j{k}.json", lambda k=k: c.get("u", {}, f"l{k}")) for k in range(10)]
+            with self.assertRaises(SystemExit):
+                c.run(jobs, "t")
+            self.assertTrue(c.stopped)
+            self.assertLess(c.n, 10)
+
+
 if __name__ == "__main__":
     unittest.main()
