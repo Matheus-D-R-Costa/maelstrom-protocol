@@ -1,6 +1,6 @@
 # Fator tamanho/diluição G1/G2, 2023–2026 — relatório (Hyperliquid)
 
-**Veredito pré-registrado: PARAR, por margem estreita.** No custo base, G1 e G2 renderam **+10,4% a.a.** com **Sharpe 0,55**. Passam no piso de CAGR de 10% para PARAR, mas ficam abaixo do Sharpe de 0,6. Também ficam longe de PASSAR, que exige CAGR ≥ 15% e Sharpe ≥ 0,8, e só 2 de 4 anos foram positivos. O veredito é sensível a uma lacuna da API em 2023 (ver Limites). Em nenhum cenário testado a estratégia passaria; no máximo cairia em INCONCLUSIVO. O plano foi pré-registrado antes da coleta e da simulação: [fator tamanho](../../plans/2026-12-23-hyperliquid-fator-tamanho.md) ([D-019](../../DECISIONS.md)). Papel, R$ 0, sem capital nem ordens; v5b e v6 não foram tocadas.
+**Veredito pré-registrado: PARAR, por margem estreita. Aceito pelo fundador; frente encerrada ([D-020](../../DECISIONS.md)).** No custo base, G1 e G2 renderam **+10,4% a.a.** com **Sharpe 0,55**. Passam no piso de CAGR de 10% para PARAR, mas ficam abaixo do Sharpe de 0,6. Também ficam longe de PASSAR, que exige CAGR ≥ 15% e Sharpe ≥ 0,8, e só 2 de 4 anos foram positivos. O veredito é sensível a uma lacuna da API em 2023 (ver Limites). Em nenhum cenário testado a estratégia passaria; no máximo cairia em INCONCLUSIVO. O plano foi pré-registrado antes da coleta e da simulação: [fator tamanho](../../plans/2026-12-23-hyperliquid-fator-tamanho.md) ([D-019](../../DECISIONS.md)). Papel, R$ 0, sem capital nem ordens; v5b e v6 não foram tocadas.
 
 ## Execução
 - **Coleta desta máquina local**, com IPv4 distinto da OCI, só POST `/info` gratuito, teto de 960 de peso por minuto (aprovado pelo fundador):
@@ -87,4 +87,4 @@
   - execução maker não demonstrada.
 
 ## Encerramento
-Pelo critério pré-registrado, **PARAR**. A ponta vendida em altcoins médias tem sinal (+36 pp, com proteção forte em quedas), mas, como carteira, não atingiu Sharpe 0,6 nem 3 anos positivos. Continuar dependeria de decisão explícita do fundador. Por exemplo, aceitar o resultado ou tratar a lacuna de 2023 como motivo de INCONCLUSIVO. Seguem só v5b e v6 na OCI, intocadas, até as leituras programadas (D-012 / D-013).
+Pelo critério pré-registrado, **PARAR**. O fundador aceitou o veredito sem usar o recorte 2024–2026 e encerrou a frente ([D-020](../../DECISIONS.md)). Nenhuma frente nova abre sem o aval dele. A ponta vendida em altcoins médias tem sinal (+36 pp, com proteção forte em quedas), mas, como carteira, não atingiu Sharpe 0,6 nem 3 anos positivos. Seguem só v5b e v6 na OCI, intocadas, até as leituras programadas (D-012 / D-013).

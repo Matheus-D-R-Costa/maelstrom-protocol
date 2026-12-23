@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — fator tamanho encerrado (D-020) (2026-12-23)
+
+O fundador aceitou o veredito PARAR do [fator tamanho G1/G2](raw/processed/2026-12-23-hyperliquid-fator-tamanho-report.md), sem usar o recorte 2024–2026 escolhido depois do resultado, e encerrou a frente ([D-020](DECISIONS.md)). Os 216 arquivos brutos de *funding* (35,3 MB) seguem fora do git; o `manifest.json` guarda contagem e SHA-256 (agregado `7136e718…`). Nenhuma frente nova abre sem aval do fundador. v5b e v6 seguem intocadas na OCI.
+
 ## Hyperliquid — fator tamanho G1/G2: PARAR por margem estreita (2026-12-23)
 
 Coleta aprovada pelo fundador, desta máquina local, com teto de 960 de peso por minuto: 2.679 consultas de *funding* (piloto de 17 e mais 2.662), todas HTTP 200, de 09:24 a 11:37 de Brasília. Os 216 arquivos brutos novos ficam fora do git, com `manifest.json` (SHA-256). Análise de jun/2023 a dez/2026 (1.299 dias, 44 trocas, 214 moedas na faixa 31–70). No custo base, G1 e G2 deram +10,4% a.a. com Sharpe 0,55, queda máxima de −24% e 2 de 4 anos positivos (2023 −17%, 2026 −2% a −5%): **PARAR** pelo Sharpe < 0,6. A ponta vendida rendeu +36 pp, e as referências BTC e 25/25 ficaram perto de zero com quedas de −68% e −42%. Achado: 51 moedas da faixa não têm *funding* na API em parte de 2023, apesar de terem velas (4.982 posição-dias contados como zero). Preenchendo essa lacuna, a G2 iria no máximo a INCONCLUSIVO, nunca a PASSAR. A emenda do plano foi corrigida. [Relatório](raw/processed/2026-12-23-hyperliquid-fator-tamanho-report.md).
