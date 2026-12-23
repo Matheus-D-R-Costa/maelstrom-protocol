@@ -332,17 +332,22 @@ def cost(p: dict) -> float:
 
 
 def candidates(root: Path, markets: dict[str, dict], n: int = N_CANDIDATES) -> list[str]:
-    seen_in: dict[str, set] = defaultdict(set)
+    # contadores simples por carteira (sem conjuntos), um arquivo por vez: memória baixa
+    n_markets: dict[str, int] = defaultdict(int)
     spent: dict[str, float] = defaultdict(float)
     for f in sorted((root / "formation").glob("*.json")):
         d = _read(f)
         if d.get("failed"):
             continue
+        here: set[str] = set()
         for p in dedupe_positions(d.get("CLOSED", []), d.get("OPEN", [])):
             w = p["proxy_wallet"]
-            seen_in[w].add(p["condition_id"])
+            here.add(w)
             spent[w] += cost(p)
-    pool = [w for w, s in seen_in.items() if len(s) >= MIN_SAMPLE_MARKETS]
+        for w in here:
+            n_markets[w] += 1
+        del d
+    pool = [w for w, k in n_markets.items() if k >= MIN_SAMPLE_MARKETS]
     return sorted(pool, key=lambda w: (-spent[w], w))[:n]
 
 
