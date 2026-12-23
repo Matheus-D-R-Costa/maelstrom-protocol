@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — fator tamanho: emenda antes da coleta e correção no *funding* (2026-12-23)
+
+Ao estimar o *funding* faltante para o [fator tamanho](plans/2026-12-23-hyperliquid-fator-tamanho.md), sem simular nada, apareceram três fatos. A API só tem *funding* a partir de 2023-05-12. Até 2023-06-07, guarda taxas de 8 h. O coletor deixava de fora a taxa da última hora no último dia de cada intervalo, porque ela vence alguns milissegundos depois das 00:00; isso foi corrigido em `fetch_days`. Os relatórios de [momentum fora da amostra](raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md) e [momentum lento](raw/processed/2026-12-23-hyperliquid-momentum-lento-report.md) ganharam uma nota de correção: de 2023-01-30 a 2023-05-11 o *funding* contou como zero. O efeito estimado vai de ~3 pp a ~17 pp no extremo, e os vereditos não mudam. Orçamento da coleta do fator tamanho: 214 moedas na faixa 31–70 (50 delistadas), ~2.917 consultas, ~124.600 de peso, ~4 h; aguarda aprovação do fundador.
+
 ## Hyperliquid — fator tamanho aberto (D-019) (2026-12-23)
 
 O fundador abriu uma frente nova e separada ([D-019](DECISIONS.md)), sem alterar D-012 nem D-018: testar de 2023 a 2026 a compra de BTC e ETH contra a venda de uma cesta igual das altcoins nas posições 31–70 por volume de 30 dias (G1), e a mesma carteira sem vendidos com *funding* de 7 dias abaixo de −20% a.a. (G2), trocando a cada 30 dias. O [plano](plans/2026-12-23-hyperliquid-fator-tamanho.md) foi pré-registrado antes de baixar o *funding* faltante. Medido só na estrutura das velas: a faixa 31–70 fica completa a partir de 2023-06-01, primeiro dia com 70 moedas elegíveis.

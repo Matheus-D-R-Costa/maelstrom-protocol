@@ -14,6 +14,16 @@ Comprar BTC e ETH e vender uma cesta larga de altcoins médias, escolhidas só p
   - os 7 dias até cada troca, para todas as moedas da faixa 31–70 (filtro da G2).
 - **Orçamento:** estimado antes de baixar. Com menos de ~1.000 consultas e ~90 minutos, faz piloto de 2 moedas e segue direto. Acima disso, pede aprovação ao fundador.
 
+## Emenda antes da coleta (2026-12-23)
+Ao montar a estimativa, sem nenhuma simulação, os dados em disco mostraram três fatos. Nenhum muda as regras de G1 e G2.
+- **A API só tem *funding* a partir de 2023-05-12**, para todas as moedas. O início em 2023-06-01 fica dentro do histórico.
+- **Até 2023-06-07 a API guarda uma taxa de 8 h a cada 8 h**, com magnitude cerca de 7× a horária. Somá-las por dia é correto. Taxas horárias desde 2023-06-08.
+- **Corrigido no coletor (`fetch_days` em `tools/hyperliquid/momentum_oos.py`):** a taxa da última hora de cada dia vence alguns milissegundos depois das 00:00 seguintes, e o pedido terminava às 00:00 exatas. O último dia de cada intervalo do cache antigo ficou sem essa hora. Agora:
+  - o pedido vai até 00:00 + 1 h − 1 ms;
+  - no cache do momentum, o último dia de cada intervalo não conta como coberto e é baixado de novo para a pasta deste teste.
+- **Contagem de lacunas:** são contados os dias de posição sem nenhuma taxa e os com menos taxas que o esperado (24 por dia desde 2023-06-08; 3 antes).
+- **Orçamento medido:** 214 moedas passam pela faixa 31–70 (50 delistadas). Faltam 55.221 dias-moeda de *funding* em 216 moedas, cerca de **2.917 consultas e 124.600 de peso**, perto de **4 horas** a ≤ 600 de peso por minuto. Acima do limite de ~1.000 consultas e ~90 minutos, então a coleta **aguarda aprovação do fundador**.
+
 ## Universo point-in-time
 - Ranking diário por volume em dólar dos 30 dias anteriores (Σ fechamento × volume), só moedas com fechamento nos 30 dias. É o mesmo ranking de `universe.json`.
 - **Faixa vendida:** posições **31 a 70** do ranking do dia da troca, sem BTC e ETH.

@@ -68,3 +68,8 @@ Não há cenário maker no Top 20 (fora do pré-registro).
 
 ## Próximo passo
 Nenhum ajuste foi rodado. Um teste de momentum lento (lookback maior, menor giro) só será pré-registrado se o fundador decidir, sobre os dados já coletados, sem busca em grade.
+
+## Correção posterior (2026-12-23)
+Ao preparar o teste do fator tamanho, verificou-se que **a API só tem *funding* a partir de 2023-05-12**. De 2023-01-30 (início desta avaliação) a 2023-05-11, cerca de 101 dias, o *funding* das posições contou como **zero**, embora a coleta tivesse marcado esses dias como cobertos. Por isso a contagem de "dias sem *funding*" saiu zero aqui. Além disso, faltou a taxa da última hora no último dia de cada intervalo baixado (corrigido no coletor).
+- **Efeito estimado:** com o *funding* médio coletado (+0,027%/dia), 101 dias valem cerca de 2,7 pp sobre exposição bruta 1,0. No extremo de usar o percentil 90 do valor absoluto (0,166%/dia) todo dia a favor, seriam ~17 pp.
+- **O veredito não muda.** Mesmo nesse extremo, nenhum CAGR no custo base alcançaria o piso: o maior chegaria perto de 10% a.a., contra pisos de 8% (fora da amostra, só para PARAR; M2 iria a ~5%) e de 15–20% (momentum lento).

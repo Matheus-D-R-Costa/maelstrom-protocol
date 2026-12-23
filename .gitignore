@@ -27,6 +27,7 @@ maelstrom-docs/raw/processed/hyperliquid-forward-shadow-live-v5*/
 # Dados brutos pesados do momentum fora da amostra (cache local; rastreados por manifest.json)
 maelstrom-docs/raw/processed/2026-12-22-hyperliquid-momentum-oos/candles/
 maelstrom-docs/raw/processed/2026-12-22-hyperliquid-momentum-oos/funding/
+maelstrom-docs/raw/processed/2026-12-23-hyperliquid-fator-tamanho/funding/
 
 # Sistema operacional e editores
 .DS_Store

@@ -54,12 +54,13 @@ def _client() -> ProbeClient:
     return ProbeClient(s, max_info_calls=10_000, max_weight_per_minute=MAX_WEIGHT_PER_MINUTE, min_pause=MIN_PAUSE)
 
 
-def _log_run(kind: str, client: ProbeClient, stop: str | None, extra: dict[str, Any]) -> dict[str, Any]:
+def _log_run(kind: str, client: ProbeClient, stop: str | None, extra: dict[str, Any],
+             root: Path = OUT) -> dict[str, Any]:
     statuses = [r["status"] for r in client.request_log]
     run = {"utc": datetime.now(timezone.utc).isoformat(), "kind": kind, "calls": client.calls,
            "weight": sum(r["weight_estimate"] for r in client.request_log),
            "status_counts": {str(s): statuses.count(s) for s in set(statuses)}, "stop": stop, **extra}
-    path = OUT / "requests.json"
+    path = root / "requests.json"
     runs = json.loads(path.read_text(encoding="utf-8"))["runs"] if path.exists() else []
     path.write_text(json.dumps({"runs": runs + [run]}, indent=1) + "\n", encoding="utf-8")
     return run
@@ -202,6 +203,23 @@ def _span_days(spans: list[list[int]]) -> set[int]:
     return {d for a, b in spans for d in range(a, b, DAY_MS)}
 
 
+def fetch_days(client: ProbeClient, coin: str, missing: set[int], data: dict[str, Any], path: Path) -> None:
+    """Baixa o *funding* dos dias (ms) que faltam, em intervalos contíguos e paginados; grava após cada intervalo.
+    A taxa da última hora de um dia vence alguns ms depois das 00:00 seguintes, por isso o pedido vai até b + 1 h − 1 ms."""
+    for a, b in _day_spans(missing):
+        cursor = a
+        while cursor < b:
+            page = _call(client, {"type": "fundingHistory", "coin": coin, "startTime": cursor,
+                                  "endTime": b + HOUR_MS - 1},
+                         f"funding:{coin}")
+            data["funding"] += [[f["time"], f["fundingRate"]] for f in page]
+            if len(page) < FUNDING_PAGE:
+                break
+            cursor = int(max(_num(f["time"]) for f in page)) + 1
+        data["spans"] = _day_spans(_span_days(data["spans"]) | _span_days([[a, b]]))
+        path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def fetch_funding(key: str) -> dict[str, Any]:
     """Etapas: `top10` (oficial) e depois `top20` (diagnóstico), baixando só os dias que ainda faltam."""
     uni = json.loads((OUT / "universe.json").read_text(encoding="utf-8"))
@@ -214,37 +232,24 @@ def fetch_funding(key: str) -> dict[str, Any]:
             path = OUT / "funding" / f"{_safe(coin)}.json"
             data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"coin": coin, "spans": [],
                                                                                          "funding": []}
-            missing = _span_days(spans) - _span_days(data["spans"])
-            if not missing:
-                continue
-            for a, b in _day_spans(missing):
-                cursor = a
-                while cursor < b:
-                    page = _call(client, {"type": "fundingHistory", "coin": coin, "startTime": cursor, "endTime": b},
-                                 f"funding:{coin}")
-                    data["funding"] += [[f["time"], f["fundingRate"]] for f in page]
-                    if len(page) < FUNDING_PAGE:
-                        break
-                    cursor = int(max(_num(f["time"]) for f in page)) + 1
-                data["spans"] = _day_spans(_span_days(data["spans"]) | _span_days([[a, b]]))
-                path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+            fetch_days(client, coin, _span_days(spans) - _span_days(data["spans"]), data, path)
     except RuntimeError as exc:
         stop = str(exc)
     return _log_run(f"funding-{key}", client, stop, {})
 
 
-def write_manifest() -> dict[str, Any]:
+def write_manifest(root: Path = OUT) -> dict[str, Any]:
     """Os dados brutos (candles/, funding/) ficam fora do git; o manifesto registra contagem e SHA-256 de cada um."""
     files = {}
     for sub in ("candles", "funding"):
-        for path in sorted((OUT / sub).glob("*.json")):
+        for path in sorted((root / sub).glob("*.json")):
             files[f"{sub}/{path.name}"] = {"bytes": path.stat().st_size,
                                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     agg = hashlib.sha256("".join(f"{k}:{v['sha256']}\n" for k, v in files.items()).encode()).hexdigest()
     out = {"utc": datetime.now(timezone.utc).isoformat(), "git_ignored": ["candles/", "funding/"],
            "counts": {sub: sum(k.startswith(sub + "/") for k in files) for sub in ("candles", "funding")},
            "total_bytes": sum(v["bytes"] for v in files.values()), "aggregate_sha256": agg, "files": files}
-    (OUT / "manifest.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    (root / "manifest.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return {k: v for k, v in out.items() if k != "files"}
 
 
