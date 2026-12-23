@@ -1,0 +1,14 @@
+{
+ "rows": 9482,
+ "kinds": {
+  "normal": 9474,
+  "child": 7,
+  "parent": 1
+ },
+ "count_at_10k": 1255,
+ "count_at_25k": 765,
+ "floor": 10000.0,
+ "selected": 1255,
+ "selected_closed": 623,
+ "weight_est": 25100
+}

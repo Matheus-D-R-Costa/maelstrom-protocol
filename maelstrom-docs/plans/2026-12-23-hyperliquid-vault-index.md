@@ -17,6 +17,12 @@ Um Meta-Vault na HyperEVM (depósitos via `CoreWriter.vaultTransfer`, sem *slipp
   - Se a série for mais grossa que mensal, o cálculo mensal é revisto **em emenda antes de qualquer simulação**.
 - **Brutos fora do git** (pasta `raw/processed/2026-12-23-hyperliquid-vault-index/`, subpastas `stats/` e `details/`). Versionados: `manifest.json` (SHA-256), `requests.json` e os resumos.
 
+## Emenda antes da coleta dos detalhes (2026-12-23)
+Contagem medida na lista baixada (1 GET, HTTP 200), antes de qualquer `vaultDetails`:
+- 9.482 linhas: 9.474 normais, 7 *child* e 1 *parent* (HLP, `0xdfc24b07…`, TVL US$ 136,7 mi).
+- Corte de coleta de US$ 10 mil: **1.255 vaults**, HLP incluído e **623 fechados**. Abaixo de 1.500, então o corte fica em US$ 10 mil (com US$ 25 mil seriam 765).
+- Custo estimado: 1.255 consultas `vaultDetails`, ~25.100 de peso, ~30 minutos a 960 por minuto.
+
 ## Séries e retorno mensal
 - **Cortes:** 00:00 UTC do dia 1 de cada mês. Mês m vai do corte m ao corte m + 1.
 - **Valor numa data:** último ponto da série `allTime` em ou antes da data. Antes do primeiro ponto, sem dado.

@@ -238,16 +238,16 @@ def fetch_funding(key: str) -> dict[str, Any]:
     return _log_run(f"funding-{key}", client, stop, {})
 
 
-def write_manifest(root: Path = OUT) -> dict[str, Any]:
-    """Os dados brutos (candles/, funding/) ficam fora do git; o manifesto registra contagem e SHA-256 de cada um."""
+def write_manifest(root: Path = OUT, subs: tuple[str, ...] = ("candles", "funding")) -> dict[str, Any]:
+    """Os dados brutos (subpastas `subs`) ficam fora do git; o manifesto registra contagem e SHA-256 de cada um."""
     files = {}
-    for sub in ("candles", "funding"):
+    for sub in subs:
         for path in sorted((root / sub).glob("*.json")):
             files[f"{sub}/{path.name}"] = {"bytes": path.stat().st_size,
                                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     agg = hashlib.sha256("".join(f"{k}:{v['sha256']}\n" for k, v in files.items()).encode()).hexdigest()
-    out = {"utc": datetime.now(timezone.utc).isoformat(), "git_ignored": ["candles/", "funding/"],
-           "counts": {sub: sum(k.startswith(sub + "/") for k in files) for sub in ("candles", "funding")},
+    out = {"utc": datetime.now(timezone.utc).isoformat(), "git_ignored": [f"{sub}/" for sub in subs],
+           "counts": {sub: sum(k.startswith(sub + "/") for k in files) for sub in subs},
            "total_bytes": sum(v["bytes"] for v in files.values()), "aggregate_sha256": agg, "files": files}
     (root / "manifest.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     return {k: v for k, v in out.items() if k != "files"}
