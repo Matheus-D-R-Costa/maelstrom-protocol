@@ -283,14 +283,19 @@ def verdict(m1: dict[str, Any], m2: dict[str, Any]) -> str:
     return "INCONCLUSIVO"
 
 
-def analyze() -> dict[str, Any]:
-    days, px, _, meta = load_prices()
-    uni = json.loads((OUT / "universe.json").read_text(encoding="utf-8"))
-    start = days.index(uni["start_day"])
+def load_funding(days: list[int], px: dict[str, list[float | None]]) -> dict[str, list[float | None]]:
     fund: dict[str, list[float | None]] = {c: [None] * len(days) for c in px}
     for path in sorted((OUT / "funding").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         fund[data["coin"]] = daily_funding(days, data["spans"], data["funding"])
+    return fund
+
+
+def analyze() -> dict[str, Any]:
+    days, px, _, meta = load_prices()
+    uni = json.loads((OUT / "universe.json").read_text(encoding="utf-8"))
+    start = days.index(uni["start_day"])
+    fund = load_funding(days, px)
     covered = {c: _span_days(json.loads((OUT / "funding" / f"{_safe(c)}.json").read_text(encoding="utf-8"))["spans"])
                if (OUT / "funding" / f"{_safe(c)}.json").exists() else set() for c in px}
     complete = {key: all(_span_days(s) <= covered[c] for c, s in holding_spans(uni[key], days).items())

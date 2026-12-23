@@ -105,12 +105,15 @@ def _day_ret(px: list[float | None], i: int) -> float:
 
 def simulate(name: str, days: list[int], px: dict[str, list[float | None]], fund: dict[str, list[float | None]],
              side_cost: float, lag: int = 0, universe: Callable[[int], list[str]] | None = None,
-             start: int = LOOKBACK) -> dict[str, Any]:
+             start: int = LOOKBACK, every: int = M2_EVERY,
+             select: Callable[[int], tuple[list[str], list[str]]] | None = None) -> dict[str, Any]:
     """Retornos líquidos diários dos dias start+1 .. fim; decisões só com fechamentos até o dia da decisão.
 
     - `universe(i)`: moedas elegíveis na decisão i (point-in-time); sem ele, todas as moedas todos os dias.
     - Nomes: M1, M2, BTC (compra e segura), EW (cesta igual comprada no início e segurada),
       EWU (cesta igual do universo do dia, refeita a cada M2_EVERY dias, sem alvo de volatilidade).
+    - M2 refaz a carteira a cada `every` dias; `select(i)` troca a escolha padrão (3 fortes / 3 fracas do universo)
+      por outra; cada ponta tem 50% do bruto, dividido igualmente entre suas moedas.
     - `lag` (diagnóstico) atrasa os sinais; `legs` separa o resultado bruto entre comprado e vendido.
     - Preço ausente no dia seguinte conta retorno 0; *funding* ausente numa moeda mantida conta 0 e é contado."""
     coins = sorted(px)
@@ -129,9 +132,10 @@ def simulate(name: str, days: list[int], px: dict[str, list[float | None]], fund
         if name == "M1":
             base = m1_base(px, j, pick(j))
         elif name == "M2":
-            if (i - start) % M2_EVERY == 0:
-                members = m2_members(px, j, pick(j))
-            base = {**{c: 1 / (2 * M2_N) for c in members[0]}, **{c: -1 / (2 * M2_N) for c in members[1]}}
+            if (i - start) % every == 0:
+                members = select(j) if select else m2_members(px, j, pick(j))
+            base = {**{c: 0.5 / len(members[0]) for c in members[0]},
+                    **{c: -0.5 / len(members[1]) for c in members[1]}}
         elif name == "BTC":
             base = {"BTC": 1.0}
         elif name == "EW":
