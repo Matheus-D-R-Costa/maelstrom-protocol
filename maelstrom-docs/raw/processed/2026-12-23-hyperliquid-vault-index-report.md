@@ -75,4 +75,4 @@ A série pública traz só o valor da conta e o PnL acumulado do vault inteiro, 
 - Antes de 2025, poucos vaults elegíveis (4 a 16), o que deixa 2024 mais concentrado.
 
 ## Encerramento
-Pelo critério pré-registrado, **PARAR**. Um Meta-Vault que escolhe *User Vaults* por regras objetivas, sem olhar o futuro, perdeu de 15% a 76% a.a. contra +17% a.a. de simplesmente ficar no HLP, nos três métodos de retorno razoáveis. Não se justifica estudar o contrato `ERC-7540` + `CoreWriter.vaultTransfer`. Qualquer passo seguinte depende de decisão do fundador. v5b e v6 seguem intocadas na OCI.
+Pelo critério pré-registrado, **PARAR**. Um Meta-Vault que escolhe *User Vaults* por regras objetivas, sem olhar o futuro, perdeu de 15% a 76% a.a. contra +17% a.a. de simplesmente ficar no HLP, nos três métodos de retorno razoáveis. Não se justifica estudar o contrato `ERC-7540` + `CoreWriter.vaultTransfer`. O fundador encerrou a frente ([D-024](../../DECISIONS.md)). v5b e v6 seguem intocadas na OCI.

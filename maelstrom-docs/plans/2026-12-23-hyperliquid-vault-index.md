@@ -1,6 +1,6 @@
 # Índice curado de *User Vaults* contra 100% HLP, 2023–2026 (Hyperliquid)
 
-**Status:** **executado em 2026-12-23: PARAR.** V0 −76,2%, V1 −29,6% e V2 −24,9% a.a., contra +17,2% a.a. do HLP. Veja o [relatório](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md). Plano pré-registrado em 2026-12-23 **antes** de baixar qualquer dado de vaults e antes de qualquer simulação. Frente nova *kill-fast* autorizada pelo fundador ([D-023](../DECISIONS.md)). Não altera D-012 nem as frentes encerradas (D-016, D-018, D-020, D-022). v5b e v6 não são tocadas. Papel, R$ 0, sem capital, contrato nem ordens (D-009).
+**Status:** **executado em 2026-12-23: PARAR; frente encerrada pelo fundador ([D-024](../DECISIONS.md)).** V0 −76,2%, V1 −29,6% e V2 −24,9% a.a., contra +17,2% a.a. do HLP. Veja o [relatório](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md). Plano pré-registrado em 2026-12-23 **antes** de baixar qualquer dado de vaults e antes de qualquer simulação. Frente nova *kill-fast* autorizada pelo fundador ([D-023](../DECISIONS.md)). Não altera D-012 nem as frentes encerradas (D-016, D-018, D-020, D-022). v5b e v6 não são tocadas. Papel, R$ 0, sem capital, contrato nem ordens (D-009).
 
 ## Pergunta
 Um Meta-Vault na HyperEVM (depósitos via `CoreWriter.vaultTransfer`, sem *slippage* de copy trading) que escolhe *User Vaults* da HyperCore por regras objetivas, sem olhar o futuro e incluindo os vaults fechados ou quebrados, rende com folga mais que deixar 100% no HLP, já pagando taxa dupla (vault subjacente + Meta-Vault)?
