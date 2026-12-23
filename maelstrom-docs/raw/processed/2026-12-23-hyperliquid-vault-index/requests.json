@@ -10,6 +10,18 @@
    },
    "stop": null,
    "rows": 9482
+  },
+  {
+   "utc": "2026-12-23T15:20:35.672452+00:00",
+   "kind": "details-pilot",
+   "calls": 2,
+   "weight": 40,
+   "status_counts": {
+    "200": 2
+   },
+   "stop": null,
+   "vaults": 2,
+   "max_weight_per_minute": 960
   }
  ]
 }

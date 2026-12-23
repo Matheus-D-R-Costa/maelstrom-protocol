@@ -23,6 +23,15 @@ Contagem medida na lista baixada (1 GET, HTTP 200), antes de qualquer `vaultDeta
 - Corte de coleta de US$ 10 mil: **1.255 vaults**, HLP incluído e **623 fechados**. Abaixo de 1.500, então o corte fica em US$ 10 mil (com US$ 25 mil seriam 765).
 - Custo estimado: 1.255 consultas `vaultDetails`, ~25.100 de peso, ~30 minutos a 960 por minuto.
 
+## Emenda depois do piloto, antes de qualquer simulação (2026-12-23)
+Piloto com 2 consultas `vaultDetails`, ambas 200: Wizbot (fechado) e winning fortunes (aberto).
+- **Resolução:** `allTime` tem um ponto por semana (intervalo mediano de 7 dias). É mais fina que mensal, então o cálculo mensal fica.
+- **Vault fechado:** a série **não termina**, continua com pontos semanais com valor da conta 0. Por isso:
+  - **Denominador do retorno:** média dos pontos do mês (com o valor no corte inicial) **com valor > 0**, ou seja, o capital enquanto a conta existe. Com os zeros, o mês do fechamento ficaria inflado: o Wizbot perdeu US$ 47 mil com US$ 241 mil na conta, o que dá −58% com zeros e −19% sem.
+  - **Elegibilidade:** valor da conta no corte > 0 (conta viva). O TVL médio ≥ US$ 100 mil continua sendo a média de **todos** os pontos do mês anterior, zeros incluídos.
+  - **Fechamento:** o primeiro ponto com valor 0 depois de valor > 0. Isso já está no retorno do mês, e o resto do mês fica em caixa.
+- **Campos atuais:** `leaderCommission` veio 0,1 nos dois. O fechado mostra `allowDeposits = true`, então o filtro de diagnóstico pode não separar os fechados.
+
 ## Séries e retorno mensal
 - **Cortes:** 00:00 UTC do dia 1 de cada mês. Mês m vai do corte m ao corte m + 1.
 - **Valor numa data:** último ponto da série `allTime` em ou antes da data. Antes do primeiro ponto, sem dado.
