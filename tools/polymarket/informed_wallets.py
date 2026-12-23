@@ -32,7 +32,7 @@ from typing import Any
 GAMMA = "https://gamma-api.polymarket.com"
 DATA = "https://data-api.polymarket.com"
 OUT = Path("maelstrom-docs/raw/processed/2026-12-23-polymarket-carteiras")
-SUBS = ("markets", "formation", "history", "maker", "follower", "insiders")
+SUBS = ("markets/formacao", "markets/teste", "formation", "history", "maker", "follower", "insiders")
 UA = "maelstrom-pm-probe/1"
 CALL_CAP = 15_000
 PAUSE = 0.5                      # ≤ 2 consultas por segundo

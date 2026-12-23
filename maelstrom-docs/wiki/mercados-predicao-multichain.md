@@ -13,6 +13,19 @@ Hipótese exploratória de longo prazo: evoluir o Maelstrom para uma arquitetura
 
 **Hipótese em draft registrada a pedido do fundador em 2026-12-22. Não é decisão selada, não constitui validação, projeção financeira nem autorização de coleta, código ou capital.** A sondagem direcional posterior em D-025 é uma investigação separada; decisões e autorizações vigentes prevalecem sobre a priorização histórica abaixo.
 
+## Resultado da sonda de carteiras informadas (D-025, 2026-12-23)
+A cópia direcional de carteiras "informadas" foi testada fora da amostra, só com leitura de dados públicos, e deu **PARAR** ([relatório](../raw/processed/2026-12-23-polymarket-carteiras-report.md)).
+- O seguidor a +5 min ganhou em média +4,5% por aposta, com intervalo de 95% de −4,9% a +14,9%.
+- A +1 min seriam +12,6%, mas concentrados em poucos mercados.
+- As apostas são de curtíssimo prazo (5,5 h na mediana, quase tudo esporte ao vivo), em que o atraso custa caro.
+
+**Lições para qualquer frente futura aqui:**
+- cerca de 2 em cada 3 carteiras do topo do ranking são *market makers*;
+- a lista `CLOSED` de posições esconde as perdedoras não resgatadas (`REDEEMABLE`), o que infla qualquer ranking;
+- em 2026, o volume é dominado por esportes com taxa de tomador.
+
+As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, reação a dados objetivos) não foram testadas.
+
 ## Regra de priorização
 Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
 1. **Concluir Hyperliquid primeiro:** aguardar a leitura de 30 dias de `v5b` e `v6` na OCI (`D-012`/`D-013`) e decidir eventualmente sobre um único teste offline (usando os 27,2 MB de 2023–2026 já em disco) de **M2 lenta** (menor giro) e **Força Relativa Assimétrica** (*Long* líderes de liquidez × *Short* cesta pulverizada de altcoins fracas), análoga à estrutura observada nos maiores vaults independentes positivos ([Vaults de Referência](vaults-referencia-hyperliquid.md)).

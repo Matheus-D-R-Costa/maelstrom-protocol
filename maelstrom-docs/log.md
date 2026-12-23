@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Polymarket: coleta e veredito da sonda de carteiras informadas (D-025) — PARAR (2026-12-23)
+
+Foram 11.020 consultas de só leitura: 87 deram 503 de tempo esgotado, nenhuma deu 429, e 3 mercados e 4 carteiras foram pulados como falhos. A coleta começou na OCI, que travou por falta de memória na etapa de histórico e foi reiniciada; a v5b e a v6 voltaram ativas. Com a aprovação do fundador, terminou na máquina local com 3 *workers* (Emendas 3–4).
+
+De 851 carteiras ranqueadas, o filtro de *market maker* excluiu ~2/3 do topo. Ficaram 48 informadas e 34 no controle. No teste de 2026, o seguidor a +5 min das informadas ganhou +4,5% por aposta, com intervalo de 95% de −4,9% a +14,9%, contra −7,9% do controle. Pelo critério pré-registrado, o veredito é **PARAR**. A frente aguarda a decisão do fundador. [Relatório](raw/processed/2026-12-23-polymarket-carteiras-report.md).
+
 ## Hipótese de monopólio em duas camadas para vaults de mercados de previsão (2026-12-23)
 
 A pedido do fundador, registrada em [Vaults e Índices de Especialistas em Mercados de Previsão](wiki/vaults-especialistas-mercados-previsao.md) a hipótese estratégica em duas camadas sobre a Polymarket V2 (Polygon EVM): (1) um Vault-Bandeira único `ERC-7540` com token líquido (efeito de rede de liquidez, yield descorrelacionado, proteção anti-*front-running* de NAV e `depositCap` escalonado); e (2) extensão futura opcional de *User Vaults* dos próprios usuários (modelo dual análogo a `HLP` + *User Vaults*), com separação estrita do token-bandeira e transparência radical de sobrevivência herdada da lição empírica de D-023/D-024. Hipótese pura, condicionada ao resultado da sonda D-025 e de eventual *shadow* ao vivo; sem nova decisão selada, contrato ou capital.
