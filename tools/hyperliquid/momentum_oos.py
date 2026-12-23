@@ -48,10 +48,10 @@ def _safe(coin: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "_", coin)
 
 
-def _client() -> ProbeClient:
+def _client(max_weight: int = MAX_WEIGHT_PER_MINUTE) -> ProbeClient:
     s = requests.Session()
     s.headers["User-Agent"] = "maelstrom-hyperliquid-momentum-oos/1"
-    return ProbeClient(s, max_info_calls=10_000, max_weight_per_minute=MAX_WEIGHT_PER_MINUTE, min_pause=MIN_PAUSE)
+    return ProbeClient(s, max_info_calls=10_000, max_weight_per_minute=max_weight, min_pause=MIN_PAUSE)
 
 
 def _log_run(kind: str, client: ProbeClient, stop: str | None, extra: dict[str, Any],

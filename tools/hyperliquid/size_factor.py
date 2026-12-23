@@ -6,7 +6,7 @@ para a pasta própria deste teste.
 
     python3 -m tools.hyperliquid.size_factor estimate          # offline: moedas da faixa 31–70 e páginas faltantes
     python3 -m tools.hyperliquid.size_factor funding --pilot   # 2 moedas
-    python3 -m tools.hyperliquid.size_factor funding
+    python3 -m tools.hyperliquid.size_factor funding                   # após um 429: --max-weight 750
     python3 -m tools.hyperliquid.size_factor manifest
     python3 -m tools.hyperliquid.size_factor analyze           # offline
 
@@ -36,6 +36,7 @@ MIN_ELIGIBLE = 70
 EVERY = 30
 FUND_DAYS = 7
 HOURLY_FROM_MS = 1_686_182_400_000  # 2023-06-08: antes disso a API guarda uma taxa de 8 h a cada 8 h (3 por dia)
+FETCH_WEIGHT_PER_MINUTE = 960        # aprovado pelo fundador para esta coleta; após um 429, retomar com 750
 G2_FLOOR = -0.20                     # *funding* médio anualizado abaixo disto sai da ponta vendida na G2
 VOL_TARGET, VOL_DAYS = 0.021, 14
 COSTS = {"base": (0.0025, 0.00195), "pess": (0.0060, 0.00545), "maker": (0.00075, 0.00075)}  # (altcoin, BTC/ETH)
@@ -131,7 +132,7 @@ def estimate() -> dict[str, Any]:
     return out
 
 
-def fetch_funding(pilot: bool) -> dict[str, Any]:
+def fetch_funding(pilot: bool, max_weight: int) -> dict[str, Any]:
     days, px, dvol, meta = load_prices()
     miss = missing(needs(days, px, dvol))
     delisted = {c["name"] for c in meta["coins"] if c["delisted"]}
@@ -139,14 +140,15 @@ def fetch_funding(pilot: bool) -> dict[str, Any]:
     if pilot:
         coins = [c for c in coins if c not in delisted][:1] + [c for c in coins if c in delisted][:1]
     (OUT / "funding").mkdir(parents=True, exist_ok=True)
-    client, stop = _client(), None
+    client, stop = _client(max_weight), None
     try:
         for coin in coins:
             data = _cache(OUT, coin) or {"coin": coin, "spans": [], "funding": []}
             fetch_days(client, coin, miss[coin], data, OUT / "funding" / f"{_safe(coin)}.json")
     except RuntimeError as exc:
         stop = str(exc)
-    return _log_run("funding-pilot" if pilot else "funding", client, stop, {"coins": len(coins)}, root=OUT)
+    return _log_run("funding-pilot" if pilot else "funding", client, stop,
+                    {"coins": len(coins), "max_weight_per_minute": max_weight}, root=OUT)
 
 
 # ----------------------------------------------------------------------------- análise (offline)
@@ -308,11 +310,12 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cmd", choices=["estimate", "funding", "manifest", "analyze"])
     p.add_argument("--pilot", action="store_true")
+    p.add_argument("--max-weight", type=int, default=FETCH_WEIGHT_PER_MINUTE)
     a = p.parse_args()
     if a.cmd == "estimate":
         res: Any = estimate()
     elif a.cmd == "funding":
-        res = fetch_funding(a.pilot)
+        res = fetch_funding(a.pilot, a.max_weight)
     elif a.cmd == "manifest":
         res = write_manifest(OUT)
     else:
