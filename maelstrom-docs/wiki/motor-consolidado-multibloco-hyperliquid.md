@@ -3,7 +3,7 @@ titulo: "Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid"
 tipo: wiki
 status: draft
 atualizado: 2026-12-22
-decisoes: [D-014, D-015, D-017]
+decisoes: [D-014, D-015, D-017, D-018]
 supersede: []
 ---
 
@@ -22,7 +22,7 @@ Misturar blocos não testados de uma vez esconde qual peça gera valor e qual va
 - **Bloco 2 (encerrado em 2026-12-22, [D-015](../DECISIONS.md)):** excesso extremo de manada e reversão pós-cascata de liquidações; a etapa A deu PARAR ([Pós-Cascata de Liquidações e Anti-Copy](pos-cascata-liquidacoes-hyperliquid.md), [Sinal Contrário das Contas Voláteis](sinal-contrario-volateis-hyperliquid.md)).
 - **Bloco 3 (encerrado em 2026-12-22, [D-014](../DECISIONS.md)):** grafo de migração, rastreável mas sem *swing* copiável, para localizar carteiras novas de traders lucrativos antes do *crowding* ([Troca de Carteiras e Traders que Somem](troca-carteiras-hyperliquid.md)).
 - **Camada opcional de base mecânica (*yield stacking*):** evitar capital ocioso rendendo zero em semanas sem sinal, alocando a base da margem em fluxo mecânico não direcional (como arbitragem de *funding* delta-neutro ou liquidez/HLP) e rodando apenas os blocos táticos aprovados por cima, com orçamento de risco estrito. **Carry de *funding* testado offline em 2026-12-22: PARAR.** O melhor resultado foi 5,9% a.a. líquido sobre o capital total (rotação nas 10 moedas, custo maker) e 5,0% no Core 4, abaixo do piso de 8% ([relatório](../raw/processed/2026-12-22-hyperliquid-funding-carry-report.md)).
-- **Bloco de tendência e momentum (testado offline em 2026-12-22, [D-017](../DECISIONS.md)): PARAR fora da amostra.** Nos 192 dias das 10 moedas de hoje, a força relativa (M2) passou com +62,9% a.a. ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-report.md)), mas de 2023 a 2026, com universo Top 10 escolhido na data e as 58 moedas delistadas incluídas, M1 deu −5,7% a.a. e M2 +1,1% a.a. no custo base ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md)). O giro de 340× a 400× em 4 anos consome o sinal; com custo maker (diagnóstico), a M2 ficou positiva nos 4 anos, mas com Sharpe 0,57. Lição: amostra curta com as moedas sobreviventes infla o resultado.
+- **Bloco de tendência e momentum (testado offline em 2026-12-22, [D-017](../DECISIONS.md)): PARAR fora da amostra.** Nos 192 dias das 10 moedas de hoje, a força relativa (M2) passou com +62,9% a.a. ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-report.md)), mas de 2023 a 2026, com universo Top 10 escolhido na data e as 58 moedas delistadas incluídas, M1 deu −5,7% a.a. e M2 +1,1% a.a. no custo base ([relatório](../raw/processed/2026-12-22-hyperliquid-momentum-oos-report.md)). O giro de 340× a 400× em 4 anos consome o sinal; com custo maker (diagnóstico), a M2 ficou positiva nos 4 anos, mas com Sharpe 0,57. Lição: amostra curta com as moedas sobreviventes infla o resultado. O teste final de momentum lento ([D-018](../DECISIONS.md)), com retorno de 30 dias e troca a cada 14 dias, reduziu o giro para ~146× mas também deu PARAR: S1 +5,4% e S2 +6,2% a.a. no custo base, com Sharpe ≤ 0,35, ganho concentrado em 2023 e numa moeda ([relatório](../raw/processed/2026-12-23-hyperliquid-momentum-lento-report.md)). **Frente de momentum encerrada.**
 
 ## O que faz o motor consolidado final
 Se mais de um bloco demonstrar valor líquido positivo (ou redução comprovada de risco) em testes limpos fora da amostra, um único livro no topo substitui múltiplos bots independentes:

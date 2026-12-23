@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum lento S1/S2: PARAR, frente de momentum encerrada (2026-12-23)
+
+Executado o teste final offline de [D-018](DECISIONS.md), com zero consultas, depois de conferir os 355 arquivos brutos contra o `manifest.json`. O script `tools/hyperliquid/momentum_slow.py` e os testes foram commitados antes da execução, e as análises anteriores ficaram idênticas byte a byte após a generalização de `momentum.py`. De 2023-01-31 a 2026-12-21 (1.420 dias), no custo base: S1 +5,4% a.a., Sharpe 0,32, 2 de 4 anos positivos, FARTCOIN com 79% do ganho; S2 +6,2% a.a., Sharpe 0,35, 2 de 4 anos positivos. No maker, S1 +11,3% e S2 +12,2% (Sharpe ≤ 0,52). Giro ~146× em 4 anos. Nenhuma rota passou e S2 não ficou candidata a shadow: **PARAR**, e a frente de momentum fica encerrada. *Funding* faltante (857 posição-dias na S2) foi contado como 0, e o pior caso estimado não muda o veredito. [Relatório](raw/processed/2026-12-23-hyperliquid-momentum-lento-report.md).
+
 ## Hyperliquid — momentum lento autorizado (D-018) (2026-12-23)
 
 O fundador autorizou um único teste final offline de momentum lento ([D-018](DECISIONS.md)), com zero consultas e sobre os 27,2 MB já coletados: S1 (M2 no Top 10 com retorno de 30 dias e troca a cada 14 dias) e S2 (3 compradas no Top 10 contra 5 vendidas nas posições 11–20, marcada como hipótese pós-diagnóstico, que no máximo aprova um shadow futuro). Sem busca em grade. Se S1 não passar e S2 não for candidata, a frente de momentum é encerrada. O [plano](plans/2026-12-23-hyperliquid-momentum-lento.md) foi pré-registrado antes de qualquer simulação.
