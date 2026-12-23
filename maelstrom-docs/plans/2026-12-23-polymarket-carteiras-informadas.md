@@ -1,6 +1,6 @@
 # Sonda de só leitura: carteiras informadas na Polymarket preveem resoluções fora da amostra?
 
-**Status:** plano em **draft**, pré-registrado em 2026-12-23 **antes de qualquer consulta** à Polymarket. Frente exploratória autorizada pelo fundador ([D-025](../DECISIONS.md)). Só leitura de dados públicos, R$ 0, sem conta, carteira, capital nem ordens (D-009). v5b e v6 seguem intocadas na OCI até as leituras de 19–21/01. Nenhuma consulta sai antes de o fundador aprovar a **Etapa 0** (contagem) e, depois, a estimativa refeita.
+**Status:** plano em **draft**, pré-registrado em 2026-12-23 **antes de qualquer consulta** à Polymarket; Etapa 0 feita e Emenda 1 registrada no mesmo dia, antes da coleta. Frente exploratória autorizada pelo fundador ([D-025](../DECISIONS.md)). Só leitura de dados públicos, R$ 0, sem conta, carteira, capital nem ordens (D-009). v5b e v6 seguem intocadas na OCI até as leituras de 19–21/01. Nenhuma consulta sai antes de o fundador aprovar a **Etapa 0** (contagem) e, depois, a estimativa refeita.
 
 ## Pergunta
 Carteiras **direcionais** (não *market makers*) com histórico **recorrente** de acerto, medido só até uma data de corte, continuam acertando resoluções **depois** do corte? E um seguidor que compra **depois** delas, ao preço que o livro mostra 1–5 minutos mais tarde, ainda ganha?
@@ -77,6 +77,74 @@ Total provável de **5 mil a 15 mil consultas**, ~1–2 h a ≤ 2 por segundo. �
 - registro tudo como emenda **antes** da coleta.
 
 A coleta completa só roda com nova aprovação do fundador.
+
+## Emenda 1: resultado da Etapa 0 (2026-12-23, antes de qualquer coleta ou ranking)
+
+**Consultas:** 52 de 60, todas desta máquina local, com IPv4 distinto da OCI.
+- 49 voltaram 200.
+- 2 deram 422, por *offset* alto demais (parâmetro meu).
+- 1 deu 500 do servidor.
+- Nenhum 429.
+
+**Desvio:** a regra original mandava parar no primeiro erro, mas segui depois do primeiro 422. Isso foi relatado ao fundador. Depois do 500, ele aprovou a regra que vale daqui em diante:
+- erro por parâmetro meu (4xx que não seja 429): corrijo e sigo, e a consulta conta no teto;
+- 429: paro na hora;
+- 5xx: uma nova tentativa depois de 5 s; se repetir, paro.
+
+Os brutos ficam fora do git, com [`manifest.json`](../raw/processed/2026-12-23-polymarket-etapa0/manifest.json) e [`requests.json`](../raw/processed/2026-12-23-polymarket-etapa0/requests.json).
+
+### O que a Etapa 0 mediu
+- **Muito mais mercados que o previsto.**
+  - A Gamma entrega no máximo 100 mercados por página e recusa *offset* alto (3.200 foi recusado; 1.600 passou). Para ir mais fundo, exige outra paginação, também de 100 por página.
+  - Cada semestre tem mais de 1.600 mercados binários resolvidos com volume ≥ US$ 500 mil.
+  - Como a lista vem ordenada por data de início, dá para extrapolar pela data do mercado nº 1.550. Resultado aproximado, com volume ≥ US$ 500 mil:
+    - 2025-1: ~3.500;
+    - 2025-2: ~4.300;
+    - 2026-1: ~12.000;
+    - 2026-2 (até novembro): ~21.000.
+  - O crescimento de 2026 vem sobretudo de esportes (jogos, *over/under*, *spread*). Com volume ≥ US$ 100 mil, seria várias vezes mais.
+- **As posições "encerradas" ficam enviesadas para os vencedores.**
+  - `status=CLOSED` traz quem vendeu ou resgatou. As posições ainda não resgatadas ficam em `REDEEMABLE`, fora dessa lista, e são quase todas perdedoras.
+  - Num mercado pequeno (Wizards × Clippers), havia 16 encerradas e mais 40 não resgatadas: 39 perdedoras, com US$ 16 mil de custo, nenhuma presente em "encerradas".
+  - **O ranking precisa juntar `CLOSED` e `REDEEMABLE`.**
+- **Campos das posições:**
+  - preço médio de entrada (`avg_price`), ações compradas na vida (`total_size`), lucro realizado e primeira e última atividade;
+  - `total_cost_usdc` só reflete o saldo que sobrou, então o custo é `avg_price × total_size`;
+  - nenhum campo diz se a carteira segurou até o fim. A atividade da carteira (`/v2/activity`) tem o tipo `REDEEM`, que mostra quem resgatou; numa carteira, foram 190 resgates em 773 eventos.
+- **Páginas por mercado:**
+  - posições: 1 página de até 1.000 em 9 de 10 mercados (o maior passou de 1.000);
+  - negócios (mais novos primeiro, 1.000 por página): para cobrir a vida inteira do mercado seriam 1, 1, 1, 3, 4, 7, 11, 49, 61 e 349 páginas (mediana ~5).
+- **Lado do negócio:** cada linha traz BUY ou SELL do ponto de vista da carteira. Com `taker_only=true` (padrão), a linha é de quem tomou liquidez. Com `false`, aparecem também as linhas *maker*: num mercado pequeno, 399 viraram mais de 1.000. Não há campo *maker* explícito, então a fração *maker* sai da diferença entre as duas contagens, por carteira.
+- **Caminho por carteira:**
+  - `/v2/positions?user=` trouxe numa só página as 238 posições encerradas de uma carteira ativa;
+  - `/v2/activity?user=` trouxe 773 eventos (TRADE, REDEEM, YIELD, TAKER_REBATE).
+- **Preços extremos:** a fração de posições com preço médio abaixo de 5¢ ou acima de 95¢ teve mediana de 11% das posições (de 0% a 31%) e de 6% do custo (de 0% a 51%). O corte em 5¢–95¢ importa.
+
+### Mudanças no desenho (fixadas antes de qualquer ranking)
+1. **Universo:** volume ≥ **US$ 500 mil** nas duas janelas.
+   - Ficam de fora os mercados "Up or Down" de cripto e qualquer mercado com menos de 24 h entre o início e o fim.
+2. **Formação por amostra, depois por carteira:**
+   - **(a)** Amostra aleatória fixa (semente 20261223) de **1.000 mercados de 2025**, metade por semestre, com posições `CLOSED` e `REDEEMABLE` por mercado (teto de 3 páginas por consulta).
+   - **(b)** Carteiras que aparecem em pelo menos **5** desses mercados viram candidatas. As **1.000 com mais custo somado** recebem o histórico completo por carteira (`/v2/positions?user=`, `CLOSED` e `REDEEMABLE`, teto de 5 páginas cada). Quem bate o teto é marcado como provável bot ou *market maker* e sai.
+   - **(c)** A recorrência (≥ 20 mercados binários resolvidos em 2025, ≥ US$ 5 mil de custo) é medida nesse histórico.
+3. **Ranking:** retorno de **segurar até o fim** = pagamento ÷ preço médio − 1, ponderado pelo custo, só com posições de preço médio entre 5¢ e 95¢.
+   - O lucro realizado e a fração de `REDEEM` ficam como diagnóstico, para ver o descasamento entre o *swing* e o seguidor.
+4. **Filtro de *market maker*:** fração *maker* pelos negócios da carteira, com `taker_only` `true` e `false`, uma página cada, nas 300 melhores do ranking antes do corte final em 100.
+   - A regra dos dois lados (> 30% dos mercados) sai do próprio histórico.
+5. **Teste:**
+   - As entradas de 2026 das 100 informadas e das 100 do controle saem do mesmo histórico por carteira, já baixado. A posição traz `first_entry_at` e `avg_price`.
+   - **Preço do seguidor:** o primeiro **BUY *taker*** no mesmo token, depois de +1 e de +5 min da primeira entrada. Para isso, os negócios do mercado são percorridos dos mais novos para os mais antigos até passar da entrada, com teto de 20 páginas por mercado. Além do teto, a entrada fica como "não medido" e é contada.
+   - Se houver muitas entradas, uma amostra aleatória fixa de até **800 das informadas e 400 do controle**.
+6. **Medida principal só com entradas entre 5¢ e 95¢.** A faixa completa fica como diagnóstico. Os critérios PASSAR/PARAR/INCONCLUSIVO não mudam.
+
+### Estimativa refeita
+- Formação (a): ~1.000 × 2 consultas + páginas extras ≈ **2.300**.
+- Histórico por carteira (b): 1.000 × 2 a 4 ≈ **3.000**.
+- Fração *maker*: 300 × 2 = **600**.
+- Preço do seguidor: ~1.200 entradas em ~900 mercados × ~6 páginas na mediana, com teto de 20, ≈ **5.000–7.000**.
+- A lista de mercados da Gamma, para o sorteio e o filtro de volume e tipo, pela paginação nova: 2025 com ~7.800 mercados ≈ **80** consultas. Em 2026 não é preciso listar, porque as entradas vêm das carteiras; o volume do mercado de teste é conferido na Gamma por lote de `condition_ids`, ≈ **30–100** consultas (o tamanho do lote é confirmado no início da coleta, não foi testado na Etapa 0).
+
+**Total ≈ 11.000–13.000 consultas, ~1,5–2 h a ≤ 2 por segundo**, sequencial, com a regra de parada nova. A coleta completa pede aprovação do fundador.
 
 ## Limites esperados
 - **Viés de sobrevivência:** carteiras que pararam de operar ficam com poucas entradas no teste. A medida é por entrada, não por carteira.

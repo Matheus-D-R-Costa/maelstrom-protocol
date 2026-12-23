@@ -1,5 +1,21 @@
 # Maelstrom — histórico documental
 
+## Polymarket: Etapa 0 e Emenda 1 (2026-12-23)
+
+A Etapa 0 usou 52 de 60 consultas, desta máquina local: 49 OK, 2 erros de parâmetro meus e 1 erro do servidor. Houve um desvio, relatado: segui depois do primeiro 422. A regra de parada foi refeita com o fundador. Achados:
+- há muito mais mercados que o previsto (com volume ≥ US$ 500 mil, ~7.800 em 2025 e ~33.000 em 2026, quase tudo esportes);
+- a lista `CLOSED` deixa de fora as perdedoras não resgatadas (num mercado, 39 posições e US$ 16 mil de custo), então o ranking precisa juntar `CLOSED` e `REDEEMABLE`;
+- os negócios de um mercado levam de 1 a ~350 páginas (mediana ~5);
+- preços fora de 5¢–95¢ somam ~11% das posições.
+
+A [Emenda 1](plans/2026-12-23-polymarket-carteiras-informadas.md) fixa, antes de qualquer ranking:
+- volume ≥ US$ 500 mil;
+- amostra de 1.000 mercados de 2025, depois histórico por carteira;
+- ranking por retorno de segurar até o fim, só entre 5¢ e 95¢;
+- seguidor no primeiro BUY *taker*.
+
+Nova estimativa: ~11–13 mil consultas, que pedem aprovação.
+
 ## Polymarket: plano da sonda de carteiras informadas (D-025) (2026-12-23)
 
 O fundador descartou o teste de recém-listadas (a resposta já estava dada pelo fator tamanho e pelo pré-lançamento) e aprovou o plano de uma sonda de só leitura na Polymarket ([D-025](DECISIONS.md)), com três cuidados: separar *market makers* e bots de liquidez, focar em carteiras recorrentes (as novas só anotadas como possível *insider*) e medir o preço do seguidor de 1 a 5 minutos depois. O [plano](plans/2026-12-23-polymarket-carteiras-informadas.md) foi pré-registrado antes de qualquer consulta, a partir da documentação oficial da API: `taker_only` permite medir a fração *maker*; o histórico de preço de 1 a 5 minutos não fica guardado, então o preço do seguidor sai dos negócios seguintes; e há posições encerradas por mercado. Estimativa a priori: 5 mil a 15 mil consultas. A Etapa 0 (≤ 60 consultas) refaz a conta e pede aprovação. A frente de risco e sobrevivência de vaults e HIP-3 fica no radar.
