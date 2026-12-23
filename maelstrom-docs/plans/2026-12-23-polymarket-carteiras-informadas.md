@@ -146,6 +146,44 @@ Os brutos ficam fora do git, com [`manifest.json`](../raw/processed/2026-12-23-p
 
 **Total ≈ 11.000–13.000 consultas, ~1,5–2 h a ≤ 2 por segundo**, sequencial, com a regra de parada nova. A coleta completa pede aprovação do fundador.
 
+## Emenda 2: script, piloto e detalhes fixados antes da coleta (2026-12-23)
+
+O fundador aprovou a coleta completa **na OCI**, em diretório separado (`~/polymarket-probe`), sem tocar na v5b e na v6. Pediu ainda dois cuidados, adotados abaixo. Só voltaria para nova aprovação se o total passasse de ~15 mil consultas; o script tem teto de 15.000.
+
+**Checagem da OCI:**
+- duas consultas de teste voltaram 200, sem bloqueio de *datacenter* ou Cloudflare;
+- 41 GB livres em disco;
+- a v5b e a v6 seguem ativas, só lidas com `systemctl is-active`.
+
+**Piloto na OCI (6 consultas, contadas no total):**
+- a paginação da Gamma (`/markets/keyset` com `after_cursor`, 100 por página) respeita volume e datas;
+- por carteira, `status=OPEN` já contém as perdedoras não resgatadas (`REDEEMABLE_LOST` não acrescentou nada), então o histórico usa `CLOSED` + `OPEN`;
+- `/v2/trades` aceita `side=BUY` por mercado.
+
+**Detalhes fixados no script** ([`tools/polymarket/informed_wallets.py`](../../tools/polymarket/informed_wallets.py), com testes):
+- **Fração *maker* na mesma janela:**
+  - consultas por carteira só de 2025 (`start`/`end`), com `taker_only` `true` e `false`, uma página cada;
+  - se a página com *maker* encher, as duas contagens só valem para negócios **depois** do mais antigo dela.
+- **Filtros iguais nos dois grupos:**
+  - o controle (do meio do ranking para fora) passa pelos mesmos filtros de dois lados e de *maker* que as informadas;
+  - fração *maker* desconhecida também exclui;
+  - no máximo 300 verificadas por grupo.
+- **Sem pulo por horário:**
+  - a especificação oficial diz que `start`/`end` de `/v2/trades` só valem na busca por carteira; por mercado, a ordem é fixa, dos mais novos para os mais antigos;
+  - por isso o seguidor percorre só as compras (`side=BUY`), com teto de 20 páginas por mercado;
+  - o relatório mostra quantas entradas ficaram além do teto, separando as **cedo** (primeira metade da vida do mercado).
+- **Taxa:**
+  - fórmula oficial: ações × alíquota × p × (1 − p);
+  - em todo mercado com `feesEnabled` aplico a alíquota de **5%**, a maior das categorias. É conservador: os campos da Gamma não dizem a alíquota.
+- **Exclusão "Up or Down":** vale para todo título com "Up or Down", inclusive índices de ações, que também são jogo de velocidade.
+- **Entrada de teste:**
+  - uma por carteira e mercado, o lado com maior custo;
+  - o preço da carteira é o preço médio, e o horário é `first_entry_at`;
+  - a amostra do seguidor é sorteada só entre as entradas de 5¢ a 95¢.
+- **Carteiras novas (à parte):**
+  - das compras de pelo menos US$ 10 mil vistas nos negócios baixados, até 200 carteiras sorteadas recebem uma consulta da primeira atividade;
+  - é "nova" se essa atividade foi até 7 dias antes da aposta.
+
 ## Limites esperados
 - **Viés de sobrevivência:** carteiras que pararam de operar ficam com poucas entradas no teste. A medida é por entrada, não por carteira.
 - **Proxies:** a Polymarket usa carteiras proxy. Uma pessoa pode ter várias carteiras, o que dilui a recorrência.
