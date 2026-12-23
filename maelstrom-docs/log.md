@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Índice curado de *User Vaults* autorizado (D-023) (2026-12-23)
+
+O fundador abriu uma frente nova *kill-fast* ([D-023](DECISIONS.md)): testar se um Meta-Vault na HyperEVM, escolhendo *User Vaults* por regras point-in-time (V0/V1/V2) e pagando taxa dupla, bate 100% no HLP. O [plano](plans/2026-12-23-hyperliquid-vault-index.md) foi pré-registrado antes de baixar qualquer dado. Fixa o retorno mensal por Δ PnL / valor médio, o *high-water mark* aproximado, a elegibilidade e a leitura do critério. Como `allowDeposits` só mostra o estado de hoje, a rodada que decide não usa esse filtro, para não excluir os vaults que fecharam; a versão com filtro sai como diagnóstico.
+
 ## Arbitragem de *funding* entre exchanges encerrada (D-022) (2026-12-23)
 
 O fundador leu a queda do *spread* entre Hyperliquid e Binance (|*spread*| mediano de 25,7% a.a. em 2023 para 5,3% em 2026) como sinal de que o prêmio já foi arbitrado por operadores profissionais. Encerrou a frente de D-021 ([D-022](DECISIONS.md)), sem Etapa B nem ajustes, a partir do [relatório](raw/processed/2026-12-23-funding-cross-exchange-report.md) INCONCLUSIVO. Os brutos da Binance (23,1 MB) seguem fora do git, com `manifest.json`. v5b e v6 seguem intocadas na OCI.
