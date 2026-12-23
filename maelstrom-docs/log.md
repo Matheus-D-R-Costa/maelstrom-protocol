@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Arbitragem de *funding* entre exchanges encerrada (D-022) (2026-12-23)
+
+O fundador leu a queda do *spread* entre Hyperliquid e Binance (|*spread*| mediano de 25,7% a.a. em 2023 para 5,3% em 2026) como sinal de que o prêmio já foi arbitrado por operadores profissionais. Encerrou a frente de D-021 ([D-022](DECISIONS.md)), sem Etapa B nem ajustes, a partir do [relatório](raw/processed/2026-12-23-funding-cross-exchange-report.md) INCONCLUSIVO. Os brutos da Binance (23,1 MB) seguem fora do git, com `manifest.json`. v5b e v6 seguem intocadas na OCI.
+
 ## Arbitragem de *funding* Hyperliquid × Binance: INCONCLUSIVO (2026-12-23)
 
 Executada a Etapa A de [D-021](DECISIONS.md), com o script `tools/hyperliquid/funding_xex.py` e os testes commitados antes da coleta. Hyperliquid: zero consultas. Binance, desta máquina local: piloto BTC (5 consultas; taxas de 8 h), 153 consultas de velas e 687 de *funding*, total de 845 (838 com 200 e 7 símbolos inexistentes), sem 429. Os brutos ficam fora do git, com `manifest.json`. Das 154 moedas do Top 30, 146 passaram na identidade por preço. De 2023-05-14 a 2026-12-21, em 1,0×: X1 maker +17,0% a.a. e X2 maker +15,1%, com metades e anos positivos; X1 taker +7,1% e X2 taker +8,8%, com a segunda metade negativa. Nada passou dos 20% (maker) nem dos 15% (taker), e o maker ficou acima do piso de PARAR: **INCONCLUSIVO**. O |*spread*| mediano caiu de 25,7% a.a. (2023) para 5,3% (2026), e 2025–2026 ficaram perto de zero no maker. A Etapa B não é justificada sem PASSAR. [Relatório](raw/processed/2026-12-23-funding-cross-exchange-report.md).

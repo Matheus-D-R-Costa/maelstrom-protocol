@@ -1,6 +1,6 @@
 # Arbitragem de *funding* Hyperliquid × Binance, Etapa A, 2023–2026 — relatório
 
-**Veredito pré-registrado: INCONCLUSIVO, com sinal de esgotamento.** A melhor combinação, X1 maker em 1,0×, rendeu **+17,0% a.a.** com as duas metades e os 4 anos positivos. Fica acima do piso de PARAR (10%), mas abaixo dos 20% exigidos para PASSAR no maker. Nenhuma combinação passou no taker (X1 +7,1%, X2 +8,8% a.a.). O ganho está quase todo em 2023–2024: em 2025 e 2026, a X1 maker rendeu **+4,7% e +1,2%**, e o taker ficou negativo. O plano foi pré-registrado antes de qualquer dado da Binance: [arbitragem entre exchanges](../../plans/2026-12-23-funding-cross-exchange.md) ([D-021](../../DECISIONS.md)). Papel, R$ 0, sem capital nem ordens; v5b e v6 não foram tocadas.
+**Veredito pré-registrado: INCONCLUSIVO, com sinal de esgotamento.** **Frente encerrada pelo fundador ([D-022](../../DECISIONS.md)), sem Etapa B nem ajustes.** A melhor combinação, X1 maker em 1,0×, rendeu **+17,0% a.a.** com as duas metades e os 4 anos positivos. Fica acima do piso de PARAR (10%), mas abaixo dos 20% exigidos para PASSAR no maker. Nenhuma combinação passou no taker (X1 +7,1%, X2 +8,8% a.a.). O ganho está quase todo em 2023–2024: em 2025 e 2026, a X1 maker rendeu **+4,7% e +1,2%**, e o taker ficou negativo. O plano foi pré-registrado antes de qualquer dado da Binance: [arbitragem entre exchanges](../../plans/2026-12-23-funding-cross-exchange.md) ([D-021](../../DECISIONS.md)). Papel, R$ 0, sem capital nem ordens; v5b e v6 não foram tocadas.
 
 ## Execução
 - **Hyperliquid: zero consultas.** Usado só o *funding* já em disco do momentum fora da amostra e do fator tamanho.
@@ -78,4 +78,4 @@
 - **Mapeamento sem apelidos:** FTM, MATIC e RNDR entram pelo símbolo antigo da Binance, que teve histórico até a renomeação.
 
 ## Encerramento
-Pelo critério pré-registrado, **INCONCLUSIVO**: só o maker supera o piso de PARAR, e o retorno se concentra em 2023–2024, com 2025–2026 perto de zero. A Etapa B (*basis* de preço e liquidação) só seria justificada por um PASSAR, que não ocorreu. Qualquer passo seguinte, inclusive encerrar a frente, depende de decisão do fundador. v5b e v6 seguem intocadas na OCI.
+Pelo critério pré-registrado, **INCONCLUSIVO**: só o maker supera o piso de PARAR, e o retorno se concentra em 2023–2024, com 2025–2026 perto de zero. A Etapa B (*basis* de preço e liquidação) só seria justificada por um PASSAR, que não ocorreu. O fundador encerrou a frente ([D-022](../../DECISIONS.md)): o prêmio já foi arbitrado, e não há Etapa B nem ajustes. v5b e v6 seguem intocadas na OCI.

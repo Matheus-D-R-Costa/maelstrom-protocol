@@ -1,6 +1,6 @@
 # Arbitragem de *funding* entre exchanges, Hyperliquid × Binance, 2023–2026 (Porta A)
 
-**Status:** **executado em 2026-12-23: INCONCLUSIVO**. X1 maker 1,0× deu +17,0% a.a., com 2025 e 2026 perto de zero; os taker ficaram abaixo de 9% a.a. Veja o [relatório](../raw/processed/2026-12-23-funding-cross-exchange-report.md). Plano pré-registrado em 2026-12-23 **antes** de baixar qualquer dado da 2ª exchange e antes de qualquer simulação. Frente nova *kill-fast* autorizada pelo fundador ([D-021](../DECISIONS.md)). Não altera D-012, D-016 (carry de *funding* na própria Hyperliquid), D-018 nem D-020. v5b e v6 não são tocadas. Papel, R$ 0, sem capital nem ordens (D-009).
+**Status:** **executado em 2026-12-23: INCONCLUSIVO; frente encerrada pelo fundador ([D-022](../DECISIONS.md)), sem Etapa B.** X1 maker 1,0× deu +17,0% a.a., com 2025 e 2026 perto de zero; os taker ficaram abaixo de 9% a.a. Veja o [relatório](../raw/processed/2026-12-23-funding-cross-exchange-report.md). Plano pré-registrado em 2026-12-23 **antes** de baixar qualquer dado da 2ª exchange e antes de qualquer simulação. Frente nova *kill-fast* autorizada pelo fundador ([D-021](../DECISIONS.md)). Não altera D-012, D-016 (carry de *funding* na própria Hyperliquid), D-018 nem D-020. v5b e v6 não são tocadas. Papel, R$ 0, sem capital nem ordens (D-009).
 
 ## Pergunta
 Ficar vendido no perp da exchange que paga mais *funding* e comprado no perp da outra, na mesma moeda, rende de forma estável de 2023 a 2026 depois das taxas de giro? Esta Etapa A mede só o *spread* de *funding* menos as taxas.
