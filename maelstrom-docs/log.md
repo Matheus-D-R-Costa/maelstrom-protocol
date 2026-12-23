@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Polymarket: plano da sonda de carteiras informadas (D-025) (2026-12-23)
+
+O fundador descartou o teste de recém-listadas (a resposta já estava dada pelo fator tamanho e pelo pré-lançamento) e aprovou o plano de uma sonda de só leitura na Polymarket ([D-025](DECISIONS.md)), com três cuidados: separar *market makers* e bots de liquidez, focar em carteiras recorrentes (as novas só anotadas como possível *insider*) e medir o preço do seguidor de 1 a 5 minutos depois. O [plano](plans/2026-12-23-polymarket-carteiras-informadas.md) foi pré-registrado antes de qualquer consulta, a partir da documentação oficial da API: `taker_only` permite medir a fração *maker*; o histórico de preço de 1 a 5 minutos não fica guardado, então o preço do seguidor sai dos negócios seguintes; e há posições encerradas por mercado. Estimativa a priori: 5 mil a 15 mil consultas. A Etapa 0 (≤ 60 consultas) refaz a conta e pede aprovação. A frente de risco e sobrevivência de vaults e HIP-3 fica no radar.
+
 ## Sonda exploratória dos mercados HIP-3 (2026-12-23)
 
 A pedido do fundador, sem plano pré-registrado e sem decisão nova: 93 consultas gratuitas `/info` desta máquina local, todas 200, peso 5.142. Os brutos ficam fora do git, com `manifest.json`. Resultado em [Mercados HIP-3](wiki/hip3-mercados-hyperliquid.md): 6 de 10 criadores mortos; o xyz domina (US$ 2,5 bi por dia, spread de 0,1 a 0,7 bps); a taxa é ~2× e a margem é separada por criador. As três teses (*funding* torto, mesmo ativo entre criadores, bolsa fechada) não deixam ineficiência que pague custo e liquidez. O efeito de fim de semana se inverteu fora da amostra. Na mesma rodada, com zero consultas, foram descartados os picos de *funding* por hora (lado negativo já precificado, lado positivo pequeno) e o pré-lançamento.
