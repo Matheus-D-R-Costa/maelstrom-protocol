@@ -1,5 +1,13 @@
 # Maelstrom — histórico documental
 
+## Hipótese de monopólio em duas camadas para vaults de mercados de previsão (2026-12-23)
+
+A pedido do fundador, registrada em [Vaults e Índices de Especialistas em Mercados de Previsão](wiki/vaults-especialistas-mercados-previsao.md) a hipótese estratégica em duas camadas sobre a Polymarket V2 (Polygon EVM): (1) um Vault-Bandeira único `ERC-7540` com token líquido (efeito de rede de liquidez, yield descorrelacionado, proteção anti-*front-running* de NAV e `depositCap` escalonado); e (2) extensão futura opcional de *User Vaults* dos próprios usuários (modelo dual análogo a `HLP` + *User Vaults*), com separação estrita do token-bandeira e transparência radical de sobrevivência herdada da lição empírica de D-023/D-024. Hipótese pura, condicionada ao resultado da sonda D-025 e de eventual *shadow* ao vivo; sem nova decisão selada, contrato ou capital.
+
+## Referências — vaults de especialistas em mercados de previsão (2026-12-23)
+
+A pedido do fundador, salvo em [Vaults e Índices de Especialistas em Mercados de Previsão](wiki/vaults-especialistas-mercados-previsao.md) o levantamento das ofertas ZEIT, Polythemes, Gizmolab e Polymarket Analytics, com fontes dos provedores, especificação ERC-7540 e limitações. Nenhuma combinação completa de índice de especialistas, ERC-7540 e liquidez secundária foi verificada; não há decisão de produto ou autorização de capital decorrente do registro.
+
 ## Polymarket: Etapa 0 e Emenda 1 (2026-12-23)
 
 A Etapa 0 usou 52 de 60 consultas, desta máquina local: 49 OK, 2 erros de parâmetro meus e 1 erro do servidor. Houve um desvio, relatado: segui depois do primeiro 422. A regra de parada foi refeita com o fundador. Achados:

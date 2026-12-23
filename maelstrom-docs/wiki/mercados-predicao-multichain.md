@@ -2,7 +2,7 @@
 titulo: "Mercados de Previsão (Polymarket) e Visão Multichain de Motores"
 tipo: wiki
 status: draft
-atualizado: 2026-12-22
+atualizado: 2026-12-23
 decisoes: []
 supersede: []
 ---
@@ -11,7 +11,7 @@ supersede: []
 
 Hipótese exploratória de longo prazo: evoluir o Maelstrom para uma arquitetura **multichain** de motores descorrelacionados — concluindo primeiro a tese de perpétuos na Hyperliquid (`v5b`, `v6` e eventual força relativa lenta/assimétrica se autorizada) e, somente depois, avaliando um eventual **Motor 2** em mercados de previsão *on-chain* (Polymarket / Polygon) empacotado como *capped vault* EVM.
 
-**Hipótese em draft registrada a pedido do fundador em 2026-12-22. Não é decisão selada, não constitui validação, projeção financeira nem autorização de coleta, código ou capital.** D-007, D-009, D-012, D-015 e D-017 permanecem intactas.
+**Hipótese em draft registrada a pedido do fundador em 2026-12-22. Não é decisão selada, não constitui validação, projeção financeira nem autorização de coleta, código ou capital.** A sondagem direcional posterior em D-025 é uma investigação separada; decisões e autorizações vigentes prevalecem sobre a priorização histórica abaixo.
 
 ## Regra de priorização
 Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
@@ -62,3 +62,4 @@ Em perps líquidos, buscar `+8% a.m.` (`+152% a.a.`) puramente em trading própr
 - [Premissas Financeiras e Evidência](premissas-financeiras.md)
 - [Escala e Monetização](escala-monetizacao.md)
 - [Gestão de Risco](gestao-risco.md)
+- [Vaults e Índices de Especialistas em Mercados de Previsão](vaults-especialistas-mercados-previsao.md)
