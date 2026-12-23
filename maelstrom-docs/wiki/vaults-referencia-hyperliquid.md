@@ -2,8 +2,8 @@
 titulo: "Vaults de Referência na Hyperliquid — Panorama e Estratégias"
 tipo: wiki
 status: draft
-atualizado: 2026-12-22
-decisoes: []
+atualizado: 2026-12-23
+decisoes: [D-023]
 supersede: []
 ---
 
@@ -31,6 +31,14 @@ Retrato empírico do ecossistema de Vaults da Hyperliquid em 2026-12-22: distrib
 | `Long HYPE & BTC \| Short Garbage` (`0xac26cf5f…`) | 2025-04-09 | US$ 2,73 mi | 59,2% | +156,7% | +US$ 2,85 mi | `1,41×` / `+0,28×` | 40 posições: `LONG HYPE` (US$ 2,09 mi) + `LONG BTC` (US$ 207 mil) contra cesta de 38 altcoins de alto FDV/emissão em `SHORT` (`ETH`, `SOL`, `TRX`, `BNB`, `WLD`, `SUI`…) |
 | `+convexity` (`0x5661a070…`) | 2025-08-23 | US$ 1,89 mi | 22,5% | +108,4% | +US$ 530 mil | `0,01×` / `−0,01×` | 99% em caixa (`SHORT BTC` de apenas US$ 22 mil); atua de forma seletiva quando enxerga assimetria |
 | `Bitcoin Moving Average Long/Short` (`0xb1505ad1…`) | 2025-10-02 | US$ 1,64 mi | 6,7% | +347,3% | +US$ 512 mil | `1,32×` / `−1,32×` | 1 posição única: `SHORT BTC` (US$ 2,16 mi, +US$ 1,42 mi em aberto), seguindo tendência por média móvel |
+
+## Teste histórico com os vaults fechados incluídos (2026-12-23)
+O retrato acima mostra o lado sobrevivente. No [teste do índice curado de vaults](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md) ([D-023](../DECISIONS.md)), os 1.254 vaults com algum tamanho entraram, 623 deles hoje fechados, escolhidos mês a mês sem olhar o futuro. O resultado, de abr/2024 a nov/2026:
+- carteiras de *User Vaults* perderam de −25% a −76% a.a. depois das taxas (−14% a −56% pelo método Modified Dietz);
+- 100% no HLP rendeu +17% a.a., com queda máxima abaixo de 1%;
+- cerca de 6% dos meses de posição foram quebras de −100%, e mais de um terço dos vaults escolhidos estão hoje fechados.
+
+Veredito: PARAR.
 
 ## Leitura estratégica para o Maelstrom
 1. **Barra realista de mercado:** no universo de quase 10 mil vaults, a mediana dos vaults com TVL relevante é próxima de zero (`+0,9%`). Uma estratégia auditável entregando `+25%` a `+40% a.a.` com queda controlada já se posiciona no topo do ecossistema — sem necessidade de prometer retornos extremos com alavancagem perigosa.

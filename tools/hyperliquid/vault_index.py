@@ -253,7 +253,7 @@ def simulate(variant: str, vaults: dict[str, Vault], hlp: list[float | None], re
         cands = [v for v in vaults.values() if eligible(v, rets[v.addr], cuts, k, require_allow)]
         valid += len(cands) >= MIN_VALID
         w = weights(variant, cands, rets, cuts, k)
-        index = {a: index.get(a, [1.0, 1.0]) for a in w}
+        index = {a: index[a] if a in index and index[a][0] > 0 else [1.0, 1.0] for a in w}   # zerada: recompra do zero
         gross = 0.0
         for a, wa in w.items():
             r = rets[a][k] or 0.0

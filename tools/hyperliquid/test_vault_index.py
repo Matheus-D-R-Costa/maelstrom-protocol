@@ -102,6 +102,14 @@ class SimulateTests(unittest.TestCase):
         self.assertAlmostEqual(sim["contrib"]["v"], 0.2 * (-0.1 + 0.1 + 0.1 - 0.1 * (0.9 * 1.1 * 1.1 - 1) / 0.99))
 
 
+class WipeTests(unittest.TestCase):
+    def test_position_wiped_out_restarts_index(self):
+        v = vault("v", [0.0, 0.0, 0.0, -1.0, 0.1, 0.0])
+        rets = {"v": vi.monthly(v, CUTS)}
+        sim = vi.simulate("V0", {"v": v}, [0.0] * 12, rets, CUTS, 3, False)
+        self.assertAlmostEqual(sim["contrib"]["v"], 0.2 * (-1.0 + 0.1 - 0.1 * 0.1))
+
+
 class VerdictTests(unittest.TestCase):
     hlp = {"cagr": 0.08, "sharpe": 1.5}
 

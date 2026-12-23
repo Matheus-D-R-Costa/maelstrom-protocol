@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Índice curado de *User Vaults*: PARAR (2026-12-23)
+
+Executado o teste de [D-023](DECISIONS.md) desta máquina local: 1 GET da lista de vaults e 1.255 consultas `vaultDetails` (piloto de 2), todas 200, nenhum 429. Os brutos (52,2 MB) ficam fora do git, com `manifest.json`. Duas emendas antes da simulação: a contagem de coleta (1.254 vaults, 623 fechados) e o tratamento dos vaults fechados, que seguem com pontos de valor 0. De abr/2024 a nov/2026, depois de 10% para o líder e 1% + 5% do Meta-Vault: V0 −76,2%, V1 −29,6% e V2 −24,9% a.a., contra +17,2% a.a. do HLP (Sharpe 2,48). **PARAR**. O diagnóstico com `allowDeposits` e o recálculo por Modified Dietz semanal (−14% a −56%) confirmam; um terceiro método (Δ PnL semanal / valor inicial) deu artefato por depósitos sobre contas quase vazias e foi documentado. [Relatório](raw/processed/2026-12-23-hyperliquid-vault-index-report.md).
+
 ## Índice curado de *User Vaults* autorizado (D-023) (2026-12-23)
 
 O fundador abriu uma frente nova *kill-fast* ([D-023](DECISIONS.md)): testar se um Meta-Vault na HyperEVM, escolhendo *User Vaults* por regras point-in-time (V0/V1/V2) e pagando taxa dupla, bate 100% no HLP. O [plano](plans/2026-12-23-hyperliquid-vault-index.md) foi pré-registrado antes de baixar qualquer dado. Fixa o retorno mensal por Δ PnL / valor médio, o *high-water mark* aproximado, a elegibilidade e a leitura do critério. Como `allowDeposits` só mostra o estado de hoje, a rodada que decide não usa esse filtro, para não excluir os vaults que fecharam; a versão com filtro sai como diagnóstico.
