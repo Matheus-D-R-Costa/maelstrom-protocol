@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — fator tamanho G1/G2: PARAR por margem estreita (2026-12-23)
+
+Coleta aprovada pelo fundador, desta máquina local, com teto de 960 de peso por minuto: 2.679 consultas de *funding* (piloto de 17 e mais 2.662), todas HTTP 200, de 09:24 a 11:37 de Brasília. Os 216 arquivos brutos novos ficam fora do git, com `manifest.json` (SHA-256). Análise de jun/2023 a dez/2026 (1.299 dias, 44 trocas, 214 moedas na faixa 31–70). No custo base, G1 e G2 deram +10,4% a.a. com Sharpe 0,55, queda máxima de −24% e 2 de 4 anos positivos (2023 −17%, 2026 −2% a −5%): **PARAR** pelo Sharpe < 0,6. A ponta vendida rendeu +36 pp, e as referências BTC e 25/25 ficaram perto de zero com quedas de −68% e −42%. Achado: 51 moedas da faixa não têm *funding* na API em parte de 2023, apesar de terem velas (4.982 posição-dias contados como zero). Preenchendo essa lacuna, a G2 iria no máximo a INCONCLUSIVO, nunca a PASSAR. A emenda do plano foi corrigida. [Relatório](raw/processed/2026-12-23-hyperliquid-fator-tamanho-report.md).
+
 ## Camada DeFi realtime na HyperEVM — Wrapper Líquido vs. Splitter Contínuo (2026-12-23)
 
 A pedido do fundador, criada a página atômica draft [Camada DeFi Realtime na HyperEVM — Wrapper Líquido vs. Splitter Contínuo](wiki/camada-defi-realtime-hyperliquid.md), atualizados [estrategia-negocio-cascata-escolhas.md](wiki/estrategia-negocio-cascata-escolhas.md), [index.md](index.md) (42 páginas) e este log. Detalha mecânica, vantagens e riscos dos dois modelos contínuos (*realtime*, sem vencimento) para Vaults perpétuos — preferindo o Modelo 1 (Wrapper `ERC-4626/7540` + crédito/*looping*) ao Modelo 2 (splitter estilo *f(x) Protocol*) por menor risco de contrato, valor imediato sem equilíbrio bilateral artificial e maior efeito de rede de composabilidade.

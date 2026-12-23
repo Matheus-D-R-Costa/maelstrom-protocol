@@ -1,6 +1,6 @@
 # Fator tamanho/diluição ("vender o lixo" sistemático), 2023–2026 (Hyperliquid)
 
-**Status:** plano em **draft**, pré-registrado em 2026-12-23 **antes** de baixar o *funding* faltante e antes de qualquer simulação. Frente nova e separada, aberta pelo fundador ([D-019](../DECISIONS.md)). Não altera D-012 (copy trading) nem D-018 (momentum encerrado). v5b e v6 não são tocadas. Coleta desta máquina local, com IPv4 distinto da OCI, só POST `/info` gratuito, teto de 600 de peso por minuto, parada no primeiro erro ou HTTP 429. Papel, R$ 0, sem capital nem ordens (D-009).
+**Status:** **executado em 2026-12-23: PARAR** por margem estreita (G1 e G2 com +10,4% a.a. e Sharpe 0,55 no custo base). Veja o [relatório](../raw/processed/2026-12-23-hyperliquid-fator-tamanho-report.md), que também corrige a emenda abaixo: 51 moedas não têm *funding* na API em parte de 2023. Plano pré-registrado em 2026-12-23 **antes** de baixar o *funding* faltante e antes de qualquer simulação. Frente nova e separada, aberta pelo fundador ([D-019](../DECISIONS.md)). Não altera D-012 (copy trading) nem D-018 (momentum encerrado). v5b e v6 não são tocadas. Coleta desta máquina local, com IPv4 distinto da OCI, só POST `/info` gratuito, teto de 600 de peso por minuto, parada no primeiro erro ou HTTP 429. Papel, R$ 0, sem capital nem ordens (D-009).
 
 ## Pergunta
 Comprar BTC e ETH e vender uma cesta larga de altcoins médias, escolhidas só pelo volume na data, rende de forma estável de 2023 a 2026 depois de custos e *funding*? A ideia vem dos maiores vaults independentes ([Vaults de Referência](../wiki/vaults-referencia-hyperliquid.md)), mas sem escolher HYPE depois e sem ranking de momentum.
@@ -16,7 +16,7 @@ Comprar BTC e ETH e vender uma cesta larga de altcoins médias, escolhidas só p
 
 ## Emenda antes da coleta (2026-12-23)
 Ao montar a estimativa, sem nenhuma simulação, os dados em disco mostraram três fatos. Nenhum muda as regras de G1 e G2.
-- **A API só tem *funding* a partir de 2023-05-12**, para todas as moedas. O início em 2023-06-01 fica dentro do histórico.
+- **A API só tem *funding* a partir de 2023-05-12**, para todas as moedas. O início em 2023-06-01 fica dentro do histórico. *(Corrigido depois da coleta: vale para as moedas grandes; 51 moedas da faixa só têm taxas a partir de datas posteriores, ver o relatório.)*
 - **Até 2023-06-07 a API guarda uma taxa de 8 h a cada 8 h**, com magnitude cerca de 7× a horária. Somá-las por dia é correto. Taxas horárias desde 2023-06-08.
 - **Corrigido no coletor (`fetch_days` em `tools/hyperliquid/momentum_oos.py`):** a taxa da última hora de cada dia vence alguns milissegundos depois das 00:00 seguintes, e o pedido terminava às 00:00 exatas. O último dia de cada intervalo do cache antigo ficou sem essa hora. Agora:
   - o pedido vai até 00:00 + 1 h − 1 ms;

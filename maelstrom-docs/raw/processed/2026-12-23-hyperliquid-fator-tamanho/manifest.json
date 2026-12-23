@@ -1,0 +1,879 @@
+{
+ "utc": "2026-12-23T14:37:57.783231+00:00",
+ "git_ignored": [
+  "candles/",
+  "funding/"
+ ],
+ "counts": {
+  "candles": 0,
+  "funding": 216
+ },
+ "total_bytes": 35324736,
+ "aggregate_sha256": "7136e7186ef755e904e151a74deda146b83feb955216de8f44fb187e0e977c26",
+ "files": {
+  "funding/0G.json": {
+   "bytes": 101926,
+   "sha256": "2216148882d658f2a422d6f2236f9e013d486c8d53a3b07c29a7e69c21421b23"
+  },
+  "funding/AAVE.json": {
+   "bytes": 164077,
+   "sha256": "153c1f93d59a3d0ce7348cc1c72791dcc462ee9da9e6025a7d5fc0c93e90861a"
+  },
+  "funding/ACE.json": {
+   "bytes": 108624,
+   "sha256": "a92f74065acd05dfd5e70f6bffa822b50d05e6f3474fbd0a785dba79e966175d"
+  },
+  "funding/ADA.json": {
+   "bytes": 338244,
+   "sha256": "d354f7af553deba414165085ab5a70e3464f98a81efde80e728378f9bd868b42"
+  },
+  "funding/AERO.json": {
+   "bytes": 224407,
+   "sha256": "c815ff052c5543796874ab9aad60688629baf3a181a2d8e70d4f9d65bfe60c99"
+  },
+  "funding/AI.json": {
+   "bytes": 114538,
+   "sha256": "a24af832a4e52b2f5eba02c628740e721f8966230230aad99d4dac72fc4cd8d0"
+  },
+  "funding/AI16Z.json": {
+   "bytes": 127925,
+   "sha256": "92589a3e944710dd0fbc3ccc3eb5b3942a57b56de3082ef4d03c7a81c37c7b3b"
+  },
+  "funding/AIXBT.json": {
+   "bytes": 157813,
+   "sha256": "4c8d09d068b019549816ddaab6de9808ded1a0182674efbd61d5806a25344629"
+  },
+  "funding/ALGO.json": {
+   "bytes": 88192,
+   "sha256": "2ee6635329133d79c2671996fdadea344eb54e6a12c6e6ab36f0b875259f4a0d"
+  },
+  "funding/ALT.json": {
+   "bytes": 158307,
+   "sha256": "c52a39f99491a847e772a7a67c6dc6cc5cbbe8a4b57b7f1806403c0061f40651"
+  },
+  "funding/ANIME.json": {
+   "bytes": 80680,
+   "sha256": "f3243f7731135c7490898c911540afb76768e2db0bc7111a751d2e84541878e1"
+  },
+  "funding/APE.json": {
+   "bytes": 288670,
+   "sha256": "8dcf66b157870a36bb145a2069939787892eb76daaf46a5a13f96f81f8807792"
+  },
+  "funding/APT.json": {
+   "bytes": 577559,
+   "sha256": "a8b8d29daa607d632c121b928933ffa2d9d06e0c41043db5fb1b6e8e88273922"
+  },
+  "funding/AR.json": {
+   "bytes": 240659,
+   "sha256": "74e131d4af9f88966c6a0f22ad4170db42e61a75432c1f25065c5f61dd1b9b4e"
+  },
+  "funding/ARB.json": {
+   "bytes": 407514,
+   "sha256": "60564d9268889c5442ce64d17c6186d9d0dcdce3f42b0be371768ba99692932c"
+  },
+  "funding/ARK.json": {
+   "bytes": 49522,
+   "sha256": "cbbb9d6949320a8d4bef5224f974fa0a767ce1dc516bcdd897f7a4e9d58870b0"
+  },
+  "funding/ASTER.json": {
+   "bytes": 91186,
+   "sha256": "ffd8f75e293306faa80e79aafdabadeb6b10746cf7b8d28ea742b06347c51d6d"
+  },
+  "funding/ATOM.json": {
+   "bytes": 334711,
+   "sha256": "eaac73d3f8283983aa857e7ed036157be849502883357bf3544d4f68bd7c3bce"
+  },
+  "funding/AVAX.json": {
+   "bytes": 118423,
+   "sha256": "e8e11375c4067a8a17c677a125d622f885fade79d3403be07f66df01edc0511a"
+  },
+  "funding/AVNT.json": {
+   "bytes": 78608,
+   "sha256": "eebc6b94191d893e36f9bd667e67476541f80514f88978960963a985e4e47be0"
+  },
+  "funding/AXS.json": {
+   "bytes": 54132,
+   "sha256": "14242784bb3a29682405988e32295fe0d954c076db4212fb90be9fa2472c55c5"
+  },
+  "funding/AZTEC.json": {
+   "bytes": 50719,
+   "sha256": "55f1d364de537356694083af63fca8f297679755231b3ac9946384bec62cfb5c"
+  },
+  "funding/BADGER.json": {
+   "bytes": 26242,
+   "sha256": "724d7327b1f4e02d6fb7ec47e7e99e6d096619f4e84ec3aaae438f96edc1c819"
+  },
+  "funding/BANANA.json": {
+   "bytes": 27527,
+   "sha256": "157a13606173c669735dafbdaed9f122c34e95a03444caffa2a088f161e47dee"
+  },
+  "funding/BCH.json": {
+   "bytes": 693183,
+   "sha256": "c9dbfc4c3936ad3bd8704ea66a8b45c30b53b171a40235da543ed85a8caee9b4"
+  },
+  "funding/BERA.json": {
+   "bytes": 213163,
+   "sha256": "fc16bf51d98441970da2139043313d01f0fe77c256c7ed3323a9894f92a44e04"
+  },
+  "funding/BIGTIME.json": {
+   "bytes": 167992,
+   "sha256": "6be8142c15014400dbf58fbe78069c26667f74c9c70d769744cdae162f8638c7"
+  },
+  "funding/BIO.json": {
+   "bytes": 117689,
+   "sha256": "3d6118fbd0fb03a446fd4718b866df853550e42bd5b0ca61de03f5fc30c0aa9e"
+  },
+  "funding/BLAST.json": {
+   "bytes": 47481,
+   "sha256": "ed0b53e2df3dca80f00afa2982422d2ce53c9cc97bf4416174fc112845974c19"
+  },
+  "funding/BLUR.json": {
+   "bytes": 230135,
+   "sha256": "545608078391aaae9ee9bd981bc42cd5ae55c821c4f1ceb2c919317a4c231a31"
+  },
+  "funding/BLZ.json": {
+   "bytes": 101668,
+   "sha256": "ea12bd97686e4f790c037f4ab7d80a0935f6168802141d007cfa6f0e04bbe2f0"
+  },
+  "funding/BNB.json": {
+   "bytes": 109002,
+   "sha256": "9e488fe4f1fa31fee8caba51b2dc5ad15d650f037af6f3e47f89a9e56058c31d"
+  },
+  "funding/BNT.json": {
+   "bytes": 58755,
+   "sha256": "ba7d1653cd124149dd30b5d607953111bd6966fbf38160d72b7f37a9cde1148e"
+  },
+  "funding/BOME.json": {
+   "bytes": 155031,
+   "sha256": "51796577460302f4c9846f9e9c36f46a9d34a1d9ef2564116fca33e932f88e55"
+  },
+  "funding/BRETT.json": {
+   "bytes": 208596,
+   "sha256": "35756cec16ae2311e3cbbb83adbaee6491deca1539d2077ad970f40be932d70e"
+  },
+  "funding/BSV.json": {
+   "bytes": 52392,
+   "sha256": "3053e9c27afe5fa7dd455f0bb4325d2fd7c7b0b7748cd9ee86587522124bfc5b"
+  },
+  "funding/BTC.json": {
+   "bytes": 36676,
+   "sha256": "0abcb5e9b2048818669ac2979b8ca7e1801c6184566c2ebe809eb64f518c721a"
+  },
+  "funding/CAKE.json": {
+   "bytes": 26565,
+   "sha256": "cf3e7939976bd605898b778120abaa4cc3e116bb8b69e5b782942d7223b76bc4"
+  },
+  "funding/CASHCAT.json": {
+   "bytes": 31724,
+   "sha256": "9b469566c9db986d94e41ca4557bed22e4b22e3a94433d5ad09d31e0eb9699d5"
+  },
+  "funding/CC.json": {
+   "bytes": 161007,
+   "sha256": "36bca7f83fbcfb724190eb36b4dc244c797afa1a2fa3dc66f0fbe4d5475d3b3a"
+  },
+  "funding/CELO.json": {
+   "bytes": 69,
+   "sha256": "0543a8e19cf946b343e77ce96183e81b50ea50bfe65b3d81c6bbf3a5c06d3139"
+  },
+  "funding/CFX.json": {
+   "bytes": 276637,
+   "sha256": "f67fd5086d8b4b87fd93ee41a07306e9711cf7a0e340451bf165d3780ffb0397"
+  },
+  "funding/CHILLGUY.json": {
+   "bytes": 50408,
+   "sha256": "701b12f0bbe5e5bd66ef029b00813f7388ccd3bc778ec349578d680bcb4d54dc"
+  },
+  "funding/CHIP.json": {
+   "bytes": 136108,
+   "sha256": "215a53e4b60a0609ff1372af44a6129504d8a2f5363d0fff166d6f72d55866f0"
+  },
+  "funding/COMP.json": {
+   "bytes": 179492,
+   "sha256": "3c4111d2ca4c6d6faa5dbaaf2be3cc986dbcc88d55993e5d1554e1f044382751"
+  },
+  "funding/CRV.json": {
+   "bytes": 415441,
+   "sha256": "771c0b68f038c478e4fcb6047dbd62f389915553ea2a6e48ced39f6d9d4fda86"
+  },
+  "funding/CYBER.json": {
+   "bytes": 91166,
+   "sha256": "610e2d4b67a5a64254c7a084aa24e87bef8b9ec38ec259c48d0c4845b483c45f"
+  },
+  "funding/DASH.json": {
+   "bytes": 155429,
+   "sha256": "b095b2137b0d7eebcbeb7ec274135d54eae5cf07eccf064a96441bb6ebb66261"
+  },
+  "funding/DOGE.json": {
+   "bytes": 29478,
+   "sha256": "c3501b2723a04761634798ff5d67599caf16238bb1b2dd20c411d83a779a2ae4"
+  },
+  "funding/DOT.json": {
+   "bytes": 771678,
+   "sha256": "be8325adc48826e166593a0f8f805e36cf37fe61fc9aa7736533700bacdf8496"
+  },
+  "funding/DYDX.json": {
+   "bytes": 304449,
+   "sha256": "7fe8bd8f2deac6ba9ce931a85577cbb8f6e375b5653f731061b3d00941076846"
+  },
+  "funding/DYM.json": {
+   "bytes": 140516,
+   "sha256": "ed75824cb9b3cec38e0ff9470718b617951f80c09b962bb230a8868b4a9069f0"
+  },
+  "funding/EIGEN.json": {
+   "bytes": 333107,
+   "sha256": "3d8f4fde5f182aa8f89620a5f2c94244bab3e673ff9141a1d8f251ee12a15a9c"
+  },
+  "funding/ENA.json": {
+   "bytes": 121973,
+   "sha256": "81ad6912003e5f8edad7b4edfe70e7728c2eafb43df8200f9a3656b615582a5a"
+  },
+  "funding/ENS.json": {
+   "bytes": 206498,
+   "sha256": "536e145dbbf431c7939aca9975790718eaba68cf6ce3eeed18499e27673fb373"
+  },
+  "funding/ETC.json": {
+   "bytes": 205154,
+   "sha256": "2f5b6c461bcf4397534684635f728710cdc65a1119e2082e8055bccf513f4c97"
+  },
+  "funding/ETH.json": {
+   "bytes": 27246,
+   "sha256": "1e2dc62474b245ff5a162c56b555bb694cd53724f8a7431c4415d176b682fb8d"
+  },
+  "funding/ETHFI.json": {
+   "bytes": 449331,
+   "sha256": "c231631431802ffe49a635b0570ae5265e69e63fd235a7d6fe2021dbcc29fd04"
+  },
+  "funding/FARTCOIN.json": {
+   "bytes": 25291,
+   "sha256": "10a5ae0fb7679b564355462c3c35ae5bc9344adcb8b7c89c977dd65337395778"
+  },
+  "funding/FET.json": {
+   "bytes": 510670,
+   "sha256": "270bcb5d5fdf132ffa6f9c8c75027790492381c521dc6421aa8f3a978d38c43f"
+  },
+  "funding/FIL.json": {
+   "bytes": 330397,
+   "sha256": "ccb4d9c5e3740fe8a8dd76e29a9c75530a25456faceeacb5692120c29f209ab2"
+  },
+  "funding/FRIEND.json": {
+   "bytes": 50504,
+   "sha256": "d5c5f733c6f91fa3c4a5dd95e4674c6a75d9384afc3fe8e0b96e4c96813a5960"
+  },
+  "funding/FTM.json": {
+   "bytes": 44792,
+   "sha256": "a72bdc8e22539702219f0a37d8ddbe9bf6d28279e37ea94794419cfcf743ad6b"
+  },
+  "funding/FTT.json": {
+   "bytes": 47333,
+   "sha256": "768ec1b6e029b7607ed731da41da76f49372b2a0baab497db6f036af0a34734c"
+  },
+  "funding/FXS.json": {
+   "bytes": 93609,
+   "sha256": "42c567a2ec43a9b0ba4c35558c9bc09a24d99c622e1130237ef2b07280582d39"
+  },
+  "funding/GALA.json": {
+   "bytes": 131411,
+   "sha256": "d787b737db74211ae38649ee50d3caeadfb918665b6a5ad6d785bec08a7f032a"
+  },
+  "funding/GAS.json": {
+   "bytes": 54411,
+   "sha256": "483bf53e76c634b1a95352b684461b779111e53745cd5ee917cf7f4b942cc40d"
+  },
+  "funding/GMT.json": {
+   "bytes": 99349,
+   "sha256": "6e953f85f36d0e5f08ed9e1270ea94fd6a85d465a0549e3d3117df55487c8be2"
+  },
+  "funding/GMX.json": {
+   "bytes": 224372,
+   "sha256": "b6520122bdc9793af79e8ce5254d00532e9e667fee18828b2154817c1e5690f6"
+  },
+  "funding/GOAT.json": {
+   "bytes": 92529,
+   "sha256": "32b5b8914b64c7ba1f4b87a3822728c849e116285a68df7d3c033794d6fa37ba"
+  },
+  "funding/GRAM.json": {
+   "bytes": 95680,
+   "sha256": "58a19aa1292c20aa0b1f6d765f8a443217e024ff3ce317f19e2712f3b9dfcc76"
+  },
+  "funding/GRASS.json": {
+   "bytes": 355462,
+   "sha256": "859e8cbe4b4c6788b59ed3111029186a721b59d3390536a1740c4312cae98b2d"
+  },
+  "funding/GRIFFAIN.json": {
+   "bytes": 112985,
+   "sha256": "8406491718e9684528b1c6d214240743316dfc1eb31f0911d430fc97161a1aec"
+  },
+  "funding/HBAR.json": {
+   "bytes": 406426,
+   "sha256": "1ccdfce112b78619d267e95373f8c15149e4aabcae0fadc69e52752ad35aa72d"
+  },
+  "funding/HEMI.json": {
+   "bytes": 51979,
+   "sha256": "b23a62a30374b494f1e8a42ad9f5577c966f9bb820c3cc6d0267238f780d38af"
+  },
+  "funding/HPOS.json": {
+   "bytes": 89041,
+   "sha256": "b1d7f3e1f078c853b96953abe534ca56d7628fdc70935328d0c14a4de65f7bbc"
+  },
+  "funding/HYPER.json": {
+   "bytes": 48497,
+   "sha256": "cb154a5145336d8bf442b113223de0207e20f575199c48f2f5451398ca1c8e2a"
+  },
+  "funding/ICP.json": {
+   "bytes": 271720,
+   "sha256": "dbdc5fd446aa2b06440ab0bfb7b0c28384c4695653e1b4a03bb609bb3ac27891"
+  },
+  "funding/ILV.json": {
+   "bytes": 26705,
+   "sha256": "fef0af241d6fb820a0e4f3fd56d5fafb7d8799b7f2d77c5b1ec6db9566ef4223"
+  },
+  "funding/IMX.json": {
+   "bytes": 157983,
+   "sha256": "e5c356a8db6281f791f7a2d4e4055f792db18150d917b277bf4db564550ca742"
+  },
+  "funding/INIT.json": {
+   "bytes": 128326,
+   "sha256": "68eb7932c76c0338ca8e2d6e34130013c449c8f328051fb202f0e1a88f589849"
+  },
+  "funding/INJ.json": {
+   "bytes": 391209,
+   "sha256": "cc190f91dcca09b3362757812978d400f31bf9093d4a09987031b2e3c87be02b"
+  },
+  "funding/IO.json": {
+   "bytes": 87986,
+   "sha256": "7650bc7e7b5fa20d1c354ee3a05bea1ce9e22a922b20183d5c086652fd27c0c0"
+  },
+  "funding/IOTA.json": {
+   "bytes": 69,
+   "sha256": "ab3158dd16e77631efabc14bc10814b17779d14ad2e2f05b929f0e801c5c37ba"
+  },
+  "funding/IP.json": {
+   "bytes": 211427,
+   "sha256": "f32b9d599b2f023535011855659a69be063363fc27c4415aab82f725018ff400"
+  },
+  "funding/JELLY.json": {
+   "bytes": 7722,
+   "sha256": "dc2c3767f277c5971b79beb9ad1c0fccd0f42d0fd3f1a0a61334f3443fa1d4b8"
+  },
+  "funding/JTO.json": {
+   "bytes": 552422,
+   "sha256": "066ed8d68e625f31829c428af442e762ff47dac8b804b341b5579be99210a0d7"
+  },
+  "funding/JUP.json": {
+   "bytes": 598847,
+   "sha256": "8d3399b5fc0ea13ef028f8e5c8422c76ce33987a911113e77010abc28a09eb38"
+  },
+  "funding/KAITO.json": {
+   "bytes": 215471,
+   "sha256": "332b64c4de0a8d5e7f3d1b320f515869d869da73b5f6321f2b896a69703d0ee0"
+  },
+  "funding/KAS.json": {
+   "bytes": 27202,
+   "sha256": "edda5be2c229291501d3ef02d88b480f385bd69fe03e6ed80282cfbfaa4c2ba5"
+  },
+  "funding/LAUNCHCOIN.json": {
+   "bytes": 36112,
+   "sha256": "47d43ae401066dda6d8c0b9d85e1854e5b9fa3783a945e719658a92cc5e586c6"
+  },
+  "funding/LAYER.json": {
+   "bytes": 72226,
+   "sha256": "06189828e7aac7180bbd331d0f413dfe8689cbfab7b9e256b644adccb3a1540a"
+  },
+  "funding/LDO.json": {
+   "bytes": 446159,
+   "sha256": "d897b50f51d2de2841555238ff9dfaa2b53165ef51dd255f78784af59e5a7297"
+  },
+  "funding/LINEA.json": {
+   "bytes": 26485,
+   "sha256": "d9b1c269a805a0990da168afdef331168ab1e042424b5c3ae00be34c538a8937"
+  },
+  "funding/LINK.json": {
+   "bytes": 46314,
+   "sha256": "66e8d8df09d6f0665487a13e3096e8006ccddc3d0b7a5e550aab0e3e93b1bebc"
+  },
+  "funding/LISTA.json": {
+   "bytes": 46799,
+   "sha256": "e25677809b82615757753ebbbc67c75099a707cc6bd8772ee16ae00b2ba00864"
+  },
+  "funding/LOOM.json": {
+   "bytes": 27401,
+   "sha256": "b7e056788bd2cc8aa2e726e63a770aa656572603a7f93c37f47d5030b69e506a"
+  },
+  "funding/LTC.json": {
+   "bytes": 548168,
+   "sha256": "f7455b9990d6eb93c8cf4f298b7672b697120f0434bbeb0f20a98bb0737095bf"
+  },
+  "funding/MANTA.json": {
+   "bytes": 171777,
+   "sha256": "812aa1628fa349ea191203c7a95d1cb0213fc32ce12452fc1981536957838524"
+  },
+  "funding/MATIC.json": {
+   "bytes": 73639,
+   "sha256": "bdc9febaacd828b376c7290ec8dcdb32ed189f090a15433b52b0a935925a9604"
+  },
+  "funding/MAV.json": {
+   "bytes": 26848,
+   "sha256": "b5eff6a63651d971f1aa1cca10e5266b74ae4672d4dffeb0691c9eae7fd2d9ae"
+  },
+  "funding/ME.json": {
+   "bytes": 47732,
+   "sha256": "07e6b658ad93cfbcc5d42781739f2d21f3cabed69523e5f05748f264cc8c0702"
+  },
+  "funding/MEGA.json": {
+   "bytes": 70830,
+   "sha256": "e08cc6160cf7d165818ca43c5ec6ce569363433297b3bfadd7c0a993abececfd"
+  },
+  "funding/MELANIA.json": {
+   "bytes": 137248,
+   "sha256": "5a4eb3af3ae43cbaa9932be05526d6e2a78dfa4666a3e57c467bb7c50ec032a1"
+  },
+  "funding/MEME.json": {
+   "bytes": 180741,
+   "sha256": "7e48f2dee1ca421a432b62dc00c83ac0774a80223026f0ed1ddd1803509eccb2"
+  },
+  "funding/MERL.json": {
+   "bytes": 82223,
+   "sha256": "b9b50b9657d613711acea6c09b11bd7b1704e960fcab4037a9dea468ea644a6d"
+  },
+  "funding/MET.json": {
+   "bytes": 175296,
+   "sha256": "b44b06b071d84dcc1f846650cc0ced3c8b60f54dcd40fadc82c4b1309b03d475"
+  },
+  "funding/MEW.json": {
+   "bytes": 72774,
+   "sha256": "55561bc004e1dd55104a8cdbd2d5af221704bb10506986b64c14b27ac593f0a3"
+  },
+  "funding/MINA.json": {
+   "bytes": 130337,
+   "sha256": "b8d71d7d36529d7a4dd800ed3ac835dca6186a9994ed17666b7885821b713721"
+  },
+  "funding/MKR.json": {
+   "bytes": 333668,
+   "sha256": "76b5ebe7559ae99e1f5adb64ea72adc709ad8214778d1fd5346e19acdea8f95f"
+  },
+  "funding/MNT.json": {
+   "bytes": 110448,
+   "sha256": "4e3098869bac6c9f3c4cc89e048bc50d808e7080ac596ed32255b152f77d021f"
+  },
+  "funding/MON.json": {
+   "bytes": 166988,
+   "sha256": "f245174079658f029071951b3f02125aa23dcf2b9aeb829994f90caf15c60084"
+  },
+  "funding/MOODENG.json": {
+   "bytes": 162923,
+   "sha256": "b365bfc28f8a775c2414e7530d0d8031c8f2db601c30a51b5165781b98a538fb"
+  },
+  "funding/MORPHO.json": {
+   "bytes": 251433,
+   "sha256": "fbac17906dec588eaaf54a4b030a9e18073bd3f01077f9c4bfaab36c329f6e79"
+  },
+  "funding/MOVE.json": {
+   "bytes": 161229,
+   "sha256": "1019b5f74e50846634631f177e37e22bffedd5fd5101743bf2483426541ef510"
+  },
+  "funding/MYRO.json": {
+   "bytes": 51864,
+   "sha256": "84899c7d66247fea2f1215e275c389eb530ed8ed8090c6b3c681f3d5270aa529"
+  },
+  "funding/NEAR.json": {
+   "bytes": 278883,
+   "sha256": "762d576500f54823853dc2b42a7c05134346e3623c50242b92336177ec65f021"
+  },
+  "funding/NEIROETH.json": {
+   "bytes": 87793,
+   "sha256": "2948a4161b70b0eda3113ebaf74943ac4a4676d4d0695c48b78680009084a950"
+  },
+  "funding/NEO.json": {
+   "bytes": 137267,
+   "sha256": "bbd98d4eda4043e68eb31355a1ceeb3e5a27d6b995807c43c6d8e89db69e6637"
+  },
+  "funding/NFTI.json": {
+   "bytes": 24960,
+   "sha256": "83400f3f032f92f3e175eaed9586c16ce9c4fbdeb320908837ff9e626467f4df"
+  },
+  "funding/NIL.json": {
+   "bytes": 123680,
+   "sha256": "062b80e089c65286efe9b3c4c7ebb4b054301e44d675fdc0a184ae2fb185872e"
+  },
+  "funding/NOT.json": {
+   "bytes": 65968,
+   "sha256": "58fe4baf9c08311cff52cd961769332a37570d94c78367fdbff862e4f5804a08"
+  },
+  "funding/NTRN.json": {
+   "bytes": 54059,
+   "sha256": "fa0a46b5fab31a00895fb8a77c1d5392bfbbddd5fd6f39ae3b0405290575151d"
+  },
+  "funding/NXPC.json": {
+   "bytes": 26945,
+   "sha256": "c287946adebd12aec7f1f4f7d13da096bdb530c20a249a8c47a3386a304b99ba"
+  },
+  "funding/OGN.json": {
+   "bytes": 23511,
+   "sha256": "d5dafc47515dbf3081370aafe7ded08cfd61c05e4a2b6250ae1a9dcccac1cb6e"
+  },
+  "funding/OM.json": {
+   "bytes": 67461,
+   "sha256": "4a81db4a4e1ef2dc065434746a0f617a95be76cf48d06543058154b6464fa4c1"
+  },
+  "funding/OMNI.json": {
+   "bytes": 52868,
+   "sha256": "44f0ecce26ee57c66c6dfaad5c86516de83e5dbeb09748386afed4c395d0be2f"
+  },
+  "funding/ONDO.json": {
+   "bytes": 319444,
+   "sha256": "9b27c82eee66c96b54f25c9168ff6bc97cc891bd6d93738224a0ba7a53936ee6"
+  },
+  "funding/OP.json": {
+   "bytes": 483185,
+   "sha256": "5533aafab370ea664c6e7f7e1c7c531b3212a745b04979c57bce419995870979"
+  },
+  "funding/ORBS.json": {
+   "bytes": 27365,
+   "sha256": "a2bb3da26e962d953cc12fb0adde2a8102615e650a8159aa165dc3b325a5dba4"
+  },
+  "funding/ORDI.json": {
+   "bytes": 197804,
+   "sha256": "1e26ce03f0fa2d34bf1270b5fd4b736216a29cfd344e9968ddefed9f4c7ac1e4"
+  },
+  "funding/OX.json": {
+   "bytes": 76623,
+   "sha256": "f2003ebc43964a5d047a06414b462d4c5814b5980dde098b63fbf5efb1bd9c80"
+  },
+  "funding/PAXG.json": {
+   "bytes": 213884,
+   "sha256": "145487538a924ffcae9fc1e7611b86f2951ea1d15ac1cac40014390ea2c75289"
+  },
+  "funding/PENDLE.json": {
+   "bytes": 613138,
+   "sha256": "4880722c7e860dae230212d034179cd057fcc5410960e6197be1c2ed20ba4c44"
+  },
+  "funding/PENGU.json": {
+   "bytes": 307025,
+   "sha256": "505e0e29d6a8fba3fa2fbaa5f7b2f550891073f84a7a50f06755a89e57ff6db0"
+  },
+  "funding/PEOPLE.json": {
+   "bytes": 186331,
+   "sha256": "fa3b6ec83abead66a033252d8a638450e4d788cab0711b44bacbb114ca5cb8cf"
+  },
+  "funding/PIXEL.json": {
+   "bytes": 71690,
+   "sha256": "a29d024d785a061882623bb9a1a9edd7cadc1afa1917c3be128fc36fccb2add9"
+  },
+  "funding/PNUT.json": {
+   "bytes": 179843,
+   "sha256": "d22562c4b63ec624ff56c2854f6b99b228cfda86e6183509e5c47b74c1fc5302"
+  },
+  "funding/POL.json": {
+   "bytes": 169368,
+   "sha256": "7e1d8675a69ae8afa4c323f2ec086a804926f54c2e33e969e1c3e98398009a1d"
+  },
+  "funding/POLYX.json": {
+   "bytes": 94673,
+   "sha256": "f8d5462c1172cd099352e65994e4ad9d2742d0aeb3eefd26d86adabe32ac06dc"
+  },
+  "funding/PONS.json": {
+   "bytes": 10898,
+   "sha256": "7d75035aefff9a8391af6c265c2c1d720eb2c33e215ec6c8be69881b139be7dc"
+  },
+  "funding/POPCAT.json": {
+   "bytes": 173740,
+   "sha256": "bec54dc7a06c8feb58cacd364133bc6c538a001993369e81e21402f39ef58356"
+  },
+  "funding/PROMPT.json": {
+   "bytes": 50712,
+   "sha256": "4fc7eea2cea33abec410360c39b73ec308b0587ce1dd15d016ffdd0a37c9ae87"
+  },
+  "funding/PURR.json": {
+   "bytes": 287169,
+   "sha256": "54a569dbd66ad9cf5e21eccb195c21e64e418f04d3e6cd225ea68c8cb17ba7c3"
+  },
+  "funding/PYTH.json": {
+   "bytes": 227260,
+   "sha256": "83fa2e36d16b705910d2c910837e9c0156e84032dc3d5d38afa5ddd6cc734ed6"
+  },
+  "funding/RDNT.json": {
+   "bytes": 75894,
+   "sha256": "0fcca4ee6b766a152718a4d8a3272d50d260f2bda69ab7e06df8ab2fb7332951"
+  },
+  "funding/RENDER.json": {
+   "bytes": 213686,
+   "sha256": "2ede443896715746a57f9e13d51b085be88402aa6bee6176db69cc0c4eb5d46c"
+  },
+  "funding/REQ.json": {
+   "bytes": 48818,
+   "sha256": "017b7d175ddd7eec3c526b0833aad5af5f13d3bd9f5cc08da47d5a667acc1da0"
+  },
+  "funding/RESOLV.json": {
+   "bytes": 160337,
+   "sha256": "10e0d71b2950e3851042ab69cee1e1cfe85b58cae995535f843bd329c7044f0e"
+  },
+  "funding/REZ.json": {
+   "bytes": 54089,
+   "sha256": "1440163ce0b5cbbb284ab5a96fb6cafba59d24df10ed5276c7263877d4299bd9"
+  },
+  "funding/RLB.json": {
+   "bytes": 88034,
+   "sha256": "e91c48229852b1a49459405ce24d51e207569ae4ef074bf69dbf88716df698b5"
+  },
+  "funding/RNDR.json": {
+   "bytes": 70793,
+   "sha256": "caf2bb697d84b0a781dbb14dbac611cc5a2cc8c182d9ffece94eb726b65d70c5"
+  },
+  "funding/RSR.json": {
+   "bytes": 68,
+   "sha256": "3f03f90171554d3d2134b235f341577d9db3405aa0bac82e460d03ce1d0dbee2"
+  },
+  "funding/RUNE.json": {
+   "bytes": 293483,
+   "sha256": "d9390733bf035d4b48f7091c0b6fd41885c724d4cba72ca6ec29d6dbafaa5902"
+  },
+  "funding/S.json": {
+   "bytes": 126843,
+   "sha256": "371f48527c6c8a1a8ada33e79c5d3dba424362fe7a5c0d76a301933c34ec7830"
+  },
+  "funding/SAGA.json": {
+   "bytes": 114967,
+   "sha256": "a4b98e34fd37d9c4a25530d7dff0aa62cdcda0dd2fdb1ee62ea5061991a7d8a8"
+  },
+  "funding/SAND.json": {
+   "bytes": 27308,
+   "sha256": "8e2e101085e530aec790e721d87c1c475065c6a55d8dc9bc65f1cba8507bb840"
+  },
+  "funding/SCR.json": {
+   "bytes": 26113,
+   "sha256": "e5da9d5d4006159a1f76da2af5100e00bcfba39e621c62a6f5ec43f335afc221"
+  },
+  "funding/SEI.json": {
+   "bytes": 431918,
+   "sha256": "e947aa7f3b91eb76d3c4766c03772dcce58b320364070867bdab6add29ad27c1"
+  },
+  "funding/SHIA.json": {
+   "bytes": 50605,
+   "sha256": "c68a9b68f2bf9e62fca0c157719c147538bbf018970687f06a40efcf1bc8e307"
+  },
+  "funding/SKR.json": {
+   "bytes": 76409,
+   "sha256": "b05f38e0abe7f72c9640ebe09d0c521dc58c233ed29b01ddbeb687b8feb184e6"
+  },
+  "funding/SKY.json": {
+   "bytes": 57854,
+   "sha256": "8fdfb542e3259840b58b3d8aaa1f5796fdec7896d0d201a087941ee6048fbcb9"
+  },
+  "funding/SNX.json": {
+   "bytes": 137553,
+   "sha256": "c1ee359a71f3f4ec1d668fead0159daff662074eae2d5c818ed3636cffd0fbbc"
+  },
+  "funding/SOPH.json": {
+   "bytes": 10861,
+   "sha256": "f093332285f812d1b8a074c180e1b00aed9e96abe28e4ccdfcbecba8b0459ddc"
+  },
+  "funding/SPX.json": {
+   "bytes": 400768,
+   "sha256": "d8b398d9f9020d1f1e95c5cc15127e54568a8a5fd8b5e4aeb5284b69ef0f3eb4"
+  },
+  "funding/STABLE.json": {
+   "bytes": 137824,
+   "sha256": "f8f6b00b8ce14c5c97c814b4bd727ee44618f0bc54863638506959041ec4ca28"
+  },
+  "funding/STBL.json": {
+   "bytes": 25671,
+   "sha256": "08bcf0534728d02b60336678d7e424a22efc41d2ddb214d4d93f7052d12dc9c0"
+  },
+  "funding/STG.json": {
+   "bytes": 93382,
+   "sha256": "3aef84a63c971d66cbaa5d689bb21ef0a17338b1e8c6fedea7fc724200cdcade"
+  },
+  "funding/STRAX.json": {
+   "bytes": 27327,
+   "sha256": "cbeb4b5f294f2e4dc92b573a54d82876b77cff0c79d830840f21e55621bbe06b"
+  },
+  "funding/STRK.json": {
+   "bytes": 318919,
+   "sha256": "8107600384011eb596c3a675935893390cf44e6442f3d293cb8e08e5ba15d602"
+  },
+  "funding/STX.json": {
+   "bytes": 263012,
+   "sha256": "20d557c00cb15320bd7a60afd787fd72802ae271117c1ebd3392d7f8b7a44bc6"
+  },
+  "funding/SUPER.json": {
+   "bytes": 26282,
+   "sha256": "8de28079cf408143513c75e81c77a8ac47d391b8c61d595db766180a9eaefcb1"
+  },
+  "funding/SUSHI.json": {
+   "bytes": 115981,
+   "sha256": "d10f1a678f48e16bd0eb8d795d818228781e12b97c1b49eb05d9089d38cc7cd0"
+  },
+  "funding/SYRUP.json": {
+   "bytes": 93205,
+   "sha256": "b831b3650907d523bf3a9d7f16d8cf18ec54adb5d6b3f17c088e1242bc638cfc"
+  },
+  "funding/TAO.json": {
+   "bytes": 219302,
+   "sha256": "ea69bd86cbcff7f2ea4ddf68e9d0c4343a2bcadc9e335cbbf73a82d7359b5bc6"
+  },
+  "funding/TIA.json": {
+   "bytes": 359889,
+   "sha256": "3093748a35eb7236334d3962b06c3bf980f19e28320b9e19bdfbac9e7eeb8ef3"
+  },
+  "funding/TNSR.json": {
+   "bytes": 45444,
+   "sha256": "4b3814ae6085a2848927bb59eee0f675e60f7984493dca691993e7dbb42b0ad9"
+  },
+  "funding/TON.json": {
+   "bytes": 463895,
+   "sha256": "f53f5ff21b5e32247ce13dddeb99506a86d332ff86984530e6bdf6a75390551e"
+  },
+  "funding/TRB.json": {
+   "bytes": 227586,
+   "sha256": "055b2bd528df7cad7f660e4a5232a4160da7c276633e0ed88b79de8f212c3b4e"
+  },
+  "funding/TRUMP.json": {
+   "bytes": 156789,
+   "sha256": "e4617b28a55c1a61191ae6cd6026086d32492154a0b5894fcef59f54fbf1a712"
+  },
+  "funding/TRX.json": {
+   "bytes": 677969,
+   "sha256": "ed5a50fde8e575fd922cbf6f17225cdb367426a036f6a7888f896045cacc02a5"
+  },
+  "funding/TST.json": {
+   "bytes": 51413,
+   "sha256": "94127197664bd614ff9a74aa7a5c5936701fe1da0f08851cdbd617cc6205f637"
+  },
+  "funding/TURBO.json": {
+   "bytes": 166190,
+   "sha256": "05e7d621265aca8eee9368f5b3d7308c4367ce0e2825da250f55a59b6f26c39f"
+  },
+  "funding/UMA.json": {
+   "bytes": 26833,
+   "sha256": "91b565ab811b4e8f90133387b437e2a0da7bd93da7daf3e03b0d1c55a18cec57"
+  },
+  "funding/UNI.json": {
+   "bytes": 489113,
+   "sha256": "b22b25377382e26c0d011bf9d08177d9407d6d1b9b6d6c14524eb7f79e9387a5"
+  },
+  "funding/UNIBOT.json": {
+   "bytes": 72737,
+   "sha256": "79fa82b384ff00892d8c82f0f6de72eb58494abdb3612d000a728885606c3ae4"
+  },
+  "funding/USELESS.json": {
+   "bytes": 52015,
+   "sha256": "040bcd7381c923df835851fd5548562463fc6b25de7f6368819ffa707e2c99af"
+  },
+  "funding/USTC.json": {
+   "bytes": 68977,
+   "sha256": "a09242f181fb36df1106787102b67cd5b1f4e7236d1499e80fd7c094da4ec339"
+  },
+  "funding/USUAL.json": {
+   "bytes": 54167,
+   "sha256": "8a5a7ac49471d5e12e053246c574f311705a3feced443fb3f12c03ee54d2a98d"
+  },
+  "funding/VINE.json": {
+   "bytes": 91710,
+   "sha256": "02a5b6a513e5e1543fba76009f56f8ecbb69c4789cefc4de9d0144acd3373fdb"
+  },
+  "funding/VIRTUAL.json": {
+   "bytes": 290347,
+   "sha256": "0d62d9bc327c6ca2aab0328cf2415eb147ad2dd7cf11e1a3c6bf58ac80993c66"
+  },
+  "funding/VVV.json": {
+   "bytes": 64253,
+   "sha256": "8c0fb2b8dd50b799c82c23c653092cea2ee5a25d1d04025c54cea0cdeb3525d3"
+  },
+  "funding/W.json": {
+   "bytes": 166029,
+   "sha256": "f86bff86d05c739cb2bb84c0cdba178df360d6a5187f91bf8a0f0cd947a7dd51"
+  },
+  "funding/WCT.json": {
+   "bytes": 26367,
+   "sha256": "fd2e682d20c58e16a9db3cce98568383c859e809fa7a0a9f6fedb391e5fa9f99"
+  },
+  "funding/WIF.json": {
+   "bytes": 271847,
+   "sha256": "8d988595a717f972aeb62dbda8746d1cd9bbe98178165c6c54e19a802909ba56"
+  },
+  "funding/WLD.json": {
+   "bytes": 173726,
+   "sha256": "c11ef46de95d067d6e36c955977c46453ebe0647dbd1c3324b402b58d84a3df2"
+  },
+  "funding/WLFI.json": {
+   "bytes": 164536,
+   "sha256": "175857fce9203fa61bf967d4a6a589325781ec6f9316c819eb9ca9f1a1aca742"
+  },
+  "funding/XAI.json": {
+   "bytes": 152083,
+   "sha256": "1a606161a8dde062e353489a1b6307665d7403378d7f7266a3337f994dbabe98"
+  },
+  "funding/XLM.json": {
+   "bytes": 389694,
+   "sha256": "3b07d67e8b554f2cfa287748a6f0566bdc8b990b92cf0e662a0cb4d827c109e6"
+  },
+  "funding/XMR.json": {
+   "bytes": 3413,
+   "sha256": "ee70cf4a4e0b094a70b081a98b8f44f7a8cff91ebd247d99806fc89307d4a430"
+  },
+  "funding/XRP.json": {
+   "bytes": 146851,
+   "sha256": "940ed596b38017b31050a00ac2b989be4c9b72d2798ec1ef7b95ccef09291cd9"
+  },
+  "funding/XTEN.json": {
+   "bytes": 11181,
+   "sha256": "03c3894f328d97342c59c65b21165289f3a97e24c489ba4c7add05566fd0de81"
+  },
+  "funding/YGG.json": {
+   "bytes": 48129,
+   "sha256": "d03e83effcaa001e23fcd6ce770d7cbb512811c32a80175164d13522f9dd4a88"
+  },
+  "funding/ZEC.json": {
+   "bytes": 68,
+   "sha256": "dfaa1f72cf8265b56eb02995dcf0512bcfc4bc4fe5c5c1c904079f00a220b73b"
+  },
+  "funding/ZEN.json": {
+   "bytes": 142097,
+   "sha256": "70cb41159d9a75787008a93cae517f49c4dc88a38585a357c2e4ff51bef7787f"
+  },
+  "funding/ZEREBRO.json": {
+   "bytes": 71979,
+   "sha256": "695f30a797bff86115a5c4c36daa320bca48a6064ec9063ef9f2e3c85a530dcb"
+  },
+  "funding/ZETA.json": {
+   "bytes": 131644,
+   "sha256": "6fae8c7bc1f8349e2992cce91e664cb145e354411148fe683b9f3e8e84e36b92"
+  },
+  "funding/ZK.json": {
+   "bytes": 162813,
+   "sha256": "f5c87eef150d9ff3986cd666f2a473c304adaa56368353957f1011b796d95ffd"
+  },
+  "funding/ZORA.json": {
+   "bytes": 93093,
+   "sha256": "96039c19549370d3209eba9d82198dfcaf4eb396afb101fe98d81cb7d282d05a"
+  },
+  "funding/ZRO.json": {
+   "bytes": 417889,
+   "sha256": "9d87869da98e9b67450a818da6b28ffdd45cf5dacc0aeb0f5ae71f89ae7e8807"
+  },
+  "funding/kBONK.json": {
+   "bytes": 289254,
+   "sha256": "459d60bff9ad263e78508c261102ae5c3ac9b49f8bdbb263e868d709160d6e97"
+  },
+  "funding/kFLOKI.json": {
+   "bytes": 375270,
+   "sha256": "dfbd738e4b5c353bfe9b0721b0140777bb99182e14d8dcba49a7e074e63f0073"
+  },
+  "funding/kLUNC.json": {
+   "bytes": 118005,
+   "sha256": "6f2743d0164884fa717daf9a4738f8f9387bbc9b1cac1845e55c32670dc391b7"
+  },
+  "funding/kNEIRO.json": {
+   "bytes": 46414,
+   "sha256": "2e8cc89ca877be25b1b8994b02cddb4541a95d5c5fe78a016aa2ee4eb9ffff7d"
+  },
+  "funding/kPEPE.json": {
+   "bytes": 27413,
+   "sha256": "90f89b3aaba1d7f5d076c35d79ffac62344b733dd76177e23a15a3f921124b0c"
+  },
+  "funding/kSHIB.json": {
+   "bytes": 599828,
+   "sha256": "a0823125c97d42c498cd6ecab55f233daa0ae2f8c545771d3cd82b77256caa64"
+  }
+ }
+}
