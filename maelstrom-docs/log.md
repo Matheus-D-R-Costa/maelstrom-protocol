@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — momentum lento autorizado (D-018) (2026-12-23)
+
+O fundador autorizou um único teste final offline de momentum lento ([D-018](DECISIONS.md)), com zero consultas e sobre os 27,2 MB já coletados: S1 (M2 no Top 10 com retorno de 30 dias e troca a cada 14 dias) e S2 (3 compradas no Top 10 contra 5 vendidas nas posições 11–20, marcada como hipótese pós-diagnóstico, que no máximo aprova um shadow futuro). Sem busca em grade. Se S1 não passar e S2 não for candidata, a frente de momentum é encerrada. O [plano](plans/2026-12-23-hyperliquid-momentum-lento.md) foi pré-registrado antes de qualquer simulação.
+
 ## Registro exploratório — Mapa de caminhos alternativos pós-`v6` (2026-12-22)
 
 A pedido do fundador, adicionada a seção de hipóteses conceituais pós-`v6` em [Motor Consolidado Multi-Bloco](wiki/motor-consolidado-multibloco-hyperliquid.md) sem alterar `D-012` nem `D-015`: caso `v5b` e `v6` falhem nos 30 dias, evita-se uma `v7` incremental de copy contínuo e mapeiam-se três rupturas distintas para eventual decisão explícita futura — (1) Força Relativa Assimétrica Lenta + execução *maker* (testável *offline* nos 27,2 MB de 2023–2026 já coletados), (2) Sniper de Confluência Rara + Alta Convicção (avaliável nos logs de 30 dias de `v5b`/`v6`) e (3) mudança de arena para [Mercados de Previsão (Polymarket)](wiki/mercados-predicao-multichain.md) ou produto/infraestrutura via [Builder Code](wiki/monetizacao-hyperliquid.md). Nenhuma coleta, código ou reabertura autorizada.
