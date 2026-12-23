@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Arbitragem de *funding* Hyperliquid × Binance: INCONCLUSIVO (2026-12-23)
+
+Executada a Etapa A de [D-021](DECISIONS.md), com o script `tools/hyperliquid/funding_xex.py` e os testes commitados antes da coleta. Hyperliquid: zero consultas. Binance, desta máquina local: piloto BTC (5 consultas; taxas de 8 h), 153 consultas de velas e 687 de *funding*, total de 845 (838 com 200 e 7 símbolos inexistentes), sem 429. Os brutos ficam fora do git, com `manifest.json`. Das 154 moedas do Top 30, 146 passaram na identidade por preço. De 2023-05-14 a 2026-12-21, em 1,0×: X1 maker +17,0% a.a. e X2 maker +15,1%, com metades e anos positivos; X1 taker +7,1% e X2 taker +8,8%, com a segunda metade negativa. Nada passou dos 20% (maker) nem dos 15% (taker), e o maker ficou acima do piso de PARAR: **INCONCLUSIVO**. O |*spread*| mediano caiu de 25,7% a.a. (2023) para 5,3% (2026), e 2025–2026 ficaram perto de zero no maker. A Etapa B não é justificada sem PASSAR. [Relatório](raw/processed/2026-12-23-funding-cross-exchange-report.md).
+
 ## Arbitragem de *funding* entre exchanges autorizada (D-021) (2026-12-23)
 
 Junto com o encerramento do fator tamanho (D-020), o fundador abriu uma frente nova *kill-fast* ([D-021](DECISIONS.md)): medir de 2023 a 2026 o *spread* de *funding* perp × perp entre a Hyperliquid (cache em disco, zero consultas novas) e a Binance Futures (Bybit se houver bloqueio), com as regras X1/X2, custos de 12 e 40 bps nas 4 pernas e eficiência de 0,67× e 1,0×. O [plano](plans/2026-12-23-funding-cross-exchange.md) foi pré-registrado antes de baixar qualquer dado da 2ª exchange. Fixa o mapeamento de símbolos, a conferência de identidade por preço (mediana ≤ 2%) e a leitura do critério. Medido antes, só na estrutura do cache: o Top 30 point-in-time teve 154 moedas, e o cache da Hyperliquid cobre ~74% dos dias-moeda do Top 30 em 2024–2026 e ~50% em 2023.

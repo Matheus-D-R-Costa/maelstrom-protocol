@@ -309,7 +309,7 @@ def analyze() -> dict[str, Any]:
                 res[f"{v}|{cname}|{eff}"] = {**m, "top_coin": max(m["contrib"], key=m["contrib"].get, default=None),
                                              **{k: val for k, val in sim.items() if k not in ("rets", "contrib")}}
     out = {"start_day": days[start], "last_day": days[-1], "eval_days": len(days) - start,
-           "universe": len(coins), "delisted": sum(1 for c in meta["coins"] if c["delisted"] and c in coins),
+           "universe": len(coins), "delisted": sum(1 for c in meta["coins"] if c["delisted"] and c["name"] in coins),
            "identity_ok": len(ok), "excluded": {c: ident[c] for c in coins if not ident[c]["ok"]},
            "identity": {c: ident[c]["median_gap"] for c in ok},
            "coverage_top30_eligible": {y: {"eligible": a, "total": b} for y, (a, b) in sorted(coverage.items())},

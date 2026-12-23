@@ -1,0 +1,38 @@
+{
+ "runs": [
+  {
+   "utc": "2026-12-23T14:50:17.949695+00:00",
+   "kind": "pilot",
+   "calls": 5,
+   "weight": 14,
+   "status_counts": {
+    "200": 5
+   },
+   "stop": null,
+   "coins": 1
+  },
+  {
+   "utc": "2026-12-23T14:52:57.336234+00:00",
+   "kind": "klines",
+   "calls": 153,
+   "weight": 1530,
+   "status_counts": {
+    "200": 146,
+    "400": 7
+   },
+   "stop": null,
+   "coins": 154
+  },
+  {
+   "utc": "2026-12-23T15:04:40.341991+00:00",
+   "kind": "funding",
+   "calls": 687,
+   "weight": 687,
+   "status_counts": {
+    "200": 687
+   },
+   "stop": null,
+   "coins": 146
+  }
+ ]
+}
