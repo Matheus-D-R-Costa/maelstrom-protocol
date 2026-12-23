@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Arbitragem de *funding* entre exchanges autorizada (D-021) (2026-12-23)
+
+Junto com o encerramento do fator tamanho (D-020), o fundador abriu uma frente nova *kill-fast* ([D-021](DECISIONS.md)): medir de 2023 a 2026 o *spread* de *funding* perp × perp entre a Hyperliquid (cache em disco, zero consultas novas) e a Binance Futures (Bybit se houver bloqueio), com as regras X1/X2, custos de 12 e 40 bps nas 4 pernas e eficiência de 0,67× e 1,0×. O [plano](plans/2026-12-23-funding-cross-exchange.md) foi pré-registrado antes de baixar qualquer dado da 2ª exchange. Fixa o mapeamento de símbolos, a conferência de identidade por preço (mediana ≤ 2%) e a leitura do critério. Medido antes, só na estrutura do cache: o Top 30 point-in-time teve 154 moedas, e o cache da Hyperliquid cobre ~74% dos dias-moeda do Top 30 em 2024–2026 e ~50% em 2023.
+
 ## Hyperliquid — fator tamanho encerrado (D-020) (2026-12-23)
 
 O fundador aceitou o veredito PARAR do [fator tamanho G1/G2](raw/processed/2026-12-23-hyperliquid-fator-tamanho-report.md), sem usar o recorte 2024–2026 escolhido depois do resultado, e encerrou a frente ([D-020](DECISIONS.md)). Os 216 arquivos brutos de *funding* (35,3 MB) seguem fora do git; o `manifest.json` guarda contagem e SHA-256 (agregado `7136e718…`). Nenhuma frente nova abre sem aval do fundador. v5b e v6 seguem intocadas na OCI.
