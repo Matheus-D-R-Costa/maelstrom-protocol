@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hyperliquid — fator tamanho aberto (D-019) (2026-12-23)
+
+O fundador abriu uma frente nova e separada ([D-019](DECISIONS.md)), sem alterar D-012 nem D-018: testar de 2023 a 2026 a compra de BTC e ETH contra a venda de uma cesta igual das altcoins nas posições 31–70 por volume de 30 dias (G1), e a mesma carteira sem vendidos com *funding* de 7 dias abaixo de −20% a.a. (G2), trocando a cada 30 dias. O [plano](plans/2026-12-23-hyperliquid-fator-tamanho.md) foi pré-registrado antes de baixar o *funding* faltante. Medido só na estrutura das velas: a faixa 31–70 fica completa a partir de 2023-06-01, primeiro dia com 70 moedas elegíveis.
+
 ## Hyperliquid — momentum lento S1/S2: PARAR, frente de momentum encerrada (2026-12-23)
 
 Executado o teste final offline de [D-018](DECISIONS.md), com zero consultas, depois de conferir os 355 arquivos brutos contra o `manifest.json`. O script `tools/hyperliquid/momentum_slow.py` e os testes foram commitados antes da execução, e as análises anteriores ficaram idênticas byte a byte após a generalização de `momentum.py`. De 2023-01-31 a 2026-12-21 (1.420 dias), no custo base: S1 +5,4% a.a., Sharpe 0,32, 2 de 4 anos positivos, FARTCOIN com 79% do ganho; S2 +6,2% a.a., Sharpe 0,35, 2 de 4 anos positivos. No maker, S1 +11,3% e S2 +12,2% (Sharpe ≤ 0,52). Giro ~146× em 4 anos. Nenhuma rota passou e S2 não ficou candidata a shadow: **PARAR**, e a frente de momentum fica encerrada. *Funding* faltante (857 posição-dias na S2) foi contado como 0, e o pior caso estimado não muda o veredito. [Relatório](raw/processed/2026-12-23-hyperliquid-momentum-lento-report.md).
