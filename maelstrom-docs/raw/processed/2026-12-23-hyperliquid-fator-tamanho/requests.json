@@ -1,0 +1,16 @@
+{
+ "runs": [
+  {
+   "utc": "2026-12-23T12:24:46.683440+00:00",
+   "kind": "funding-pilot",
+   "calls": 17,
+   "weight": 700,
+   "status_counts": {
+    "200": 17
+   },
+   "stop": null,
+   "coins": 2,
+   "max_weight_per_minute": 960
+  }
+ ]
+}

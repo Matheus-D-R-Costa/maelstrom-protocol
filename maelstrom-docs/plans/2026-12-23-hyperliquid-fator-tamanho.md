@@ -23,6 +23,7 @@ Ao montar a estimativa, sem nenhuma simulação, os dados em disco mostraram tr�
   - no cache do momentum, o último dia de cada intervalo não conta como coberto e é baixado de novo para a pasta deste teste.
 - **Contagem de lacunas:** são contados os dias de posição sem nenhuma taxa e os com menos taxas que o esperado (24 por dia desde 2023-06-08; 3 antes).
 - **Orçamento medido:** 214 moedas passam pela faixa 31–70 (50 delistadas). Faltam 55.221 dias-moeda de *funding* em 216 moedas, cerca de **2.917 consultas e 124.600 de peso**, perto de **4 horas** a ≤ 600 de peso por minuto. Acima do limite de ~1.000 consultas e ~90 minutos, então a coleta **aguarda aprovação do fundador**.
+- **Aprovação (2026-12-23):** o fundador aprovou a coleta com teto de **960 de peso por minuto**, porque o IP local não tem outro serviço competindo. Primeiro um piloto de 2 moedas (0G ativa e AI delistada: 17 consultas, todas 200); parada imediata no primeiro erro ou 429; depois de um 429, retomar do cache com teto de 750.
 
 ## Universo point-in-time
 - Ranking diário por volume em dólar dos 30 dias anteriores (Σ fechamento × volume), só moedas com fechamento nos 30 dias. É o mesmo ranking de `universe.json`.
