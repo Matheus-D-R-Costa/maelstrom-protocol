@@ -172,5 +172,61 @@ class Selection(unittest.TestCase):
             self.assertEqual((ents[0]["token"], ents[0]["payout"]), ("tY", 1.0))
 
 
+class StopRule(unittest.TestCase):
+    def client(self, d, answers):
+        c = iw.Client(Path(d), pause=0)
+        seq = iter(answers)
+        c._fetch = lambda url, params: next(seq)
+        return c
+
+    def setUp(self):
+        self._sleep = iw.time.sleep
+        iw.time.sleep = lambda s: None
+
+    def tearDown(self):
+        iw.time.sleep = self._sleep
+
+    def test_timeout_retries_then_ok(self):
+        with tempfile.TemporaryDirectory() as d:
+            to = (503, '{"code":"request_timeout"}')
+            c = self.client(d, [to, to, to, (200, '{"x":1}')])
+            self.assertEqual(c.get("u", {}, "l"), {"x": 1})
+            self.assertEqual(c.n, 4)
+
+    def test_timeout_persistent_fails_item_and_streak_stops(self):
+        with tempfile.TemporaryDirectory() as d:
+            to = (503, '{"code":"request_timeout"}')
+            c = self.client(d, [to] * 12)
+            for k in range(2):
+                c.item(Path(d) / f"i{k}.json", lambda: c.get("u", {}, "l"))
+                self.assertTrue(json.loads((Path(d) / f"i{k}.json").read_text())["failed"])
+            with self.assertRaises(SystemExit):
+                c.item(Path(d) / "i2.json", lambda: c.get("u", {}, "l"))
+
+    def test_success_resets_streak(self):
+        with tempfile.TemporaryDirectory() as d:
+            to = (503, '{"code":"request_timeout"}')
+            c = self.client(d, [to] * 4 + [(200, "{}")] + [to] * 4)
+            c.item(Path(d) / "a.json", lambda: c.get("u", {}, "l"))
+            c.item(Path(d) / "b.json", lambda: c.get("u", {}, "l"))
+            c.item(Path(d) / "c.json", lambda: c.get("u", {}, "l"))
+            self.assertEqual(c.streak, 1)
+
+    def test_other_5xx_and_429_stop(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = self.client(d, [(500, "x"), (502, "y")])
+            with self.assertRaises(SystemExit):
+                c.get("u", {}, "l")
+            c = self.client(d, [(429, "")])
+            with self.assertRaises(SystemExit):
+                c.get("u", {}, "l")
+            c = self.client(d, [(500, "x"), (200, "[]")])
+            self.assertEqual(c.get("u", {}, "l"), [])
+
+    def test_4xx_returns_none(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(self.client(d, [(422, "bad")]).get("u", {}, "l"))
+
+
 if __name__ == "__main__":
     unittest.main()

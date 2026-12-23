@@ -184,6 +184,19 @@ O fundador aprovou a coleta completa **na OCI**, em diretório separado (`~/poly
   - das compras de pelo menos US$ 10 mil vistas nos negócios baixados, até 200 carteiras sorteadas recebem uma consulta da primeira atividade;
   - é "nova" se essa atividade foi até 7 dias antes da aposta.
 
+## Emenda 3: tratamento do 503 `request_timeout` (2026-12-23, aprovada pelo fundador)
+
+**O que aconteceu:** a coleta parou depois de 273 consultas (271 OK), pela regra vigente. A segunda página de posições de um mercado grande (o 13º da amostra de formação) deu 503 duas vezes seguidas, mesmo com a nova tentativa depois de 5 s. A resposta trazia `"code":"request_timeout","retryable":true`: era a consulta estourando o tempo no servidor, não bloqueio nem limite de ritmo.
+
+**Nova regra, só para 503 `request_timeout`:**
+- até 3 novas tentativas, depois de 10, 30 e 60 s;
+- se ainda falhar, o item (mercado, carteira ou mercado do seguidor) é gravado como **falho**, pulado e contado no relatório;
+- a coleta só para se 3 itens seguidos falharem.
+
+O resto continua igual: 429 para na hora; outro 5xx tem uma nova tentativa depois de 5 s e, se repetir, para; 4xx de parâmetro é registrado e a coleta segue.
+
+**Na análise:** itens falhos ficam fora das candidatas e do ranking. Na fração *maker*, contam como "desconhecida" e excluem a carteira. No seguidor, aparecem com status "falhou". O relatório informa quantos falharam por etapa e se a falha se concentra em mercados gigantes.
+
 ## Limites esperados
 - **Viés de sobrevivência:** carteiras que pararam de operar ficam com poucas entradas no teste. A medida é por entrada, não por carteira.
 - **Proxies:** a Polymarket usa carteiras proxy. Uma pessoa pode ter várias carteiras, o que dilui a recorrência.

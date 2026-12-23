@@ -7,7 +7,9 @@ A coleta é retomável: cada item vira um arquivo JSON, e itens já gravados sã
 biblioteca padrão, para rodar na OCI sem instalar nada.
 
 Regra de parada (aprovada pelo fundador): 4xx de parâmetro → registra e segue; 429 → para; 5xx ou falha de
-rede → uma nova tentativa após 5 s, e se repetir, para. Teto global de consultas: CALL_CAP.
+rede → uma nova tentativa após 5 s, e se repetir, para. Emenda 3: 503 `request_timeout` → novas tentativas após
+10, 30 e 60 s; se ainda falhar, o item é gravado como falho e pulado; 3 itens falhos seguidos → para.
+Teto global de consultas: CALL_CAP.
 """
 from __future__ import annotations
 
@@ -67,11 +69,20 @@ TRADE_KEYS = ("proxy_wallet", "token_id", "side", "price", "size", "timestamp")
 
 # ----------------------------------------------------------------------------- cliente
 
+TIMEOUT_WAITS = (10, 30, 60)
+MAX_FAIL_STREAK = 3
+
+
+class ItemFailed(Exception):
+    """503 request_timeout persistente: o item é pulado e contado (Emenda 3)."""
+
+
 class Client:
     def __init__(self, root: Path, cap: int = CALL_CAP, pause: float = PAUSE):
         self.log = root / "requests.jsonl"
         self.n = sum(1 for _ in self.log.open()) if self.log.exists() else 0
         self.cap, self.pause = cap, pause
+        self.streak = 0
 
     def _fetch(self, url: str, params: dict[str, Any]) -> tuple[int, str]:
         q = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}, doseq=True)
@@ -85,7 +96,9 @@ class Client:
             return 599, repr(e)
 
     def get(self, url: str, params: dict[str, Any], label: str) -> Any:
-        for attempt in (0, 1):
+        timeouts = 0
+        other5xx = 0
+        while True:
             if self.n >= self.cap:
                 raise SystemExit(f"STOP: teto de {self.cap} consultas atingido")
             time.sleep(self.pause)
@@ -98,14 +111,33 @@ class Client:
                 return json.loads(body)
             if status == 429:
                 raise SystemExit(f"STOP {label}: HTTP 429")
+            if status == 503 and "request_timeout" in body:
+                if timeouts < len(TIMEOUT_WAITS):
+                    time.sleep(TIMEOUT_WAITS[timeouts])
+                    timeouts += 1
+                    continue
+                raise ItemFailed(label)
             if status >= 500:
-                if attempt == 0:
+                if other5xx == 0:
+                    other5xx = 1
                     time.sleep(5)
                     continue
                 raise SystemExit(f"STOP {label}: HTTP {status} repetido: {body[:200]}")
             print(f"  4xx {label}: {status} {body[:150]}", flush=True)
             return None
-        return None
+
+    def item(self, path: Path, fetch) -> None:
+        """Grava fetch() em path; se falhar por timeout persistente, grava {'failed': True} e segue (Emenda 3)."""
+        try:
+            obj = fetch()
+            self.streak = 0
+        except ItemFailed as e:
+            self.streak += 1
+            print(f"  FALHOU {e} (seguidos: {self.streak})", flush=True)
+            if self.streak >= MAX_FAIL_STREAK:
+                raise SystemExit(f"STOP: {MAX_FAIL_STREAK} itens falhos seguidos")
+            obj = {"failed": True}
+        _write(path, obj)
 
     def pages(self, url: str, params: dict[str, Any], label: str, max_pages: int,
               stop=None) -> tuple[list[dict], bool]:
@@ -230,13 +262,15 @@ def cmd_formation(root: Path, c: Client) -> None:
         path = root / "formation" / f"{cond}.json"
         if path.exists():
             continue
-        out: dict[str, Any] = {}
-        for status in ("CLOSED", "OPEN"):
-            rows, cap = c.pages(f"{DATA}/v2/positions", {"condition": cond, "status": status, "limit": 1000},
-                                f"form:{i}:{status}", FORMATION_PAGES)
-            out[status] = slim(rows, POS_KEYS)
-            out[f"{status}_cap"] = cap
-        _write(path, out)
+        def fetch(cond=cond, i=i):
+            out: dict[str, Any] = {}
+            for status in ("CLOSED", "OPEN"):
+                rows, cap = c.pages(f"{DATA}/v2/positions", {"condition": cond, "status": status, "limit": 1000},
+                                    f"form:{i}:{status}", FORMATION_PAGES)
+                out[status] = slim(rows, POS_KEYS)
+                out[f"{status}_cap"] = cap
+            return out
+        c.item(path, fetch)
         if i % 50 == 0:
             print(f"formação {i}/{len(sample)}, consultas {c.n}", flush=True)
 
@@ -258,6 +292,8 @@ def candidates(root: Path, markets: dict[str, dict], n: int = N_CANDIDATES) -> l
     spent: dict[str, float] = defaultdict(float)
     for f in sorted((root / "formation").glob("*.json")):
         d = _read(f)
+        if d.get("failed"):
+            continue
         for p in dedupe_positions(d.get("CLOSED", []), d.get("OPEN", [])):
             w = p["proxy_wallet"]
             seen_in[w].add(p["condition_id"])
@@ -279,14 +315,16 @@ def cmd_history(root: Path, c: Client) -> None:
         path = root / "history" / f"{w}.json"
         if path.exists():
             continue
-        out: dict[str, Any] = {}
-        for status in HISTORY_STATUSES:
-            rows, cap = c.pages(f"{DATA}/v2/positions", {"user": w, "status": status, "limit": 1000,
-                                                          "start": HISTORY_START}, f"hist:{i}:{status}",
-                                HISTORY_PAGES)
-            out[status] = slim(rows, POS_KEYS)
-            out[f"{status}_cap"] = cap
-        _write(path, out)
+        def fetch(w=w, i=i):
+            out: dict[str, Any] = {}
+            for status in HISTORY_STATUSES:
+                rows, cap = c.pages(f"{DATA}/v2/positions", {"user": w, "status": status, "limit": 1000,
+                                                              "start": HISTORY_START}, f"hist:{i}:{status}",
+                                    HISTORY_PAGES)
+                out[status] = slim(rows, POS_KEYS)
+                out[f"{status}_cap"] = cap
+            return out
+        c.item(path, fetch)
         if i % 50 == 0:
             print(f"histórico {i}/{len(cands)}, consultas {c.n}", flush=True)
 
@@ -328,6 +366,8 @@ def ranking(root: Path, markets: dict[str, dict]) -> list[dict]:
         if not path.exists():
             continue
         d = _read(path)
+        if d.get("failed"):
+            continue
         capped = any(d.get(f"{s}_cap") for s in HISTORY_STATUSES)
         s = wallet_stats(history_positions(d), markets, in_formation)
         out.append({"wallet": w, "capped": capped, **s})
@@ -369,15 +409,19 @@ def maker_file(root: Path, w: str) -> Path:
 def fetch_maker(root: Path, c: Client, w: str, i: int) -> float | None:
     path = maker_file(root, w)
     if not path.exists():
-        out = {}
-        for flag in ("true", "false"):
-            r = c.get(f"{DATA}/v2/trades", {"user": w, "taker_only": flag, "limit": 1000,
-                                             "start": FORM_START, "end": FORM_END - 1}, f"maker:{i}:{flag}")
-            rows = (r or {}).get("data") or []
-            out[flag] = slim(rows, ("timestamp",))
-            out[f"{flag}_more"] = bool(((r or {}).get("pagination") or {}).get("has_more"))
-        _write(path, out)
+        def fetch():
+            out = {}
+            for flag in ("true", "false"):
+                r = c.get(f"{DATA}/v2/trades", {"user": w, "taker_only": flag, "limit": 1000,
+                                                 "start": FORM_START, "end": FORM_END - 1}, f"maker:{i}:{flag}")
+                rows = (r or {}).get("data") or []
+                out[flag] = slim(rows, ("timestamp",))
+                out[f"{flag}_more"] = bool(((r or {}).get("pagination") or {}).get("has_more"))
+            return out
+        c.item(path, fetch)
     d = _read(path)
+    if d.get("failed"):
+        return None
     return maker_fraction(d["true"], d["false"], d["false_more"])
 
 
@@ -463,11 +507,13 @@ def cmd_follower(root: Path, c: Client) -> None:
         path = root / "follower" / f"{cond}.json"
         if path.exists():
             continue
-        target = t_min[cond] + min(DELAYS)
-        rows, cap = c.pages(f"{DATA}/v2/trades", {"condition": cond, "side": "BUY", "limit": 1000},
-                            f"follow:{i}", FOLLOWER_PAGES,
-                            stop=lambda page: min(int(r["timestamp"]) for r in page) <= target)
-        _write(path, {"rows": slim(rows, TRADE_KEYS), "capped": cap, "t_min": t_min[cond]})
+        def fetch(cond=cond, i=i):
+            target = t_min[cond] + min(DELAYS)
+            rows, cap = c.pages(f"{DATA}/v2/trades", {"condition": cond, "side": "BUY", "limit": 1000},
+                                f"follow:{i}", FOLLOWER_PAGES,
+                                stop=lambda page: min(int(r["timestamp"]) for r in page) <= target)
+            return {"rows": slim(rows, TRADE_KEYS), "capped": cap, "t_min": t_min[cond]}
+        c.item(path, fetch)
         if i % 50 == 0:
             print(f"seguidor {i}/{len(conds)}, consultas {c.n}", flush=True)
 
@@ -500,7 +546,7 @@ def net_return(payout: float, price: float, fees: bool) -> float:
 def cmd_insiders(root: Path, c: Client) -> None:
     big: dict[str, dict] = {}
     for f in sorted((root / "follower").glob("0x*.json")):
-        for r in _read(f)["rows"]:
+        for r in _read(f).get("rows", []):
             usd = float(r["price"]) * float(r["size"])
             if usd >= INSIDER_MIN_USD:
                 k = r["proxy_wallet"]
@@ -512,10 +558,12 @@ def cmd_insiders(root: Path, c: Client) -> None:
         path = root / "insiders" / f"{w}.json"
         if path.exists():
             continue
-        r = c.get(f"{DATA}/v2/activity", {"user": w, "sort_direction": "ASC", "start": 1, "limit": 1},
-                  f"insider:{i}")
-        first = ((r or {}).get("data") or [{}])[0].get("timestamp") if r else None
-        _write(path, {"bet": big[w], "first_activity": first})
+        def fetch(w=w, i=i):
+            r = c.get(f"{DATA}/v2/activity", {"user": w, "sort_direction": "ASC", "start": 1, "limit": 1},
+                      f"insider:{i}")
+            first = ((r or {}).get("data") or [{}])[0].get("timestamp") if r else None
+            return {"bet": big[w], "first_activity": first}
+        c.item(path, fetch)
     print(f"carteiras novas: {len(pick)} de {len(wallets)} apostas grandes, consultas {c.n}", flush=True)
 
 
@@ -590,9 +638,10 @@ def cmd_analyze(root: Path) -> dict[str, Any]:
             for e in plan[name]["sample"]:
                 if e["condition"] not in rows_by:
                     p = root / "follower" / f"{e['condition']}.json"
-                    d = _read(p) if p.exists() else {"rows": [], "capped": True}
-                    rows_by[e["condition"]] = (d["rows"], d["capped"])
-                st, price = follower_price(*rows_by[e["condition"]], e, delay)
+                    d = _read(p) if p.exists() else {"failed": True}
+                    rows_by[e["condition"]] = None if d.get("failed") else (d["rows"], d["capped"])
+                st, price = (("falhou", None) if rows_by[e["condition"]] is None
+                             else follower_price(*rows_by[e["condition"]], e, delay))
                 status_n[st] += 1
                 m = markets[e["condition"]]
                 early = e["t0"] - m["start"] < (m["end"] - m["start"]) / 2
@@ -604,7 +653,9 @@ def cmd_analyze(root: Path) -> dict[str, Any]:
                                          "early_entries": early_total, "early_capped": early_cap}
         out[name] = res
     out["verdict"] = verdict(out["informed"]["follower_300s"], out["control"]["follower_300s"])
-    ins = [_read(f) for f in sorted((root / "insiders").glob("*.json"))]
+    out["failed_items"] = {s: sum(bool(_read(f).get("failed")) for f in (root / s).glob("0x*.json"))
+                           for s in ("formation", "history", "maker", "follower", "insiders")}
+    ins = [d for d in (_read(f) for f in sorted((root / "insiders").glob("*.json"))) if not d.get("failed")]
     new = []
     for d in ins:
         b, fa = d["bet"], d["first_activity"]
