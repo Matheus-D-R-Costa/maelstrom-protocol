@@ -14,7 +14,7 @@ O seguidor que compra **5 minutos depois** das carteiras informadas ganhou em m�
   - começou na OCI, em `~/polymarket-probe`, com o IP sem bloqueio;
   - na etapa de histórico, a OCI travou: ~950 MB de RAM, sem swap, e a montagem das candidatas usava memória demais. A instância foi reiniciada; a v5b e a v6 voltaram ativas sozinhas;
   - com a aprovação do fundador, os dados vieram íntegros para a máquina local (IPv4 distinto do da OCI), a montagem das candidatas passou a gastar menos memória (pico de 112 MB) e a coleta terminou aqui, com 3 *workers* e ≤ 2 consultas por segundo (Emenda 4). Com 5 *workers*, o 503 subia para ~4%.
-- **Brutos:** fora do git (1,9 GB), com [`manifest.json`](2026-12-23-polymarket-carteiras/manifest.json) (SHA-256), `requests.jsonl`, `run.log` e `analysis.json` versionados.
+- **Brutos:** fora do git (1,9 GB), com [`manifest.json`](2026-12-23-polymarket-carteiras/manifest.json) (SHA-256) e `analysis.json` versionados. O registro das consultas (`requests.jsonl`) e o `run.log` ficam só em disco, porque o `.gitignore` do projeto exclui `*.jsonl` e `*.log`.
 
 ## Universo e seleção
 - **Mercados binários resolvidos em 0/1 com volume ≥ US$ 500 mil:** 6.427 na formação (fim em 2025) e 14.493 no teste (início em 2026 e fim até novembro). Ficaram de fora 2.402 "Up or Down" ou com menos de 24 h de vida.
