@@ -30,7 +30,7 @@ Se mais de um bloco demonstrar valor líquido positivo (ou redução comprovada 
 2. ***Netting* global antes de executar:** soma as posições alvo por ativo (`+12% − 8% = +4%`), anulando ordens opostas sem pagar taxa ou *slippage* duplicados.
 3. **Execução mais barata (hipótese futura):** em blocos que não dependem de latência de segundos (como rebalanceamentos periódicos de 5 min), testar ordens limite (*maker*/post-only) para reduzir custos frente à execução *taker*.
 4. **Alocação por risco e escudo global único:** distribui peso conforme volatilidade de cada bloco e aplica limites globais na conta inteira (teto por ativo, trava de direção líquida, alvo de volatilidade e *kill-switch* único).
-5. **Empacotamento em produto (condicional à validação):** caso o conjunto entregue retorno líquido consistente em dólar, pode ser operado como Vault nativo ou interface com Builder Code ([Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)), removendo o teto imposto por uma banca própria pequena.
+5. **Empacotamento em produto e expansão multichain (condicional à validação):** caso o conjunto entregue retorno líquido consistente em dólar, pode ser operado como Vault nativo ou interface com Builder Code ([Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)), removendo o teto imposto por uma banca própria pequena. Somente após concluir a tese na Hyperliquid, a visão exploratória prevê avaliar um eventual **Motor 2** descorrelacionado em mercados de previsão *on-chain* ([Mercados de Previsão e Visão Multichain](mercados-predicao-multichain.md)).
 
 ## Calibração realista de expectativas e rotação
 Discussão registrada para evitar retorno a premissas infladas ([Premissas Financeiras e Evidência](premissas-financeiras.md)):
@@ -49,5 +49,6 @@ Discussão registrada para evitar retorno a premissas infladas ([Premissas Finan
 - [Troca de Carteiras e Traders que Somem — Hyperliquid](troca-carteiras-hyperliquid.md)
 - [Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid](series-promocao-rebaixamento-hyperliquid.md)
 - [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)
+- [Mercados de Previsão (Polymarket) e Visão Multichain de Motores](mercados-predicao-multichain.md)
 - [Premissas Financeiras e Evidência](premissas-financeiras.md)
 - [Gestão de Risco](gestao-risco.md)

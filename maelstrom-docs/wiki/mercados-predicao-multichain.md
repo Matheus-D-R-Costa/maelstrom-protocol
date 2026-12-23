@@ -1,0 +1,64 @@
+---
+titulo: "Mercados de Previsão (Polymarket) e Visão Multichain de Motores"
+tipo: wiki
+status: draft
+atualizado: 2026-12-22
+decisoes: []
+supersede: []
+---
+
+# Mercados de Previsão (Polymarket) e Visão Multichain de Motores
+
+Hipótese exploratória de longo prazo: evoluir o Maelstrom para uma arquitetura **multichain** de motores descorrelacionados — concluindo primeiro a tese de perpétuos na Hyperliquid (`v5b`, `v6` e eventual força relativa lenta/assimétrica se autorizada) e, somente depois, avaliando um eventual **Motor 2** em mercados de previsão *on-chain* (Polymarket / Polygon) empacotado como *capped vault* EVM.
+
+**Hipótese em draft registrada a pedido do fundador em 2026-12-22. Não é decisão selada, não constitui validação, projeção financeira nem autorização de coleta, código ou capital.** D-007, D-009, D-012, D-015 e D-017 permanecem intactas.
+
+## Regra de priorização
+Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
+1. **Concluir Hyperliquid primeiro:** aguardar a leitura de 30 dias de `v5b` e `v6` na OCI (`D-012`/`D-013`) e decidir eventualmente sobre um único teste offline (usando os 27,2 MB de 2023–2026 já em disco) de **M2 lenta** (menor giro) e **Força Relativa Assimétrica** (*Long* líderes de liquidez × *Short* cesta pulverizada de altcoins fracas), análoga à estrutura observada nos maiores vaults independentes positivos ([Vaults de Referência](vaults-referencia-hyperliquid.md)).
+2. **Eventual Motor 2 (Polymarket) somente depois:** se validado em pesquisa *kill-fast* própria no futuro, operaria como fonte descorrelacionada de retorno (baixa correlação com BTC/altcoins), somando-se aos motores aprovados da Hyperliquid.
+
+## Por que mercados de previsão não significam "apostar" (hipótese mecânica)
+Tentar adivinhar resultados de eventos (eleições, esportes) é aposta direcional e está fora de escopo. A hipótese quantitativa em mercados de previsão foca em três ineficiências estruturais de baixa capacidade onde fundos grandes não cabem:
+1. **Arbitragem matemática (soma de probabilidades ≠ US$ 1,00):** em mercados mutuamente exclusivos cuja soma dos preços `SIM` cai abaixo de US$ 1,00 (ou cuja venda cruzada de `NÃO` excede US$ 1,00) em picos emocionais, comprar o conjunto trava o diferencial até a liquidação sem depender do resultado.
+2. ***Market making* em livros de spread largo:** enquanto perps líquidos de BTC operam com spreads de ~1–2 bps contra HFTs institucionais, mercados de previsão frequentemente exibem spreads de 100 a 500+ bps contra varejo direcional — exigindo, porém, controle rigoroso de inventário e risco de *adverse selection*.
+3. **Reação rápida a dados objetivos:** captura de atrasos de segundos/minutos após divulgação verificável de dados objetivos (macro, preço de fechamento cripto, eventos objetivos), sem depender de opinião.
+
+## Arquitetura de Vault *on-chain* (Polymarket vs Kalshi)
+- **Kalshi (fora do escopo Web3):** corretora regulada nos EUA (KYC, restrição geográfica), sem suporte a *vaults* não-custodiais ou *Builder Codes*.
+- **Polymarket (Polygon EVM — viável tecnicamente como *Capped Vault*):** liquidação em `USDC` com *Conditional Tokens* (`ERC-1155`) permite construir contratos próprios (`ERC-4626` / `ERC-7540`) com taxa de performance.
+  - **Teto rígido de TVL (*capped vault*):** obrigatório porque a liquidez por evento é limitada; travar depósitos (ex.: US$ 100 mil–500 mil) impede que o próprio cofre destrua a ineficiência do livro.
+  - **Assinatura no CLOB off-chain:** ordens na Polymarket são assinadas via EIP-712 e liquidadas on-chain; um cofre exige `ERC-1271` ou conta/Safe com permissão restrita exclusivamente ao contrato de *exchange*, sem poder sacar `USDC` para fora do cofre.
+  - **Resgate por época (`ERC-7540`):** saque instantâneo em mercados binários abre vetor de *front-run* antes de resoluções; resgates por fila/época protegem o NAV dos demais depositantes.
+  - **Riscos específicos a auditar antes de qualquer código:** risco de contrato inteligente (custo de auditoria), risco de resolução ambígua/disputa de oráculo (UMA), bloqueio geográfico/regulatório e tabela vigente de taxas/spreads da plataforma.
+
+## Arquitetura *Hub-and-Spoke* (Meta-Vault único sobre cofres isolados — hipótese)
+Para conciliar a UX de **1 único vault** com a diferença de capacidade entre Hyperliquid (milhões em perps) e Polymarket (centenas de milhares em mercados de previsão), a arquitetura exploratória segue o padrão *Hub-and-Spoke* (análogo a Yearn V3 / BoringVault / Lagoon):
+
+```text
+[ Depositante: 1 cota USDC ] → Meta-Vault (ERC-7540, roteador de capacidade + reserva líquida)
+                                  ├─ Spoke 1: Polymarket (Capped Vault EVM, teto rígido ex. US$ 200–300k)
+                                  └─ Spoke 2: Hyperliquid (Vault Perps + Netting, absorve escala de milhões)
+```
+
+- **Roteamento automático de capacidade:** com TVL inicial pequeno, parcela maior pode fluir ao *Spoke* Polymarket (até o teto rígido); quando o TVL cresce, o *Spoke* Polymarket trava no limite e todo o capital excedente flui ao motor escalável da Hyperliquid, impedindo degradação por falta de liquidez.
+- **Isolamento de risco:** cada *Spoke* tem limite máximo de alocação; falha de oráculo ou evento extremo em um *Spoke* não contamina nem liquida o outro.
+- **Sequência prudente de implantação (não construir o Meta-Vault de início):** (1) validar e rodar primeiro o *Spoke* Hyperliquid sozinho (Vault nativo da HyperCore = zero contrato próprio e zero *bridge*); (2) se validado no futuro, rodar o *Spoke* Polymarket isolado com teto de TVL; (3) somente com TVL e histórico provados nos dois, plugar o Meta-Vault *cross-chain* (`ERC-7540`, ponte CCTP e oráculo de NAV) por cima.
+- **Alternativa futura sem *bridge* (mercados `#` nativos na HyperCore):** a Hyperliquid já lista mercados *outcome* (`#`, filtrados fora em `shadow_select.py`). Caso ganhem liquidez relevante no futuro, seria possível operar perps e mercados de previsão dentro de um único Vault nativo da HyperCore, na mesma margem e sem risco de *bridge* ou contratos *cross-chain*.
+
+## Multiplicador de negócio vs alavancagem de mercado (hipótese aritmética)
+Em perps líquidos, buscar `+8% a.m.` (`+152% a.a.`) puramente em trading próprio empurra para alavancagem perigosa ou *overfitting*. A alternativa conceitual discutida separa o retorno do motor do retorno sobre o capital próprio do criador:
+- **Alavancagem de negócio no Vault (Hyperliquid):** com `5%` de *skin in the game* e `10%` de *performance fee*, o líder recebe seu retorno próprio mais `10%` sobre `19×` de capital de terceiros (`1 + 0,10 × 19 = 2,9×`). Um motor estável em 1× entregando hipoteticamente `+2,5%` a `+2,8% a.m.` (`+35%` a `+39% a.a.`) representaria `+7,25%` a `+8,1% a.m.` sobre o capital próprio do líder — sem elevar o risco de mercado do Vault.
+- **Builder Code (Hyperliquid) e *Capped Vault* (Polygon):** no *Builder Code*, a receita vem de volume sem exigir *skin in the game*; na Polymarket, um cofre limitado por TVL somaria receita de performance descorrelacionada do ciclo de BTC. **Todos esses números são hipóteses aritméticas condicionadas à prova prévia de retorno líquido positivo fora da amostra em cada motor isolado.**
+
+## Fonte
+- Conversa entre o fundador e o assistente em 2026-12-22 após o relatório OOS de momentum (`PARAR`) e a leitura ao vivo de `v5b`/`v6` na OCI.
+
+## Páginas relacionadas
+- [Arquitetura do Sistema](arquitetura-sistema.md)
+- [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](motor-consolidado-multibloco-hyperliquid.md)
+- [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)
+- [Vaults de Referência na Hyperliquid — Panorama e Estratégias](vaults-referencia-hyperliquid.md)
+- [Premissas Financeiras e Evidência](premissas-financeiras.md)
+- [Escala e Monetização](escala-monetizacao.md)
+- [Gestão de Risco](gestao-risco.md)

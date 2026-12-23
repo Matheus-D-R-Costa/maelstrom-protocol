@@ -53,3 +53,5 @@ D-001 fixa o produto e a separação conceitual entre inteligência off-chain e 
 - [PositionGuard](position-guard.md)
 - [SessionVault](session-vault.md)
 - [Validação em Shadow Mode](validacao-shadow-mode.md)
+- [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](motor-consolidado-multibloco-hyperliquid.md)
+- [Mercados de Previsão (Polymarket) e Visão Multichain de Motores](mercados-predicao-multichain.md)
