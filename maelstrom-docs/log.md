@@ -10,6 +10,8 @@ O fundador aprovou o commit da pesquisa de literatura e autorizou duas frentes e
 
 **Aprovação do teste:** no mesmo dia, o fundador aprovou o plano como está, com até 130 consultas gratuitas desta máquina e a execução em seguida. Pediu uma linha só descritiva com 0% de juro no caixa, sem mudar critério.
 
+**Tendência diversificada: PARAR.** Falha nos quatro critérios: Sharpe 0,01 acima do caixa em 33 anos e queda máxima de 47%. O *funding* medido no xyz consome quase todo o ganho. Nem sem custo algum passaria, porque a queda ainda seria de 31% e o DBMF ganharia de 2020 a 2023. Com 0% de juro no caixa, 0,3% a.a. ([relatório](raw/processed/2026-12-24-tendencia-report.md)).
+
 ## Pesquisa de literatura sobre vetores (2026-12-24)
 
 A pedido do fundador, pesquisa na internet, sem MEV, sem teste e sem frente nova. Resultado em [O Que a Literatura Diz Sobre os Vetores](wiki/literatura-vetores-2026-12.md). No caminho apareceu um erro nosso na sonda [HIP-3](wiki/hip3-mercados-hyperliquid.md): a taxa usada era 10× maior que a real na maioria dos mercados do xyz; a tese de diferença de preço entre criadores precisa ser refeita antes de ser citada como descartada.

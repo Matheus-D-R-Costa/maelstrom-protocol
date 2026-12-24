@@ -9,7 +9,7 @@ supersede: []
 
 # O Que a Literatura Diz Sobre os Vetores do Maelstrom (dez/2026)
 
-A literatura recente reforça que copiar carteiras não paga depois de atraso e custo; o único vetor novo com base histórica longa é seguir tendência em muitos mercados fora de cripto, com retorno modesto.
+A literatura recente reforça que copiar carteiras não paga depois de atraso e custo; o único vetor novo com base histórica longa, seguir tendência fora de cripto, foi testado no mesmo dia e deu PARAR.
 
 **Hub:** liga cópia de traders, HIP-3, mercados de previsão e motor multi-bloco. **Pesquisa na internet pedida pelo fundador em 2026-12-24. Não é teste, decisão nem autorização de frente nova; a pausa até 19–21/01 ([D-029](../DECISIONS.md)) continua.** Vários textos são *preprints*, sem revisão por pares.
 
@@ -52,7 +52,7 @@ A literatura recente reforça que copiar carteiras não paga depois de atraso e 
 5. **Prova lenta.** Com Sharpe 0,4, são ~25 anos de dados para t = 2. Um teste ao vivo de 30 dias não diria nada; o teste teria de ser histórico, com futuros.
 
 ## 4. O teste
-O fundador autorizou checar a fonte e escrever o plano ([D-030](../DECISIONS.md)); rodar depende de nova aprovação. O desenho está no [plano pré-registrado](../plans/2026-12-24-tendencia-diversificada.md). Em resumo:
+O fundador autorizou checar a fonte e escrever o plano ([D-030](../DECISIONS.md)); depois aprovou rodar. **Resultado: PARAR** ([relatório](../raw/processed/2026-12-24-tendencia-report.md)): o *funding* do xyz consome o ganho, e os metais viram juntos. O desenho foi o do [plano pré-registrado](../plans/2026-12-24-tendencia-diversificada.md):
 - uma única regra clássica (tendência de 12 meses, risco igual por mercado, troca mensal), sem busca de parâmetros;
 - só mercados que existem no xyz, com 20+ anos de futuros; a fonte gratuita existe, mas para em março de 2024;
 - custo e *funding* reais do xyz;

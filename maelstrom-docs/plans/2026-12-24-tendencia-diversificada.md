@@ -1,6 +1,6 @@
 # Plano pré-registrado: tendência diversificada fora de cripto (D-030)
 
-**Status:** **aprovado pelo fundador em 2026-12-24, sem mudança de critério.** Os detalhes da seção 7, o script e os custos foram commitados antes de rodar. Origem: [pesquisa de literatura](../wiki/literatura-vetores-2026-12.md). v5b e v6 intocadas.
+**Status:** **executado em 2026-12-24: PARAR**, ver [relatório](../raw/processed/2026-12-24-tendencia-report.md). Aprovado pelo fundador em 2026-12-24, sem mudança de critério. Os detalhes da seção 7, o script e os custos foram commitados antes de rodar. Origem: [pesquisa de literatura](../wiki/literatura-vetores-2026-12.md). v5b e v6 intocadas.
 
 **Pergunta:** a regra clássica de tendência, só nos mercados negociáveis no xyz e com os custos de lá, rende mais por unidade de risco que um produto de tendência pronto e que o caixa em dólar?
 
