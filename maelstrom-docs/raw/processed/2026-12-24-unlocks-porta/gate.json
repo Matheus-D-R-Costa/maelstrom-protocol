@@ -1,0 +1,158 @@
+{
+ "capturas_legiveis": [
+  "2023-10-27",
+  "2023-11-28",
+  "2024-01-04",
+  "2024-01-27",
+  "2024-03-11",
+  "2024-03-24",
+  "2024-09-06",
+  "2024-11-13",
+  "2024-12-09",
+  "2024-12-19",
+  "2025-01-13",
+  "2025-01-24",
+  "2025-04-04",
+  "2025-05-26",
+  "2025-06-04",
+  "2025-07-25",
+  "2025-11-12",
+  "2025-12-19",
+  "2026-02-21",
+  "2026-05-05",
+  "2026-06-03",
+  "2026-06-18",
+  "2026-07-06",
+  "2026-07-16",
+  "2026-08-03",
+  "2026-08-17",
+  "2026-09-02",
+  "2026-09-16",
+  "2026-10-01",
+  "2026-10-16"
+ ],
+ "capturas_ilegiveis": [
+  "20230922",
+  "20240224",
+  "20240525",
+  "20241010",
+  "20250211",
+  "20250624",
+  "20261101",
+  "20261116",
+  "20261201",
+  "20261216"
+ ],
+ "meses_sem_captura": [
+  "2024-08",
+  "2024-09"
+ ],
+ "criterio_1_fonte": false,
+ "cliffs": 22,
+ "criterio_2_quantidade": false,
+ "veredito": "ENCERRAR V4",
+ "moedas": 20,
+ "moedas_hl_com_calendario": 117,
+ "por_ano": {
+  "2024": 6,
+  "2025": 11,
+  "2026": 5
+ },
+ "independentes_28d": 22,
+ "tamanho_mediano": 0.18865511729076648,
+ "acima_de_5pct": 19,
+ "idade_captura_mediana_dias": 23.5,
+ "antecedencia_7d": 29,
+ "antecedencia_28d": 16,
+ "investidores_e_equipe": {
+  "cliffs": 19,
+  "independentes_28d": 19,
+  "moedas": 17
+ },
+ "confirmacao_posterior": {
+  "mudou": 3,
+  "igual": 19
+ },
+ "por_moeda": {
+  "PYTH": {
+   "nome": "Pyth Network",
+   "n": 3
+  },
+  "ARB": {
+   "nome": "Arbitrum",
+   "n": 1
+  },
+  "STRK": {
+   "nome": "starknet",
+   "n": 1
+  },
+  "MEME": {
+   "nome": "Memecoin",
+   "n": 1
+  },
+  "TIA": {
+   "nome": "Celestia",
+   "n": 1
+  },
+  "JTO": {
+   "nome": "Jito",
+   "n": 1
+  },
+  "JUP": {
+   "nome": "Jupiter",
+   "n": 1
+  },
+  "W": {
+   "nome": "Portal",
+   "n": 1
+  },
+  "SAGA": {
+   "nome": "Saga",
+   "n": 1
+  },
+  "TNSR": {
+   "nome": "Tensor",
+   "n": 1
+  },
+  "OMNI": {
+   "nome": "Omni Network",
+   "n": 1
+  },
+  "REZ": {
+   "nome": "Renzo",
+   "n": 1
+  },
+  "ZK": {
+   "nome": "zkSync Era",
+   "n": 1
+  },
+  "BLAST": {
+   "nome": "Blast Bridge",
+   "n": 1
+  },
+  "EIGEN": {
+   "nome": "EigenLayer",
+   "n": 1
+  },
+  "ZORA": {
+   "nome": "ZORA Protocol",
+   "n": 1
+  },
+  "TRUMP": {
+   "nome": "Official Trump",
+   "n": 1
+  },
+  "MEGA": {
+   "nome": "MegaETH Bridge",
+   "n": 1
+  },
+  "PUMP": {
+   "nome": "Pump",
+   "n": 1
+  },
+  "2Z": {
+   "nome": "DoubleZero",
+   "n": 1
+  }
+ }
+}

@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Porta de entrada do V4: encerrado (2026-12-24)
+
+Pela regra de [D-029](DECISIONS.md), o V4 está encerrado: 22 *cliffs* de ≥ 2% conhecidos 14 dias antes, contra 200 exigidos. A fonte da época existe, nas capturas da DefiLlama na Wayback Machine, mas falta para ago e set/2024. Somando lotes mensais seriam 227, mas isso trocaria a definição depois do resultado e viraria um fator de diluição. Nenhum retorno foi olhado. Pesquisa pausada até as leituras de v5b e v6 em 19–21/01. [Relatório](raw/processed/2026-12-24-unlocks-porta-report.md).
+
 ## Porta de entrada do V4, *token unlocks* (D-029) (2026-12-24)
 
 Depois de discutir os vetores propostos pelo Maximus, o fundador descartou V1 e V3 e autorizou só a porta de entrada do V4 ([D-029](DECISIONS.md)). A [regra de contagem](plans/2026-12-24-unlocks-porta-entrada.md) foi registrada antes de contar. A fonte são as capturas da página pública de *unlocks* da DefiLlama na Wayback Machine.

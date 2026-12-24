@@ -1,6 +1,6 @@
 # Porta de entrada do V4: existe calendário de *unlocks* da época, e há eventos suficientes?
 
-**Status:** regra registrada em 2026-12-24, **antes de contar qualquer evento**. Só responde se um teste de *short* por *token unlocks* seria possível. Autorizada pelo fundador ([D-029](../DECISIONS.md)). Só leitura, R$ 0, **sem olhar preços nem retornos**; v5b e v6 intocadas.
+**Status:** **executada em 2026-12-24: ENCERRAR V4**, ver [relatório](../raw/processed/2026-12-24-unlocks-porta-report.md). Regra registrada em 2026-12-24, **antes de contar qualquer evento**. Só responde se um teste de *short* por *token unlocks* seria possível. Autorizada pelo fundador ([D-029](../DECISIONS.md)). Só leitura, R$ 0, **sem olhar preços nem retornos**; v5b e v6 intocadas.
 
 **Já visto ao escrever:** o formato das capturas (campos, número de projetos e de eventos brutos por captura). Nenhuma contagem de *cliffs* por tamanho ou por moeda da Hyperliquid.
 

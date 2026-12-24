@@ -27,6 +27,7 @@ class GateTests(unittest.TestCase):
                           proj("DUP", []), proj("dup", [])))
         self.assertEqual(p, {"ABC": {"name": "abc", "circ": 1000.0, "events": [(D, 10.0, True)]}})
         self.assertIsNone(ug.parse("<html>cortado"))
+        self.assertIsNone(ug.parse(page(proj("ABC", []))))
 
     def test_merge_and_ticker(self):
         self.assertEqual(ug.merged([(D, 10, True), (D + 3, 15, False), (D + 9, 5, True)], 1000), [(D, .025), (D + 9, .005)])

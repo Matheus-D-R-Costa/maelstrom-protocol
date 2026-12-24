@@ -42,10 +42,10 @@ def norm(ticker: str) -> str:
 
 
 def parse(html: str) -> dict[str, dict[str, Any]] | None:
-    """símbolo → {name, circ, events: [(dia, tokens, insider)]}; símbolo ambíguo sai. None se ilegível."""
+    """símbolo → {name, circ, events: [(dia, tokens, insider)]}; símbolo ambíguo sai. None se ilegível ou sem cronograma."""
     m = NEXT.search(html)
     data = json.loads(m[1])["props"].get("pageProps", {}).get("data") if m else None
-    if not isinstance(data, list) or not data:
+    if not isinstance(data, list) or not any(p.get("events") for p in data):     # layout novo: sem cronograma
         return None
     seen = Counter(str(p.get("tSymbol") or "").upper() for p in data)
     out = {}
@@ -68,7 +68,7 @@ def cliffs(events: list[dict]) -> list[tuple[int, float, bool]]:
         except (TypeError, ValueError):
             continue
         cat = e.get("category")
-        out.append((d, float(sum(e.get("noOfTokens") or [])),
+        out.append((d, float(sum(n or 0 for n in e.get("noOfTokens") or [])),
                     cat in ("insiders", "privateSale") or bool(INSIDER.search(text))))
     return sorted(out)
 
