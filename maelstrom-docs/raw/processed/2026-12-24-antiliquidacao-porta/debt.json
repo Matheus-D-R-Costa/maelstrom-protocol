@@ -1,0 +1,183 @@
+{
+ "criterio_1": "PASSAR",
+ "maior_divida_usd": 580096951,
+ "redes": {
+  "Hyperliquid L1": {
+   "divida_usd": 580096951,
+   "protocolos": [
+    [
+     "Hyperliquid Earn",
+     "hyperliquid-earn",
+     400678748
+    ],
+    [
+     "HyperLend Pooled",
+     "hyperlend-pooled",
+     137107427
+    ],
+    [
+     "Morpho Blue",
+     "morpho-blue",
+     39957535
+    ],
+    [
+     "HypurrFi Pooled",
+     "hypurrfi-pooled",
+     1799767
+    ]
+   ]
+  },
+  "Binance": {
+   "divida_usd": 547914849,
+   "protocolos": [
+    [
+     "Lista Lending",
+     "lista-lending",
+     293529967
+    ],
+    [
+     "Venus Core Pool",
+     "venus-core-pool",
+     187787649
+    ],
+    [
+     "Aave V3",
+     "aave-v3",
+     52302183
+    ],
+    [
+     "Euler V2",
+     "euler-v2",
+     11844035
+    ]
+   ]
+  },
+  "Robinhood Chain": {
+   "divida_usd": 539202580,
+   "protocolos": [
+    [
+     "Morpho Blue",
+     "morpho-blue",
+     537294870
+    ]
+   ]
+  },
+  "Ink": {
+   "divida_usd": 526391508,
+   "protocolos": [
+    [
+     "Tydro",
+     "tydro",
+     526391471
+    ]
+   ]
+  },
+  "Monad": {
+   "divida_usd": 359409784,
+   "protocolos": [
+    [
+     "Aave V3",
+     "aave-v3",
+     169879276
+    ],
+    [
+     "Curvance",
+     "curvance",
+     85697093
+    ],
+    [
+     "Morpho Blue",
+     "morpho-blue",
+     70179608
+    ],
+    [
+     "Euler V2",
+     "euler-v2",
+     29167719
+    ],
+    [
+     "Neverland",
+     "neverland",
+     4204102
+    ]
+   ]
+  },
+  "Avalanche": {
+   "divida_usd": 154715056,
+   "protocolos": [
+    [
+     "Aave V3",
+     "aave-v3",
+     91756945
+    ],
+    [
+     "Benqi Lending",
+     "benqi-lending",
+     26588544
+    ],
+    [
+     "Euler V2",
+     "euler-v2",
+     17077650
+    ],
+    [
+     "Aave V4",
+     "aave-v4",
+     15784532
+    ],
+    [
+     "40 Acres",
+     "40-acres",
+     1485741
+    ],
+    [
+     "Aave V2",
+     "aave-v2",
+     1253257
+    ]
+   ]
+  },
+  "Stable": {
+   "divida_usd": 154273792,
+   "protocolos": [
+    [
+     "Morpho Blue",
+     "morpho-blue",
+     154273792
+    ]
+   ]
+  },
+  "Arc": {
+   "divida_usd": 142864968,
+   "protocolos": [
+    [
+     "Morpho Blue",
+     "morpho-blue",
+     73671547
+    ],
+    [
+     "Aave V4",
+     "aave-v4",
+     69167395
+    ]
+   ]
+  }
+ },
+ "todas_acima_de_20mi": {
+  "Ethereum": 13810608554,
+  "Base": 1840160407,
+  "Hyperliquid L1": 580096951,
+  "Binance": 547914849,
+  "Robinhood Chain": 539202580,
+  "Ink": 526391508,
+  "Arbitrum": 488189188,
+  "Monad": 359409784,
+  "Plasma": 330427434,
+  "Avalanche": 154715056,
+  "Stable": 154273792,
+  "Arc": 142864968,
+  "Optimism": 77744933,
+  "Polygon": 48989419,
+  "Pharos": 31344880
+ }
+}

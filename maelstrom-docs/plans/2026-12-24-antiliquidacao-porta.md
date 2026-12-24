@@ -31,4 +31,9 @@ HyperEVM e até 8 redes **EVM** com pelo menos US$ 100 mi em dívida, fora das s
 ## Limites
 Volume liquidado é só uma aproximação da demanda: parte dos usuários paga para agir bem antes. PASSAR não autoriza código, contrato nem capital.
 
-Script do passo 1: [`debt_map.py`](../../tools/lending/debt_map.py). O do passo 2 depende das redes encontradas e é registrado antes de rodar.
+## Precisões registradas depois do passo 1 e antes das liquidações
+- O DefiLlama soma US$ 401 mi do empréstimo nativo da HyperCore (Hyperliquid Earn) à HyperEVM. Não é contrato Solidity e fica fora. O critério 1 não muda: a maior rede passa a ser a BSC, com US$ 548 mi.
+- As liquidações vêm dos eventos padrão de Aave, Compound, Euler e Morpho/Lista. Curvance, Aave V4 e 40 Acres usam outro evento e contam como não medidos.
+- Fontes: portal público da SQD, API pública da Morpho e preço por hora do DefiLlama. Janela: 27/06 a 23/12/2026.
+
+Scripts: [`debt_map.py`](../../tools/lending/debt_map.py) e [`liquidations.py`](../../tools/lending/liquidations.py).
