@@ -76,12 +76,37 @@ Em resposta à discussão sobre como curar as quebras de `−100%` do [índice d
 
 Se em 21/01 a `v6` reprovar em [D-012](../DECISIONS.md) e **`T1 + T2`** confirmarem acoplamento das caudas e $\alpha_{\text{rel}} \le 0$, o problema das quebras fica encerrado como limite estrutural do universo de traders copiáveis, sem justificar nova engenharia.
 
+## 7. Hipóteses de ajuste de giro e ruído na `v6` — e seus *trade-offs* (2026-12-24)
+
+**Hipóteses arquiteturais em `draft` (não testadas; não alteram a `v6` em execução na OCI nem `D-012`).** No código atual (`tools/hyperliquid/v6_index.py`), o motor rebalanceia a cada `5 min` (`REBALANCE_S = 300`), com banda de `10%` (`REBALANCE_REL = 0,10`) e piso de `US$ 50` (`0,5%` da banca), pagando `~19,5 bps`/lado (`base`) inclusive quando o desvio vem apenas de oscilação de preço (`positionValue / av`). Nos primeiros 2,1 dias na OCI, esse giro já projetava `~1,0%–1,5%/mês` de custo no `A|base` (e o dobro no `B|base`) contra `+1,55%/mês` brutos da Camada 1.
+
+### Soluções candidatas para o giro (custo de execução)
+
+| Ajuste candidato | O que resolve | Consequência / onde pode **reduzir rendimento** ou criar risco |
+|---|---|---|
+| **A1. Espaçar rebalanceamento (`5 min` → `1 h`, `4 h` ou `1×/dia`)** | Corta `50%–80%` das taxas e *slippage* (`~+0,5%` a `+1,2%/mês` economizados) e reduz cortes prematuros em vencedores. | Aumenta o atraso de saída (*tracking error*): se um trader fecha antes de uma reversão brusca, o índice devolve o ganho até o próximo ciclo; também atrasa reação a colapsos (exige gatilho de emergência separado para `reduce-only` / $Z_{\text{liq}}$). |
+| **A2. Alargar banda de inércia (*deadband*: `10%` → `25%–35%` e piso `≥ 2%` da banca)** | Ignora micro-ajustes dos 33 traders, reduzindo giro desnecessário. | Gera **deriva de carteira (*drift*)**: o livro fica `20%–30%` desalinhado do alvo por dias, sub-alocando o início de trades vencedores ou carregando resíduos de posições já abandonadas. |
+| **A3. Rebalancear só em mudança real de `szi` (não por variação de preço)** | Elimina o “giro fantasma” quando nenhum trader operou mas o preço oscilou `+12%`, preservando a cauda direita (Contradição A). | Permite que uma moeda vencedora cresça além do peso planejado (ex.: `15% → 30%+`), **elevando concentração e *drawdown*** em reversões; exige manter uma trava de teto máximo de emergência por ativo (válvula de segurança, não rebalanceamento contínuo). |
+
+### Soluções candidatas para o ruído (volatilidade e poder estatístico)
+
+| Ajuste candidato | O que resolve | Consequência / onde pode **reduzir rendimento** ou criar risco |
+|---|---|---|
+| **B1. Corrigir conta unificada (`spot + perp` real ou excluir *spot* volátil)** | Remove falsos *shorts* de quem faz *hedge* contra *spot* (`BTC`, `ETH`, `HYPE`), cortando choques espúrios de beta negativo. | **Excluir** contas com *spot* volátil reduz o universo elegível (menos diversificação); **somar** o delta *spot* pode importar *holdings* passivos de longo prazo do trader, injetando beta *long* indesejado no índice. |
+| **B2. Neutralização central de beta ao BTC/ETH (*Center Book*)** | Reduz fortemente a volatilidade mensal e impede quedas sincronizadas (como ago/2026 `−31 p.p.`), isolando seleção relativa ($\alpha_{\text{rel}}$). | **Pode apagar o próprio lucro** se a habilidade real dos traders for acertar a direção do BTC/ETH (*market timing*), além de somar custo de execução e *funding* da perna de *hedge*. Só justificável se `T2` provar $\alpha_{\text{rel}} > 0$. |
+| **B3. Ampliar o número de contas (`33` → `60–100`)** | Reduz ruído idiossincrático na proporção $1/\sqrt{N}$ e aumenta o *netting* natural entre contas, baixando o giro líquido. | **Diluição do sinal:** ampliar a cesta pode exigir relaxar filtros ou incluir contas menos ativas/mais próximas da média do mercado (`~0%`), além de dobrar o consumo de peso na API da Hyperliquid. |
+| **B4. Alongar janela de validação (`30 d` → `90–180 d`)** | Único remédio real contra o ruído estatístico intrínseco de 1 mês (mesmo um motor de Sharpe `1,5` tem `~33%` de chance de fechar um mês isolado negativo, mas `~77%–85%` positivo em 3–6 meses). | **Custo de tempo e mudança de regime:** atrasa decisões em 3–6 meses, período em que o regime de mercado ou a composição dos traders pode mudar. |
+
+### Regra de calibração e disciplina
+Nenhuma combinação `A1–A3` + `B1–B4` cria retorno positivo se o sinal subjacente for nulo (Teorema da Parada Opcional, Seção 6). Todos os ajustes acima ficam condicionados à leitura oficial de 19–21/01 (`D-012`/`D-013`) e ao raio-X **`T1–T4`**, e qualquer teste futuro exigirá pré-registro em amostra nova (sem otimizar banda ou frequência sobre os mesmos 30 dias da `v6`).
+
 **Nota contextual sobre a conclusão do Maximus:** na mesma troca, o Maximus voltou a sugerir V1 (opções binárias Polymarket × HL), V3 (LP concentrado + *hedge*) e HLP (+17,2% a.a., queda < 1%) como planos B. Esses pontos já haviam sido atualizados/refutados na análise paralela de 2026-12-24: spread cripto na Polymarket já em `1,0¢` contra `1,05¢/min` no BTC (V1), concentração `21×` multiplicando taxas e LVR igualmente (V3), HLP com `+10%` nos últimos 12 meses e queda de `−5,9%` em 2023, e V4 encerrado na porta de entrada por amostra insuficiente (`22` *cliffs* contra `200` exigidos, [D-029](../DECISIONS.md)).
 
 ## Fonte
 
 - Resposta técnica do Maximus em 2026-12-24 sobre o problema central da v6 (em continuidade à análise de vetores [resposta-maximus-vetores-2026-12-24.md](../raw/processed/resposta-maximus-vetores-2026-12-24.md)), verificada contra `tools/hyperliquid/v6_index.py` e o cache local em 2026-12-24.
 - Segunda resposta técnica do Maximus em 2026-12-24 sobre a hipótese “Pod Shop sintético” (*Behavioral Freeze* `reduce-only`, Acoplamento das Caudas e bateria forense `T1–T4`), com ressalva de cobertura de dados do cache `portfolio-perp-pit.json.gz`.
+- Discussão de 2026-12-24 sobre os parâmetros reais de giro em `tools/hyperliquid/v6_index.py` (`REBALANCE_S = 300`, `REBALANCE_REL = 0,10`, `REBALANCE_MIN_USD = 50`) e trade-offs de redução de giro e ruído (`A1–A3`, `B1–B4`).
 
 ## Páginas relacionadas
 
