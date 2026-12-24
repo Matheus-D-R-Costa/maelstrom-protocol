@@ -51,10 +51,10 @@ A literatura recente reforça que copiar carteiras não paga depois de atraso e 
 4. **Sem vantagem própria.** É um prêmio conhecido, vendido em fundos e ETFs. O motor teria de ganhar deles, não de zero.
 5. **Prova lenta.** Com Sharpe 0,4, são ~25 anos de dados para t = 2. Um teste ao vivo de 30 dias não diria nada; o teste teria de ser histórico, com futuros.
 
-## 4. Se um dia for aberto
-Exige decisão do fundador. O menor teste, offline e pré-registrado:
+## 4. O teste
+O fundador autorizou checar a fonte e escrever o plano ([D-030](../DECISIONS.md)); rodar depende de nova aprovação. O desenho está no [plano pré-registrado](../plans/2026-12-24-tendencia-diversificada.md). Em resumo:
 - uma única regra clássica (tendência de 12 meses, risco igual por mercado, troca mensal), sem busca de parâmetros;
-- só mercados que existem no xyz, com 20+ anos de futuros; falta confirmar uma fonte gratuita confiável, com rolagem correta;
+- só mercados que existem no xyz, com 20+ anos de futuros; a fonte gratuita existe, mas para em março de 2024;
 - custo e *funding* reais do xyz;
 - a barra é render mais, por unidade de risco, que um ETF de tendência e que o caixa em dólar.
 

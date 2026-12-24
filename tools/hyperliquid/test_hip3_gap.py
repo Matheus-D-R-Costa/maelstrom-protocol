@@ -31,6 +31,11 @@ class GapTest(unittest.TestCase):
         self.assertEqual(simulate(*series([0, 50, 40, 0, 0], n=0), {}, {}, 10)[0], [])
         self.assertEqual(simulate(*series([0, 19, 15, 0, 0]), {}, {}, 10)[0], [])
 
+    def test_split_adjusted_on_one_side_is_not_profit(self):
+        tr, _, _ = simulate(*series([0, 50, 40, -20794, -20794, -1, 3, 0]), {}, {}, 10)
+        self.assertEqual(len(tr), 1)
+        self.assertAlmostEqual(tr[0]["gap"], 37, places=6)
+
     def test_annualisation_uses_both_legs(self):
         self.assertAlmostEqual(annual_pct([{"net": 100}], 8760), 0.5)
 

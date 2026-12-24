@@ -36,7 +36,7 @@ Retrato dos perps HIP-3 (criados por terceiros) em 2026-12-23. Três teses de in
   - O io cobrou de forma consistente **3,5% a 5% a.a. a mais** que o xyz no mesmo ativo (NVDA, SNDK, MU, GOOGL, META, em 30 dias). É pouco, com capital preso nos dois criadores e livro raso no io.
 - **Diferença de preço entre criadores: não paga as 4 pernas.**
   - xyz × io: mediana de 3 a 7 bps e percentil 90 de 9 a 31 bps (1 h, até ~200 dias).
-  - Com ~9 bps por lado, seria preciso passar de ~36 bps. **Com a taxa corrigida (0,9 bp), são ~4 bps de taxa**, mais o spread do io (1,5 a 6,7 bps) e o capital preso nos dois lados. A conclusão desta tese precisa ser refeita.
+  - Com ~9 bps por lado, seria preciso passar de ~36 bps. **Com a taxa corrigida (0,9 bp), são ~4 bps de taxa**, mais o spread do io (1,5 a 6,7 bps) e o capital preso nos dois lados. **Refeita em 2026-12-24 ([D-030](../DECISIONS.md)): MORRE.** Antes de qualquer custo, a diferença capturada uma hora depois é ~0 bp por operação ([relatório](../raw/processed/2026-12-24-hip3-xyz-io-report.md)).
   - Anthropic pré-IPO (xyz:ANT, US$ 543 mi por dia, contra io e para): quem está comprado recebe 10% a 23% a.a., mas é aposta direcional, com preço do próprio criador.
 - **Bolsa fechada: ruído que muda de regime.**
   - Madrugada de dia útil: nada.
@@ -51,7 +51,7 @@ Retrato dos perps HIP-3 (criados por terceiros) em 2026-12-23. Três teses de in
 - **Pré-lançamento:** 18 moedas listadas na Hyperliquid antes da Binance tiveram mediana de −7% nos 30 dias seguintes, com dispersão enorme (de −53% a +180%). Sem ineficiência clara.
 
 ## Leitura
-Onde há volume (xyz), o preço já é eficiente. Onde há ineficiência (io, para, pré-IPO), a liquidez é minúscula ou o risco é direcional. O HIP-3 é menos arbitrado que os perps grandes, e a leitura original, de que não pagava a taxa, usou uma taxa 10× maior que a real na maioria dos mercados (ver correção acima). A referência de retorno por risco continua sendo o HLP: +17% a.a. com queda máxima abaixo de 1%, no [teste do índice de vaults](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md).
+Onde há volume (xyz), o preço já é eficiente. Onde há ineficiência (io, para, pré-IPO), a liquidez é minúscula ou o risco é direcional. O HIP-3 é menos arbitrado que os perps grandes, e a leitura original, de que não pagava a taxa, usou uma taxa 10× maior que a real na maioria dos mercados. Refeita a conta de xyz × io, a tese morre mesmo assim (ver acima). A referência de retorno por risco continua sendo o HLP: +17% a.a. com queda máxima abaixo de 1%, no [teste do índice de vaults](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md).
 
 ## Fonte
 Sonda de 2026-12-23: `perpDexs`, `spotMeta`, `metaAndAssetCtxs` por criador, `fundingHistory` de 30 dias e velas de 1 h e 4 h de 21 mercados, e `l2Book` de 9. Documentação oficial do HIP-3 (gitbook da Hyperliquid), consultada no mesmo dia.

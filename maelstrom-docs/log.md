@@ -4,6 +4,10 @@
 
 O fundador aprovou o commit da pesquisa de literatura e autorizou duas frentes enquanto v5b e v6 seguem intocadas ([D-030](DECISIONS.md)): a rechecagem offline de xyz × io, com [regra](plans/2026-12-24-hip3-xyz-io.md) registrada antes da conta, e a checagem de fonte com o plano de tendência diversificada, que só roda com nova aprovação.
 
+**xyz × io: MORRE.** O io também está em *growth mode* (0,9 bp), mas a diferença capturada uma hora depois é ~0 bp antes de custos; o líquido é −11,4 bps por operação na base ([relatório](raw/processed/2026-12-24-hip3-xyz-io-report.md)). Um desdobramento de SNDK gerou um lucro falso na primeira rodada; corrigido, sem mudar o veredito.
+
+**Tendência diversificada:** há fonte gratuita de futuros com rolagem até mar/2024, conferida contra FRED e EIA. O [plano](plans/2026-12-24-tendencia-diversificada.md) aguarda aprovação; nenhum retorno foi calculado.
+
 ## Pesquisa de literatura sobre vetores (2026-12-24)
 
 A pedido do fundador, pesquisa na internet, sem MEV, sem teste e sem frente nova. Resultado em [O Que a Literatura Diz Sobre os Vetores](wiki/literatura-vetores-2026-12.md). No caminho apareceu um erro nosso na sonda [HIP-3](wiki/hip3-mercados-hyperliquid.md): a taxa usada era 10× maior que a real na maioria dos mercados do xyz; a tese de diferença de preço entre criadores precisa ser refeita antes de ser citada como descartada.

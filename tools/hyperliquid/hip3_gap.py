@@ -12,6 +12,7 @@ IO_SPREAD_BPS = {"base": 6.7, "otimista": 1.5}
 MAX_HOURS = 168
 MIN_HOURS = 25 * 24
 HOUR = 3_600_000
+MAX_GAP_BPS = 1000        # acima disso é desdobramento ajustado em um lado só (SNDK 8:1, 19/11/2026), não preço
 
 
 def cost_bps(io_spread):
@@ -22,8 +23,8 @@ def cost_bps(io_spread):
 def simulate(xyz, io, fund_xyz, fund_io, cost):
     """xyz/io: {hora: (fechamento, n)}. Decide no fechamento da hora t e executa no de t+1. Trades em bps do nocional."""
     hours = sorted(set(xyz) & set(io))
-    ok = lambda t: t in xyz and t in io and xyz[t][1] > 0 and io[t][1] > 0
     gap = lambda t: 1e4 * math.log(io[t][0] / xyz[t][0])
+    ok = lambda t: t in xyz and t in io and xyz[t][1] > 0 and io[t][1] > 0 and abs(gap(t)) < MAX_GAP_BPS
     common = sorted(set(fund_xyz) & set(fund_io))
     mean_f = sum(fund_io[t] - fund_xyz[t] for t in common) / len(common) if common else 0.0
     trades, pos = [], None

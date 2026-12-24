@@ -1,0 +1,287 @@
+{
+ "growth": {
+  "xyz:TSLA": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "xyz:NVDA": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "xyz:META": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "xyz:GOOGL": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "xyz:AMD": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": true
+  },
+  "xyz:MU": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "xyz:SNDK": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "io:SNDK": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "io:NVDA": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "io:GOOGL": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "io:MU": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": false
+  },
+  "io:META": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": true
+  },
+  "io:AMD": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": true
+  },
+  "io:TSLA": {
+   "growthMode": "enabled",
+   "scale": "1.0",
+   "isolated": true
+  }
+ },
+ "scenarios": {
+  "base": {
+   "cost_bps": 11.0,
+   "coins": {
+    "NVDA": {
+     "hours": 1370,
+     "main": true,
+     "trades": 8,
+     "open": false,
+     "gap_bps": 21.298408366916902,
+     "funding_bps": 1.2385529027777777,
+     "net_bps": -65.46303873030531,
+     "wins": 3,
+     "annual_pct": -2.092905909771805,
+     "size_usd": 29633.217900000003,
+     "usd_year": -1240.390737369313
+    },
+    "SNDK": {
+     "hours": 3027,
+     "main": true,
+     "trades": 10,
+     "open": false,
+     "gap_bps": 15.714708296604503,
+     "funding_bps": 1.3190570583333332,
+     "net_bps": -92.96623464506216,
+     "wins": 3,
+     "annual_pct": -1.3452002238036744,
+     "size_usd": 48500.704581,
+     "usd_year": -1304.8631731399419
+    },
+    "MU": {
+     "hours": 794,
+     "main": true,
+     "trades": 61,
+     "open": false,
+     "gap_bps": 77.4294461565162,
+     "funding_bps": 16.024739466666666,
+     "net_bps": -577.5458143768171,
+     "wins": 23,
+     "annual_pct": -31.85958018854483,
+     "size_usd": 958.904385,
+     "usd_year": -611.0058229410952
+    },
+    "META": {
+     "hours": 842,
+     "main": true,
+     "trades": 54,
+     "open": true,
+     "gap_bps": -174.925165911683,
+     "funding_bps": 3.8885084666666665,
+     "net_bps": -765.0366574450163,
+     "wins": 15,
+     "annual_pct": -39.79644370082151,
+     "size_usd": 282.40673499999997,
+     "usd_year": -224.77567460320637
+    },
+    "GOOGL": {
+     "hours": 698,
+     "main": true,
+     "trades": 38,
+     "open": false,
+     "gap_bps": -39.76789914062866,
+     "funding_bps": 9.342523,
+     "net_bps": -448.42537614062866,
+     "wins": 6,
+     "annual_pct": -28.139013574440597,
+     "size_usd": 545.594712,
+     "usd_year": -307.0499401422201
+    },
+    "AMD": {
+     "hours": 290,
+     "main": false,
+     "trades": 23,
+     "open": false,
+     "gap_bps": -173.18042609063974,
+     "funding_bps": 0.23683700000000013,
+     "net_bps": -425.94358909063976,
+     "wins": 2,
+     "annual_pct": -64.33216966265525,
+     "size_usd": 457.2306000000001,
+     "usd_year": -588.2927306831532
+    },
+    "TSLA": {
+     "hours": 48,
+     "main": false,
+     "trades": 3,
+     "open": false,
+     "gap_bps": 41.38726507094529,
+     "funding_bps": 2.0697589999999995,
+     "net_bps": 10.457024070945286,
+     "wins": 2,
+     "annual_pct": 9.542034464737574,
+     "size_usd": 256.983504,
+     "usd_year": 49.04290904074051
+    }
+   },
+   "trades": 171,
+   "annual_pct": -12.685387894012322,
+   "mean_net_bps": -11.400217083846957,
+   "ci95_bps": [
+    -15.622471045003973,
+    -7.125577016944868
+   ],
+   "usd_year": -3688.0853481957765,
+   "passes": false
+  },
+  "otimista": {
+   "cost_bps": 5.8,
+   "coins": {
+    "NVDA": {
+     "hours": 1370,
+     "main": true,
+     "trades": 32,
+     "open": false,
+     "gap_bps": 12.439482378528973,
+     "funding_bps": 19.74343725,
+     "net_bps": -153.41708037147103,
+     "wins": 12,
+     "annual_pct": -4.904867241073307,
+     "size_usd": 29633.217900000003,
+     "usd_year": -2906.9399945059436
+    },
+    "SNDK": {
+     "hours": 3027,
+     "main": true,
+     "trades": 58,
+     "open": false,
+     "gap_bps": 230.58207062043184,
+     "funding_bps": 21.87090115,
+     "net_bps": -83.94702822956816,
+     "wins": 21,
+     "annual_pct": -1.2146943628857236,
+     "size_usd": 48500.704581,
+     "usd_year": -1178.2706490105297
+    },
+    "MU": {
+     "hours": 794,
+     "main": true,
+     "trades": 112,
+     "open": true,
+     "gap_bps": -152.68653043018048,
+     "funding_bps": 30.691909533333334,
+     "net_bps": -771.5946208968471,
+     "wins": 37,
+     "annual_pct": -42.56403576231978,
+     "size_usd": 958.904385,
+     "usd_year": -816.2968107157052
+    },
+    "META": {
+     "hours": 842,
+     "main": true,
+     "trades": 109,
+     "open": true,
+     "gap_bps": -123.08173591882047,
+     "funding_bps": 9.137251691666666,
+     "net_bps": -746.1444842271538,
+     "wins": 33,
+     "annual_pct": -38.81369169732701,
+     "size_usd": 282.40673499999997,
+     "usd_year": -219.22495891077455
+    },
+    "GOOGL": {
+     "hours": 698,
+     "main": true,
+     "trades": 81,
+     "open": false,
+     "gap_bps": 46.219341570849906,
+     "funding_bps": 1.99907,
+     "net_bps": -421.5815884291501,
+     "wins": 26,
+     "annual_pct": -26.454546666471025,
+     "size_usd": 545.594712,
+     "usd_year": -288.6692153916763
+    },
+    "AMD": {
+     "hours": 290,
+     "main": false,
+     "trades": 42,
+     "open": false,
+     "gap_bps": -158.30651818742436,
+     "funding_bps": 1.9500410000000001,
+     "net_bps": -399.95647718742435,
+     "wins": 7,
+     "annual_pct": -60.407219657962706,
+     "size_usd": 457.2306000000001,
+     "usd_year": -552.400585770842
+    },
+    "TSLA": {
+     "hours": 48,
+     "main": false,
+     "trades": 6,
+     "open": true,
+     "gap_bps": 17.70221366362735,
+     "funding_bps": 1.8322199999999997,
+     "net_bps": -15.265566336372654,
+     "wins": 4,
+     "annual_pct": -13.929829281940046,
+     "size_usd": 256.983504,
+     "usd_year": -71.59472677989514
+    }
+   },
+   "trades": 392,
+   "annual_pct": -14.164135245038409,
+   "mean_net_bps": -5.5527673524341585,
+   "ci95_bps": [
+    -8.049799511484341,
+    -2.9557919370495402
+   ],
+   "usd_year": -5409.401628534629,
+   "passes": false
+  }
+ },
+ "verdict": "MORRE"
+}
