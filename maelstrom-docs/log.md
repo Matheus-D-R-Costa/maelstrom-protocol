@@ -4,6 +4,8 @@
 
 O fundador encerrou a D-034 por foco, sem veredito: a BSC passou no critério 1 (US$ 548 mi em dívida) e a coleta parou antes de medir o volume de liquidações. Aprovou também escrever o [plano de CLV](plans/2026-12-24-polymarket-clv.md), offline, para revisar antes de qualquer resultado, e sugeriu pontuar pelo preço do seguidor, conferir o início do jogo e separar carteiras por tamanho de aposta. Combinado: se der PARAR, a tese de índice de especialistas na Polymarket acaba. Só contagens, horários e oscilação por mercado foram conferidos; nenhum CLV de carteira foi calculado.
 
+**Aprovação do plano (mesmo dia):** o fundador aprovou com um ajuste: a nota de seleção usa o CLV bruto, para não premiar quem aposta perto dos extremos, onde a taxa é menor. O veredito continua no CLV líquido. Autorizou publicar script e testes e executar uma única vez.
+
 ## Porta de entrada da proteção contra liquidação (D-034, 2026-12-24)
 
 O fundador escreveu: "Aprovo registrar como D-034 e executar esta porta de entrada com exatamente esses critérios, usando só dados públicos gratuitos desta máquina local, sem escrever nenhum contrato e mantendo v5b e v6 intocadas na OCI." Pediu dois itens só descritivos: uso real da Amphora Markets e sinais de *looping* ou refinanciamento. A [regra](plans/2026-12-24-antiliquidacao-porta.md) foi registrada antes da contagem.

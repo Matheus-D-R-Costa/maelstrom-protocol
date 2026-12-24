@@ -1,6 +1,6 @@
 # CLV de especialistas na Polymarket, só com dados em disco (D-035)
 
-**Status:** rascunho para revisão do fundador. Nenhum CLV de carteira foi calculado. Zero consultas de API; v5b e v6 intocadas.
+**Status:** aprovado pelo fundador em 2026-12-24, com um ajuste na nota de seleção. Congelado antes de calcular qualquer CLV de carteira. Zero consultas de API; v5b e v6 intocadas.
 
 **Pergunta:** carteiras cujas compras antecederam alta do preço até o início do jogo em janeiro–maio de 2026 repetem isso em junho–novembro, o bastante para pagar os custos de quem entra 5 minutos depois?
 
@@ -28,7 +28,7 @@ Pasta `raw/processed/2026-12-23-polymarket-carteiras/`: 4.046.839 compras *taker
 Sobram **415 mercados**: 217 com início até 31/05 (seleção) e 198 a partir de 01/06 (teste).
 
 ## Medida
-- **Entrada:** primeira compra visível da carteira no mercado, entre 10¢ e 90¢.
+- **Entrada:** primeira compra visível da carteira no mercado dentro da faixa de 10¢ a 90¢.
 - **Seguidor:** primeira compra de **outra** carteira no mesmo lado, de 5 a 35 minutos depois. Precisa ocorrer pelo menos **1 hora antes** do início.
 - **Preço justo:** meio entre a última compra de um lado e 1 menos a última compra do outro, com até 30 minutos de idade. As compras da própria carteira ficam fora, também no fechamento.
 - **CLV bruto:** preço justo no fechamento menos preço justo na hora do seguidor.
@@ -42,7 +42,9 @@ Carteiras elegíveis em janeiro–maio:
 - compras nos dois lados em no máximo 30% dos mercados;
 - aposta mediana por mercado de pelo menos US$ 5.
 
-São **2.132 carteiras**. A nota é o CLV **líquido do seguidor a +5 min**, puxado para a média geral conforme o número de jogos: `n ÷ (n + k)`, com `k` = variância dentro das carteiras ÷ variância entre elas, estimado só em janeiro–maio. Se a variância entre carteiras for zero ou negativa, usa-se `k = 50`. Escolhem-se os **20% do topo**.
+São **2.132 carteiras**. A nota é o CLV **bruto do seguidor a +5 min**, puxado para a média geral conforme o número de horários de início: `n ÷ (n + k)`, com `k` = variância dentro das carteiras ÷ variância entre elas, estimado só em janeiro–maio. Se a variância entre carteiras for zero ou negativa, usa-se `k = 50`. Escolhem-se os **20% do topo**.
+
+**Por que o bruto (ajuste do fundador):** a taxa custa 1,25¢ a 50¢ e só 0,53¢ a 12¢ ou 88¢. Pelo líquido, a nota premiaria quem aposta perto dos extremos, sem habilidade. O preço justo a +5 min existe em 98,4% das entradas, então não é preciso usar o preço pago. O veredito segue 100% no CLV líquido.
 
 A nota parte do preço do seguidor, não da entrada. Assim, quem só empurra o próprio preço não pontua.
 
@@ -78,7 +80,9 @@ Nada aqui muda o veredito.
 - Não há profundidade: o preço do seguidor pode não aguentar o tamanho de um Vault.
 - PASSAR não prova lucro e não autoriza coleta, *shadow*, contrato nem capital.
 
-## Execução, depois da aprovação
+Script: [`clv.py`](../../tools/polymarket/clv.py).
+
+## Execução
 1. Script e testes com dados inventados, em *commit* antes de rodar nos dados reais. O script repete as contagens desta página.
 2. Uma única execução, relatório e *push*.
 3. Se der **PARAR**, a tese de índice de especialistas na Polymarket é encerrada de vez, como combinado com o fundador.
