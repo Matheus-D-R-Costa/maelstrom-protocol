@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Porta de entrada da proteção contra liquidação (D-034, 2026-12-24)
+
+O fundador escreveu: "Aprovo registrar como D-034 e executar esta porta de entrada com exatamente esses critérios, usando só dados públicos gratuitos desta máquina local, sem escrever nenhum contrato e mantendo v5b e v6 intocadas na OCI." Pediu dois itens só descritivos: uso real da Amphora Markets e sinais de *looping* ou refinanciamento. A [regra](plans/2026-12-24-antiliquidacao-porta.md) foi registrada antes da contagem.
+
 ## Pendle e looping pausados; deságio de fila encerrado (D-033, 2026-12-24)
 
 O fundador escreveu: "Aprovo registrar na D-033 a pausa da Pendle/looping E o encerramento direto da Ideia 1 (deságio de fila) com base nesses dados ao vivo, sem executar aquela coleta. A v5b e a v6 seguem intocadas na OCI." Ver [Deságio de ativos com fila de resgate](wiki/desagio-fila-resgate.md).
