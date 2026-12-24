@@ -1,0 +1,1783 @@
+{
+  "params": {
+    "MIN_TVL": 20000000.0,
+    "MAX_TVL": 2000000000.0,
+    "MIN_DEX_COUNT": 3,
+    "MIN_DEX_VOL_24H": 500000.0,
+    "MIN_CHAIN_DEX_VOL_24H": 5000000.0,
+    "MIN_LENDING_TVL": 5000000.0,
+    "MAX_TOP_DEX_SHARE": 0.8,
+    "PASS_CHAINS": 3,
+    "SATURATED_EVM": [
+      "Arbitrum",
+      "Avalanche",
+      "BSC",
+      "Base",
+      "Ethereum",
+      "OP Mainnet",
+      "Optimism",
+      "Polygon"
+    ]
+  },
+  "counts": {
+    "total_chains_defillama": 426,
+    "evm_emerging": 237,
+    "evm_emerging_in_tvl_band": 19,
+    "evm_saturated": 8,
+    "non_evm_ge_20m": 22,
+    "multichain_dexs_without_breakdown": 0,
+    "passed_count": 5
+  },
+  "verdict": "PASSAR",
+  "passed": [
+    {
+      "chain": "Robinhood Chain",
+      "chain_id": 4663,
+      "tvl": 995186504.1414225,
+      "dex_vol_24h": 252197878.02,
+      "dex_count_all": 77,
+      "dex_count_500k": 14,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 0.32703040028536395,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 82476373.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 79423664.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 40511056.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 26296161.0,
+          "forks": []
+        },
+        {
+          "name": "Ramses CL V2",
+          "vol_24h": 8168657.0,
+          "forks": []
+        },
+        {
+          "name": "Fables",
+          "vol_24h": 3260864.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 679106102.4743564,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 673635167.9117224,
+          "forks": []
+        },
+        {
+          "name": "Lista Lending",
+          "tvl": 2508350.057235133,
+          "forks": []
+        },
+        {
+          "name": "Longbow",
+          "tvl": 1262331.2338632252,
+          "forks": []
+        },
+        {
+          "name": "LayerBank",
+          "tvl": 1136667.8670364928,
+          "forks": []
+        },
+        {
+          "name": "Kaskad",
+          "tvl": 311648.51028827636,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Ink",
+      "chain_id": 57073,
+      "tvl": 160912264.2541969,
+      "dex_vol_24h": 23566148.74,
+      "dex_count_all": 15,
+      "dex_count_500k": 4,
+      "top_dex": "Uniswap V4",
+      "top_dex_share": 0.5340912568644002,
+      "top_dexs": [
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 12586474.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 8208284.0,
+          "forks": []
+        },
+        {
+          "name": "Calamari",
+          "vol_24h": 1320822.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 640842.0,
+          "forks": []
+        },
+        {
+          "name": "InkySwap",
+          "vol_24h": 266158.0,
+          "forks": []
+        },
+        {
+          "name": "Tsunami",
+          "vol_24h": 190782.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 109950755.34279817,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Tydro",
+          "tvl": 109950050.71288708,
+          "forks": []
+        },
+        {
+          "name": "Spreads Finance Leverage",
+          "tvl": 690.5932542629942,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 13.153931553717392,
+          "forks": []
+        },
+        {
+          "name": "Xpert",
+          "tvl": 0.8827252788428016,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "X Layer",
+      "chain_id": null,
+      "tvl": 266408420.57627887,
+      "dex_vol_24h": 20316073.0,
+      "dex_count_all": 17,
+      "dex_count_500k": 5,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 0.6285153631806698,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 12768964.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 4116448.0,
+          "forks": []
+        },
+        {
+          "name": "GMGN",
+          "vol_24h": 969732.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V2",
+          "vol_24h": 777155.0,
+          "forks": []
+        },
+        {
+          "name": "Kaliber",
+          "vol_24h": 761913.0,
+          "forks": []
+        },
+        {
+          "name": "WOOFi Swap",
+          "vol_24h": 399968.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 183300262.20918536,
+      "lending_count_5m": 2,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 94218725.7103715,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 89059008.31737907,
+          "forks": []
+        },
+        {
+          "name": "Native Credit Pool",
+          "tvl": 9254.088271458346,
+          "forks": []
+        },
+        {
+          "name": "TermMax",
+          "tvl": 6507.86795781444,
+          "forks": []
+        },
+        {
+          "name": "ZeroLend Lending",
+          "tvl": 6209.288707240398,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Monad",
+      "chain_id": 143,
+      "tvl": 628170265.5941167,
+      "dex_vol_24h": 16962496.86,
+      "dex_count_all": 25,
+      "dex_count_500k": 4,
+      "top_dex": "Uniswap V4",
+      "top_dex_share": 0.665016600627981,
+      "top_dexs": [
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 11280342.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 1766682.0,
+          "forks": []
+        },
+        {
+          "name": "Kuru CLOB",
+          "vol_24h": 1305579.0,
+          "forks": []
+        },
+        {
+          "name": "Hanji Protocol",
+          "vol_24h": 1199132.0,
+          "forks": []
+        },
+        {
+          "name": "Curve DEX",
+          "vol_24h": 420765.0,
+          "forks": []
+        },
+        {
+          "name": "PancakeSwap AMM V3",
+          "vol_24h": 282164.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 577810080.1391224,
+      "lending_count_5m": 4,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 226284064.745136,
+          "forks": []
+        },
+        {
+          "name": "Euler V2",
+          "tvl": 125933201.94671173,
+          "forks": []
+        },
+        {
+          "name": "Curvance",
+          "tvl": 116631492.0374463,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 105985914.06035203,
+          "forks": []
+        },
+        {
+          "name": "Neverland",
+          "tvl": 2530536.215166905,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Arc",
+      "chain_id": 5042,
+      "tvl": 566408634.4971151,
+      "dex_vol_24h": 14730172.7,
+      "dex_count_all": 21,
+      "dex_count_500k": 3,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 0.7997335292613372,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 11780213.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 1676988.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 1214673.0,
+          "forks": []
+        },
+        {
+          "name": "Topaz CL",
+          "vol_24h": 27277.0,
+          "forks": []
+        },
+        {
+          "name": "Peach Launchpad",
+          "vol_24h": 13300.0,
+          "forks": []
+        },
+        {
+          "name": "GMGN",
+          "vol_24h": 12846.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 461169459.46986336,
+      "lending_count_5m": 2,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 323031668.2409962,
+          "forks": []
+        },
+        {
+          "name": "Aave V4",
+          "tvl": 138112893.05182672,
+          "forks": []
+        },
+        {
+          "name": "Aurumlend",
+          "tvl": 24748.530510168224,
+          "forks": []
+        },
+        {
+          "name": "Kaleido Lending",
+          "tvl": 145.77615667069182,
+          "forks": []
+        },
+        {
+          "name": "Morpho Midnight",
+          "tvl": 3.870373614502227,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    }
+  ],
+  "near_miss": [
+    {
+      "chain": "Flare",
+      "chain_id": null,
+      "tvl": 100159137.48668215,
+      "dex_vol_24h": 4021235.9,
+      "dex_count_all": 8,
+      "dex_count_500k": 4,
+      "top_dex": "SparkDEX V4",
+      "top_dex_share": 0.4280502419666551,
+      "top_dexs": [
+        {
+          "name": "SparkDEX V4",
+          "vol_24h": 1721291.0,
+          "forks": []
+        },
+        {
+          "name": "SparkDEX V3.1",
+          "vol_24h": 789735.0,
+          "forks": []
+        },
+        {
+          "name": "Enosys AMM V3",
+          "vol_24h": 782678.0,
+          "forks": []
+        },
+        {
+          "name": "MEV-X Homelander",
+          "vol_24h": 721322.0,
+          "forks": []
+        },
+        {
+          "name": "Spectra V2",
+          "vol_24h": 6041.0,
+          "forks": []
+        },
+        {
+          "name": "Enosys AMM V2",
+          "vol_24h": 140.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 55136411.535239525,
+      "lending_count_5m": 3,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 23546932.15096619,
+          "forks": []
+        },
+        {
+          "name": "Kinetic",
+          "tvl": 17281428.2331408,
+          "forks": []
+        },
+        {
+          "name": "Mystic Finance Lending",
+          "tvl": 14294116.456412341,
+          "forks": []
+        },
+        {
+          "name": "Lodestar Protocol",
+          "tvl": 11826.773903069196,
+          "forks": []
+        },
+        {
+          "name": "Templar Lending",
+          "tvl": 1885.031402130405,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Plasma",
+      "chain_id": 9745,
+      "tvl": 341267343.1499012,
+      "dex_vol_24h": 2719767.92,
+      "dex_count_all": 8,
+      "dex_count_500k": 2,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 0.5225379671365489,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 1421182.0,
+          "forks": []
+        },
+        {
+          "name": "Plasma One",
+          "vol_24h": 1086647.0,
+          "forks": []
+        },
+        {
+          "name": "Curve DEX",
+          "vol_24h": 209377.0,
+          "forks": []
+        },
+        {
+          "name": "Lithos",
+          "vol_24h": 1402.0,
+          "forks": []
+        },
+        {
+          "name": "Pendle V2",
+          "vol_24h": 877.0,
+          "forks": []
+        },
+        {
+          "name": "Fluid DEX",
+          "vol_24h": 217.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 302487736.7902911,
+      "lending_count_5m": 2,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 278699597.0524712,
+          "forks": []
+        },
+        {
+          "name": "Fluid Lending",
+          "tvl": 22339766.035677698,
+          "forks": []
+        },
+        {
+          "name": "Euler V2",
+          "tvl": 1344822.2942837954,
+          "forks": []
+        },
+        {
+          "name": "246Club",
+          "tvl": 73275.56848825476,
+          "forks": []
+        },
+        {
+          "name": "Gearbox",
+          "tvl": 29803.76998183154,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Mantle",
+      "chain_id": 5000,
+      "tvl": 47877737.74735201,
+      "dex_vol_24h": 1381133.69,
+      "dex_count_all": 11,
+      "dex_count_500k": 1,
+      "top_dex": "Agni Finance",
+      "top_dex_share": 0.6739246220255477,
+      "top_dexs": [
+        {
+          "name": "Agni Finance",
+          "vol_24h": 930780.0,
+          "forks": []
+        },
+        {
+          "name": "Fluxion Network",
+          "vol_24h": 386892.0,
+          "forks": []
+        },
+        {
+          "name": "Merchant Moe Liquidity Book",
+          "vol_24h": 61969.0,
+          "forks": []
+        },
+        {
+          "name": "Merchant Moe DEX",
+          "vol_24h": 1284.0,
+          "forks": []
+        },
+        {
+          "name": "Butter.xyz",
+          "vol_24h": 83.57,
+          "forks": []
+        },
+        {
+          "name": "iZiSwap",
+          "vol_24h": 42.16,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 18062156.101321124,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 16302101.841748968,
+          "forks": []
+        },
+        {
+          "name": "INIT Capital",
+          "tvl": 1490210.2491901792,
+          "forks": []
+        },
+        {
+          "name": "Lendle Pooled Markets",
+          "tvl": 127395.35157148553,
+          "forks": []
+        },
+        {
+          "name": "Minterest",
+          "tvl": 54639.944576475704,
+          "forks": []
+        },
+        {
+          "name": "Compound V3",
+          "tvl": 52452.646402054845,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Gnosis",
+      "chain_id": 100,
+      "tvl": 65396968.94896673,
+      "dex_vol_24h": 797156.46,
+      "dex_count_all": 12,
+      "dex_count_500k": 0,
+      "top_dex": "Curve DEX",
+      "top_dex_share": 0.4550750300637343,
+      "top_dexs": [
+        {
+          "name": "Curve DEX",
+          "vol_24h": 362766.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 329038.0,
+          "forks": []
+        },
+        {
+          "name": "Swapr V3",
+          "vol_24h": 69813.0,
+          "forks": []
+        },
+        {
+          "name": "SushiSwap V3",
+          "vol_24h": 11524.0,
+          "forks": []
+        },
+        {
+          "name": "SushiSwap",
+          "vol_24h": 6614.0,
+          "forks": []
+        },
+        {
+          "name": "Balancer V2",
+          "vol_24h": 6329.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 60360024.62037869,
+      "lending_count_5m": 2,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 31279791.821086153,
+          "forks": []
+        },
+        {
+          "name": "RealT RMM Marketplace V2",
+          "tvl": 28907271.9067997,
+          "forks": []
+        },
+        {
+          "name": "SparkLend",
+          "tvl": 121445.13244032179,
+          "forks": []
+        },
+        {
+          "name": "Agave",
+          "tvl": 51117.04277672519,
+          "forks": []
+        },
+        {
+          "name": "Hundred Finance",
+          "tvl": 396.72082610139876,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Cronos",
+      "chain_id": 25,
+      "tvl": 59093312.436360165,
+      "dex_vol_24h": 619100.39,
+      "dex_count_all": 13,
+      "dex_count_500k": 0,
+      "top_dex": "VVS Standard",
+      "top_dex_share": 0.7233931802239698,
+      "top_dexs": [
+        {
+          "name": "VVS Standard",
+          "vol_24h": 447853.0,
+          "forks": []
+        },
+        {
+          "name": "VVS Flawless",
+          "vol_24h": 110198.0,
+          "forks": []
+        },
+        {
+          "name": "MM Finance Cronos",
+          "vol_24h": 36544.0,
+          "forks": []
+        },
+        {
+          "name": "cro.trade Spot",
+          "vol_24h": 13114.0,
+          "forks": []
+        },
+        {
+          "name": "CronaSwap",
+          "vol_24h": 5857.0,
+          "forks": []
+        },
+        {
+          "name": "Ferro",
+          "vol_24h": 2429.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 6178807.065882845,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Tectonic",
+          "tvl": 6153336.954965581,
+          "forks": []
+        },
+        {
+          "name": "Mimas Finance",
+          "tvl": 25312.34247685265,
+          "forks": []
+        },
+        {
+          "name": "Bank of Cronos Loans",
+          "tvl": 157.60555265520964,
+          "forks": []
+        },
+        {
+          "name": "PWN",
+          "tvl": 0.16288775620259213,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Tempo",
+      "chain_id": 4217,
+      "tvl": 66072830.08866729,
+      "dex_vol_24h": 7586.18,
+      "dex_count_all": 4,
+      "dex_count_500k": 0,
+      "top_dex": "Uniswap V4",
+      "top_dex_share": 0.586197532882162,
+      "top_dexs": [
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 4447.0,
+          "forks": []
+        },
+        {
+          "name": "Tempo Stablecoin Dex",
+          "vol_24h": 3129.0,
+          "forks": []
+        },
+        {
+          "name": "Tempo Fee AMM",
+          "vol_24h": 8.75,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 1.43,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 58372176.17790879,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 58372176.08115509,
+          "forks": []
+        },
+        {
+          "name": "Morpho Midnight",
+          "tvl": 0.09675370259585347,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Stable",
+      "chain_id": 988,
+      "tvl": 402145729.4473623,
+      "dex_vol_24h": 1987.6,
+      "dex_count_all": 3,
+      "dex_count_500k": 0,
+      "top_dex": "GASSSS",
+      "top_dex_share": 0.683739182934192,
+      "top_dexs": [
+        {
+          "name": "GASSSS",
+          "vol_24h": 1359.0,
+          "forks": []
+        },
+        {
+          "name": "Stable Swap V3",
+          "vol_24h": 628.0,
+          "forks": []
+        },
+        {
+          "name": "DyorSwap Launchpad",
+          "vol_24h": 0.6,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 399950483.42313915,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 399950483.42313915,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol"
+      ]
+    },
+    {
+      "chain": "Katana",
+      "chain_id": 747474,
+      "tvl": 20453267.085973088,
+      "dex_vol_24h": 168324.0,
+      "dex_count_all": 1,
+      "dex_count_500k": 0,
+      "top_dex": "SushiSwap V3",
+      "top_dex_share": 1.0,
+      "top_dexs": [
+        {
+          "name": "SushiSwap V3",
+          "vol_24h": 168324.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 13128923.174387803,
+      "lending_count_5m": 1,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 13120365.265944164,
+          "forks": []
+        },
+        {
+          "name": "Teller",
+          "tvl": 8557.908443638478,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": true,
+        "c4_no_monopoly": false
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol",
+        "single_dex_monopoly"
+      ]
+    },
+    {
+      "chain": "Rootstock",
+      "chain_id": 30,
+      "tvl": 41592039.89919138,
+      "dex_vol_24h": 188580.0,
+      "dex_count_all": 1,
+      "dex_count_500k": 0,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 1.0,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 188580.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 1646314.5975779404,
+      "lending_count_5m": 0,
+      "top_lending": [
+        {
+          "name": "LayerBank",
+          "tvl": 1557598.747468717,
+          "forks": []
+        },
+        {
+          "name": "Tropykus RSK",
+          "tvl": 88556.51645437091,
+          "forks": []
+        },
+        {
+          "name": "Segment Finance",
+          "tvl": 159.33365485255163,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": false,
+        "c4_no_monopoly": false
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol",
+        "no_lending_5m",
+        "single_dex_monopoly"
+      ]
+    },
+    {
+      "chain": "RISE",
+      "chain_id": null,
+      "tvl": 31273462.053508345,
+      "dex_vol_24h": 0.17,
+      "dex_count_all": 1,
+      "dex_count_500k": 0,
+      "top_dex": "Icarus CL",
+      "top_dex_share": 1.0,
+      "top_dexs": [
+        {
+          "name": "Icarus CL",
+          "vol_24h": 0.17,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 73.16936633371407,
+      "lending_count_5m": 0,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 73.16936633371407,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": false,
+        "c3_lending": false,
+        "c4_no_monopoly": false
+      },
+      "passed": false,
+      "fail_reasons": [
+        "few_active_dexs",
+        "low_dex_vol",
+        "no_lending_5m",
+        "single_dex_monopoly"
+      ]
+    }
+  ],
+  "saturated_reference": [
+    {
+      "chain": "Ethereum",
+      "chain_id": 1,
+      "tvl": 33018243537.13925,
+      "dex_vol_24h": 992435402.27,
+      "dex_count_all": 101,
+      "dex_count_500k": 29,
+      "top_dex": "Uniswap V4",
+      "top_dex_share": 0.2874451559743833,
+      "top_dexs": [
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 285270749.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 192136551.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 130419081.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 109606542.0,
+          "forks": []
+        },
+        {
+          "name": "Curve DEX",
+          "vol_24h": 70386614.0,
+          "forks": []
+        },
+        {
+          "name": "Fluid DEX",
+          "vol_24h": 49861550.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 21754280176.57983,
+      "lending_count_5m": 26,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 10895754344.268406,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 3690823852.9830403,
+          "forks": []
+        },
+        {
+          "name": "SparkLend",
+          "tvl": 2867512602.313574,
+          "forks": []
+        },
+        {
+          "name": "Maple",
+          "tvl": 1084893524.5698118,
+          "forks": []
+        },
+        {
+          "name": "Compound V3",
+          "tvl": 910881266.5084511,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": false,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "tvl_out_of_range"
+      ]
+    },
+    {
+      "chain": "Base",
+      "chain_id": 8453,
+      "tvl": 4119700568.8139057,
+      "dex_vol_24h": 925918431.17,
+      "dex_count_all": 111,
+      "dex_count_500k": 17,
+      "top_dex": "Aero Slipstream",
+      "top_dex_share": 0.6279066939680088,
+      "top_dexs": [
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 581390381.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 126194382.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 86682345.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 49147629.0,
+          "forks": []
+        },
+        {
+          "name": "PancakeSwap AMM V3",
+          "vol_24h": 47930570.0,
+          "forks": []
+        },
+        {
+          "name": "Aerodrome Slipstream",
+          "vol_24h": 13083135.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 3420180563.2201214,
+      "lending_count_5m": 9,
+      "top_lending": [
+        {
+          "name": "Morpho Blue",
+          "tvl": 2924441130.3478,
+          "forks": []
+        },
+        {
+          "name": "Aave V3",
+          "tvl": 385542410.14699525,
+          "forks": []
+        },
+        {
+          "name": "Aave V4",
+          "tvl": 31328811.11588086,
+          "forks": []
+        },
+        {
+          "name": "40 Acres",
+          "tvl": 22336831.06079062,
+          "forks": []
+        },
+        {
+          "name": "Fluid Lending",
+          "tvl": 13461502.49104546,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": false,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "tvl_out_of_range"
+      ]
+    },
+    {
+      "chain": "BSC",
+      "chain_id": 56,
+      "tvl": 3688399679.247327,
+      "dex_vol_24h": 766428453.23,
+      "dex_count_all": 138,
+      "dex_count_500k": 23,
+      "top_dex": "PancakeSwap AMM V3",
+      "top_dex_share": 0.31465872252478666,
+      "top_dexs": [
+        {
+          "name": "PancakeSwap AMM V3",
+          "vol_24h": 241163398.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 138354539.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 95769500.0,
+          "forks": []
+        },
+        {
+          "name": "PancakeSwap Infinity",
+          "vol_24h": 91118094.0,
+          "forks": []
+        },
+        {
+          "name": "PancakeSwap AMM",
+          "vol_24h": 44552942.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 44062214.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 1559930750.1106253,
+      "lending_count_5m": 4,
+      "top_lending": [
+        {
+          "name": "Venus Core Pool",
+          "tvl": 769663643.4296266,
+          "forks": []
+        },
+        {
+          "name": "Lista Lending",
+          "tvl": 621979933.5567861,
+          "forks": []
+        },
+        {
+          "name": "Aave V3",
+          "tvl": 153168597.90828764,
+          "forks": []
+        },
+        {
+          "name": "Alpaca Finance 2.0",
+          "tvl": 8880917.497451968,
+          "forks": []
+        },
+        {
+          "name": "Kinza Finance",
+          "tvl": 1375497.1113297935,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": false,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": false,
+      "fail_reasons": [
+        "tvl_out_of_range"
+      ]
+    },
+    {
+      "chain": "Arbitrum",
+      "chain_id": 42161,
+      "tvl": 1092731184.4251192,
+      "dex_vol_24h": 134309991.13,
+      "dex_count_all": 80,
+      "dex_count_500k": 13,
+      "top_dex": "Uniswap V3",
+      "top_dex_share": 0.3749270517876774,
+      "top_dexs": [
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 50356449.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 27399259.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 22586467.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 14027668.0,
+          "forks": []
+        },
+        {
+          "name": "Fluid DEX",
+          "vol_24h": 6988710.0,
+          "forks": []
+        },
+        {
+          "name": "PancakeSwap AMM V3",
+          "vol_24h": 3281435.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 712215843.8369466,
+      "lending_count_5m": 5,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 363510765.3738965,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 154268283.2387673,
+          "forks": []
+        },
+        {
+          "name": "Fluid Lending",
+          "tvl": 130664242.00485481,
+          "forks": []
+        },
+        {
+          "name": "Compound V3",
+          "tvl": 44089558.18480967,
+          "forks": []
+        },
+        {
+          "name": "Dolomite",
+          "tvl": 13899018.19141987,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Polygon",
+      "chain_id": 137,
+      "tvl": 600276222.5986971,
+      "dex_vol_24h": 91064951.66,
+      "dex_count_all": 80,
+      "dex_count_500k": 12,
+      "top_dex": "Polymarket International",
+      "top_dex_share": 0.5146046436719758,
+      "top_dexs": [
+        {
+          "name": "Polymarket International",
+          "vol_24h": 46862447.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 13786088.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 8742801.0,
+          "forks": []
+        },
+        {
+          "name": "Metric V1",
+          "vol_24h": 8255470.0,
+          "forks": []
+        },
+        {
+          "name": "Ramses CL V2",
+          "vol_24h": 2007364.0,
+          "forks": []
+        },
+        {
+          "name": "Betmoar.fun",
+          "vol_24h": 1912829.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 128834426.99915345,
+      "lending_count_5m": 3,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 89311209.45967072,
+          "forks": []
+        },
+        {
+          "name": "RNT Lend",
+          "tvl": 20716269.789026782,
+          "forks": []
+        },
+        {
+          "name": "Aave V2",
+          "tvl": 11143568.431949921,
+          "forks": []
+        },
+        {
+          "name": "Compound V3",
+          "tvl": 2557715.7860725904,
+          "forks": []
+        },
+        {
+          "name": "Fluid Lending",
+          "tvl": 2335066.236412201,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Avalanche",
+      "chain_id": 43114,
+      "tvl": 422368129.7581591,
+      "dex_vol_24h": 29906708.4,
+      "dex_count_all": 47,
+      "dex_count_500k": 5,
+      "top_dex": "Pharaoh V3",
+      "top_dex_share": 0.621494340045794,
+      "top_dexs": [
+        {
+          "name": "Pharaoh V3",
+          "vol_24h": 18586850.0,
+          "forks": []
+        },
+        {
+          "name": "Pharaoh DLMM",
+          "vol_24h": 5424678.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 2567523.0,
+          "forks": []
+        },
+        {
+          "name": "Blackhole CLMM",
+          "vol_24h": 1424902.0,
+          "forks": []
+        },
+        {
+          "name": "WOOFi Swap",
+          "vol_24h": 670500.0,
+          "forks": []
+        },
+        {
+          "name": "DODO AMM",
+          "vol_24h": 417021.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 334299308.13739777,
+      "lending_count_5m": 4,
+      "top_lending": [
+        {
+          "name": "Aave V3",
+          "tvl": 188661138.50457397,
+          "forks": []
+        },
+        {
+          "name": "Benqi Lending",
+          "tvl": 70662833.1486887,
+          "forks": []
+        },
+        {
+          "name": "Aave V4",
+          "tvl": 62978690.244613506,
+          "forks": []
+        },
+        {
+          "name": "Aave V2",
+          "tvl": 5214161.457764231,
+          "forks": []
+        },
+        {
+          "name": "Euler V2",
+          "tvl": 4060915.6289872318,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "OP Mainnet",
+      "chain_id": 10,
+      "tvl": 387925750.65519875,
+      "dex_vol_24h": 14626192.08,
+      "dex_count_all": 25,
+      "dex_count_500k": 4,
+      "top_dex": "EtherFi Cash Liquid",
+      "top_dex_share": 0.37919705755703437,
+      "top_dexs": [
+        {
+          "name": "EtherFi Cash Liquid",
+          "vol_24h": 5546209.0,
+          "forks": []
+        },
+        {
+          "name": "Aero Slipstream",
+          "vol_24h": 4863178.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V3",
+          "vol_24h": 1776499.0,
+          "forks": []
+        },
+        {
+          "name": "WOOFi Swap",
+          "vol_24h": 1626949.0,
+          "forks": []
+        },
+        {
+          "name": "Velodrome V3",
+          "vol_24h": 152479.0,
+          "forks": []
+        },
+        {
+          "name": "Uniswap V4",
+          "vol_24h": 139857.0,
+          "forks": []
+        }
+      ],
+      "lending_tvl": 359911228.6969273,
+      "lending_count_5m": 2,
+      "top_lending": [
+        {
+          "name": "EtherFi Borrowing Market",
+          "tvl": 320496055.0457111,
+          "forks": []
+        },
+        {
+          "name": "Aave V3",
+          "tvl": 29778355.015996728,
+          "forks": []
+        },
+        {
+          "name": "Compound V3",
+          "tvl": 4251501.917395269,
+          "forks": []
+        },
+        {
+          "name": "Exactly",
+          "tvl": 2603967.061479656,
+          "forks": []
+        },
+        {
+          "name": "Morpho Blue",
+          "tvl": 1944610.7899628738,
+          "forks": []
+        }
+      ],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": true,
+        "c2_dex": true,
+        "c3_lending": true,
+        "c4_no_monopoly": true
+      },
+      "passed": true,
+      "fail_reasons": []
+    },
+    {
+      "chain": "Optimism",
+      "chain_id": 10,
+      "tvl": 0.0,
+      "dex_vol_24h": 0,
+      "dex_count_all": 0,
+      "dex_count_500k": 0,
+      "top_dex": null,
+      "top_dex_share": 1.0,
+      "top_dexs": [],
+      "lending_tvl": 0,
+      "lending_count_5m": 0,
+      "top_lending": [],
+      "known_forks": [],
+      "l2beat": null,
+      "checks": {
+        "c1_tvl": false,
+        "c2_dex": false,
+        "c3_lending": false,
+        "c4_no_monopoly": false
+      },
+      "passed": false,
+      "fail_reasons": [
+        "tvl_out_of_range",
+        "few_active_dexs",
+        "low_dex_vol",
+        "no_lending_5m",
+        "single_dex_monopoly"
+      ]
+    }
+  ],
+  "non_evm_excluded_top10": [
+    {
+      "chain": "Solana",
+      "tvl": 4082266196.846707,
+      "chainId": null
+    },
+    {
+      "chain": "Tron",
+      "tvl": 4013066338.5666213,
+      "chainId": null
+    },
+    {
+      "chain": "Hyperliquid L1",
+      "tvl": 2309759108.914049,
+      "chainId": null
+    },
+    {
+      "chain": "Anubis",
+      "tvl": 457948400.99805534,
+      "chainId": null
+    },
+    {
+      "chain": "Bitcoin",
+      "tvl": 437824042.23758835,
+      "chainId": null
+    },
+    {
+      "chain": "Sui",
+      "tvl": 386255162.39496285,
+      "chainId": null
+    },
+    {
+      "chain": "Provenance",
+      "tvl": 206821445.84080848,
+      "chainId": null
+    },
+    {
+      "chain": "Stellar",
+      "tvl": 193268630.40401658,
+      "chainId": null
+    },
+    {
+      "chain": "Near",
+      "tvl": 104199731.0581251,
+      "chainId": null
+    },
+    {
+      "chain": "Mixin",
+      "tvl": 58324019.0,
+      "chainId": null
+    }
+  ],
+  "dexscreener_check": {
+    "Ink": {
+      "matched_pairs_in_search": 16,
+      "dex_ids_seen": [
+        "calamari",
+        "inkyswap",
+        "uniswap"
+      ]
+    },
+    "Monad": {
+      "matched_pairs_in_search": 19,
+      "dex_ids_seen": [
+        "0xAfE4d3eB898591ACe6285176b26f0F5BEb894447",
+        "atlantis-dex",
+        "monday-trade",
+        "nad-fun",
+        "noxa",
+        "octoswap",
+        "pancakeswap",
+        "pangolin",
+        "pinot",
+        "traderjoe"
+      ]
+    },
+    "Arc": {
+      "matched_pairs_in_search": 0,
+      "dex_ids_seen": []
+    }
+  },
+  "requests_count": 7,
+  "utc": "2026-12-24T20:44:06.621354+00:00"
+}

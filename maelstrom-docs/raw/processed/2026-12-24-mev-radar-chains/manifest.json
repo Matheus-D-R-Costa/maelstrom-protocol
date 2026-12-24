@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-24T20:40:09.784685+00:00",
+  "files": {
+    "raw/chains.json.gz": {
+      "bytes": 13354,
+      "sha256": "051631deab4ed34705957f2083f2fce8be76f0e324cfd44a1c558e5eeef2b2cc"
+    },
+    "raw/protocols.json.gz": {
+      "bytes": 2467250,
+      "sha256": "a201f6309008092d7c874277573046283cbcb49ba0dd2d51bf8e808a4fc5700a"
+    },
+    "raw/dexs.json.gz": {
+      "bytes": 497567,
+      "sha256": "2020522a0753923aed61a23f3713db57c7eb4e8bbc3dd44b530c3a6acf958a85"
+    }
+  },
+  "requests_count": 7
+}

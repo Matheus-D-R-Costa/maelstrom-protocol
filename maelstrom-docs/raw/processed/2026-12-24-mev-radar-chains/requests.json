@@ -1,0 +1,65 @@
+[
+  {
+    "n": 1,
+    "label": "defillama_chains",
+    "url": "https://api.llama.fi/v2/chains",
+    "status": 200,
+    "bytes": 58242,
+    "error": null,
+    "utc": "2026-12-24T20:40:02.188220+00:00"
+  },
+  {
+    "n": 2,
+    "label": "defillama_protocols",
+    "url": "https://api.llama.fi/protocols",
+    "status": 200,
+    "bytes": 10003001,
+    "error": null,
+    "utc": "2026-12-24T20:40:03.318857+00:00"
+  },
+  {
+    "n": 3,
+    "label": "defillama_dexs",
+    "url": "https://api.llama.fi/overview/dexs?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true",
+    "status": 200,
+    "bytes": 2761257,
+    "error": null,
+    "utc": "2026-12-24T20:40:04.357797+00:00"
+  },
+  {
+    "n": 4,
+    "label": "l2beat_summary",
+    "url": "https://l2beat.com/api/scaling/summary",
+    "status": 410,
+    "bytes": 0,
+    "error": "HTTP Error 410: Gone",
+    "utc": "2026-12-24T20:40:05.992359+00:00"
+  },
+  {
+    "n": 5,
+    "label": "dexscreener_Ink",
+    "url": "https://api.dexscreener.com/latest/dex/search?q=Ink",
+    "status": 200,
+    "bytes": 74802,
+    "error": null,
+    "utc": "2026-12-24T20:40:07.394238+00:00"
+  },
+  {
+    "n": 6,
+    "label": "dexscreener_Monad",
+    "url": "https://api.dexscreener.com/latest/dex/search?q=Monad",
+    "status": 200,
+    "bytes": 39610,
+    "error": null,
+    "utc": "2026-12-24T20:40:08.453823+00:00"
+  },
+  {
+    "n": 7,
+    "label": "dexscreener_Arc",
+    "url": "https://api.dexscreener.com/latest/dex/search?q=Arc",
+    "status": 200,
+    "bytes": 36358,
+    "error": null,
+    "utc": "2026-12-24T20:40:09.784143+00:00"
+  }
+]

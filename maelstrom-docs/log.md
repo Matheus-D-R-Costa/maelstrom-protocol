@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Radar *kill-fast* de chains EVM para arbitragem e liquidações (D-037, 2026-12-24)
+
+Por autorização explícita do fundador (exceção exploratória só leitura à exclusão de MEV em [D-001](DECISIONS.md), sem revogá-la e sem reabrir D-007/D-009), foi pré-registrado o [plano da Etapa 1](plans/2026-12-24-mev-radar-chains-porta.md), implementado `tools/mev/chain_radar.py` com 6 testes unitários e executada coleta única gratuita desta máquina local (**7 consultas**, 0 erros `429`: DefiLlama `/v2/chains`, `/protocols`, `/overview/dexs`, DexScreener em 3 chains e L2Beat retornando HTTP 410). Resultado pré-registrado: **PASSAR (Etapa 1 — apenas mapa estrutural)** com **5 chains EVM emergentes aprovadas** (`Robinhood Chain`, `Ink`, `X Layer`, `Monad` e `Arc`; 3 já passavam antes da correção offline de apelidos entre endpoints da DefiLlama), além de `Hyperliquid L1 / HyperEVM` acima do teto de US$ 2 bi. Ver [relatório](raw/processed/2026-12-24-mev-radar-chains-report.md). Sem bot, sem Etapa 2, sem capital; `v5b`, `v6` e `D-036` intocadas.
+
 ## Hipóteses de melhorias para *market making* na Polymarket (2026-12-24)
 
 A pedido do fundador, registradas em [Mercados de Previsão (Polymarket) e Visão Multichain de Motores](wiki/mercados-predicao-multichain.md) (`draft`) quatro variantes técnicas candidatas para um *maker* na Polymarket — cancelamento em sub-segundo com pausa em eventos marcados, captura de *spread* + *inventory skew*, seleção de mercados lentos e *merge* on-chain de `YES + NO` — junto com os limites estruturais preservados (competição/diluição de bolo fixo, dependência de subsídio, teto de capacidade e restrição Web2 de Kalshi/Robinhood). Apenas registro de hipótese: sem alterar critérios ou coleta de `D-036`, sem nova decisão `D-NNN` e com `v5b`/`v6` intocadas.
