@@ -2,8 +2,8 @@
 titulo: "Vaults de Referência na Hyperliquid — Panorama e Estratégias"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
-decisoes: [D-023]
+atualizado: 2026-12-24
+decisoes: [D-023, D-027]
 supersede: []
 ---
 
@@ -39,6 +39,13 @@ O retrato acima mostra o lado sobrevivente. No [teste do índice curado de vault
 - cerca de 6% dos meses de posição foram quebras de −100%, e mais de um terço dos vaults escolhidos estão hoje fechados.
 
 Veredito: PARAR.
+
+## Dá para antecipar a quebra? (2026-12-24)
+Teste offline pré-registrado ([D-027](../DECISIONS.md)): **PARAR** ([relatório](../raw/processed/2026-12-24-vaults-sobrevivencia-report.md)).
+- De jul/2025 em diante, 14,7% dos pares vault-corte com TVL ≥ US$ 100 mil perderam ≥ 50% da cota em 12 semanas.
+- Queda, volatilidade, fluxo, pior intervalo, idade e tamanho não batem com folga a regra "queda > 30%": 47,0% contra 44,7% das quebras, com o mesmo número de alertas.
+- Quase um terço das quebras parte de vaults a menos de 10% do pico.
+- A queda se mede na cota do depositante (Modified Dietz), não em dólares de PnL.
 
 ## Leitura estratégica para o Maelstrom
 1. **Barra realista de mercado:** no universo de quase 10 mil vaults, a mediana dos vaults com TVL relevante é próxima de zero (`+0,9%`). Uma estratégia auditável entregando `+25%` a `+40% a.a.` com queda controlada já se posiciona no topo do ecossistema — sem necessidade de prometer retornos extremos com alavancagem perigosa.

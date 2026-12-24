@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Sobrevivência de vaults: PARAR (2026-12-24)
+
+Executado o teste de [D-027](DECISIONS.md), com zero consultas. O modelo captura 42,4% das quebras em 12 semanas com 20% de alertas (exigido ≥ 50%) e ganha só +2,3 pp da regra "queda > 30%" (exigido ≥ 10 pp; IC −11,3 a +15,4). Quase um terço das quebras parte de vaults a menos de 10% do pico. Notas à parte: os *makers* de 2025 parecem em maioria no azul em 2026, sem estabilidade demonstrada; a maior queda do HLP foi de −5,9% em 2023, e a série quinzenal não mede a cauda. A frente aguarda a decisão do fundador. [Relatório](raw/processed/2026-12-24-vaults-sobrevivencia-report.md).
+
 ## Sobrevivência de vaults: plano pré-registrado (D-027) (2026-12-24)
 
 O fundador aprovou o teste de antecipação de quebra dos *User Vaults* e a nota descritiva de *makers* da Polymarket e cauda do HLP, tudo offline ([D-027](DECISIONS.md)). Ele pediu para conferir se a queda seria medida na cota do depositante; a proposta falava em pico do PnL, e o [plano](plans/2026-12-24-vaults-sobrevivencia.md) passou a usar a cota por Modified Dietz nos sinais e no desfecho. Plano, código e testes commitados antes de rodar nos dados.
