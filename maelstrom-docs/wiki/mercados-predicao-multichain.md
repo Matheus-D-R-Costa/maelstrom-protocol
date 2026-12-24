@@ -25,7 +25,22 @@ A cópia direcional de carteiras "informadas" foi testada fora da amostra, só c
 - a lista `CLOSED` de posições esconde as perdedoras não resgatadas (`REDEEMABLE`), o que infla qualquer ranking;
 - em 2026, o volume é dominado por esportes com taxa de tomador.
 
-As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, reação a dados objetivos) não foram testadas.
+As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, reação a dados objetivos) não foram testadas em D-025. Posteriormente, o teste de CLV ([D-035](../DECISIONS.md), [relatório](../raw/processed/2026-12-24-polymarket-clv-report.md)) deu **PARAR** (−1,41¢ líquidos por cota) e encerrou de vez a tese de especialistas na Polymarket; a frente de *market making* abriu sua porta de entrada em [D-036](../DECISIONS.md) ([plano](../plans/2026-12-24-polymarket-maker-porta.md)).
+
+## Hipóteses de melhorias e variantes para *Market Making* na Polymarket (2026-12-24)
+
+**Hipóteses técnicas em `draft` (não testadas; não alteram os critérios congelados de D-036 nem abrem coleta adicional).** O modelo base da porta D-036 testa deliberadamente um *maker* simples (renova a cada 1 min, *spread* zerado, sem reutilizar colateral). Caso a porta mostre bolo e capacidade suficientes — ou como variantes conceituais futuras — quatro microajustes reais usados por *makers* em livros CLOB são candidatos:
+
+1. **Cancelamento em sub-segundo + pausa em eventos marcados:** substituir renovação de 1 min por cancelamento rápido via WebSocket em picos de volume/movimento e desligamento programado antes de janelas conhecidas de notícia (decisões do Fed, CPI, apurações, início de jogos), atacando diretamente as perdas por atropelo (Etapa 4 de D-036).
+2. **Captura de *spread* + *inventory skew*:** somar o ganho de *spread* às recompensas (a D-036 zera o *spread* por conservadorismo) e deslocar as cotações conforme o inventário acumulado (`YES` vs. `NO`) para descarregar risco direcional.
+3. **Seleção de mercados lentos (“chatos”):** concentrar liquidez em mercados de resolução mais longa e baixa probabilidade de salto súbito de notícia, evitando dias de decisão binária.
+4. **Reutilização de capital via *merge* on-chain (`YES + NO = US$ 1,00`):** ao preencher os dois lados por soma abaixo de `US$ 1,00`, executar *merge* on-chain para travar o diferencial e liberar `USDC` imediatamente, sem esperar meses pela resolução.
+
+**Limites estruturais que essas variantes NÃO eliminam:**
+- **Competição pura e diluição (não é MEV nem monopólio):** recompensas diárias são um bolo fixo; quanto mais capital de bots entra no livro, mais o rendimento se dilui, somado à corrida de latência Web2/notícias para cancelar antes de atropelos (ver [Estratégia de Negócio](estrategia-negocio-cascata-escolhas.md)).
+- **Dependência de subsídio:** a plataforma pode reduzir ou encerrar programas de recompensas a qualquer momento (como encerrou o programa de US$ 1 milhão de cripto em agosto).
+- **Teto de capacidade:** as variantes melhoram a viabilidade em capital pequeno/médio (ordem de US$ 50 mil–500 mil), mas escalar para milhões dilui o próprio rendimento.
+- **Restrição de ecossistema:** Kalshi e Robinhood (que roteia contratos da Kalshi) são plataformas Web2 reguladas nos EUA, fora do alcance de um Vault on-chain `ERC-4626`/`ERC-7540` e sem programa público aberto equivalente de recompensas por livro.
 
 ## Regra de priorização
 Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
@@ -67,6 +82,7 @@ Em perps líquidos, buscar `+8% a.m.` (`+152% a.a.`) puramente em trading própr
 
 ## Fonte
 - Conversa entre o fundador e o assistente em 2026-12-22 após o relatório OOS de momentum (`PARAR`) e a leitura ao vivo de `v5b`/`v6` na OCI.
+- Discussão de 2026-12-24 sobre a porta D-036 (melhorias candidatas de *market making* na Polymarket, diluição vs. MEV e limites frente a Kalshi/Robinhood).
 
 ## Páginas relacionadas
 - [Arquitetura do Sistema](arquitetura-sistema.md)
@@ -75,5 +91,6 @@ Em perps líquidos, buscar `+8% a.m.` (`+152% a.a.`) puramente em trading própr
 - [Vaults de Referência na Hyperliquid — Panorama e Estratégias](vaults-referencia-hyperliquid.md)
 - [Premissas Financeiras e Evidência](premissas-financeiras.md)
 - [Escala e Monetização](escala-monetizacao.md)
+- [Estratégia de Negócio — Cascata de Escolhas e Monopólio](estrategia-negocio-cascata-escolhas.md)
 - [Gestão de Risco](gestao-risco.md)
 - [Vaults e Índices de Especialistas em Mercados de Previsão](vaults-especialistas-mercados-previsao.md)

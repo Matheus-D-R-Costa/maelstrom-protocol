@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Hipóteses de melhorias para *market making* na Polymarket (2026-12-24)
+
+A pedido do fundador, registradas em [Mercados de Previsão (Polymarket) e Visão Multichain de Motores](wiki/mercados-predicao-multichain.md) (`draft`) quatro variantes técnicas candidatas para um *maker* na Polymarket — cancelamento em sub-segundo com pausa em eventos marcados, captura de *spread* + *inventory skew*, seleção de mercados lentos e *merge* on-chain de `YES + NO` — junto com os limites estruturais preservados (competição/diluição de bolo fixo, dependência de subsídio, teto de capacidade e restrição Web2 de Kalshi/Robinhood). Apenas registro de hipótese: sem alterar critérios ou coleta de `D-036`, sem nova decisão `D-NNN` e com `v5b`/`v6` intocadas.
+
 ## Bateria forense `T1–T4` e avaliação do “Pod Shop sintético” para 21/01 (2026-12-24)
 
 A pedido do fundador, registrada em [Teto Estrutural do Copy Trading de Perps e Contradições da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) a segunda análise técnica do Maximus sobre a hipótese “Pod Shop sintético” (solução estrutural para o problema das quebras de `−100%` de D-024): *notional* travado (`≤ 1×`/pod), *Behavioral Freeze* em `reduce-only` sobre alavancagem ativa ($\Delta L_{\text{ativo}}$), distância normalizada à liquidação ($Z_{\text{liq}}$), limite do Teorema da Parada Opcional / Acoplamento das Caudas e a bateria forense 100% offline `T1–T4` para 21/01 (com ressalva de que a anatomia de alavancagem/*averaging down* de T1 depende dos logs ao vivo de `v5b`/`v6`, e não do `portfolio-perp-pit.json.gz`). Apenas documentação `draft`: sem nova coleta, sem decisão `D-NNN` e com `D-012`, `D-029`, `D-036`, `v5b` e `v6` intocados.
