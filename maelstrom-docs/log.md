@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Sobrevivência de vaults: plano pré-registrado (D-027) (2026-12-24)
+
+O fundador aprovou o teste de antecipação de quebra dos *User Vaults* e a nota descritiva de *makers* da Polymarket e cauda do HLP, tudo offline ([D-027](DECISIONS.md)). Ele pediu para conferir se a queda seria medida na cota do depositante; a proposta falava em pico do PnL, e o [plano](plans/2026-12-24-vaults-sobrevivencia.md) passou a usar a cota por Modified Dietz nos sinais e no desfecho. Plano, código e testes commitados antes de rodar nos dados.
+
 ## Polymarket: sonda de carteiras informadas encerrada (D-026) (2026-12-24)
 
 O fundador aprovou encerrar a D-025 como PARAR ([D-026](DECISIONS.md)), depois de uma rodada de discussão com checagem 100% offline. O [relatório](raw/processed/2026-12-23-polymarket-carteiras-report.md) ganhou uma revisão datada: a leitura de que o atraso custa caro foi corrigida (com trava de 5¢–95¢, +7,6% a +1 min e +6,3% a +5 min), a sugestão de *shadow* a +30 s foi retirada e as lacunas técnicas foram anotadas. O viés de `NO` fora de esportes perde dinheiro quando ponderado por dólar em 4 de 5 períodos. Nenhuma consulta, coleta ou plano novo; v5b e v6 intocadas.
