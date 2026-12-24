@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Porta de entrada do V4, *token unlocks* (D-029) (2026-12-24)
+
+Depois de discutir os vetores propostos pelo Maximus, o fundador descartou V1 e V3 e autorizou só a porta de entrada do V4 ([D-029](DECISIONS.md)). A [regra de contagem](plans/2026-12-24-unlocks-porta-entrada.md) foi registrada antes de contar. A fonte são as capturas da página pública de *unlocks* da DefiLlama na Wayback Machine.
+
 ## Previsão de quebra e Frente B encerradas (D-028) (2026-12-24)
 
 O fundador encerrou a previsão de quebra de vaults e, na mesma resposta, a Frente B inteira (risco, sobrevivência e transparência de vaults e HIP-3), sem validação de demanda ([D-028](DECISIONS.md)). O foco segue em um motor de geração de retorno, não em produto de relatórios. v5b e v6 intocadas até 19–21/01.

@@ -238,11 +238,12 @@ def fetch_funding(key: str) -> dict[str, Any]:
     return _log_run(f"funding-{key}", client, stop, {})
 
 
-def write_manifest(root: Path = OUT, subs: tuple[str, ...] = ("candles", "funding")) -> dict[str, Any]:
+def write_manifest(root: Path = OUT, subs: tuple[str, ...] = ("candles", "funding"),
+                   pattern: str = "*.json") -> dict[str, Any]:
     """Os dados brutos (subpastas `subs`) ficam fora do git; o manifesto registra contagem e SHA-256 de cada um."""
     files = {}
     for sub in subs:
-        for path in sorted((root / sub).glob("*.json")):
+        for path in sorted((root / sub).glob(pattern)):
             files[f"{sub}/{path.name}"] = {"bytes": path.stat().st_size,
                                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     agg = hashlib.sha256("".join(f"{k}:{v['sha256']}\n" for k, v in files.items()).encode()).hexdigest()
