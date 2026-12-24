@@ -2,7 +2,7 @@
 titulo: "Mercados HIP-3 na Hyperliquid — Mapa e Sondagem de Ineficiências"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 decisoes: []
 supersede: []
 ---
@@ -22,8 +22,8 @@ Retrato dos perps HIP-3 (criados por terceiros) em 2026-12-23. Três teses de in
   - **mkts:** 1 mercado.
 - **Colateral:** USDC nos quatro vivos. Os mortos usavam USDH, USDe ou USDT0.
 - **Taxas:**
-  - `deployerFeeScale` = 1,0 em todos os mercados olhados. Pela documentação oficial, a fatia do criador vai de 0% a 300% da taxa base (até 100% em *growth mode*), e acima de 100% a taxa do protocolo sobe junto. Na prática, cerca do **dobro da taxa de um perp normal**.
-  - Quase todos estão em *growth mode*; o desconto exato não está documentado.
+  - `deployerFeeScale` = 1,0 em todos os mercados olhados. Pela documentação oficial, a fatia do criador vai de 0% a 300% da taxa base (até 100% em *growth mode*), e acima de 100% a taxa do protocolo sobe junto. Sem *growth mode*, isso dá o **dobro da taxa de um perp normal** (0,09% taker).
+  - **Correção de 2026-12-24:** 134 dos 140 mercados do xyz estão em *growth mode*, que corta 90% da taxa pela [documentação oficial](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees). O taker paga **0,009%** por lado, 5× menos que num perp nativo. O ouro é exceção. A versão anterior dizia que o desconto não estava documentado e usava o dobro da taxa.
 - **Margem:** independente por criador ("each perp dex features independent margining, order books, and deployer settings"). Arbitrar entre criadores prende capital dos dois lados, como em duas exchanges. Alguns mercados só aceitam margem isolada (`noCross`, `strictIsolated`).
 - **Liquidez:**
   - xyz: spread de 0,1 a 0,7 bps, US$ 0,5 a 7 mi a ±10 bps;
@@ -36,7 +36,7 @@ Retrato dos perps HIP-3 (criados por terceiros) em 2026-12-23. Três teses de in
   - O io cobrou de forma consistente **3,5% a 5% a.a. a mais** que o xyz no mesmo ativo (NVDA, SNDK, MU, GOOGL, META, em 30 dias). É pouco, com capital preso nos dois criadores e livro raso no io.
 - **Diferença de preço entre criadores: não paga as 4 pernas.**
   - xyz × io: mediana de 3 a 7 bps e percentil 90 de 9 a 31 bps (1 h, até ~200 dias).
-  - Com ~9 bps por lado, seria preciso passar de ~36 bps.
+  - Com ~9 bps por lado, seria preciso passar de ~36 bps. **Com a taxa corrigida (0,9 bp), são ~4 bps de taxa**, mais o spread do io (1,5 a 6,7 bps) e o capital preso nos dois lados. A conclusão desta tese precisa ser refeita.
   - Anthropic pré-IPO (xyz:ANT, US$ 543 mi por dia, contra io e para): quem está comprado recebe 10% a 23% a.a., mas é aposta direcional, com preço do próprio criador.
 - **Bolsa fechada: ruído que muda de regime.**
   - Madrugada de dia útil: nada.
@@ -51,7 +51,7 @@ Retrato dos perps HIP-3 (criados por terceiros) em 2026-12-23. Três teses de in
 - **Pré-lançamento:** 18 moedas listadas na Hyperliquid antes da Binance tiveram mediana de −7% nos 30 dias seguintes, com dispersão enorme (de −53% a +180%). Sem ineficiência clara.
 
 ## Leitura
-Onde há volume (xyz), o preço já é eficiente. Onde há ineficiência (io, para, pré-IPO), a liquidez é minúscula ou o risco é direcional. O HIP-3 é menos arbitrado que os perps grandes, mas não a ponto de pagar o dobro da taxa. A referência de retorno por risco continua sendo o HLP: +17% a.a. com queda máxima abaixo de 1%, no [teste do índice de vaults](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md).
+Onde há volume (xyz), o preço já é eficiente. Onde há ineficiência (io, para, pré-IPO), a liquidez é minúscula ou o risco é direcional. O HIP-3 é menos arbitrado que os perps grandes, e a leitura original, de que não pagava a taxa, usou uma taxa 10× maior que a real na maioria dos mercados (ver correção acima). A referência de retorno por risco continua sendo o HLP: +17% a.a. com queda máxima abaixo de 1%, no [teste do índice de vaults](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md).
 
 ## Fonte
 Sonda de 2026-12-23: `perpDexs`, `spotMeta`, `metaAndAssetCtxs` por criador, `fundingHistory` de 30 dias e velas de 1 h e 4 h de 21 mercados, e `l2Book` de 9. Documentação oficial do HIP-3 (gitbook da Hyperliquid), consultada no mesmo dia.

@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Pesquisa de literatura sobre vetores (2026-12-24)
+
+A pedido do fundador, pesquisa na internet, sem MEV, sem teste e sem frente nova. Resultado em [O Que a Literatura Diz Sobre os Vetores](wiki/literatura-vetores-2026-12.md). No caminho apareceu um erro nosso na sonda [HIP-3](wiki/hip3-mercados-hyperliquid.md): a taxa usada era 10× maior que a real na maioria dos mercados do xyz; a tese de diferença de preço entre criadores precisa ser refeita antes de ser citada como descartada.
+
 ## Análise do Maximus sobre o teto estrutural da v6 e checklist para 21/01 (2026-12-24)
 
 A pedido do fundador, registrada em [Teto Estrutural do Copy Trading de Perps e Contradições da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) a análise recebida do Maximus em 2026-12-24: limites de SNR, seleção adversa (`48.354 → 66`) e variância em cauda pesada (`N = 33`); duas contradições da v6 (paradoxo do corte de cauda direita por `1/vol` + travas; e risco de *spot* volátil contra *short* perp em conta unificada, conferido em `v6_index.py`); quatro hipóteses comportamentais alternativas (*markout* residual por fill, posição líquida `spot + perp` / *beta-neutral*, replicação assimétrica e dispersão/convicção); inventário do que é testável offline hoje vs. em 21/01 nos logs da OCI; e ressalvas já verificadas sobre V1, V3, V4 e HLP. Índice atualizado para 45 páginas; nenhuma consulta de API nem alteração em v5b/v6 ou na pausa de pesquisa até 19–21/01.
