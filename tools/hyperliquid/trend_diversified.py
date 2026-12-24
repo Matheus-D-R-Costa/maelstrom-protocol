@@ -294,12 +294,18 @@ def run():
     share = max(by_market.values()) / net if net > 0 else None
     c4 = main["max_drawdown"] >= -0.25 and share is not None and share <= 0.35
     stress = summarize(backtest(rets, costs, 2.0)[0], rf_daily, 1 - MARGIN)[3]
+    floor_costs = {m: {**c, "drag_long": FLOOR, "drag_short": FLOOR} for m, c in costs.items()}
+    floor_pnl = backtest(rets, floor_costs)[0]
+    _, _, floor_exc, floor = summarize(floor_pnl, rf_daily, 1 - MARGIN)
+    floor["ic95_sharpe"] = boot_sharpe(list(floor_exc.values()))
+    floor["sharpe_desde_2000"] = sharpe([floor_exc[m] for m in sg])
+    floor["ultimos_10"] = st.mean(v for m, v in floor_exc.items() if m >= "2014-04") * 12
     free = summarize(backtest(rets, costs, 0.0)[0], rf_daily, 1.0)[3]
     out = {"meses": len(exc), "conferencia_aqr": aqr, "principal": main, "ic95_sharpe": ci, "periodos_excesso": periods,
            "sg_trend": {"meses": len(sg), "sharpe_regra": ours_sg, "sharpe_sg": sg_sh, "cagr_sg": cagr(list(sg.values())),
                         "cagr_regra": cagr([total[m] for m in sg])},
            "dbmf_2020_2023": {"regra": ours4, "dbmf": dbmf4}, "contribuicao": by_market, "maior_fatia": share,
-           "caixa_0pct": summarize(pnl, rf_daily, 0.0)[3], "custo_dobrado": stress, "sem_custo_100pct_tbill": free,
+           "caixa_0pct": summarize(pnl, rf_daily, 0.0)[3], "custo_dobrado": stress, "funding_so_piso": floor, "sem_custo_100pct_tbill": free,
            "exposicao_bruta_media": st.mean(gross[d] for d in keep), "dias_sem_preco_de_rolagem": missing, "anos": years,
            "criterios": {"1_sharpe": c1, "2_estabilidade": c2, "3_sg_trend": ours_sg > sg_sh, "4_risco": c4, "dbmf_vence": dbmf4 > ours4},
            "verdict": "CONFERIR CÓDIGO" if aqr < 0.5 else verdict(c1, c2, ours_sg > sg_sh, c4, dbmf4 > ours4)}

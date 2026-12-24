@@ -80,5 +80,6 @@ O plano aprovado não dizia; nenhum muda critério.
 - **Fatia por mercado:** ganho líquido somado do mercado ÷ ganho líquido somado da carteira, sem juro do caixa.
 - **DBMF:** vence se o retorno total composto de 2020 a 2023 for maior.
 - **Linha descritiva pedida pelo fundador:** o mesmo resultado com 0% de juro no caixa. Não entra em critério.
+- **Defeito conhecido, visto nos custos e registrado antes de rodar:** em petróleo e gás, o *funding* do xyz (Brent −27% a.a., WTI −15%, gás +28%) reflete em boa parte a curva dos futuros, que o retorno com rolagem já embute. A regra aprovada pode contar esse custo duas vezes, e aplica 180 dias de 2026 a 33 anos. **O critério não muda.** Uma linha informativa mostra o resultado só com o piso de 1% para todos, o lado otimista.
 
 Script: [`trend_diversified.py`](../../tools/hyperliquid/trend_diversified.py).
