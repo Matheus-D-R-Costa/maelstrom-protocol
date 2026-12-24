@@ -1,6 +1,6 @@
 # Porta de entrada PT/YT da Pendle (D-032)
 
-**Status:** regra registrada antes da contagem. Um dia, dados públicos gratuitos, só desta máquina. v5b e v6 intocadas.
+**Status:** **executada em 2026-12-24: INCONCLUSIVO**, ver [relatório](../raw/processed/2026-12-24-pendle-porta-report.md). Regra registrada antes da contagem. Um dia, dados públicos gratuitos, só desta máquina. v5b e v6 intocadas.
 
 **Pergunta:** existem dados e liquidez para testar, depois, se quem compra PT recebe um prêmio de quem compra YT? **Esta porta não calcula taxa, prêmio nem retorno.**
 

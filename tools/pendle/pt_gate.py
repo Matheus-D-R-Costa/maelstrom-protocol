@@ -1,7 +1,7 @@
 """Porta de entrada PT/YT da Pendle (D-032). Regra em plans/2026-12-24-pendle-pt-porta.md.
 
 Conta dados e liquidez. Nunca calcula nem imprime taxa, prêmio ou retorno.
-Uso: python3 -m tools.pendle.pt_gate collect|evaluate PASTA
+Uso: python3 -m tools.pendle.pt_gate collect|onchain|evaluate PASTA
 """
 import concurrent.futures as cf
 import hashlib
@@ -12,7 +12,6 @@ import sys
 import threading
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -31,7 +30,8 @@ BROKEN = {                       # família: (padrão do símbolo, data do event
     "USR/RLP (Resolv)": (r"(^|[^A-Za-z])(w?st)?USR($|[^A-Za-z])|(^|[^A-Za-z])RLP($|[^A-Za-z])", "2026-03-22"),
 }
 FACTORIES_URL = "https://raw.githubusercontent.com/pendle-finance/pendle-core-v2-public/main/deployments/1-core.json"
-BLOCKSCOUT = "https://eth.blockscout.com/api"
+LOGS_RPC = "https://rpc.mevblocker.io"          # nó público que aceita eth_getLogs em faixas de 10 mil blocos
+FIRST_BLOCK, SPAN = 15_900_000, 10_000           # out/2022, antes da primeira fábrica da V2
 RPC = "https://ethereum-rpc.publicnode.com"
 LLAMA = "https://yields.llama.fi"
 LOANS = {
@@ -136,7 +136,7 @@ def evaluate(ms, missing_onchain):
 _lock, _next = threading.Lock(), [0.0]
 
 
-def fetch(url, body=None, pace=0.0):
+def fetch(url, body=None, pace=0.0, timeout=40):
     if pace:
         with _lock:
             slot = max(_next[0], time.monotonic())
@@ -144,7 +144,7 @@ def fetch(url, body=None, pace=0.0):
         time.sleep(max(0, slot - time.monotonic()))
     req = urllib.request.Request(url, json.dumps(body).encode() if body is not None else None,
                                  {"User-Agent": "curl/8", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=40) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
 
 
@@ -200,25 +200,36 @@ def collect_onchain(raw):
     for r in eth_calls(listed, "0xc45a0155").values():
         if len(r) == 66 and "0x" + r[-40:] not in {v.lower() for v in fac.values()}:
             fac["0x" + r[-40:]] = "0x" + r[-40:]
-    out, partial = {}, []
-    for k, a in fac.items():
-        logs, start = {}, 0
-        while True:
-            q = urllib.parse.urlencode({"module": "logs", "action": "getLogs", "fromBlock": start, "toBlock": "latest", "address": a})
-            page = fetch(f"{BLOCKSCOUT}?{q}", pace=0.36).get("result") or []
-            fresh = [x for x in page if (x["transactionHash"], x["logIndex"]) not in logs]
-            logs.update({(x["transactionHash"], x["logIndex"]): x for x in fresh})
-            if len(page) < 1000 or not fresh:
-                break
-            start = int(page[-1]["blockNumber"], 16)
-        n = 0
-        for x in logs.values():           # CreateNewMarket: market e PT indexados, 2+ palavras em data
-            t = [i for i in x["topics"] if i]
+    last = int(fetch(RPC, {"jsonrpc": "2.0", "id": 1, "method": "eth_blockNumber", "params": []})["result"], 16)
+
+    cache = raw / "logs"
+    cache.mkdir(exist_ok=True)
+
+    def logs(start):
+        p = cache / f"{start}.json"
+        if p.exists():
+            return json.loads(p.read_text())
+        q = {"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs", "params": [
+            {"fromBlock": hex(start), "toBlock": hex(min(start + SPAN - 1, last)), "address": list(fac.values())}]}
+        for wait in (1, 2, 4, 8, None):
+            try:
+                res = fetch(LOGS_RPC, q, pace=0.7, timeout=8)["result"]      # erro do nó vira KeyError: nunca conta como faixa vazia
+                if start + SPAN - 1 <= last:
+                    p.write_text(json.dumps(res))
+                return res
+            except (KeyError, OSError) as e:
+                if wait is None or getattr(e, "code", None) == 429:
+                    raise
+                time.sleep(wait)
+
+    out, seen = {}, set()
+    with cf.ThreadPoolExecutor(2) as ex:
+        for x in (x for page in ex.map(logs, range(FIRST_BLOCK, last + 1, SPAN)) for x in page):
+            t = x["topics"]              # CreateNewMarket: market e PT indexados, 2+ palavras em data
             if len(t) == 3 and len(x["data"]) >= 2 + 128:
                 out["0x" + t[1][-40:].lower()] = "0x" + t[2][-40:].lower()
-                n += 1
-        if not n:
-            partial.append(k)
+                seen.add(x["address"].lower())
+    partial = [k for k, a in fac.items() if a.lower() not in seen]
     names = {}
     for p, r in eth_calls(sorted(set(out.values())), "0x95d89b41").items():
         b = bytes.fromhex(r[2:])
@@ -281,6 +292,8 @@ def main():
     (folder / "raw").mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == "evaluate":
         return run_evaluate(folder)
+    if sys.argv[1] == "onchain":
+        return collect_onchain(folder / "raw")
     with cf.ThreadPoolExecutor(3) as ex:
         jobs = [ex.submit(f, folder / "raw") for f in (collect_pendle, collect_onchain, collect_loans)]
     for j in jobs:

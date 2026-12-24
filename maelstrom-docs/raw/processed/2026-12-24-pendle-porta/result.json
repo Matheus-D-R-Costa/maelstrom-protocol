@@ -1,0 +1,218 @@
+{
+ "veredito": "INCONCLUSIVO",
+ "criterios": {
+  "amostra": true,
+  "quebrados": false,
+  "historico": false,
+  "liquidez": false
+ },
+ "amostra": {
+  "catalogo": 870,
+  "vencidos_grandes": 517,
+  "limpos_sem_pontos": 126,
+  "protocolos": 54,
+  "meses_de_vencimento": 31,
+  "por_ano": {
+   "2023": 2,
+   "2024": 35,
+   "2025": 51,
+   "2026": 38
+  },
+  "estaveis_limpos": 59
+ },
+ "quebrados": {
+  "familias": {
+   "USD0++": {
+    "mercados": 7,
+    "historico_no_evento": true,
+    "ausentes_na_api": 3
+   },
+   "ezETH": {
+    "mercados": 10,
+    "historico_no_evento": true,
+    "ausentes_na_api": 0
+   },
+   "xUSD (Stream)": {
+    "mercados": 1,
+    "historico_no_evento": false,
+    "ausentes_na_api": 1
+   },
+   "deUSD (Elixir)": {
+    "mercados": 0,
+    "historico_no_evento": false,
+    "ausentes_na_api": 2
+   },
+   "USDX (Stables Labs)": {
+    "mercados": 1,
+    "historico_no_evento": false,
+    "ausentes_na_api": 0
+   },
+   "USR/RLP (Resolv)": {
+    "mercados": 16,
+    "historico_no_evento": false,
+    "ausentes_na_api": 3
+   }
+  },
+  "familias_cobertas": 2,
+  "escondidas": [
+   "deUSD (Elixir)"
+  ],
+  "mercados_estaveis_com_queda_diaria_de_5pct": 6,
+  "desses_limpos_e_grandes": 0
+ },
+ "historico": {
+  "fracao_boa": 0.873,
+  "cobertura_baixa": 1,
+  "taxa_realizada_congelada": 16
+ },
+ "liquidez": {
+  "ativos_30d_ou_mais": 69,
+  "pool_total_usd": 71307025,
+  "volume_diario_mediano_usd": 1662629,
+  "capacidade_usd": 1079176,
+  "protocolos_com_50k": 5,
+  "maiores": [
+   [
+    "reUSD",
+    1,
+    "2027-05-20",
+    6068307,
+    72591,
+    217773
+   ],
+   [
+    "sUSDe",
+    143,
+    "2027-01-28",
+    14791764,
+    45648,
+    136945
+   ],
+   [
+    "sUSDai",
+    42161,
+    "2027-02-25",
+    2667983,
+    108431,
+    133399
+   ],
+   [
+    "apyUSD",
+    1,
+    "2027-02-11",
+    2409752,
+    33703,
+    101110
+   ],
+   [
+    "sUSDx",
+    1,
+    "2027-03-25",
+    2295844,
+    28710,
+    86131
+   ],
+   [
+    "reUSDe",
+    1,
+    "2027-05-20",
+    2696995,
+    28666,
+    85998
+   ],
+   [
+    "sUSDe",
+    1,
+    "2027-02-25",
+    3800648,
+    16545,
+    49634
+   ],
+   [
+    "USDG",
+    196,
+    "2027-02-25",
+    3030015,
+    14376,
+    43128
+   ],
+   [
+    "USD3",
+    1,
+    "2027-07-15",
+    3881887,
+    13163,
+    39489
+   ],
+   [
+    "stcUSD",
+    1,
+    "2027-03-18",
+    646137,
+    844580,
+    32307
+   ],
+   [
+    "STRCx",
+    1,
+    "2027-02-25",
+    595476,
+    338744,
+    29774
+   ],
+   [
+    "apxUSD",
+    1,
+    "2027-02-11",
+    528359,
+    44802,
+    26418
+   ]
+  ]
+ },
+ "onchain_ethereum": {
+  "criados": 703,
+  "ausentes_na_api": 177,
+  "fabricas_sem_eventos": [],
+  "na_api_e_nao_onchain": 0
+ },
+ "erros_de_coleta": 0,
+ "emprestimos_so_existencia": {
+  "aave_pyusd": {
+   "dias": 1046,
+   "de": "2024-02-13",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 1031
+  },
+  "aave_usdc": {
+   "dias": 1418,
+   "de": "2023-02-06",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 1031
+  },
+  "aave_usdt": {
+   "dias": 1411,
+   "de": "2023-02-13",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 1031
+  },
+  "morpho_susde_pyusd": {
+   "dias": 375,
+   "de": "2025-12-15",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 375
+  },
+  "morpho_susde_usdc": {
+   "dias": 766,
+   "de": "2024-11-19",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 766
+  },
+  "susde_yield": {
+   "dias": 1043,
+   "de": "2024-02-16",
+   "ate": "2026-12-24",
+   "dias_em_comum_com_PT_de_USDe": 1031
+  }
+ }
+}

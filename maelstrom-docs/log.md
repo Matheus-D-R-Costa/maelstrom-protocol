@@ -4,6 +4,8 @@
 
 O fundador deixou a Boros na reserva e escreveu: "Aprovo registrar e executar a porta de entrada D-032 para PT/YT na Pendle (1 dia, dados públicos gratuitos desta máquina local, sem olhar retornos ainda […])". Pediu também, de carona, a checagem de existência das taxas de empréstimo na Aave e na Morpho. A [regra](plans/2026-12-24-pendle-pt-porta.md) foi registrada antes da contagem.
 
+**Resultado:** [INCONCLUSIVO](raw/processed/2026-12-24-pendle-porta-report.md). A amostra passa; faltam na lista pública mercados que quebraram, e a capacidade é de US$ 1,08 mi contra os US$ 5 mi exigidos. A decisão sobre a frente cabe ao fundador.
+
 ## Tendência diversificada e xyz × io encerradas (D-031, 2026-12-24)
 
 O fundador encerrou as duas frentes de D-030 ([D-031](DECISIONS.md)). Na mesma resposta, pediu uma discussão técnica, sem coleta, sobre um prêmio estrutural na Boros (Pendle, Arbitrum) e alternativas em outras chains, com a condição de não ser arbitragem temporária nem MEV. v5b e v6 intocadas até 19–21/01.
