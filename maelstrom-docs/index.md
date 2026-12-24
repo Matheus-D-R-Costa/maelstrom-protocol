@@ -41,6 +41,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Infraestrutura e Custos](wiki/infraestrutura-custos.md) — estimativas históricas de RPC/gRPC/VPS, sem contratação ou preços verificados.
 - [Premissas Financeiras e Evidência](wiki/premissas-financeiras.md) — retornos, probabilidades e alegações sem comprovação apresentada.
 - [Escala e Monetização](wiki/escala-monetizacao.md) — multi-regime, LP e eventual produto/API como hipóteses futuras.
+- [Deságio de ativos com fila de resgate](wiki/desagio-fila-resgate.md) — por que comprar abaixo do NAV e esperar a fila foi encerrado (D-033).
 - [O Que a Literatura Diz Sobre os Vetores (dez/2026)](wiki/literatura-vetores-2026-12.md) — cópia de carteiras não paga após atraso e custo; o único candidato novo, tendência diversificada fora de cripto, foi testado e deu PARAR.
 - [Mercados HIP-3 na Hyperliquid — Mapa e Sondagem](wiki/hip3-mercados-hyperliquid.md) — sonda de 2026-12-23 (93 consultas): 6 de 10 criadores mortos, xyz domina; taxa corrigida em 2026-12-24 (0,009% taker em 134 de 140 mercados do xyz), margem separada por criador; *funding* torto pequeno (io ~4% a.a. acima do xyz), diferença de preço entre criadores abaixo do custo, efeito de fim de semana que se inverte fora da amostra. Sem ineficiência que pague custo e liquidez.
 - [Monetização e Oportunidades — Hyperliquid](wiki/monetizacao-hyperliquid.md) — hipóteses de escada sem capital (Web App + Builder Code → Vault nativo → DeFi/Tranches na HyperEVM), condicionados à validação prévia.

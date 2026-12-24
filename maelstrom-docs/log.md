@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Pendle e looping pausados; deságio de fila encerrado (D-033, 2026-12-24)
+
+O fundador escreveu: "Aprovo registrar na D-033 a pausa da Pendle/looping E o encerramento direto da Ideia 1 (deságio de fila) com base nesses dados ao vivo, sem executar aquela coleta. A v5b e a v6 seguem intocadas na OCI." Ver [Deságio de ativos com fila de resgate](wiki/desagio-fila-resgate.md).
+
+Pediu em seguida a leitura crítica e a proposta de porta de entrada para automação de proteção contra liquidação. Está só em discussão.
+
 ## Porta de entrada PT/YT na Pendle (D-032, 2026-12-24)
 
 O fundador deixou a Boros na reserva e escreveu: "Aprovo registrar e executar a porta de entrada D-032 para PT/YT na Pendle (1 dia, dados públicos gratuitos desta máquina local, sem olhar retornos ainda […])". Pediu também, de carona, a checagem de existência das taxas de empréstimo na Aave e na Morpho. A [regra](plans/2026-12-24-pendle-pt-porta.md) foi registrada antes da contagem.
