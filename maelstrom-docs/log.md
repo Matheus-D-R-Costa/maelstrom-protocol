@@ -1,5 +1,13 @@
 # Maelstrom — histórico documental
 
+## Bateria forense `T1–T4` e avaliação do “Pod Shop sintético” para 21/01 (2026-12-24)
+
+A pedido do fundador, registrada em [Teto Estrutural do Copy Trading de Perps e Contradições da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) a segunda análise técnica do Maximus sobre a hipótese “Pod Shop sintético” (solução estrutural para o problema das quebras de `−100%` de D-024): *notional* travado (`≤ 1×`/pod), *Behavioral Freeze* em `reduce-only` sobre alavancagem ativa ($\Delta L_{\text{ativo}}$), distância normalizada à liquidação ($Z_{\text{liq}}$), limite do Teorema da Parada Opcional / Acoplamento das Caudas e a bateria forense 100% offline `T1–T4` para 21/01 (com ressalva de que a anatomia de alavancagem/*averaging down* de T1 depende dos logs ao vivo de `v5b`/`v6`, e não do `portfolio-perp-pit.json.gz`). Apenas documentação `draft`: sem nova coleta, sem decisão `D-NNN` e com `D-012`, `D-029`, `D-036`, `v5b` e `v6` intocados.
+
+## Hipóteses de execução com identidade de carteira e *alpha skew* na Hyperliquid (2026-12-24)
+
+A pedido do fundador, registrada em [Execução com Identidade de Carteira e Alpha Skew — Hyperliquid](wiki/execucao-identidade-carteira-skew-hyperliquid.md) (página *hub* `draft`, `decisoes: []`) a síntese de quatro mecanismos candidatos para tentar contornar o bloqueio de taxa taker apontado em Ding & Zhai (2026, `arXiv:2608.04373`) — *Alpha-Skewed Market Making* (`ALO` + prioridade L1 de cancelamento), aplicação em *HIP-3 Growth Mode* (taxa 90% menor), filtro de rajadas extremas do Top 1%–5% e camada de execução passiva inteligente para reduzir custos da `v6` — junto com faixas hipotéticas de retorno e pré-requisitos de captura L4 (`100–300 ms`). Conectada a [literatura](wiki/literatura-vetores-2026-12.md), [teto estrutural da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) e [index.md](index.md) (48 páginas). Apenas hipótese documental: não abre coleta, não cria decisão `D-NNN` e mantém `D-012`, `D-029`, `D-036`, `v5b` e `v6` intocados.
+
 ## Plano do Vault de *market making* na Polymarket (D-036, 2026-12-24)
 
 O fundador propôs olhar o lado *maker*, com recompensas, *rebates* e *spread* fora de cripto. A leitura da documentação mostrou o Brasil na lista de restrição da Polymarket e o *rebate* agora por faixas de volume. O fundador respondeu que não opera do Brasil, que qualquer estrutura seria fora do país e que haverá validação jurídica antes de capital. Autorizou registrar a decisão e escrever o [plano](plans/2026-12-24-polymarket-maker-porta.md), para revisar antes da coleta. Nenhum dado de recompensas ou de livro foi consultado.

@@ -66,3 +66,4 @@ Pesquisa na internet em 2026-12-24, pelas ligações acima. Zhai e Jia/Sun foram
 - [Mercados HIP-3 na Hyperliquid](hip3-mercados-hyperliquid.md)
 - [O Que É Previsível na Cópia de Traders](o-que-e-previsivel-hyperliquid.md)
 - [Motor Consolidado Multi-Bloco](motor-consolidado-multibloco-hyperliquid.md)
+- [Execução com Identidade de Carteira e Alpha Skew — Hyperliquid](execucao-identidade-carteira-skew-hyperliquid.md)

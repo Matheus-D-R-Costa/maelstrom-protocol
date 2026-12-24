@@ -51,11 +51,37 @@ Ao encerrar os 30 dias da v6, além do critério oficial de [D-012](../DECISIONS
 2. Comparar **Livro A** (`1/vol` + travas) vs. **Livro B** (pesos iguais sem trava de direção/vol) e contra segurar sem rebalanceamento de 5 min;
 3. Medir o *markout* residual por entrada (excesso sobre beta do BTC) das 33 contas do Índice.
 
+## 6. Refinamento “Pod Shop sintético”, Acoplamento das Caudas e bateria `T1–T4` (2026-12-24)
+
+Em resposta à discussão sobre como curar as quebras de `−100%` do [índice de *User Vaults*](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md) (D-024) trazendo controles estilo *Millennium Pod Shop* para o espelhamento sintético da `v6`, o Maximus detalhou dois limites estruturais e uma bateria forense falseável para 21/01:
+
+### Anatomia das quebras e *Behavioral Freeze* (`reduce-only`)
+- **Imunidade por *notional* travado:** no espelhamento sintético com *notional* limitado (ex.: `≤ 1×` por *pod*), uma queda de `−10%` que liquida um trader em `10×` vira apenas `−10%` no *pod*, sem precisar de *stop* curto.
+- **Anatomia A (espiral comportamental / *tilt*):** aumento de alavancagem ativa no prejuízo ($\Delta L_{\text{ativo}} = L(t) - L_{\text{passivo}}(t) > \theta_{\text{tilt}}$ com `uPnL < 0`), *averaging down* ou retirada de colateral no vermelho. **Ação candidata sem *whipsaw*:** travar o *pod* em **`reduce-only` (*Behavioral Freeze*)** — ignorar 100% das adições em prejuízo e copiar apenas reduções/saídas, preservando a mão inicial caso reverta.
+- **Anatomia B (quebra passiva / *short squeeze*):** posição mantida sem adições até `liquidationPx` (compatível com D-027). Monitorável via distância normalizada em volatilidade ($Z_{\text{liq}} = \vert P_{\text{mark}} - P_{\text{liq}} \vert / (P_{\text{mark}} \cdot \sigma_{\text{pos}})$), mas com trade-off inevitável de *whipsaw* em *liquidity hunts* e oscilação de `liquidationPx` em margem cruzada.
+
+### Teorema da Parada Opcional e Acoplamento das Caudas
+- Travas de risco e neutralização de beta **remodelam a distribuição, mas não criam esperança matemática positiva** a partir de um processo com $\mathbb{E}[\Delta P] \le 0$.
+- Como na Camada 1 a média futura truncada em `+100%` foi negativa nos três cortes (`−4,9%`, `−1,3%`, `−12,6%`), toda a esperança positiva vem da cauda direita (`> +100%`). Há risco concreto de **acoplamento das caudas (*Right-Tail / Left-Tail Coupling*)**: selecionar por baixa alavancagem + travas de risco + neutralização de beta pode apagar os `+200%` junto com os `−100%`, devolvendo o retorno à mediana (`~0%`) menos custos.
+- Em entradas direcionais, ordens passivas **`ALO`** sofrem seleção adversa (preenchem nos perdedores e perdem rompimentos vencedores), sendo candidatas apenas a *hedge* de beta e rebalanceamentos não urgentes (ver [Execução com Identidade de Carteira e Alpha Skew](execucao-identidade-carteira-skew-hyperliquid.md)).
+
+### Bateria forense `T1–T4` (100% offline em 21/01, `R$ 0`)
+
+| Teste | O que mede | Critério de refutação |
+|---|---|---|
+| **T1 — Acoplamento das Caudas** | Separa contas por anatomia prévia de risco (baixa alavancagem e zero *averaging down* vs. alavancados/*martingale*) e mede média, mediana, `% > +100%` e `% de quebras`. *(Ressalva de dados: `portfolio-perp-pit.json.gz` só tem saldo/PnL; a anatomia real de alavancagem e *averaging down* sai dos logs de 30 d da `v5b`/`v6` em 21/01.)* | Anatomia limpa reduz quebras mas perde a cauda direita, ficando com média futura $\le 0$. |
+| **T2 — Decomposição `spot + perp` e $\alpha_{\text{rel}}$** | Nos 30 d da `v6` (+ foto opcional de `spotClearinghouseState` das 66 contas), separa falsos *shorts* de *spot* volátil, beta de BTC/ETH e alfa puro de seleção relativa ($\alpha_{\text{rel}}$) já descontando custo/*funding* do *hedge*. | $\alpha_{\text{rel}} \le 0$ ou sem superar o Controle de 33 contas. |
+| **T3 — Ablação *Behavioral Freeze*** | Replay nos snapshots da `v6` comparando `R0` (Livro B bruto), `R1` (`R0` + `reduce-only` em $\Delta L_{\text{ativo}}$ / *averaging down*), `R2` (`R1` + corte em $Z_{\text{liq}}$ extremo) e `R3` (Livro A atual). | `R1`/`R2` não melhora retorno líquido nem *MaxDD* sobre `R0`, ou todas fecham negativas/indistinguíveis do Controle. |
+| **T4 — Seleção Adversa do `ALO`** | Replay realista exigindo cruzamento estrito do preço limite para preencher em `R1`, comparando trades preenchidos vs. não preenchidos. | Trades perdidos concentram o ganho e preenchidos ficam negativos após custos. |
+
+Se em 21/01 a `v6` reprovar em [D-012](../DECISIONS.md) e **`T1 + T2`** confirmarem acoplamento das caudas e $\alpha_{\text{rel}} \le 0$, o problema das quebras fica encerrado como limite estrutural do universo de traders copiáveis, sem justificar nova engenharia.
+
 **Nota contextual sobre a conclusão do Maximus:** na mesma troca, o Maximus voltou a sugerir V1 (opções binárias Polymarket × HL), V3 (LP concentrado + *hedge*) e HLP (+17,2% a.a., queda < 1%) como planos B. Esses pontos já haviam sido atualizados/refutados na análise paralela de 2026-12-24: spread cripto na Polymarket já em `1,0¢` contra `1,05¢/min` no BTC (V1), concentração `21×` multiplicando taxas e LVR igualmente (V3), HLP com `+10%` nos últimos 12 meses e queda de `−5,9%` em 2023, e V4 encerrado na porta de entrada por amostra insuficiente (`22` *cliffs* contra `200` exigidos, [D-029](../DECISIONS.md)).
 
 ## Fonte
 
 - Resposta técnica do Maximus em 2026-12-24 sobre o problema central da v6 (em continuidade à análise de vetores [resposta-maximus-vetores-2026-12-24.md](../raw/processed/resposta-maximus-vetores-2026-12-24.md)), verificada contra `tools/hyperliquid/v6_index.py` e o cache local em 2026-12-24.
+- Segunda resposta técnica do Maximus em 2026-12-24 sobre a hipótese “Pod Shop sintético” (*Behavioral Freeze* `reduce-only`, Acoplamento das Caudas e bateria forense `T1–T4`), com ressalva de cobertura de dados do cache `portfolio-perp-pit.json.gz`.
 
 ## Páginas relacionadas
 
@@ -66,3 +92,4 @@ Ao encerrar os 30 dias da v6, além do critério oficial de [D-012](../DECISIONS
 - [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](confluencia-especialista-ativo-hyperliquid.md)
 - [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](motor-consolidado-multibloco-hyperliquid.md)
 - [Sorte, Maldição do Vencedor e Ruído na Seleção — Hyperliquid](sorte-ruido-selecao-hyperliquid.md)
+- [Execução com Identidade de Carteira e Alpha Skew — Hyperliquid](execucao-identidade-carteira-skew-hyperliquid.md)
