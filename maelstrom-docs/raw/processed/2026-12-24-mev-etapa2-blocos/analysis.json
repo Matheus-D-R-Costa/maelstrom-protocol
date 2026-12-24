@@ -1,0 +1,206 @@
+{
+  "utc": "2026-12-24T21:03:16.067384+00:00",
+  "chains": {
+    "Ink": {
+      "chain": "Ink",
+      "chain_id": 57073,
+      "block_time_s": 1.0,
+      "swap_window": {
+        "blocks": 2000,
+        "hours": 0.556,
+        "total_swap_logs": 7540,
+        "total_multipool_txs": 1343,
+        "receipts_checked": 60,
+        "ctrl_receipts_checked": 30
+      },
+      "classification": {
+        "other_multi": 44,
+        "user_routed_swap": 11,
+        "native_v4_unverified": 5
+      },
+      "arbs": {
+        "confirmed_in_sample": 0,
+        "estimated_in_window": 0.0,
+        "estimated_per_hour": 0.0,
+        "third_party_profit_in_sample": 0,
+        "unique_bot_contracts": 0,
+        "unique_bot_eoas": 0,
+        "top1_share": null,
+        "top3_share": null,
+        "hhi": null,
+        "top_bots": []
+      },
+      "gas_and_position": {
+        "arb_gas_med_gwei": null,
+        "arb_gas_p90_gwei": null,
+        "ctrl_gas_med_gwei": 0.003013,
+        "gas_ratio_med": null,
+        "tx_index_median": null,
+        "top_block_idx_le_1_share": null,
+        "arb_gas_cost_median_native": null
+      },
+      "post_shock_reversals": {
+        "shocks": 2450,
+        "reversed": 2141,
+        "unreversed": 309,
+        "same_block_share": 0.1279775805698272,
+        "median_lag_blocks": 16,
+        "p75_lag_blocks": 58
+      },
+      "liquidations": {
+        "blocks": 2500,
+        "hours": 0.69,
+        "total": 0,
+        "by_protocol": {},
+        "unique_liquidators": 0,
+        "top_liquidators": []
+      },
+      "verdict": "PARAR",
+      "verdict_reason": "fluxo muito baixo (0.0 arbs/h e 0 liquidações)"
+    },
+    "Monad": {
+      "chain": "Monad",
+      "chain_id": 143,
+      "block_time_s": 0.305,
+      "swap_window": {
+        "blocks": 2000,
+        "hours": 0.169,
+        "total_swap_logs": 777,
+        "total_multipool_txs": 107,
+        "receipts_checked": 60,
+        "ctrl_receipts_checked": 30
+      },
+      "classification": {
+        "native_v4_unverified": 12,
+        "user_routed_swap": 3,
+        "cyclic_arb": 5,
+        "other_multi": 24,
+        "other_multi_third_party_profit": 16
+      },
+      "arbs": {
+        "confirmed_in_sample": 5,
+        "estimated_in_window": 8.9,
+        "estimated_per_hour": 52.62,
+        "third_party_profit_in_sample": 16,
+        "unique_bot_contracts": 2,
+        "unique_bot_eoas": 5,
+        "top1_share": 0.6,
+        "top3_share": 1.0,
+        "hhi": 0.52,
+        "top_bots": [
+          [
+            "0xbb6044e4042e4559819f7e7278eb6046236390af",
+            3
+          ],
+          [
+            "0x4c1efb24af08c5187e3f2ccee0d7cd092ca2f295",
+            2
+          ]
+        ]
+      },
+      "gas_and_position": {
+        "arb_gas_med_gwei": 138.632163,
+        "arb_gas_p90_gwei": 160.0,
+        "ctrl_gas_med_gwei": 119.710535,
+        "gas_ratio_med": 1.158,
+        "tx_index_median": 14,
+        "top_block_idx_le_1_share": 0.0,
+        "arb_gas_cost_median_native": 0.04399089
+      },
+      "post_shock_reversals": {
+        "shocks": 11,
+        "reversed": 5,
+        "unreversed": 6,
+        "same_block_share": 0.0,
+        "median_lag_blocks": 20,
+        "p75_lag_blocks": 26
+      },
+      "liquidations": {
+        "blocks": 2500,
+        "hours": 0.21,
+        "total": 0,
+        "by_protocol": {},
+        "unique_liquidators": 0,
+        "top_liquidators": []
+      },
+      "verdict": "PASSAR",
+      "verdict_reason": "fluxo real, competição respirável e janela não travada no topo",
+      "latest_block": 133688219,
+      "swap_chunk_size": 100,
+      "liq_chunk_size": 100,
+      "rpc_calls": 146
+    },
+    "X Layer": {
+      "chain": "X Layer",
+      "chain_id": 196,
+      "block_time_s": 1.0,
+      "swap_window": {
+        "blocks": 2000,
+        "hours": 0.556,
+        "total_swap_logs": 1702,
+        "total_multipool_txs": 274,
+        "receipts_checked": 60,
+        "ctrl_receipts_checked": 30
+      },
+      "classification": {
+        "user_routed_swap": 43,
+        "other_multi": 13,
+        "native_v4_unverified": 1,
+        "cyclic_arb": 2,
+        "other_multi_third_party_profit": 1
+      },
+      "arbs": {
+        "confirmed_in_sample": 2,
+        "estimated_in_window": 9.1,
+        "estimated_per_hour": 16.44,
+        "third_party_profit_in_sample": 1,
+        "unique_bot_contracts": 2,
+        "unique_bot_eoas": 2,
+        "top1_share": 0.5,
+        "top3_share": 1.0,
+        "hhi": 0.5,
+        "top_bots": [
+          [
+            "0x592d81f143cc02ff7f0f7e6239707b053671f53f",
+            1
+          ],
+          [
+            "0x0592e67bde35604b2833bef45cd6cd4ee4d89175",
+            1
+          ]
+        ]
+      },
+      "gas_and_position": {
+        "arb_gas_med_gwei": 0.040187,
+        "arb_gas_p90_gwei": 0.020375,
+        "ctrl_gas_med_gwei": 0.031533,
+        "gas_ratio_med": 1.274,
+        "tx_index_median": 9.5,
+        "top_block_idx_le_1_share": 0.5,
+        "arb_gas_cost_median_native": 1.152e-05
+      },
+      "post_shock_reversals": {
+        "shocks": 90,
+        "reversed": 89,
+        "unreversed": 1,
+        "same_block_share": 0.33707865168539325,
+        "median_lag_blocks": 1,
+        "p75_lag_blocks": 13
+      },
+      "liquidations": {
+        "blocks": 2500,
+        "hours": 0.69,
+        "total": 0,
+        "by_protocol": {},
+        "unique_liquidators": 0,
+        "top_liquidators": []
+      },
+      "verdict": "PASSAR",
+      "verdict_reason": "fluxo real, competição respirável e janela não travada no topo",
+      "latest_block": 79376870,
+      "swap_chunk_size": 100,
+      "liq_chunk_size": 100,
+      "rpc_calls": 146
+    }
+  }
+}
