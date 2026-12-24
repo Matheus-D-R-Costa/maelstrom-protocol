@@ -1,6 +1,6 @@
 # CLV de especialistas na Polymarket, só com dados em disco (D-035)
 
-**Status:** aprovado pelo fundador em 2026-12-24, com um ajuste na nota de seleção. Congelado antes de calcular qualquer CLV de carteira. Zero consultas de API; v5b e v6 intocadas.
+**Status:** executado em 2026-12-24, **PARAR** ([relatório](../raw/processed/2026-12-24-polymarket-clv-report.md)). Aprovado pelo fundador com um ajuste na nota de seleção e congelado antes de calcular qualquer CLV de carteira. Zero consultas de API; v5b e v6 intocadas.
 
 **Pergunta:** carteiras cujas compras antecederam alta do preço até o início do jogo em janeiro–maio de 2026 repetem isso em junho–novembro, o bastante para pagar os custos de quem entra 5 minutos depois?
 
