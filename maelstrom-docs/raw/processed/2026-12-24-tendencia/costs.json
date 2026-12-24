@@ -1,0 +1,132 @@
+{
+ "SP500": {
+  "xyz": "SP500",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.015336826716666667,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.024182025742349726,
+  "side_bps": 2.9
+ },
+ "NASDAQ": {
+  "xyz": "XYZ100",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.04196551851666667,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.01,
+  "side_bps": 2.9
+ },
+ "WTI": {
+  "xyz": "CL",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": -0.14687802757500001,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.18639688003401642,
+  "side_bps": 2.9
+ },
+ "BRENT": {
+  "xyz": "BRENTOIL",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": -0.2714147018138889,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.31093355427290525,
+  "side_bps": 2.9
+ },
+ "GAS": {
+  "xyz": "NATGAS",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.27555278386944443,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.23603393141042803,
+  "drag_short": 0.01,
+  "side_bps": 2.9
+ },
+ "GOLD": {
+  "xyz": "GOLD",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.07667272510277778,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.03715387264376139,
+  "drag_short": 0.01,
+  "side_bps": 11
+ },
+ "SILVER": {
+  "xyz": "SILVER",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.08222959075,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.0427107382909836,
+  "drag_short": 0.01,
+  "side_bps": 2.9
+ },
+ "COPPER": {
+  "xyz": "COPPER",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.09311220019166666,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.053593347732650266,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ },
+ "PLATINUM": {
+  "xyz": "PLATINUM",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.07290948141944444,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.03339062896042804,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ },
+ "PALLADIUM": {
+  "xyz": "PALLADIUM",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.2012368445027778,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.1617179920437614,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ },
+ "EUR": {
+  "xyz": "EUR",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.037403102669444445,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ },
+ "JPY": {
+  "xyz": "JPY",
+  "hours": 4320,
+  "from": "2026-06-27",
+  "funding_annual": 0.04760923753611111,
+  "tbill": 0.039518852459016394,
+  "drag_long": 0.01,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ },
+ "TBOND": {
+  "xyz": "TLT",
+  "hours": 2332,
+  "from": "2026-09-17",
+  "funding_annual": 0.17061242706689536,
+  "tbill": 0.04120454545454545,
+  "drag_long": 0.1294078816123499,
+  "drag_short": 0.01,
+  "side_bps": 5.9
+ }
+}

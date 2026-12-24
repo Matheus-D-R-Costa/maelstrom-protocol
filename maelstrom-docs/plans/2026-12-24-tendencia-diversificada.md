@@ -1,6 +1,6 @@
 # Plano pré-registrado: tendência diversificada fora de cripto (D-030)
 
-**Status:** **aguardando aprovação do fundador.** Nenhum retorno da estratégia foi calculado. Origem: [pesquisa de literatura](../wiki/literatura-vetores-2026-12.md). v5b e v6 intocadas.
+**Status:** **aprovado pelo fundador em 2026-12-24, sem mudança de critério.** Os detalhes da seção 7, o script e os custos foram commitados antes de rodar. Origem: [pesquisa de literatura](../wiki/literatura-vetores-2026-12.md). v5b e v6 intocadas.
 
 **Pergunta:** a regra clássica de tendência, só nos mercados negociáveis no xyz e com os custos de lá, rende mais por unidade de risco que um produto de tendência pronto e que o caixa em dólar?
 
@@ -70,3 +70,15 @@ IC por *bootstrap* em blocos de 12 meses, 10 mil sorteios. Script e testes são 
 - **Tamanho:** passar no limite (Sharpe 0,40 a 10% de volatilidade) significa ~4% a.a. acima do caixa. **Isso não leva à meta de US$ 20 mil por mês com capital pequeno.** Seria uma base estável.
 - **Ouro caro:** a taxa de 9 bps o torna o mais caro dos 13.
 - **Risco não medido:** falha da Hyperliquid, do criador xyz ou do oráculo, e preço com a bolsa fechada.
+
+## 7. Detalhes fixados antes de rodar
+O plano aprovado não dizia; nenhum muda critério.
+- **Iene:** o xyz cota dólar/iene, ao contrário do futuro. O sinal do *funding* é invertido.
+- ***Funding* e T-bill:** médias dos mesmos 180 dias, ou desde a listagem se for mais curta. Valores em [`costs.json`](../raw/processed/2026-12-24-tendencia/costs.json), aplicados a toda a história.
+- **Sharpe:** retornos mensais acima do T-bill, vezes √12. A queda máxima usa o retorno total diário.
+- **Últimos 10 anos:** abr/2014 a mar/2024. **SG Trend:** de fev/2000, primeiro mês com retorno.
+- **Fatia por mercado:** ganho líquido somado do mercado ÷ ganho líquido somado da carteira, sem juro do caixa.
+- **DBMF:** vence se o retorno total composto de 2020 a 2023 for maior.
+- **Linha descritiva pedida pelo fundador:** o mesmo resultado com 0% de juro no caixa. Não entra em critério.
+
+Script: [`trend_diversified.py`](../../tools/hyperliquid/trend_diversified.py).

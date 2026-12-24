@@ -6,7 +6,9 @@ O fundador aprovou o commit da pesquisa de literatura e autorizou duas frentes e
 
 **xyz × io: MORRE.** O io também está em *growth mode* (0,9 bp), mas a diferença capturada uma hora depois é ~0 bp antes de custos; o líquido é −11,4 bps por operação na base ([relatório](raw/processed/2026-12-24-hip3-xyz-io-report.md)). Um desdobramento de SNDK gerou um lucro falso na primeira rodada; corrigido, sem mudar o veredito.
 
-**Tendência diversificada:** há fonte gratuita de futuros com rolagem até mar/2024, conferida contra FRED e EIA. O [plano](plans/2026-12-24-tendencia-diversificada.md) aguarda aprovação; nenhum retorno foi calculado.
+**Tendência diversificada:** há fonte gratuita de futuros com rolagem até mar/2024, conferida contra FRED e EIA. O [plano](plans/2026-12-24-tendencia-diversificada.md) foi escrito sem calcular nenhum retorno.
+
+**Aprovação do teste:** no mesmo dia, o fundador aprovou o plano como está, com até 130 consultas gratuitas desta máquina e a execução em seguida. Pediu uma linha só descritiva com 0% de juro no caixa, sem mudar critério.
 
 ## Pesquisa de literatura sobre vetores (2026-12-24)
 

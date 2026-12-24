@@ -1,0 +1,131 @@
+{
+ "utc": "2026-12-24T12:59:30.851098+00:00",
+ "git_ignored": [
+  "funding/",
+  "futures/"
+ ],
+ "counts": {
+  "funding": 13,
+  "futures": 16
+ },
+ "total_bytes": 51081231,
+ "aggregate_sha256": "7f98e6dafed18ad0f2db2e97a062da1da78f8f23002db621732af5258d0021cb",
+ "files": {
+  "funding/BRENT.json": {
+   "bytes": 462940,
+   "sha256": "aa4bf3051929dd2df4adcfd1fc48415081256bff1d36f09bf1bf46a5f8b15008"
+  },
+  "funding/COPPER.json": {
+   "bytes": 451447,
+   "sha256": "803a3420c60c14802c111288aae5b1d14bc10fbd24e004bbc2c781c90a7caccc"
+  },
+  "funding/EUR.json": {
+   "bytes": 421651,
+   "sha256": "bb07c0e0c7d201e5ed237cfdf0c8d75245b6debfebaa9e95f5a30243ccb2f1bf"
+  },
+  "funding/GAS.json": {
+   "bytes": 452843,
+   "sha256": "1ffd550c00909953030acdefa60c1415909b13f92745dabddfbe5f4adee8594f"
+  },
+  "funding/GOLD.json": {
+   "bytes": 440107,
+   "sha256": "8751b9bb1d9225d33e90d0bba216479a19a1a97a619df949246b2c225f2cda29"
+  },
+  "funding/JPY.json": {
+   "bytes": 428761,
+   "sha256": "4ba0b26e9cad6847875e7edfaf6d6ff8b7a8d669651999cb2c8d11776f758060"
+  },
+  "funding/NASDAQ.json": {
+   "bytes": 449657,
+   "sha256": "942ea6deeac412f65f97402f6ae31189946ee8168b41027499a64a0b7265fd90"
+  },
+  "funding/PALLADIUM.json": {
+   "bytes": 465022,
+   "sha256": "9ddafed2340d87bd1c21e86f6117421f23ae2bffbac7221282e997cfa9f89c90"
+  },
+  "funding/PLATINUM.json": {
+   "bytes": 459530,
+   "sha256": "df1c531c52d82b61bf1d67a889a4a6acae77e421311d30e49f26a18e314c7792"
+  },
+  "funding/SILVER.json": {
+   "bytes": 449125,
+   "sha256": "f1aa1e70470be68181f35c29ab1f01cbc257216262fabe95932a5077f782d079"
+  },
+  "funding/SP500.json": {
+   "bytes": 448926,
+   "sha256": "65f2174666a77da6db993f34b770c6db399a3b732725b157e4feb8b976dd291d"
+  },
+  "funding/TBOND.json": {
+   "bytes": 237392,
+   "sha256": "3b503cd3770715ab2e32d344dcf93059d0aacb10f36d6df48e6011718d0d0324"
+  },
+  "funding/WTI.json": {
+   "bytes": 436815,
+   "sha256": "adf554a2f3bb9d6108033cde45030da5316540b79d594f2c14ee36e52e1df8b7"
+  },
+  "futures/BRENT_W.csv": {
+   "bytes": 4210451,
+   "sha256": "40725d00c7074ebac6a1249acd179238b78c492b3bc82c3f78c854cc97061cb7"
+  },
+  "futures/COPPER.csv": {
+   "bytes": 3385082,
+   "sha256": "8c31c285cb11f85d08097398c3babe5a87ec555c0cbebf7b1cce9456ed71a2fb"
+  },
+  "futures/CRUDE_W_mini.csv": {
+   "bytes": 1923697,
+   "sha256": "ccb1e0c56e23fa1b1de00eca79e5d5f0df12b2105553f10c546632ba3965742d"
+  },
+  "futures/DTB3.csv": {
+   "bytes": 302121,
+   "sha256": "f7152541c16f76ff208c74ab162e93c6492c698dba2582a4aa54433df23b2fb5"
+  },
+  "futures/EUR.csv": {
+   "bytes": 2880703,
+   "sha256": "eca74f7e539041b99311c8e407a451ccda28930a59c6ae8576866114becdf520"
+  },
+  "futures/GAS_US.csv": {
+   "bytes": 3847511,
+   "sha256": "8d1b2ad71db68931ace326244f3527ea893a63876e4c3eb21709ed696f1da7c6"
+  },
+  "futures/GOLD.csv": {
+   "bytes": 3379539,
+   "sha256": "5e02e932c5c17aa7e5807e942866a6a0f6f867c1bdca6698acf3609d05af6bdd"
+  },
+  "futures/JPY.csv": {
+   "bytes": 3889785,
+   "sha256": "bd93c15eb89d979cb60d0186dbe06619ddb9d94e42ebdac34ff190ef086c9b71"
+  },
+  "futures/NASDAQ.csv": {
+   "bytes": 3426195,
+   "sha256": "d865b923c091f140a984f61746b4bd59f88bada0c548d4bbfc2be11c2767972c"
+  },
+  "futures/PALLAD.csv": {
+   "bytes": 3524500,
+   "sha256": "0f16f26a5c48ad38accfd8bfbcd0f85c72cd5ad62b05fe766685cae73a1d660f"
+  },
+  "futures/PLAT.csv": {
+   "bytes": 3813604,
+   "sha256": "c55f8e40142ba7260b27602a7e6474abeb3b1541f34b844d72d6b13a86196bd3"
+  },
+  "futures/SILVER.csv": {
+   "bytes": 4823157,
+   "sha256": "28cfb68f999378d35e53291debf0b818b3912cf70056063547e582f9c3731b04"
+  },
+  "futures/SP500.csv": {
+   "bytes": 2377012,
+   "sha256": "3373bd1e83a6d1297e7e56f543fe2df1397d9bfb67b276a7befbaa5c8b5aa670"
+  },
+  "futures/US20.csv": {
+   "bytes": 3249512,
+   "sha256": "8f5a9270d2b234f219c2c1285af89e1960ba99eb118f1d5c98563f23de3315d4"
+  },
+  "futures/aqr_tsmom.xlsx": {
+   "bytes": 139830,
+   "sha256": "33470930e2269c0d97be4732ec2d9c27ddbc69ac8133b059a263e27400263eeb"
+  },
+  "futures/sg_trend.html": {
+   "bytes": 304316,
+   "sha256": "193c8b91b54a05258284be3544bd94cb33f13a104e575017fca4a26f4fc59664"
+  }
+ }
+}
