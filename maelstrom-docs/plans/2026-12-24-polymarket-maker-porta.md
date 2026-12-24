@@ -1,6 +1,6 @@
 # Porta de entrada: Vault de *market making* na Polymarket (D-036)
 
-**Status:** rascunho para revisão do fundador. Nenhum dado de recompensas ou de livro foi consultado. v5b e v6 intocadas.
+**Status:** aprovado pelo fundador em 2026-12-24. Congelado depois do piloto e antes dos seis retratos. v5b e v6 intocadas.
 
 **Pergunta:** fora de cripto, as recompensas de liquidez são grandes o bastante para sustentar um Vault que cota os dois lados, depois de diluir a própria fatia e absorver os saltos de preço?
 
@@ -41,6 +41,14 @@ US$ 20 mil por mês com taxa de 20% sobre o lucro exige **US$ 1,2 milhão por an
 - **Piloto:** uma página de cada fonte, para conferir campos, unidades e se o livro de `YES` já inclui as ordens de `NO`.
 - **Categorias:** pelas etiquetas da Polymarket. Cripto fica fora. Finanças e esportes entram no total e também aparecem separados.
 
+### Piloto (18 consultas, antes de congelar)
+- O livro de `YES` já espelha o de `NO`: lê-se só um lado.
+- `v` vem em centavos, e as recompensas, em dólares por dia (USDC.e ou pUSD).
+- `/books` aceita 500 mercados por lote. A lista de mercados ordena por recompensa, então a leitura para quando ela acaba.
+- Uma página de recompensas foi vista, sem somar o bolo.
+
+Script: [`maker_gate.py`](../../tools/polymarket/maker_gate.py).
+
 ## Etapa 2: bolo
 Soma das recompensas diárias ativas, nativas mais patrocinadas, em mercados abertos. O relatório traz o total exato, a divisão por categoria, o número de mercados e quanto fica nos dez maiores. O valor configurado é um teto, não uma promessa de pagamento.
 
@@ -48,13 +56,13 @@ Soma das recompensas diárias ativas, nativas mais patrocinadas, em mercados abe
 - **Pontuação oficial:** `((v − s) ÷ v)²` por cota, com `v` a distância máxima do meio e `s` a distância da ordem. Ordens de um lado só valem um terço entre 10¢ e 90¢, e zero fora disso.
 - **O Vault:** cota os dois lados no melhor preço atual, ou a `v/2` se ele estiver mais longe. Cada par de cotas usa US$ 1. O capital não é reutilizado entre mercados.
 - **Alocação:** US$ 1 milhão distribuído para maximizar a recompensa, com até US$ 50 mil por mercado. Jogos já iniciados ficam fora.
-- **Concorrência:** o livro não diz de quem é cada ordem. Com `A` e `B` sendo os pontos dos dois lados, a soma dos rivais fica entre `(A + B) ÷ 6` (conta favorável) e `(2 × menor + maior) ÷ 3` (conta conservadora). Fora de 10¢–90¢, usa-se o menor lado nas duas.
+- **Concorrência:** o livro não diz de quem é cada ordem. Com `A` e `B` sendo os pontos dos dois lados, a soma dos rivais fica entre `max((A + B) ÷ 4, maior ÷ 3)` (conta favorável; mínimo exato apontado pelo fundador) e `(2 × menor + maior) ÷ 3` (conta conservadora). Fora de 10¢–90¢, usa-se o menor lado nas duas. A conta favorável ignora ordens menores que o mínimo e supõe zero rivais quando falta um lado do livro; a conservadora deixa esses mercados de fora.
 - **Também relatado:** capital já elegível nos livros, rendimento desse capital e rendimento com US$ 100 mil e US$ 6 milhões. O último é o TVL da meta a 20% a.a.
 
 ## Etapa 4: saltos
 - **Dados:** os 1.062 mercados de D-025 em disco, sem cripto. Jogos só até o início marcado, pelo filtro do [plano de CLV](2026-12-24-polymarket-clv.md).
 - **Simulação:** a cada minuto, o Vault renova uma ordem de cada lado, na distância mediana da etapa 3 (arredondada a 0,5¢, entre 0,5¢ e 3¢). O preço justo segue o plano de CLV; sem negócio recente, vale o último conhecido.
-- **Atropelo:** a ordem é executada inteira quando o próximo negócio passa do preço dela em 1¢ ou mais. O resultado é medido contra o preço justo 30 minutos depois. No máximo uma execução por lado a cada 30 minutos.
+- **Atropelo:** a ordem é executada inteira quando o próximo negócio passa do preço dela em 1¢ ou mais. O resultado é medido contra o preço justo 30 minutos depois. No máximo uma execução por lado a cada 30 minutos. Num vaivém, os dois lados podem ser atropelados.
 - **Perda:** centavos por par de cotas por dia, que equivale a % do capital por dia. O intervalo reamostra mercados.
 - **Se a perda média for zero ou negativa,** a etapa não passa sozinha: fica INCONCLUSIVA, porque o modelo não enxergou o risco.
 - **Também relatado:** frequência de saltos de 5¢ e 10¢ em até 5 minutos, por categoria, e o rendimento mínimo para sobreviver a eles.

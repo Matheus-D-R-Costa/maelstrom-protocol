@@ -4,6 +4,8 @@
 
 O fundador propôs olhar o lado *maker*, com recompensas, *rebates* e *spread* fora de cripto. A leitura da documentação mostrou o Brasil na lista de restrição da Polymarket e o *rebate* agora por faixas de volume. O fundador respondeu que não opera do Brasil, que qualquer estrutura seria fora do país e que haverá validação jurídica antes de capital. Autorizou registrar a decisão e escrever o [plano](plans/2026-12-24-polymarket-maker-porta.md), para revisar antes da coleta. Nenhum dado de recompensas ou de livro foi consultado.
 
+**Aprovação do plano (mesmo dia):** o fundador aprovou piloto, script com testes e coleta de 24 horas, e corrigiu o mínimo da concorrência na conta favorável: `max((A + B) ÷ 4, maior ÷ 3)` no lugar de `(A + B) ÷ 6`. Pediu *commit* e *push* de tudo ao fim da coleta.
+
 ## D-034 encerrada e plano de CLV na Polymarket (D-035, 2026-12-24)
 
 O fundador encerrou a D-034 por foco, sem veredito: a BSC passou no critério 1 (US$ 548 mi em dívida) e a coleta parou antes de medir o volume de liquidações. Aprovou também escrever o [plano de CLV](plans/2026-12-24-polymarket-clv.md), offline, para revisar antes de qualquer resultado, e sugeriu pontuar pelo preço do seguidor, conferir o início do jogo e separar carteiras por tamanho de aposta. Combinado: se der PARAR, a tese de índice de especialistas na Polymarket acaba. Só contagens, horários e oscilação por mercado foram conferidos; nenhum CLV de carteira foi calculado.
