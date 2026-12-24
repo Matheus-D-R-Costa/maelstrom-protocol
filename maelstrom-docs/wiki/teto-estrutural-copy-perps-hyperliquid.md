@@ -1,0 +1,68 @@
+---
+titulo: "Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid"
+tipo: wiki
+status: draft
+atualizado: 2026-12-24
+decisoes: []
+supersede: []
+---
+
+# Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid
+
+Análise estrutural do gargalo central da v6 (baixa persistência de retorno passado), duas contradições mecânicas no desenho atual, quatro hipóteses comportamentais alternativas e o checklist forense gratuito para a leitura de 21/01.
+
+**Hub:** conecta previsibilidade, motor de pesos, séries, rotação, confluência e o plano da v6. **Hipóteses e análise crítica recebidas do Maximus em 2026-12-24, registradas a pedido do fundador. Não é decisão selada, não comprova estratégia nem altera a v5b, a v6 ou a pausa até 19–21/01 ([D-012](../DECISIONS.md), [D-029](../DECISIONS.md)).**
+
+## 1. O teto estatístico e econômico de copiar traders individuais de perps
+
+Os resultados do [Gate v5b](../raw/processed/2026-12-21-hyperliquid-gate-v5b-report.md) (ranking `p = 0,54`; reseleção mensal `p = 0,90`; mediana futura ~0 e média truncada a `+100%` negativa nos três cortes) apontam para três limites difíceis de superar apenas com ajustes de ranking:
+
+1. **Relação sinal-ruído (SNR) em amostras finitas:** separar *Sharpe* real de `1,0`–`1,5` de pura sorte exige múltiplos anos em regimes distintos; em perps cripto, até uma carteira acumular 2–3 anos limpos, o regime muda, o operador troca de carteira ou o sinal satura.
+2. **Seleção adversa de copiabilidade (`48.354 → 66` contas):** quem tem *alpha* mais estável (formadores de mercado, arbitragem, *basis*) é estruturalmente incopiável; o que sobra após filtrar 99,86% das contas são traders discricionários de *swing*, onde habilidade persistente é rara.
+3. **Variância de amostra pequena (`N = 33`) sob cauda pesada:** se toda a esperança positiva do universo depende de poucos *outliers* (`> +100%`), uma cesta sorteada de 33 contas pode passar trimestres sem capturar nenhum enquanto paga custos de rebalanceamento nas demais.
+
+## 2. Duas contradições mecânicas identificadas na v6
+
+1. **Paradoxo do corte de cauda direita:** se a média futura fica negativa ao limitar ganhos individuais em `+100%`, o retorno esperado positivo mora na cauda direita extrema. O Livro A da v6 aplica `1/vol` (penalizando contas assimétricas/voláteis), teto de 20% por ativo, trava de direção de 50%, alvo de vol de 2,1%/dia e rebalanceamento a cada 5 min — arriscando reconstruir artificialmente a distribuição truncada. **Cobertura ao vivo:** o **Livro B** da v6 (pesos iguais, sem trava de direção e sem alvo de vol) já testa esse contraste ao vivo na OCI até 21/01.
+2. **Armadilha do colateral volátil no *spot* (conta unificada):** metade das 66 contas da v6 mantém saldo principal no *spot*. Embora `v6_index.py` (linha 62) conte apenas *stablecoins* (`USDC`, `USDT0`, `USDE`, `USDH`) no denominador de saldo efetivo, o motor **não verifica se o trader segura ativos voláteis (`BTC`, `ETH`, `HYPE`) no *spot* contra um *short* perp**. Se houver *hedge* interno via conta unificada, o seguidor herda um *short* direcional nu — possível explicação parcial do beta `−0,29` e da queda sincronizada de `−31 p.p.` em agosto/2026.
+
+## 3. Quatro abordagens comportamentais alternativas (hipóteses não testadas)
+
+Sem recorrer a retorno mensal passado, rebaixamento por perda ([Séries](series-promocao-rebaixamento-hyperliquid.md)) ou pesos multiplicativos ([Motor de Pesos](motor-pesos-hyperliquid.md)):
+
+1. ***Markout* residual por fill + geometria de payoff:** trocar $N = 12$ retornos mensais por dezenas/centenas de decisões em `userFills`, medindo excesso pós-fill (`+4h`, `+24h`, `+72h`) descontando beta do BTC, mais geometria comportamental (`tempo_vencedor / tempo_perdedor`, piramidagem em lucro vs. *averaging down*). *Risco:* autocorrelação de fills na mesma tendência e atrito *taker*.
+2. **Posição líquida real (`spot + perp`) + livro *beta-neutral*:** excluir contas cujo colateral *spot* seja ativo volátil (ou somar o delta *spot*) e neutralizar explicitamente o beta ponderado ao BTC, isolando apostas relativas entre ativos. *Risco:* se o ganho vier de acertar viradas do BTC, neutralizar beta zera o sinal e dobra custo de *hedge*.
+3. **Replicação assimétrica (desacoplar entrada de payoff):** usar o filtro da Camada 1 só para evitar quebras, alocar risco igual por sinal/ativo sem aparar vencedores a cada 5 min e recusar adições em prejuízo (*no-add-on-drawdown*). *Risco:* cortar cedo em perps voláteis gera *whipsaw*.
+4. **Condicionamento por dispersão e convicção:** sair da exposição contínua e operar apenas deslocamentos raros de concordância entre contas descorrelacionadas e convicção acima da mediana própria, reduzindo giro em ~80%–90% (alinhado a [Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md)). *Risco:* baixa frequência de eventos e *crowding* antes de *squeezes*.
+
+## 4. Viabilidade de teste offline (inventário real em disco em 2026-12-24)
+
+| Item | Testável 100% offline hoje? | O que existe em disco vs. o que falta |
+|---|---|---|
+| Contradição A (`1/vol` + travas vs. pesos iguais) | **Parcial hoje; completo em 21/01** | `portfolio-perp-pit.json.gz` permite comparar `1/vol` vs. peso igual em retornos mensais (sem travas intradiárias); os logs ao vivo de **Livro A vs. Livro B** na OCI respondem diretamente em 21/01. |
+| Contradição B (*spot* volátil contra *short* perp) | **Não hoje** (mas foto custa 66 chamadas) | `watchlist.json` salvou só `spot_stables`, não tokens voláteis; 66 chamadas `spotClearinghouseState` (peso 2) ou a leitura em 21/01 checam isso. Simulação *beta-neutral* sai 100% offline dos logs de posições da v6 em 21/01. |
+| Ideia 1 (*Markout* residual por fill + geometria) | **Não hoje** | `v6-triage/evaluated.json` salvou só métricas resumidas, não os `userFills` brutos (que a API limita aos 10.000 mais recentes/conta). Nas 66 contas da v6, o *markout* das entradas de 30 dias sai offline dos logs da OCI em 21/01. |
+| Ideias 3 e 4 (Replicação assimétrica e dispersão/convicção) | **Não hoje; sim em 21/01** | `portfolio` histórico não traz posições abertas ao longo do tempo; os logs de estado de 30 dias gravados por `v5b`/`v6` na OCI permitem simular ambos a custo zero em 21/01. |
+
+## 5. Checklist forense gratuito para a leitura de 21/01 (sem alterar `D-012`)
+
+Ao encerrar os 30 dias da v6, além do critério oficial de [D-012](../DECISIONS.md)/[D-013](../DECISIONS.md):
+1. Separar contribuição de contas com *spot* volátil (conta unificada) vs. contas puras em *stablecoin*;
+2. Comparar **Livro A** (`1/vol` + travas) vs. **Livro B** (pesos iguais sem trava de direção/vol) e contra segurar sem rebalanceamento de 5 min;
+3. Medir o *markout* residual por entrada (excesso sobre beta do BTC) das 33 contas do Índice.
+
+**Nota contextual sobre a conclusão do Maximus:** na mesma troca, o Maximus voltou a sugerir V1 (opções binárias Polymarket × HL), V3 (LP concentrado + *hedge*) e HLP (+17,2% a.a., queda < 1%) como planos B. Esses pontos já haviam sido atualizados/refutados na análise paralela de 2026-12-24: spread cripto na Polymarket já em `1,0¢` contra `1,05¢/min` no BTC (V1), concentração `21×` multiplicando taxas e LVR igualmente (V3), HLP com `+10%` nos últimos 12 meses e queda de `−5,9%` em 2023, e V4 encerrado na porta de entrada por amostra insuficiente (`22` *cliffs* contra `200` exigidos, [D-029](../DECISIONS.md)).
+
+## Fonte
+
+- Resposta técnica do Maximus em 2026-12-24 sobre o problema central da v6 (em continuidade à análise de vetores [resposta-maximus-vetores-2026-12-24.md](../raw/processed/resposta-maximus-vetores-2026-12-24.md)), verificada contra `tools/hyperliquid/v6_index.py` e o cache local em 2026-12-24.
+
+## Páginas relacionadas
+
+- [O Que É Previsível na Cópia de Traders — Hyperliquid](o-que-e-previsivel-hyperliquid.md)
+- [Motor de Pesos do Índice de Traders — Hyperliquid](motor-pesos-hyperliquid.md)
+- [Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid](series-promocao-rebaixamento-hyperliquid.md)
+- [Rotação Contínua e Filtros Anti-Hedge — Hyperliquid](rotacao-filtros-hyperliquid.md)
+- [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](confluencia-especialista-ativo-hyperliquid.md)
+- [Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid](motor-consolidado-multibloco-hyperliquid.md)
+- [Sorte, Maldição do Vencedor e Ruído na Seleção — Hyperliquid](sorte-ruido-selecao-hyperliquid.md)

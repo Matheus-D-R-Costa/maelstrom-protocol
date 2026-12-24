@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Análise do Maximus sobre o teto estrutural da v6 e checklist para 21/01 (2026-12-24)
+
+A pedido do fundador, registrada em [Teto Estrutural do Copy Trading de Perps e Contradições da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) a análise recebida do Maximus em 2026-12-24: limites de SNR, seleção adversa (`48.354 → 66`) e variância em cauda pesada (`N = 33`); duas contradições da v6 (paradoxo do corte de cauda direita por `1/vol` + travas; e risco de *spot* volátil contra *short* perp em conta unificada, conferido em `v6_index.py`); quatro hipóteses comportamentais alternativas (*markout* residual por fill, posição líquida `spot + perp` / *beta-neutral*, replicação assimétrica e dispersão/convicção); inventário do que é testável offline hoje vs. em 21/01 nos logs da OCI; e ressalvas já verificadas sobre V1, V3, V4 e HLP. Índice atualizado para 45 páginas; nenhuma consulta de API nem alteração em v5b/v6 ou na pausa de pesquisa até 19–21/01.
+
 ## Porta de entrada do V4: encerrado (2026-12-24)
 
 Pela regra de [D-029](DECISIONS.md), o V4 está encerrado: 22 *cliffs* de ≥ 2% conhecidos 14 dias antes, contra 200 exigidos. A fonte da época existe, nas capturas da DefiLlama na Wayback Machine, mas falta para ago e set/2024. Somando lotes mensais seriam 227, mas isso trocaria a definição depois do resultado e viraria um fator de diluição. Nenhum retorno foi olhado. Pesquisa pausada até as leituras de v5b e v6 em 19–21/01. [Relatório](raw/processed/2026-12-24-unlocks-porta-report.md).
