@@ -1,6 +1,6 @@
 """Passo 2 da porta D-034: dívida quitada por liquidadores em 180 dias. Regra em plans/2026-12-24-antiliquidacao-porta.md.
 
-Eventos da SQD (Aave, Compound, Euler e, na BSC, Lista) e da API da Morpho; preço por hora do DefiLlama.
+Eventos (Aave, Compound, Euler e, na BSC, Lista) da SQD, de nós públicos e do Routescan; API da Morpho; preço por hora do DefiLlama.
 Uso: python3 -m tools.lending.liquidations collect|evaluate PASTA
 """
 import collections
@@ -24,7 +24,7 @@ AAVE = "0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286"
 MORPHO = "0xa4946ede45d0c6f06a0f5ce92c9ad3b4751452d2fe0e25010783bcab57a67e41"
 COMPOUND = "0x298637f684da70674f26509b10f07ec2fbc77a335ab1e7d6215a4b2484d8bb52"
 EULER = "0x8246cc71ab01533b5bebc672a636df812f10637ad720797319d5741d5ebb3962"
-# rede no DefiLlama: (dataset SQD, prefixo de preço, RPC, id da rede na Morpho)
+# rede no DefiLlama: (nome do arquivo de eventos, prefixo de preço, RPC, id da rede na Morpho)
 CHAINS = {
     "Hyperliquid L1": ("hyperliquid-mainnet", "hyperliquid", "https://rpc.hyperliquid.xyz/evm", 999),
     "Binance": ("binance-mainnet", "bsc", "https://bsc-rpc.publicnode.com", None),
@@ -35,8 +35,11 @@ CHAINS = {
     "Stable": (None, None, None, 988),
     "Arc": (None, None, None, 5042),
 }
+SCAN = {"Hyperliquid L1": ("https://rpc.hyperlend.finance", 100_000), "Ink": ("https://rpc-qnd.inkonchain.com", 10_000)}   # nó público e faixa aceita
+AVAX_POOLS = ["0x794a61358d6845594f94dc1db02a252b5b4814ad", "0x4f01aed16d97e3ab5ab2b501154dc9bb0f1a5a2c"]                     # Aave V3 e V2
+BENQI = "0x486af39519b4dc9a7fccd318217352830e8ad9b4"
 NOT_EVM = {"hyperliquid-earn"}                              # empréstimo nativo da HyperCore: não é contrato Solidity
-UNMEASURED = {"curvance", "aave-v4", "40-acres"}            # evento próprio, fora dos quatro formatos lidos
+UNMEASURED = {"curvance", "aave-v4", "40-acres"}            # evento próprio, fora dos quatro formatos lidos; Euler na Avalanche também fica fora
 CLASSES = (("usd", r"USD|DAI|GHO|AUSD|FRAX|lisUSD"), ("hype", r"HYPE"), ("eth", r"ETH"), ("btc", r"BTC"), ("bnb", r"BNB"), ("avax", r"AVAX"), ("mon", r"MON"))
 
 
@@ -74,7 +77,7 @@ def post(url, body, timeout=60):
         return r.read()
 
 
-def patient(fn, tries=12):
+def patient(fn, tries=400):
     """Repete em sobrecarga, obedecendo ao Retry-After. Outros erros HTTP sobem na hora."""
     for i in range(tries):
         try:
@@ -82,11 +85,70 @@ def patient(fn, tries=12):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 502, 503, 504, 529) or i == tries - 1:
                 raise
-            time.sleep(max(int(e.headers.get("Retry-After") or 0), min(5 * 2 ** i, 60)))
+            time.sleep(int(e.headers.get("Retry-After") or min(5 * 2 ** min(i, 4), 60)))
         except OSError:
-            if i == tries - 1:
+            if i >= 8:
                 raise
             time.sleep(5)
+
+
+def block_at(chain, ts):
+    return patient(lambda: get(f"https://coins.llama.fi/block/{CHAINS[chain][1]}/{ts}"))["height"]
+
+
+def rpc_call(url, method, params):
+    d = json.loads(patient(lambda: post(url, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=20)))
+    if "result" not in d:
+        raise RuntimeError(f"{url}: {d.get('error')}")            # erro nunca conta como faixa vazia
+    return d["result"]
+
+
+def collect_rpc(raw, chain):
+    url, span = SCAN[chain]
+    a, b = block_at(chain, START), block_at(chain, END)
+    cache = raw / f"scan_{CHAINS[chain][0]}"
+    cache.mkdir(exist_ok=True)
+
+    def one(start):
+        p = cache / f"{start}.json"
+        if not p.exists():
+            res = rpc_call(url, "eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(min(start + span - 1, b)), "topics": [[AAVE, COMPOUND, EULER]]}])
+            p.write_text(json.dumps(res))
+            time.sleep(0.3)
+        return json.loads(p.read_text())
+
+    with cf.ThreadPoolExecutor(2) as ex:
+        logs = [g for page in ex.map(one, range(a, b + 1, span)) for g in page]
+        blocks = sorted({g["blockNumber"] for g in logs})
+        when = dict(zip(blocks, ex.map(lambda n: int(rpc_call(url, "eth_getBlockByNumber", [n, False])["timestamp"], 16), blocks)))
+    (raw / f"sqd_{CHAINS[chain][0]}.ndjson").write_text("".join(json.dumps(
+        {"ts": when[g["blockNumber"]], "address": g["address"], "topics": g["topics"], "data": g["data"], "tx": g["transactionHash"], "i": g["logIndex"]}) + "\n" for g in logs))
+    print(chain, "ok", flush=True)
+
+
+def collect_avax(raw):
+    chain, rpc = "Avalanche", CHAINS["Avalanche"][2]
+    a, b = block_at(chain, START), block_at(chain, END)
+    markets = ["0x" + x[-40:] for x in words(eth_call(rpc, BENQI, "0xb0772d0b"))[2:]]
+    out = []
+    for address, topic in [(x, AAVE) for x in AVAX_POOLS] + [(x, COMPOUND) for x in markets]:
+        start = a
+        while True:
+            d = patient(lambda: get("https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api?module=logs&action=getLogs"
+                                    f"&address={address}&topic0={topic}&fromBlock={start}&toBlock={b}&page=1&offset=1000"))
+            page = d.get("result")
+            if not isinstance(page, list) or d.get("message") == "NOTOK":
+                raise RuntimeError(f"routescan: {d.get('message')} {str(page)[:100]}")
+            out += [{"ts": int(g["timeStamp"], 16), "address": g["address"], "topics": [x for x in g["topics"] if x], "data": g["data"],
+                     "tx": g["transactionHash"], "i": g["logIndex"]} for g in page]
+            time.sleep(0.6)
+            if len(page) < 1000:
+                break
+            start = int(page[-1]["blockNumber"], 16)
+    if not any(x["address"].lower() == AVAX_POOLS[0] for x in out):
+        raise RuntimeError("Aave V3 na Avalanche sem nenhum evento: fonte suspeita")
+    (raw / f"sqd_{CHAINS[chain][0]}.ndjson").write_text("".join(json.dumps(x) + "\n" for x in out))
+    print("Avalanche ok, mercados Benqi", len(markets), flush=True)
 
 
 def collect_sqd(raw, chain):
@@ -97,8 +159,7 @@ def collect_sqd(raw, chain):
     if state.exists():
         s = json.loads(state.read_text())
     else:
-        block = lambda ts: patient(lambda: get(f"{base}/timestamps/{ts}/block"))["block_number"]
-        s = {"next": block(START), "end": block(END), "requests": 0}
+        s = {"next": block_at(chain, START), "end": block_at(chain, END), "requests": 0}
         out.write_text("")
     topics = [AAVE, COMPOUND, EULER] + ([MORPHO] if CHAINS[chain][3] is None else [])
     while s["next"] <= s["end"]:
@@ -121,8 +182,8 @@ def collect_morpho(raw, chain):
     cid, items, since = CHAINS[chain][3], {}, START
     while True:
         q = ("{ marketTransactions(first:500, orderBy:Timestamp, orderDirection:Asc, where:{chainId_in:[%d], type_in:[Liquidation], "
-             "timestamp_gte:%d, timestamp_lte:%d}){items{timestamp txHash market{marketId lltv loanAsset{symbol} collateralAsset{symbol}} "
-             "data{... on MarketTransactionLiquidationData{repaidAssets repaidAssetsUsd seizedAssetsUsd}}}} }") % (cid, since, END)
+             "timestamp_gte:%d, timestamp_lte:%d}){items{timestamp txHash market{marketId lltv loanAsset{address symbol decimals price{usd}} collateralAsset{symbol}} "
+             "data{... on MarketTransactionLiquidationData{repaidAssets seizedAssets}}}} }") % (cid, since, END)
         d = json.loads(patient(lambda: post("https://api.morpho.org/graphql", {"query": q})))
         if d.get("errors"):
             raise RuntimeError(d["errors"][0]["message"])
@@ -182,6 +243,10 @@ def collect_prices(raw):
                 tok = tokens.get(f"{chain}|{kind}|{role}|{key}")
                 if tok:
                     need[f"{prefix}:{tok}"].add(ts // 3600 * 3600)
+    for chain, (_, prefix, _, cid) in CHAINS.items():
+        for x in json.loads((raw / f"morpho_{cid}.json").read_text()) if cid else []:
+            if cls(x["market"]["loanAsset"]["symbol"]) != "usd" and prefix:
+                need[f"{prefix}:{x['market']['loanAsset']['address'].lower()}"].add(int(x["timestamp"]) // 3600 * 3600)
     (raw / "tokens.json").write_text(json.dumps(tokens))
     prices, meta, coins = {}, {}, sorted(need)
     for i in range(0, len(coins), 40):
@@ -231,7 +296,10 @@ def rows_for(raw, chain, tokens, book):
     if cid:
         for x in json.loads((raw / f"morpho_{cid}.json").read_text()):
             m, c = x["market"], x["market"].get("collateralAsset") or {}
-            rows.append((int(x["timestamp"]), "morpho:api", (x["data"] or {}).get("repaidAssetsUsd"), lif(int(m["lltv"]) / 1e18) - 1,
+            la = m["loanAsset"]
+            px = ((la.get("price") or {}).get("usd") or 1.0) if cls(la["symbol"]) == "usd" else price_at(book["prices"].get(f"{prefix}:{la['address'].lower()}", []), int(x["timestamp"]))
+            usd = int(x["data"]["repaidAssets"]) / 10 ** la["decimals"] * px if px else None
+            rows.append((int(x["timestamp"]), "morpho:api", usd, lif(int(m["lltv"]) / 1e18) - 1,
                          m["loanAsset"]["symbol"], c.get("symbol")))
     return rows
 
@@ -262,7 +330,7 @@ def evaluate(folder):
     for chain, info in debt.items():
         ps = [p for p in info["protocolos"] if p[1] not in NOT_EVM]
         evm[chain] = sum(p[2] for p in ps)
-        good = sum(p[2] for p in ps if p[1] not in UNMEASURED)
+        good = sum(p[2] for p in ps if p[1] not in UNMEASURED and (chain, p[1]) != ("Avalanche", "euler-v2"))
         s, w = summary(rows_for(raw, chain, tokens, book))
         weeks.update(w)
         measured, total_debt, total = measured + good, total_debt + evm[chain], total + s["quitado_usd_180d"]
@@ -284,8 +352,8 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == "evaluate":
         return evaluate(folder)
-    with cf.ThreadPoolExecutor(2) as sqd, cf.ThreadPoolExecutor(2) as mor:
-        jobs = [sqd.submit(collect_sqd, raw, c) for c, x in CHAINS.items() if x[0]] + [mor.submit(collect_morpho, raw, c) for c, x in CHAINS.items() if x[3]]
+    with cf.ThreadPoolExecutor(2) as sqd, cf.ThreadPoolExecutor(3) as mor:
+        jobs = [sqd.submit(collect_sqd, raw, c) for c in ("Binance", "Monad")] + [mor.submit(collect_avax, raw)] + [mor.submit(collect_rpc, raw, c) for c in SCAN] + [mor.submit(collect_morpho, raw, c) for c, x in CHAINS.items() if x[3]]
     for j in jobs:
         j.result()
     collect_prices(raw)
