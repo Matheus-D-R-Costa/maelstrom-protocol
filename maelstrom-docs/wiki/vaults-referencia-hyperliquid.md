@@ -3,7 +3,7 @@ titulo: "Vaults de Referência na Hyperliquid — Panorama e Estratégias"
 tipo: wiki
 status: draft
 atualizado: 2026-12-24
-decisoes: [D-023, D-027]
+decisoes: [D-023, D-027, D-028]
 supersede: []
 ---
 
@@ -41,7 +41,7 @@ O retrato acima mostra o lado sobrevivente. No [teste do índice curado de vault
 Veredito: PARAR.
 
 ## Dá para antecipar a quebra? (2026-12-24)
-Teste offline pré-registrado ([D-027](../DECISIONS.md)): **PARAR** ([relatório](../raw/processed/2026-12-24-vaults-sobrevivencia-report.md)).
+Teste offline pré-registrado ([D-027](../DECISIONS.md)): **PARAR** ([relatório](../raw/processed/2026-12-24-vaults-sobrevivencia-report.md)); frente encerrada em D-028.
 - De jul/2025 em diante, 14,7% dos pares vault-corte com TVL ≥ US$ 100 mil perderam ≥ 50% da cota em 12 semanas.
 - Queda, volatilidade, fluxo, pior intervalo, idade e tamanho não batem com folga a regra "queda > 30%": 47,0% contra 44,7% das quebras, com o mesmo número de alertas.
 - Quase um terço das quebras parte de vaults a menos de 10% do pico.

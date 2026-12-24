@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Previsão de quebra e Frente B encerradas (D-028) (2026-12-24)
+
+O fundador encerrou a previsão de quebra de vaults e, na mesma resposta, a Frente B inteira (risco, sobrevivência e transparência de vaults e HIP-3), sem validação de demanda ([D-028](DECISIONS.md)). O foco segue em um motor de geração de retorno, não em produto de relatórios. v5b e v6 intocadas até 19–21/01.
+
 ## Sobrevivência de vaults: PARAR (2026-12-24)
 
 Executado o teste de [D-027](DECISIONS.md), com zero consultas. O modelo captura 42,4% das quebras em 12 semanas com 20% de alertas (exigido ≥ 50%) e ganha só +2,3 pp da regra "queda > 30%" (exigido ≥ 10 pp; IC −11,3 a +15,4). Quase um terço das quebras parte de vaults a menos de 10% do pico. Notas à parte: os *makers* de 2025 parecem em maioria no azul em 2026, sem estabilidade demonstrada; a maior queda do HLP foi de −5,9% em 2023, e a série quinzenal não mede a cauda. A frente aguarda a decisão do fundador. [Relatório](raw/processed/2026-12-24-vaults-sobrevivencia-report.md).

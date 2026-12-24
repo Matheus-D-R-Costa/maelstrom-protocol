@@ -58,4 +58,4 @@ Sem veredito. `teto` usa só o PnL realizado; `piso` supõe perda total do custo
 - Todos os vaults da coleta têm TVL ou |PnL| ≥ US$ 10 mil hoje, como em D-023.
 
 ## Consequência
-A previsão de quebra por estes sinais para aqui, pelo critério. O que sobra da Frente B é a hipótese de **transparência**: cerca de 1 em 7 pares vault-corte com US$ 100 mil ou mais quebra em 12 semanas, e a lista pública favorece os sobreviventes (D-023). Se alguém paga por essa informação, ainda não foi testado. O encerramento e o próximo passo são decisão do fundador.
+A previsão de quebra por estes sinais para aqui, pelo critério. O que sobra da Frente B é a hipótese de **transparência**: cerca de 1 em 7 pares vault-corte com US$ 100 mil ou mais quebra em 12 semanas, e a lista pública favorece os sobreviventes (D-023). Se alguém paga por essa informação, ainda não foi testado. O fundador encerrou a previsão e a Frente B inteira em 2026-12-24, sem testar a demanda ([D-028](../../DECISIONS.md)).

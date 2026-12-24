@@ -1,6 +1,6 @@
 # Dá para antecipar a quebra de um *User Vault* da Hyperliquid? (100% offline)
 
-**Status:** **executado em 2026-12-24: PARAR**, ver [relatório](../raw/processed/2026-12-24-vaults-sobrevivencia-report.md). Pré-registrado em 2026-12-24, **antes** de relacionar qualquer sinal a qualquer desfecho. Autorizado pelo fundador ([D-027](../DECISIONS.md)). Zero consultas: só os dados já em disco do [índice de vaults](2026-12-23-hyperliquid-vault-index.md). Sem capital, contrato, coleta ou serviço; v5b e v6 intocadas.
+**Status:** **executado em 2026-12-24: PARAR; frente encerrada em [D-028](../DECISIONS.md)**, ver [relatório](../raw/processed/2026-12-24-vaults-sobrevivencia-report.md). Pré-registrado em 2026-12-24, **antes** de relacionar qualquer sinal a qualquer desfecho. Autorizado pelo fundador ([D-027](../DECISIONS.md)). Zero consultas: só os dados já em disco do [índice de vaults](2026-12-23-hyperliquid-vault-index.md). Sem capital, contrato, coleta ou serviço; v5b e v6 intocadas.
 
 **O que já se sabia ao escrever:** o retorno médio dos vaults elegíveis é negativo e ~6% dos meses de posição são quebras de −100% ([relatório de D-023](../raw/processed/2026-12-23-hyperliquid-vault-index-report.md)); ~295 vaults já tiveram ≥ US$ 100 mil com 8 pontos de histórico, e 119 deles estão fechados hoje. A contagem de quebras pela definição abaixo não foi vista.
 
