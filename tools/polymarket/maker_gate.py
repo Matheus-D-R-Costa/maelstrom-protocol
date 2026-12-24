@@ -145,7 +145,7 @@ def market_terms(m: dict, now: float) -> dict | None:
     """Parâmetros do Vault neste mercado; None se um jogo já começou."""
     if m.get("cat") in ("sports", "esports") or GAME.search(m.get("q", "")):
         end = m.get("end")
-        if end and calendar.timegm(time.strptime(end[:19], "%Y-%m-%dT%H:%M:%S")) <= now:
+        if end and calendar.timegm(time.strptime(end[:19].replace("T", " "), "%Y-%m-%d %H:%M:%S")) <= now:
             return None
     v, size = m["v"] / 100, max(m["min"], 1)
     bids, asks = m.get("bids") or [], m.get("asks") or []

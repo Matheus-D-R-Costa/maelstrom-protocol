@@ -47,6 +47,7 @@ class Terms(unittest.TestCase):
     def test_started_game_is_out(self):
         self.assertIsNone(g.market_terms(mk(cat="sports", end="1970-01-01T00:00:00Z"), 10))
         self.assertIsNotNone(g.market_terms(mk(cat="sports", end="1970-01-01T01:00:00Z"), 10))
+        self.assertIsNone(g.market_terms(mk(cat="sports", end="1970-01-01 00:00:00+00"), 10))  # formato real da API
 
     def test_empty_side_is_free_only_in_favourable(self):
         t = g.market_terms(mk(bids=[]), 0)
