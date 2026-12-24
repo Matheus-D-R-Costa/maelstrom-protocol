@@ -59,4 +59,4 @@ Sem o juro do Tesouro, a estratégia praticamente não rende. Com ele, perde par
 [`result.json`](2026-12-24-tendencia/result.json), [`costs.json`](2026-12-24-tendencia/costs.json) e [`manifest.json`](2026-12-24-tendencia/manifest.json) (SHA-256 dos 29 brutos, fora do git). Script: [`trend_diversified.py`](../../../tools/hyperliquid/trend_diversified.py).
 
 ## Consequência
-Pelo plano, PARAR: não se propõe observação ao vivo. Encerrar a frente formalmente é decisão do fundador.
+Pelo plano, PARAR: não se propõe observação ao vivo. O fundador encerrou a frente em [D-031](../../DECISIONS.md).

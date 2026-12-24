@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Tendência diversificada e xyz × io encerradas (D-031, 2026-12-24)
+
+O fundador encerrou as duas frentes de D-030 ([D-031](DECISIONS.md)). Na mesma resposta, pediu uma discussão técnica, sem coleta, sobre um prêmio estrutural na Boros (Pendle, Arbitrum) e alternativas em outras chains, com a condição de não ser arbitragem temporária nem MEV. v5b e v6 intocadas até 19–21/01.
+
 ## Duas frentes offline (D-030, 2026-12-24)
 
 O fundador aprovou o commit da pesquisa de literatura e autorizou duas frentes enquanto v5b e v6 seguem intocadas ([D-030](DECISIONS.md)): a rechecagem offline de xyz × io, com [regra](plans/2026-12-24-hip3-xyz-io.md) registrada antes da conta, e a checagem de fonte com o plano de tendência diversificada, que só roda com nova aprovação.
