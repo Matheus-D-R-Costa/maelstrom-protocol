@@ -1,6 +1,6 @@
 # Porta de entrada: proteção contra liquidação em redes desatendidas (D-034)
 
-**Status:** regra registrada antes da contagem. Dados públicos gratuitos, só desta máquina, sem escrever contrato. v5b e v6 intocadas.
+**Status:** encerrada por foco em [D-035](../DECISIONS.md), **sem veredito**. O critério 1 passou (BSC, US$ 548 mi em dívida); a coleta parou antes de medir as liquidações, e os critérios 2 e 3 ficaram sem resposta. Dados públicos gratuitos, só desta máquina, sem escrever contrato. v5b e v6 intocadas.
 
 **Pergunta:** existe um ecossistema grande e sem proteção automática onde um módulo sem custódia, cobrando 0,25% por execução, chegue a US$ 20 mil por mês?
 
