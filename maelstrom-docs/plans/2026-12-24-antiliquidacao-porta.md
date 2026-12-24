@@ -33,7 +33,7 @@ Volume liquidado é só uma aproximação da demanda: parte dos usuários paga p
 
 ## Precisões registradas depois do passo 1 e antes das liquidações
 - O DefiLlama soma US$ 401 mi do empréstimo nativo da HyperCore (Hyperliquid Earn) à HyperEVM. Não é contrato Solidity e fica fora. O critério 1 não muda: a maior rede passa a ser a BSC, com US$ 548 mi.
-- As liquidações vêm dos eventos padrão de Aave, Compound, Euler e Morpho/Lista. Curvance, Aave V4 e 40 Acres usam outro evento e contam como não medidos.
-- Fontes: API pública da Morpho; portal da SQD (BSC e Monad); nós públicos (HyperEVM e Ink); Routescan (Avalanche, sem a Euler); preço por hora do DefiLlama. A SQD estava sobrecarregada, por isso não serve a todas. Janela: 27/06 a 23/12/2026.
+- Fontes: APIs públicas da Morpho e da Venus; nós públicos (HyperEVM e Ink); Routescan (Avalanche); preço por hora do DefiLlama. Janela: 27/06 a 23/12/2026.
+- **Não medidos:** Lista, Aave e Euler na BSC; Aave, Curvance, Euler e Neverland na Monad; Aave V4 na Avalanche e na Arc; Euler e 40 Acres na Avalanche. O portal da SQD, que os cobriria, estava sobrecarregado: só a BSC levaria umas 15 horas. A cobertura fica em cerca de 71% da dívida, calculada antes de somar qualquer liquidação.
 
 Scripts: [`debt_map.py`](../../tools/lending/debt_map.py) e [`liquidations.py`](../../tools/lending/liquidations.py).
