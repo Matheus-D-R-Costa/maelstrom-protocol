@@ -2,7 +2,7 @@
 titulo: "Vaults e Índices de Especialistas em Mercados de Previsão"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 decisoes: []
 supersede: []
 ---
@@ -60,7 +60,7 @@ Hipótese estratégica registrada a pedido do fundador em 2026-12-23, aplicando 
      - **Sinergia potencial:** *User Vaults* auditados on-chain poderiam funcionar no futuro como funil transparente de descoberta de especialistas, sujeito a validação estatística rigorosa.
 
 ### Travas empíricas obrigatórias antes de qualquer contrato
-- **Trava 1 (em andamento):** a sonda [D-025](../plans/2026-12-23-polymarket-carteiras-informadas.md) precisa dar **PASSAR** (retorno líquido do seguidor a +5 min ≥ +5%/aposta, IC 95% > 0 e acima do controle).
+- **Trava 1 (não atendida: [PARAR](../raw/processed/2026-12-23-polymarket-carteiras-report.md), encerrada em [D-026](../DECISIONS.md)):** a sonda [D-025](../plans/2026-12-23-polymarket-carteiras-informadas.md) precisava dar **PASSAR** (retorno líquido do seguidor a +5 min ≥ +5%/aposta, IC 95% > 0 e acima do controle).
 - **Trava 2:** um *shadow* ao vivo em papel precisa medir a **capacidade real do book** (TVL suportado sem destruir o spread), taxa de preenchimento com ordens *limit* e giro efetivo do capital.
 
 ## Fontes

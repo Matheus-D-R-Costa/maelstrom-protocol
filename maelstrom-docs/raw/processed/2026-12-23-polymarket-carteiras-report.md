@@ -66,8 +66,8 @@ O seguidor que compra **5 minutos depois** das carteiras informadas ganhou em m�
 
 ## Leitura
 1. **Existe um traço de habilidade, pequeno e instável.** As informadas ficam acima do controle em todas as medidas, mas nenhuma diferença é significativa. O ganho ao próprio preço caiu de +9% no 1º semestre de 2026 para −6% no 2º.
-2. **O atraso custa caro.** O seguidor a +1 min ganharia +12,6% (com metade do ganho num só mercado); a +5 min, +4,5%. Isso combina com apostas de curtíssimo prazo (5,5 h na mediana, quase tudo esporte ao vivo), em que o preço anda em minutos.
-3. **O mesmo padrão das frentes anteriores:** onde há sinal, ele é pequeno, concentrado em poucos eventos e somem com custo e atraso realistas.
+2. **O efeito do atraso não foi demonstrado** (corrigido em 2026-12-24). A versão original dizia que "o atraso custa caro", comparando +12,6% a +1 min com +4,5% a +5 min. Com o preço do seguidor também travado em 5¢–95¢, a diferença quase some: +7,6% e +6,3%. Ver a [revisão](#revisão-offline-de-2026-12-24).
+3. **O mesmo padrão das frentes anteriores:** onde há sinal, ele é pequeno, concentrado em poucos eventos e estatisticamente indistinguível de zero.
 4. **O que fica de útil:** o método. Vale a separação de *market makers* por `taker_only`, e a armadilha `CLOSED` × `REDEEMABLE`: só as posições encerradas inflariam o acerto. Também fica o mapa: 2026 é dominado por esportes, com taxa de tomador.
 
 ## Limites
@@ -78,5 +78,47 @@ O seguidor que compra **5 minutos depois** das carteiras informadas ganhou em m�
 - A exclusão de "Up or Down" vale para qualquer título com essas palavras.
 - O acesso à Polymarket a partir do Brasil não foi verificado.
 
-## Próximo passo sugerido (decisão do fundador)
-Encerrar a frente D-025 como PARAR, registrando o método e os dois achados laterais (*market makers* no topo; `CLOSED` × `REDEEMABLE`). Se houver interesse, a única variante com algum fundamento seria medir o seguidor a **+30 s** num *shadow* ao vivo, só em mercados longos (dias), e não em esportes ao vivo. Isso exige plano e aprovação novos; aqui não foi testado.
+## Revisão offline de 2026-12-24
+Diagnóstico levantado pelo fundador e conferido só com os dados em disco, sem consulta nova. É posterior ao resultado e exploratório: **não muda o veredito pré-registrado**. Retornos líquidos de taxa, ao preço da carteira, salvo indicação.
+
+**O salto a +1 min não é habilidade:**
+- nas mesmas 747 entradas, o preço próprio rendeu +1,15% e o seguidor a +1 min, +12,6%;
+- o preço do seguidor não tinha a trava de 5¢–95¢. Com ela: +7,6% a +1 min (IC −2,0% a +18,0%) e +6,3% a +5 min (IC −3,6% a +17,2%);
+- em 56% das entradas o preço a +1 min é menor que o `avg_price`, que inclui compras posteriores a `first_entry_at`;
+- com a trava, o seguidor supera o preço próprio em ~6 pp nas informadas e em ~7 pp no controle, o que aponta para a medida, não para a seleção.
+
+**Esportes e não-esportes (2026):**
+
+| | Informadas | Controle |
+|---|---|---|
+| Esportes | −0,5% | −4,0% |
+| Não-esportes | +12,0% (n = 978) | +12,8% (n = 471) |
+| Não-esportes, só `NO` | +2,7% (IC −5,2% a +10,2%) | +21,3% (IC +6,5% a +38,8%) |
+| Não-esportes, sem tweets do Elon Musk | −0,7% | +13,1% |
+
+- O ganho das informadas fora de esportes veio de `YES` em tweets, quase todo de uma carteira (119 entradas, média de +103%). De junho a novembro foram seis meses negativos.
+- As entradas do controle fora de esportes vêm de 12 carteiras.
+
+**Viés de `NO` (posições das ~1.000 carteiras do histórico, fora de esportes, mesmo peso por mercado):**
+
+| Fim do mercado | `NO` | `NO` ponderado por US$ | `YES` |
+|---|---|---|---|
+| 2025, 1º semestre | −1,5% | −9,7% | −26,0% |
+| 2025, 2º semestre | +5,5% | −2,9% | −37,8% |
+| 2026, jan–mar | +21,1% | +9,2% | −14,9% |
+| 2026, abr–jun | +5,3% | −3,5% | −27,6% |
+| 2026, jul–nov | +4,1% | −5,5% | −33,5% |
+
+A preço de tomador, 5 minutos após a primeira entrada amostrada do mercado, o `NO` deu +6,3% (IC −10,1% a +26,9%; 207 mercados). Há indício de `YES` caro, mas não de vantagem negociável no `NO`.
+
+**Saída antecipada:** nas posições `CLOSED` das informadas, o realizado foi +18,1% do custo, contra +19,7% de segurar até o fim. A lista favorece vencedoras, então serve só para comparar as duas saídas entre si.
+
+**Lacunas técnicas:**
+- **Corte de 5.000 posições:** o histórico foi pedido sem data final, então a exclusão das 130 carteiras no teto dependeu também da atividade de 2026. É um vazamento leve do futuro no universo da formação.
+- **Concentração:** as 10 carteiras mais ativas somam 66,5% das entradas das informadas e 86,5% das do controle. O *bootstrap* por mercado não captura essa dependência; reamostrando por carteira, o não-esportes das informadas vai de −7,4% a +38,7%.
+- **Mercados longos:** o teste exigia início em 2026 e excluiu os abertos em 2025 e resolvidos em 2026. Eles não estão em disco.
+- **Ponderação:** a formação pondera por dólar e o teste dá peso igual por aposta. Por dólar, em 2026: informadas +5,8% (IC −2,0% a +13,1%) e controle −3,9%.
+- **Poder:** com desvio de ~1,4 por aposta, detectar 5% exige ~6.300 mercados independentes; as informadas tiveram 2.806.
+
+## Encerramento
+O fundador encerrou a frente em 2026-12-24 ([D-026](../../DECISIONS.md)), sem V2. A sugestão original de um *shadow* com o seguidor a +30 s foi **retirada**: ela se apoiava na leitura do atraso corrigida acima.

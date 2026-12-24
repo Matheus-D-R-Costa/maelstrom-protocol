@@ -2,7 +2,7 @@
 titulo: "Mercados de Previsão (Polymarket) e Visão Multichain de Motores"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 decisoes: []
 supersede: []
 ---
@@ -16,8 +16,9 @@ Hipótese exploratória de longo prazo: evoluir o Maelstrom para uma arquitetura
 ## Resultado da sonda de carteiras informadas (D-025, 2026-12-23)
 A cópia direcional de carteiras "informadas" foi testada fora da amostra, só com leitura de dados públicos, e deu **PARAR** ([relatório](../raw/processed/2026-12-23-polymarket-carteiras-report.md)).
 - O seguidor a +5 min ganhou em média +4,5% por aposta, com intervalo de 95% de −4,9% a +14,9%.
-- A +1 min seriam +12,6%, mas concentrados em poucos mercados.
-- As apostas são de curtíssimo prazo (5,5 h na mediana, quase tudo esporte ao vivo), em que o atraso custa caro.
+- As apostas são de curtíssimo prazo (5,5 h na mediana, ~76% esportes). O efeito do atraso não foi demonstrado: com o preço travado em 5¢–95¢, +7,6% a +1 min e +6,3% a +5 min, ambos com intervalo que inclui zero.
+- Fora de esportes, comprar `NO` não mostrou vantagem negociável: ponderado por dólar, perdeu em 4 de 5 períodos.
+- A frente foi encerrada em [D-026](../DECISIONS.md), sem V2.
 
 **Lições para qualquer frente futura aqui:**
 - cerca de 2 em cada 3 carteiras do topo do ranking são *market makers*;

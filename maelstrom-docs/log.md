@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Polymarket: sonda de carteiras informadas encerrada (D-026) (2026-12-24)
+
+O fundador aprovou encerrar a D-025 como PARAR ([D-026](DECISIONS.md)), depois de uma rodada de discussão com checagem 100% offline. O [relatório](raw/processed/2026-12-23-polymarket-carteiras-report.md) ganhou uma revisão datada: a leitura de que o atraso custa caro foi corrigida (com trava de 5¢–95¢, +7,6% a +1 min e +6,3% a +5 min), a sugestão de *shadow* a +30 s foi retirada e as lacunas técnicas foram anotadas. O viés de `NO` fora de esportes perde dinheiro quando ponderado por dólar em 4 de 5 períodos. Nenhuma consulta, coleta ou plano novo; v5b e v6 intocadas.
+
 ## Polymarket: coleta e veredito da sonda de carteiras informadas (D-025) — PARAR (2026-12-23)
 
 Foram 11.020 consultas de só leitura: 87 deram 503 de tempo esgotado, nenhuma deu 429, e 3 mercados e 4 carteiras foram pulados como falhos. A coleta começou na OCI, que travou por falta de memória na etapa de histórico e foi reiniciada; a v5b e a v6 voltaram ativas. Com a aprovação do fundador, terminou na máquina local com 3 *workers* (Emendas 3–4).
