@@ -2,7 +2,7 @@
 titulo: "Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 decisoes: []
 supersede: []
 ---
@@ -100,6 +100,47 @@ Se em 21/01 a `v6` reprovar em [D-012](../DECISIONS.md) e **`T1 + T2`** confirma
 ### Regra de calibração e disciplina
 Nenhuma combinação `A1–A3` + `B1–B4` cria retorno positivo se o sinal subjacente for nulo (Teorema da Parada Opcional, Seção 6). Todos os ajustes acima ficam condicionados à leitura oficial de 19–21/01 (`D-012`/`D-013`) e ao raio-X **`T1–T4`**, e qualquer teste futuro exigirá pré-registro em amostra nova (sem otimizar banda ou frequência sobre os mesmos 30 dias da `v6`).
 
+## 8. Achados forenses ao vivo na `v6` (dia 3, 2026-12-25) e checklist extra para 21/01
+
+**Observação forense ao vivo (`draft`, sem alterar a `v6` rodando na OCI nem `D-012`).** A inspeção dos logs de 3 dias da `v6` (`A|base −1,05%` / `−US$ 105`, `C|base +0,51%`, contra BTC `+4,88%` no período de referência) somada a 8 consultas públicas gratuitas locais (`spotClearinghouseState` e `clearinghouseState`) autorizadas pelo fundador em 2026-12-25 trouxe quatro constatações concretas:
+
+1. **Sequestro por alavancagem (`MAX_TRADER_LEVERAGE = 3,0×`) confirmado ao vivo:** dos 9 traders do Índice posicionados em BTC, **6 estavam comprados** (`+5,17%` somados), mas apenas **2 contas (`0x169282af…` e `0x56f804f3…`)** bateram no teto `−3,0×`, empurrando `−17,92%` e invertendo o Índice inteiro para `−12,75%` *short* em BTC (`−US$ 45,74` no `A|base`; `−US$ 76,41` no `B|base`).
+2. **Não era *hedge* de *spot* na Hyperliquid — era alavancagem extrema (`6×–20×`) e entrada tardia em *short* antigo:**
+   - **`0x169282af…`:** `0` BTC no spot (apenas `US$ 194,5 mil` em `USDC`); **`SHORT 57,43 BTC` (`US$ 2,84 mi`) em isolada `20×`** (`~14,6×` sobre o `USDC` total), `entryPx US$ 49.550,4`, `uPnl +US$ 6,1 mil`, `liquidationPx US$ 51.328,2` (a `+3,8%`).
+   - **`0x56f804f3…`:** `0` BTC no spot (apenas `US$ 197,1 mil` em `USDC`); **`SHORT 25,02 BTC` (`US$ 1,24 mi`) em `cross 25×`** (`~6,3×` sobre o `USDC` total), `entryPx US$ 46.461,5`, **`uPnl −US$ 74,9 mil`**, `liquidationPx US$ 56.625,8`.
+   - **`0xc68eed4e…` (maior *short* de ZEC):** `0` ZEC no spot (`US$ 415,0 mil` em `USDC` + `US$ 18,4 mil` em `MAX`); **`SHORT 1.040 ZEC` (`US$ 829 mil`, `cross 10×`)** aberto lá em `US$ 952,79` com **`uPnl +US$ 161,5 mil`** de lucro acumulado. O trader estava folgado no ganho; a `v6` ligou em 22/12 no meio do repique e tomou `−US$ 30,43` (`A|base`). *(Ressalva: não é possível descartar *spot* mantido fora da Hyperliquid, mas on-chain na Hyperliquid há zero BTC/ZEC spot nessas 3 contas.)*
+3. **Bug real de dupla contagem em conta unificada confirmado em 39/66 contas (73% do Índice!):** uma varredura local das 66 contas em 2026-12-25 (`134` consultas, `0` erros `429`) mostrou que em **24/33 contas do Índice** e **15/33 do Controle**, `spot.USDC.hold` coincide com a margem bloqueada dos perps — já contida em `spot.USDC.total` e também reportada em `perp.marginSummary.accountValue` (ex.: `0x169282af…` com `hold = US$ 145.045,55 = perp.accountValue` dentro de `total = US$ 194.501,74`; `0x220d1552…` `32.204`; `0x4ee9acba…` `1.098`; `0x27c5fdef…` `176.334`). Somar `accountValue + spot_stables` (`v6_index.py:125`) infla o saldo em até `2×`, **encolhendo pela metade o peso efetivo dos traders conservadores** enquanto contas em `15×–25×` seguem batendo no teto de `3,0×`. Além disso, a varredura provou que **0/66 contas** mantinham *hedge* relevante de `UBTC`/`UETH`/`HYPE`/`ZEC` no spot da Hyperliquid na data — o viés ativo hoje vem da dupla contagem de `USDC.hold` + teto de `3×`, não de *spot* volátil.
+4. **Podagem no *warmup* e giro concentrado:** `50%` de *warmup* + piso de `US$ 50` restringiram `A|base` a 7 moedas em 3 dias (deixando de fora *longs* lucrativos como `LIT`, `ENA` e `EIGEN`, que entraram em `B|base`), e `62%` dos trades (`33/53`) ocorreram apenas em `BTC` (`16`) e `ZEC` (`17`).
+
+### Auditoria linha por linha de `v6_index.py` — 7 bugs técnicos identificados (2026-12-25)
+
+Registro destinado ao desenvolvedor da `v6` para correção futura ou ponderação na leitura de 21/01 (a contabilidade central de `Book.trade()`, `Book.equity()` e `Book.pay_funding()` está **correta**; os 7 itens abaixo são defeitos de leitura, controle e auditoria):
+
+| # | Gravidade | Onde (`v6_index.py`) | Bug comprovado |
+|---|---|---|---|
+| **1** | **Grave** | `trader_exposures` (`L125`) e `live_balance_filter` (`L521`) | **Dupla contagem de `USDC.hold` em conta unificada:** afeta **24/33 do Índice (`73%`) e 15/33 do Controle (`45%`)**, inflando o denominador em até `2×` e reduzindo o peso relativo de contas conservadoras frente às hiper-alavancadas. |
+| **2** | **Grave** | `trader_exposures` (`L125–L127`) e `spot_stables` (`L141–L145`) | **Empréstimo negativo no spot zera conta ativa:** no Controle, `0xc201f6eb…` (`perp +US$ 12k`, `spot_stables −US$ 129,8k`, `SHORT BTC US$ 120k`) foi zerado por `av < US$ 10k`. Além disso, contas que sacam abaixo de `US$ 10k` (`2/33` Índice, `2/33` Controle) viram peso morto sem redistribuição. |
+| **3** | **Grave** | `rebalance_orders` (`L188–L194`) | **Posições “zumbi” `≤ US$ 50`:** quando todos os traders fecham um ativo (`target_usd == 0`), qualquer resíduo `≤ US$ 50` falha em `abs(diff) > REBALANCE_MIN_USD` e **nunca é encerrado** (ex.: `ETH` em `C|base` hoje com `−US$ 16,02`). Correção: sempre zerar quando `target == 0`. |
+| **4** | **Médio** | `poll_spot`/`poll_states` (`L340–L358`) e `main` (`L590–L598`) | **Sem parada imediata em `HTTP 429`/`502`:** o backoff só roda após `step()` terminar todas as `66–132` chamadas. Em 24/12, disparou `99` erros `HTTP 502` seguidos; um `429` no trader #1 martelaria mais `131` chamadas, arriscando derrubar a `v5b` no mesmo IP. |
+| **5** | **Médio** | `step` (`L360–L398`) e `IndexVol.step` (`L207–L215`) | **Derrapagem de ciclo e *funding*:** nos logs da OCI, o ciclo real roda a cada **`365 s` (`6m05s`, `p95 = 7m00s`)** em vez de `300 s`; o *funding* escorrega da hora cheia UTC e perde horas em quedas (`70` cobranças em `71,8 h` após o reboot da VM em `23/12 17:30–18:14 UTC`); no `IndexVol`, o Dia 1 parcial (`7,5 h`) entra como dia cheio e a exposição pulará de `50%` para `100%` de uma vez no Dia 14 (~05/01). |
+| **6** | **Baixo** | `trader_exposures` (`L130`) | **Sem filtro de HIP-3 (`:`) ou `#` ao vivo:** se uma conta congelada abrir um HIP-3 depois, o ativo entra no `gross` e distorce a normalização `3×` (`0` ocorrências até 25/12). |
+| **7** | **Baixo** | `step`/`main`/`summarize` | **Auditoria e sinal:** `events-*.jsonl` não grava `exposures` por trader (`state.json` sobrescreve), `main()` só captura `SIGINT` (não `SIGTERM` do `systemd`), e `funding` no `summary` usa sinal de `paid` (`−0,40` significa receita de `+US$ 0,40`). |
+
+**Separação metodológica (não misturar bugfix técnico com mudança de estratégia):** os itens **#1–#7** são defeitos técnicos de implementação; já `C1–C3` abaixo e `A1–A3`/`B1–B4` são **mudanças de estratégia** e nunca devem ser aplicadas no meio de um experimento em andamento.
+
+### Correções estruturais candidatas adicionais (somente pós-21/01)
+
+| Ajuste candidato | O que ataca | *Trade-off* / risco |
+|---|---|---|
+| **C1. Baixar `MAX_TRADER_LEVERAGE` (`3,0×` → `1,0×`) ou votar por direção normalizada** | Impede que 2 contas em `6×–20×` sequestrem o consenso de 6 contas conservadoras; em 2026-12-25 teria neutralizado quase toda a perda em BTC (`~−US$ 45` no `A|base`), reduzindo a queda total de `−1,05%` para `~−0,5%` (ainda negativa por `PUMP`/`ZEC`/`VVV`). | Reduz exposição quando uma conta alavancada acerta a tendência (acoplamento das caudas, Seção 6). |
+| **C2. Corrigir dupla contagem de conta unificada (`hold` vs. `accountValue`) + ler *spot* volátil** | Mede a alavancagem real do trader sem inflar o denominador em até `2×` e detecta *hedges* contra *spot* na Hyperliquid. | Exige validar exatamente a semântica de `hold`/`accountValue` em contas unificadas vs. clássicas antes de alterar o cálculo. |
+| **C3. Consenso mínimo por ativo e cuidado com posições herdadas** | Evita abrir posição contra a maioria ou copiar no fim do movimento um *short* antigo já com grande `uPnl` acumulado (como `ZEC` em `0xc68eed4e…`). | Pode perder tendências prolongadas iniciadas antes da entrada do motor ou reduzir a diversificação efetiva. |
+
+### Checklist obrigatório para a autópsia de 21/01 (somado a `T1–T4`)
+- **Desempenho trader por trader independente da `v6`:** consultar `portfolio` (`perpMonth`) das 66 contas (33 Índice + 33 Controle) e comparar contra `A|base`, `B|base` e `C|base` para isolar se eventual falha veio dos traders ou da engenharia da `v6`.
+- **Auditoria de `spotClearinghouseState` das 66 contas:** separar *spot* volátil de dupla contagem de `USDC.hold` e mapear quantas contas do Índice operam com alavancagem real `> 5×`.
+- **Limitação técnica dos logs da `v6`:** `V6Shadow.step()` grava em `events-*.jsonl` apenas eventos agregados por livro (`trade`, `funding`, `mark`), sobrescrevendo `exposures` em `state.json` a cada ciclo. Um *replay* exato por trader (`T3`) exigirá reconstrução via `userFillsByTime` em 21/01 (com autorização do fundador).
+
 **Nota contextual sobre a conclusão do Maximus:** na mesma troca, o Maximus voltou a sugerir V1 (opções binárias Polymarket × HL), V3 (LP concentrado + *hedge*) e HLP (+17,2% a.a., queda < 1%) como planos B. Esses pontos já haviam sido atualizados/refutados na análise paralela de 2026-12-24: spread cripto na Polymarket já em `1,0¢` contra `1,05¢/min` no BTC (V1), concentração `21×` multiplicando taxas e LVR igualmente (V3), HLP com `+10%` nos últimos 12 meses e queda de `−5,9%` em 2023, e V4 encerrado na porta de entrada por amostra insuficiente (`22` *cliffs* contra `200` exigidos, [D-029](../DECISIONS.md)).
 
 ## Fonte
@@ -107,6 +148,7 @@ Nenhuma combinação `A1–A3` + `B1–B4` cria retorno positivo se o sinal subj
 - Resposta técnica do Maximus em 2026-12-24 sobre o problema central da v6 (em continuidade à análise de vetores [resposta-maximus-vetores-2026-12-24.md](../raw/processed/resposta-maximus-vetores-2026-12-24.md)), verificada contra `tools/hyperliquid/v6_index.py` e o cache local em 2026-12-24.
 - Segunda resposta técnica do Maximus em 2026-12-24 sobre a hipótese “Pod Shop sintético” (*Behavioral Freeze* `reduce-only`, Acoplamento das Caudas e bateria forense `T1–T4`), com ressalva de cobertura de dados do cache `portfolio-perp-pit.json.gz`.
 - Discussão de 2026-12-24 sobre os parâmetros reais de giro em `tools/hyperliquid/v6_index.py` (`REBALANCE_S = 300`, `REBALANCE_REL = 0,10`, `REBALANCE_MIN_USD = 50`) e trade-offs de redução de giro e ruído (`A1–A3`, `B1–B4`).
+- Auditoria forense ao vivo da `v6` na OCI em 2026-12-25 (dia 3) + varredura local de `spotClearinghouseState` e `clearinghouseState` das **66 contas** (`134` consultas gratuitas, `0` erros `429`) e revisão linha por linha de `tools/hyperliquid/v6_index.py` autorizadas pelo fundador.
 
 ## Páginas relacionadas
 
