@@ -42,6 +42,30 @@ As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, rea
 - **Teto de capacidade:** as variantes melhoram a viabilidade em capital pequeno/médio (ordem de US$ 50 mil–500 mil), mas escalar para milhões dilui o próprio rendimento.
 - **Restrição de ecossistema:** Kalshi e Robinhood (que roteia contratos da Kalshi) são plataformas Web2 reguladas nos EUA, fora do alcance de um Vault on-chain `ERC-4626`/`ERC-7540` e sem programa público aberto equivalente de recompensas por livro.
 
+## Leitura forense do PARAR de D-036, hipótese de US$ 100 mil e papel no motor (2026-12-25)
+
+**Análise documental em `draft` (não reabre [D-036](../DECISIONS.md), não prova viabilidade e não autoriza coleta, código ou capital).** A inspeção de [`maker_gate.py`](../../tools/polymarket/maker_gate.py) e de [`audit.json`](../raw/processed/2026-12-24-polymarket-maker-porta/audit.json) após o **PARAR** de D-036 mostra que a simulação teve vieses nos dois sentidos:
+
+- **Onde a Etapa 4 (saltos) foi conservadora:** (1) o robô simulado só renova ordens na virada do minuto cheio (`60 s`), sem WebSocket, sem cancelamento em notícia agendada e sem *inventory skew*; (2) conta apenas atropelos (`≥ 1¢` além da ordem) com *spread* normal zerado; e (3) mediu a perda (`2,93%/dia`) nos 643 mercados **grandes** (`≥ US$ 500 mil`) de D-025, enquanto a recompensa da Etapa 3 veio de ~3.632 mercados pequenos (capital mediano de **US$ 421** no livro). Nos jogos pré-início, por exemplo, a perda caiu para `1,00%/dia` (contra `3,36%/dia` no resto).
+- **Onde a Etapa 3 (capacidade) foi otimista demais:** os `895% a.a.` em US$ 1 milhão (`4.660% a.a.` em US$ 100 mil) saíram de livros coletados na véspera de Natal (`24–25/12`), incluindo **1.365 mercados com zero rivais** na conta conservadora (US$ 5.575/dia), assumindo reação zero dos competidores — enquanto os ~US$ 40 milhões já nos livros recebem ~60% a.a. brutos — e tratando o teto configurado (`total_daily_rate`) como pagamento garantido.
+- **Por que US$ 100 mil (`4,35×` na auditoria) NÃO é achado aprovado:**
+  1. **Efeito Natal:** quase metade da recompensa teórica em US$ 100 mil (US$ 5,6 mil de US$ 12,8 mil/dia) veio dos 1.365 livros vazios no feriado.
+  2. **Perda real de micromercados nunca medida (incluindo inventário preso):** num livro de ~US$ 421, ser atropelado por fluxo informado pode prender o capital até a resolução por falta de liquidez para zerar.
+  3. **Reação competitiva:** outros bots que lêem `/rewards/markets/current` diluem rapidamente qualquer livro vazio descoberto.
+  4. **Inviável como Vault isolado:** a diluição quebra a escala (`4,35×` em US$ 100 mil → `0,84×` em US$ 1 milhão → `0,22×` em US$ 6 milhões); um cofre isolado com teto de US$ 100 mil não paga estrutura jurídica internacional, auditoria e operação.
+- **O que dá para checar offline vs. em janeiro (se o fundador um dia autorizar):**
+  - **Checklist offline (zero consultas de API; não reabre D-036, serve para descartar miragem ou refinar hipóteses):**
+    - *Sobre os 6 `snap_*.json.gz` de 24–25/12 (na máquina que guarda os brutos de D-036, fora do git):*
+      1. **Autópsia dos 1.365 livros sem rivais e dos ~1.880 mercados do cenário de US$ 100 mil:** distribuir por preço médio (extremos `< 10¢`/`> 90¢` vs. miolo), `volume_24hr`, prazo até `end_date`, `rewards_min_size` e `v` — separando livros mortos/armadilha de livros utilizáveis.
+      2. **Recálculo conservador de `allocate()` em US$ 100 mil:** excluir (a) livros com `0` rivais, (b) livros com `volume_24hr = 0` e (c) extremos `< 10¢`/`> 90¢`, medindo quanto sobrevive da recompensa de US$ 12,8 mil/dia.
+      3. **Mapa por categoria em US$ 100 mil:** verificar se a recompensa que sobrevive se concentra em categorias lentas (Clima, Jogos pré-início, Cultura pop) ou em categorias de salto brusco (Política, Geopolítica).
+    - *Sobre os brutos históricos de D-025 (apenas mercados `≥ US$ 500 mil`, sem cobrir micromercados):*
+      4. **Inclusão realista de *spread* normal + *inventory skew*:** modelar execuções passivas sem rompimento em vez de zerar o *spread*, comparando ganho de *spread* contra perda de atropelo.
+      5. **Ablação por categoria e cadência de cancelamento:** medir a redução da perda de `2,93%/dia` ao excluir política/geopolítica, simular renovação sub-minuto (onde a densidade de *timestamps* permitir) e aplicar pausa após salto consecutivo.
+  - **O que permanece impossível offline (exige semana útil normal de janeiro, ex.: ~05/01, mediante autorização explícita):** (1) tirar novo retrato fora do feriado de Natal para verificar se os livros vazios persistem após o retorno dos bots; e (2) medir saltos reais e risco de inventário preso diretamente nos micromercados (`~US$ 421` no livro), ausentes dos brutos de D-025.
+- **Hipótese do fundador — *Spoke* com teto rígido como acelerador inicial do motor (*Hub-and-Spoke*):** caso a `v6` (com eventuais melhorias pós-21/01) seja validada na Hyperliquid **e** uma manga pequena de cauda longa na Polymarket sobreviva ao teste fora do Natal, alocar uma fatia inicial com teto rígido (ex.: US$ 50 mil–100 mil) nessa manga poderia acelerar o retorno inicial do Vault com fonte descorrelacionada, diluindo-se naturalmente conforme o TVL cresce e o motor da Hyperliquid absorve a escala.
+  - **Limites e condições dessa combinação:** (1) dupla condição ainda não provada (nem `v6` nem US$ 100 mil estão validados); (2) o impacto percentual encolhe com o TVL (ex.: US$ 30–50 mil/ano sobre US$ 200 mil soma `+15%` a `+25% a.a.`, mas sobre US$ 5 milhões vira `< 1% a.a.`); (3) acoplar Polymarket ao Vault principal faz o Vault inteiro herdar *geoblock*, estrutura jurídica externa, risco de *bridge* e risco de fila de resgate se houver capital preso em ~1.800 micromercados ilíquidos; e (4) dependência de subsídio revogável.
+
 ## Regra de priorização
 Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
 1. **Concluir Hyperliquid primeiro:** aguardar a leitura de 30 dias de `v5b` e `v6` na OCI (`D-012`/`D-013`) e decidir eventualmente sobre um único teste offline (usando os 27,2 MB de 2023–2026 já em disco) de **M2 lenta** (menor giro) e **Força Relativa Assimétrica** (*Long* líderes de liquidez × *Short* cesta pulverizada de altcoins fracas), análoga à estrutura observada nos maiores vaults independentes positivos ([Vaults de Referência](vaults-referencia-hyperliquid.md)).
@@ -83,6 +107,7 @@ Em perps líquidos, buscar `+8% a.m.` (`+152% a.a.`) puramente em trading própr
 ## Fonte
 - Conversa entre o fundador e o assistente em 2026-12-22 após o relatório OOS de momentum (`PARAR`) e a leitura ao vivo de `v5b`/`v6` na OCI.
 - Discussão de 2026-12-24 sobre a porta D-036 (melhorias candidatas de *market making* na Polymarket, diluição vs. MEV e limites frente a Kalshi/Robinhood).
+- Auditoria documental de 2026-12-25 após o **PARAR** de D-036 (`maker_gate.py`, `audit.json`), avaliando a hipótese não provada de US$ 100 mil em micromercados e seu eventual papel como *Spoke* limitado no conceito *Hub-and-Spoke*.
 
 ## Páginas relacionadas
 - [Arquitetura do Sistema](arquitetura-sistema.md)
