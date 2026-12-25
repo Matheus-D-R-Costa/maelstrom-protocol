@@ -1,6 +1,6 @@
 # Porta de entrada: Vault de *market making* na Polymarket (D-036)
 
-**Status:** aprovado pelo fundador em 2026-12-24. Congelado depois do piloto e antes dos seis retratos. v5b e v6 intocadas.
+**Status:** executado, **PARAR** ([relatório](../raw/processed/2026-12-24-polymarket-maker-porta-report.md)). Aprovado pelo fundador em 2026-12-24 e congelado depois do piloto e antes dos seis retratos. v5b e v6 intocadas.
 
 **Pergunta:** fora de cripto, as recompensas de liquidez são grandes o bastante para sustentar um Vault que cota os dois lados, depois de diluir a própria fatia e absorver os saltos de preço?
 

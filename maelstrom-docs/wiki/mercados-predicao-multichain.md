@@ -2,7 +2,7 @@
 titulo: "Mercados de Previsão (Polymarket) e Visão Multichain de Motores"
 tipo: wiki
 status: draft
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 decisoes: []
 supersede: []
 ---
@@ -25,7 +25,7 @@ A cópia direcional de carteiras "informadas" foi testada fora da amostra, só c
 - a lista `CLOSED` de posições esconde as perdedoras não resgatadas (`REDEEMABLE`), o que infla qualquer ranking;
 - em 2026, o volume é dominado por esportes com taxa de tomador.
 
-As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, reação a dados objetivos) não foram testadas em D-025. Posteriormente, o teste de CLV ([D-035](../DECISIONS.md), [relatório](../raw/processed/2026-12-24-polymarket-clv-report.md)) deu **PARAR** (−1,41¢ líquidos por cota) e encerrou de vez a tese de especialistas na Polymarket; a frente de *market making* abriu sua porta de entrada em [D-036](../DECISIONS.md) ([plano](../plans/2026-12-24-polymarket-maker-porta.md)).
+As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, reação a dados objetivos) não foram testadas em D-025. Posteriormente, o teste de CLV ([D-035](../DECISIONS.md), [relatório](../raw/processed/2026-12-24-polymarket-clv-report.md)) deu **PARAR** (−1,41¢ líquidos por cota) e encerrou de vez a tese de especialistas na Polymarket; a frente de *market making* abriu sua porta de entrada em [D-036](../DECISIONS.md) ([plano](../plans/2026-12-24-polymarket-maker-porta.md)), que deu **PARAR** em 2026-12-25: com US$ 1 milhão, os saltos custam mais que as recompensas ([relatório](../raw/processed/2026-12-24-polymarket-maker-porta-report.md)).
 
 ## Hipóteses de melhorias e variantes para *Market Making* na Polymarket (2026-12-24)
 

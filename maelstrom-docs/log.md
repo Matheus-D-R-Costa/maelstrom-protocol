@@ -30,6 +30,8 @@ O fundador propôs olhar o lado *maker*, com recompensas, *rebates* e *spread* f
 
 **Aprovação do plano (mesmo dia):** o fundador aprovou piloto, script com testes e coleta de 24 horas, e corrigiu o mínimo da concorrência na conta favorável: `max((A + B) ÷ 4, maior ÷ 3)` no lugar de `(A + B) ÷ 6`. Pediu *commit* e *push* de tudo ao fim da coleta.
 
+**Resultado (2026-12-25): PARAR.** Bolo de US$ 69.132 por dia fora de cripto e recompensa bruta de 895% ao ano com US$ 1 milhão: as duas etapas passaram. Nos saltos, a perda estimada (2,93% do capital por dia) supera a recompensa (2,45%); a regra pedia o dobro. Com US$ 100 mil a relação seria outra, mas a perda nos mercados pequenos não foi medida. Ver o [relatório](raw/processed/2026-12-24-polymarket-maker-porta-report.md).
+
 ## D-034 encerrada e plano de CLV na Polymarket (D-035, 2026-12-24)
 
 O fundador encerrou a D-034 por foco, sem veredito: a BSC passou no critério 1 (US$ 548 mi em dívida) e a coleta parou antes de medir o volume de liquidações. Aprovou também escrever o [plano de CLV](plans/2026-12-24-polymarket-clv.md), offline, para revisar antes de qualquer resultado, e sugeriu pontuar pelo preço do seguidor, conferir o início do jogo e separar carteiras por tamanho de aposta. Combinado: se der PARAR, a tese de índice de especialistas na Polymarket acaba. Só contagens, horários e oscilação por mercado foram conferidos; nenhum CLV de carteira foi calculado.
