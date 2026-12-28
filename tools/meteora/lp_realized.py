@@ -60,6 +60,8 @@ class Client:
         lines = self.log.read_text().splitlines() if self.log.exists() else []
         self.n = {k: sum(x.split()[1] == k for x in lines) for k in caps}
         self.bytes = 0
+        self.cache_path = root / "api.json"
+        self.cache = json.loads(self.cache_path.read_text()) if self.cache_path.exists() else {}
 
     def _send(self, kind: str, url: str, body: Any, label: str) -> tuple[int, Any]:
         if self.n[kind] >= self.caps[kind]:
@@ -92,7 +94,21 @@ class Client:
         return r or {}
 
     def api(self, path: str) -> tuple[int, Any]:
-        return self._send("api", API + path, None, path[:70])
+        if path not in self.cache:
+            code, data = self._send("api", API + path, None, path[:70])
+            if not code:
+                return code, None
+            self.cache[path] = [code, data]
+            self.cache_path.write_text(json.dumps(self.cache))
+        return tuple(self.cache[path])
+
+    def left(self, kind: str) -> int:
+        return self.caps[kind] - self.n[kind]
+
+    def pools_asked(self) -> dict[str, bool]:
+        """Pools já consultados, pelo registro: vale também para respostas de uma execução interrompida."""
+        rows = [x.split() for x in self.log.read_text().splitlines()] if self.log.exists() else []
+        return {r[3].removeprefix("/pools/"): r[2] == "200" for r in rows if r[1] == "api" and r[3].startswith("/pools/") and r[2] != "0"}
 
 
 def slot_at(c: Client, target: int, hi: tuple[int, int]) -> int:
@@ -179,7 +195,7 @@ def pnl_gap(pos: dict[str, Any]) -> float | None:
     u = pos.get("unrealizedPnl") or {}
     left = sum(float((u.get(k) or {}).get("amountSol") or 0) for k in
                ("balanceTokenX", "balanceTokenY", "unclaimedFeeTokenX", "unclaimedFeeTokenY"))
-    return abs(sol_sum(pos["allTimeWithdrawals"]) + sol_sum(pos["allTimeFees"]) + left - dep - pos["pnlSol"]) / dep
+    return abs(sol_sum(pos["allTimeWithdrawals"]) + sol_sum(pos["allTimeFees"]) + left - dep - float(pos["pnlSol"])) / dep
 
 
 def project(blocks: int, wallets: int, mean_bytes: float, seconds: float) -> dict[str, Any]:
@@ -228,6 +244,35 @@ def collect_blocks(c: Client, root: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def one_sided(pos: dict[str, Any]) -> bool:
+    return 0 in (float(pos["allTimeDeposits"][k]["amount"]) for k in ("tokenX", "tokenY"))
+
+
+def find_positions(c: Client, creates: list[dict[str, Any]]) -> tuple[list[tuple[dict[str, Any], dict[str, Any]]], list[int]]:
+    """(criação, resultado na API) e o total de posições das carteiras cuja busca não coube nas consultas restantes.
+    Todas recebem a primeira página; depois, as carteiras com menos páginas vão primeiro. Reserva 14 consultas para pools."""
+    seen, todo = [], []
+    page = lambda e, k: c.api(f"/positions/{e['pool']}/pnl?user={e['owner']}&status=all&page_size=100&page={k}")[1] or {}
+    pick = lambda e, d: next((x for x in d.get("positions", []) if x["positionAddress"] == e["position"]), None)
+    for e in creates:
+        d = page(e, 1)
+        if pos := pick(e, d):
+            seen.append((e, pos))
+        elif d.get("hasNext"):
+            todo.append((d["totalCount"], e))
+    waiting = []
+    for total, e in sorted(todo, key=lambda x: x[0]):
+        need = (total - 1) // 100
+        if need > c.left("api") - 14:
+            waiting.append(total)
+            continue
+        for k in range(2, need + 2):
+            if pos := pick(e, page(e, k)):
+                seen.append((e, pos))
+                break
+    return seen, waiting
+
+
 def pilot(root: Path) -> dict[str, Any]:
     root.mkdir(parents=True, exist_ok=True)
     c = Client(root, PILOT_CAPS)
@@ -241,27 +286,22 @@ def pilot(root: Path) -> dict[str, Any]:
     creates_used = creates[:25]
     others = sorted({p for r in good for p in r["pools"]} - {e["pool"] for e in creates_used})
     random.Random(SEED).shuffle(others)
-    want = list(dict.fromkeys(e["pool"] for e in creates_used)) + others
+    seen, waiting = find_positions(c, creates_used)
     pools: dict[str, Any] = {}
-    for p in want[:max(45, len({e["pool"] for e in creates_used}))]:
-        code, d = c.api(f"/pools/{p}")
-        pools[p] = d if code == 200 else None
-    found, gaps, elig = 0, [], []
-    for e in creates_used:
-        pos = None
-        for page in (1, 2):
-            code, d = c.api(f"/positions/{e['pool']}/pnl?user={e['owner']}&status=all&page_size=100&page={page}")
-            pos = next((x for x in (d or {}).get("positions", []) if x["positionAddress"] == e["position"]), None)
-            if pos or not (d or {}).get("hasNext"):
-                break
-        found += pos is not None
-        if pos:
-            if (g := pnl_gap(pos)) is not None:
-                gaps.append(g)
-            if pools.get(e["pool"]) and eligible(pools[e["pool"]], pos):
-                elig.append(e["owner"])
+    for e, pos in seen:   # o pool só é preciso para quem depositou de um lado só
+        if one_sided(pos) and (c.left("api") or f"/pools/{e['pool']}" in c.cache):
+            pools[e["pool"]] = c.api(f"/pools/{e['pool']}")[1]
+    for p in list(dict.fromkeys(e["pool"] for e in creates_used)) + others:
+        if len(c.pools_asked()) >= 45 or not c.left("api"):
+            break
+        pools[p] = c.api(f"/pools/{p}")[1]
+    found = len(seen)
+    gaps = [g for _, pos in seen if (g := pnl_gap(pos)) is not None]
+    elig = [e["owner"] for e, pos in seen if pools.get(e["pool"]) and eligible(pools[e["pool"]], pos)]
+    asked_pools = c.pools_asked()
+    checked_positions = len(creates_used) - len(waiting)
     # Só parte das criações é conferida; a taxa de elegíveis dela vale para todas.
-    owners = len(set(elig)) * len(creates) / max(len(creates_used), 1)
+    owners = len(set(elig)) * len(creates) / max(checked_positions, 1)
     alive = [p for p in pools.values() if p]
     proj = project(len(rows), owners, st.mean(r["bytes"] for r in good) if good else 0, st.mean(r["seconds"] for r in rows) if rows else 0)
     checked = gaps[:10]
@@ -269,11 +309,13 @@ def pilot(root: Path) -> dict[str, Any]:
                                     "errors": sorted({str(r["error"]) for r in rows if r["error"]}),
                                     "mean_mb": st.mean(r["bytes"] for r in good) / 1e6 if good else None,
                                     "mean_seconds": st.mean(r["seconds"] for r in rows) if rows else None},
-           "pools": {"asked": len(pools), "found": len(alive), "no_volume_24h": sum(p["volume"]["24h"] == 0 for p in alive), "tvl_under_100": sum(p["tvl"] < 100 for p in alive)},
-           "positions": {"created": len(creates), "asked": len(creates_used), "found": found, "eligible_wallets": len(set(elig))},
+           "pools": {"asked": len(asked_pools), "found": sum(asked_pools.values()), "read": len(alive), "no_volume_24h": sum(p["volume"]["24h"] == 0 for p in alive), "tvl_under_100": sum(p["tvl"] < 100 for p in alive)},
+           "positions": {"created": len(creates), "asked": checked_positions, "found": found, "one_sided": sum(one_sided(p) for _, p in seen),
+                         "eligible_wallets": len(set(elig)), "one_sided_pool_not_read": sum(one_sided(p) and e["pool"] not in pools for e, p in seen),
+                         "not_checked_too_many_pages": waiting},
            "pnl": {"checked": len(checked), "within_1pct": sum(g <= .01 for g in checked)}, "projection": proj,
-           "checks": {"1_blocos": share_ok(len(good), asked, 1), "2_pools": share_ok(len(alive), len(pools), 40),
-                      "3_posicoes": share_ok(found, len(creates_used), 15), "4_pnl": share_ok(sum(g <= .01 for g in checked), len(checked), 10, .9),
+           "checks": {"1_blocos": share_ok(len(good), asked, 1), "2_pools": share_ok(sum(asked_pools.values()), len(asked_pools), 40),
+                      "3_posicoes": share_ok(found, checked_positions, 15), "4_pnl": share_ok(sum(g <= .01 for g in checked), len(checked), 10, .9),
                       "5_projecao": "OK" if proj["fits"] else "FALHOU"}}
     out["pilot"] = "PASSOU" if set(out["checks"].values()) == {"OK"} else "PARAR E REAVALIAR"
     return out

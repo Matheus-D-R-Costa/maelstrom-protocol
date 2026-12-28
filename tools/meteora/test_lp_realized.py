@@ -66,11 +66,26 @@ class RuleTests(unittest.TestCase):
         self.assertAlmostEqual(sum(w[p] * value[p] for p in w) / sum(w.values()), sum(value.values()) / len(value), delta=.03)
 
     def test_pnl_reconciliation(self):
-        p = {"allTimeDeposits": pair(0, 10, 0, 10), "allTimeWithdrawals": pair(5, 3, 4, 3), "allTimeFees": pair(1, 1, .5, 1), "pnlSol": -1.5}
+        p = {"allTimeDeposits": pair(0, 10, 0, 10), "allTimeWithdrawals": pair(5, 3, 4, 3), "allTimeFees": pair(1, 1, .5, 1), "pnlSol": "-1.5"}
         self.assertAlmostEqual(m.pnl_gap(p), 0)
         p["unrealizedPnl"] = {"balanceTokenX": {"amountSol": "1"}, "unclaimedFeeTokenY": {"amountSol": None}}
         self.assertAlmostEqual(m.pnl_gap(p), .1)
         self.assertIsNone(m.pnl_gap(p | {"pnlSol": None}))
+
+    def test_find_positions_pages_within_budget(self):
+        class C:
+            calls = 0
+            def left(self, kind):
+                return 26 - self.calls
+            def api(self, path):
+                self.calls += 1
+                owner, k = path.split("user=")[1].split("&")[0], int(path.rsplit("=", 1)[1])
+                total = {"a": 1, "b": 250, "c": 5000, "d": 0}[owner]
+                hit = [{"positionAddress": "p" + owner}] if (owner, k) in (("a", 1), ("b", 3)) else []
+                return 200, {"positions": hit, "hasNext": k * 100 < total, "totalCount": total}
+        seen, waiting = m.find_positions(C(), [{"pool": "x", "owner": o, "position": "p" + o} for o in "abcd"])
+        self.assertEqual([e["owner"] for e, _ in seen], ["a", "b"])
+        self.assertEqual(waiting, [5000])   # "d" foi conferida e não existe; "c" não coube
 
     def test_projection_and_checks(self):
         self.assertFalse(m.project(130, 0, 1, 1)["fits"])
