@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: quem já fez isso ganhou? (D-041)
 
-**Status:** aprovado pelo fundador em 2026-12-28. O piloto **passou** ([relatório](../raw/processed/2026-12-28-meteora-piloto-report.md)). O **Passo 2 foi aprovado no mesmo dia**, com o teto da Meteora em 20 mil consultas. v5b, v6 e gravador intocados.
+**Status:** aprovado pelo fundador em 2026-12-28. O piloto **passou** ([relatório](../raw/processed/2026-12-28-meteora-piloto-report.md)). O **Passo 2 foi aprovado no mesmo dia**, com o teto da Meteora em 20 mil consultas, e terminou em **SEGUE** ([relatório](../raw/processed/2026-12-28-meteora-lp-realizado-report.md)): +0,26% por SOL depositado, sem descontar a venda da memecoin. O Passo 3 não está autorizado. v5b, v6 e gravador intocados.
 
 **Script:** [`lp_realized.py`](../../tools/meteora/lp_realized.py), com [testes](../../tools/meteora/test_lp_realized.py), publicado antes da primeira consulta.
 
