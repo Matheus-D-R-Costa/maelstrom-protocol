@@ -76,7 +76,7 @@ class Client:
                 raise Blocked(f"PAROU: teto de consultas {kind}")
             self.n[kind] += 1
             at = max(time.time(), self.next[kind])
-            self.next[kind] = at + (1.0 if kind == "rpc" else .34)
+            self.next[kind] = at + (3.0 if kind == "rpc" else .34)
         time.sleep(max(0.0, at - time.time()))
         if self.stopped:
             raise Blocked(self.stopped)

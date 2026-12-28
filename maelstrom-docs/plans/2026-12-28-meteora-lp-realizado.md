@@ -90,7 +90,7 @@ Sugestão do fundador, reportada à parte da regra principal.
 - **HTTP 429 ou bloqueio:** a coleta para e eu aviso. Nada é contornado, e não troco por provedor que exija cadastro.
 
 ## Detalhes fixados antes da coleta do Passo 2
-- **Blocos:** todos os 10 mil são lidos, sem parar ao chegar em 400 carteiras. Os 141 do piloto são os primeiros do mesmo sorteio e contam. Uma conexão só, como no piloto. A primeira tentativa usou 3 e recebeu HTTP 429 no sétimo bloco; a coleta parou e o fundador aprovou retomar após 30 minutos, com uma conexão e **parada definitiva se vier outro 429**.
+- **Blocos:** todos os 10 mil são lidos, sem parar ao chegar em 400 carteiras. Os 141 do piloto são os primeiros do mesmo sorteio e contam. Uma conexão só, como no piloto. A primeira tentativa usou 3 e recebeu HTTP 429 no sétimo bloco; a coleta parou e o fundador aprovou retomar após 30 minutos, com uma conexão e **parada definitiva se vier outro 429**. O segundo 429 veio no sétimo bloco da retomada; **a coleta está parada e a rota depende do fundador**.
 - **Carteiras na ordem do sorteio:** se o teto de consultas acabar, vale o que foi lido até ali, que continua sendo uma amostra aleatória.
 - **Posições abertas:** resultado refeito com saques, taxas sacadas e não sacadas e saldo atual, menos depósitos. Fechadas usam o `pnlSol` da API.
 - **Falhas:** até 3 tentativas. Depois disso, bloco ou carteira fica de fora e é contado no relatório.

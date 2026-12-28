@@ -147,3 +147,25 @@
 1798466010 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
 1798466010 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
 1798466011 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468119 api 200 /positions/FJdrgoAy4K57EzC9YG8uvXdNE3F81HZA9bcC3V3zm6KY/pnl?user=Er3wc
+1798468119 api 200 /portfolio/open?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page
+1798468119 rpc 200 getBlock [473892115]
+1798468120 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468121 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468121 rpc 200 getBlock [473268703]
+1798468122 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468122 rpc 200 getBlock [458570338]
+1798468123 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468124 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468124 rpc 200 getBlock [453499510]
+1798468125 api 200 /portfolio?user=Er3wcfHKY8dtS7hYCX9FZZUGEF6gVRxQWkdG7Y2BS2ys&page_size
+1798468125 api 200 /positions/FJdrgoAy4K57EzC9YG8uvXdNE3F81HZA9bcC3V3zm6KY/pnl?user=Er3wc
+1798468125 rpc 200 getBlock [454806989]
+1798468126 api 200 /positions/Hp4RsYRSneyNY4LdsETF8GQKXHgwcHFfaBNgNeBWZbfp/pnl?user=Er3wc
+1798468126 api 200 /positions/Hnhdz9Ygz14ydMJkPL8p3ZAthD3DvCNUZBV19CHCWNAP/pnl?user=Er3wc
+1798468126 api 200 /positions/7hvn8egrNGkpQFGyziHxvGkJFWtmoCyXmYYXp4V7tszd/pnl?user=Er3wc
+1798468127 api 200 /positions/CMLqxbQU7CDKqzWPpAbKTgiQKuPV1tzYZNLyDjr1BwZz/pnl?user=Er3wc
+1798468127 rpc 200 getBlock [461210839]
+1798468127 api 200 /positions/EiCR1fuipdPcTzfakdxXZXNXKQ4jLW7WTSe3wNmvmbKR/pnl?user=Er3wc
+1798468127 api 200 /positions/FKHbNa7VvdZ34mm7H1UuKjWJU9sVgpqjUkJYSVbkJZ1h/pnl?user=Er3wc
+1798468127 rpc 429 getBlock [463238849]

@@ -12,6 +12,8 @@ O fundador propôs LP ativo em pools de memecoins da Meteora, com entrada só em
 
 **Coleta parada por HTTP 429 (mesmo dia):** o RPC público da Solana recusou o sétimo bloco. O agente tinha passado de 1 para 3 conexões simultâneas, sem submeter isso ao fundador; o piloto, com uma, leu 141 blocos sem recusa. A relação é provável, não provada. As duas coletas foram encerradas e o script voltou a uma conexão. Nenhum resultado foi somado ou lido. O fundador aprovou retomar após 30 minutos, "com uma única conexão sequencial ao RPC público da Solana" e "com parada definitiva se aparecer outro 429 (aí a gente decide se reduz blocos ou avalia outra rota)".
 
+**Segundo 429 (mesmo dia, 11:28):** parada definitiva no sétimo bloco da retomada, com 153 blocos no total. A retomada usou uma conexão, mas não o ritmo do piloto: uma mudança do agente no controle de tempo trocou a pausa de 1 segundo *entre* blocos por 1 segundo entre *inícios*, e a leitura ficou quase duas vezes mais rápida. O piloto nunca passou de 5 blocos em 10 segundos; as duas recusas vieram no sétimo bloco em até 10 segundos. Isso sugere um limite perto de 6 por 10 segundos, não confirmado em documentação. O script foi ajustado para 1 bloco a cada 3 segundos, sem nenhuma consulta nova. Nenhum resultado foi lido. A rota depende do fundador.
+
 ## Gravador separado da v6 (D-040, 2026-12-28)
 
 O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.
