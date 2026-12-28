@@ -4,6 +4,14 @@
 
 O fundador escreveu: "Confirmado: pode registrar a decisão de encerramento da frente de market making na Polymarket (D-036)."
 
+**Ajuste do fundador (mesmo dia):** "D-036 encerrada (PARAR) como Vault isolado de US$ 1M+, mantendo a hipótese de Spoke limitado de US$ 50–100 mil em pausa/reserva (sem abrir coleta agora) para eventual plano pré-registrado próprio numa semana normal de janeiro". O recálculo offline dele com US$ 100 mil foi reproduzido (conta conservadora, mediana dos seis retratos, preço entre 10¢ e 90¢ e pelo menos um rival; a perda continua sendo a de 2,93% ao dia, medida só em mercados grandes):
+
+| Mercados mantidos | Usados | Recompensa por dia | Recompensa ÷ perda |
+|---|---|---|---|
+| Volume em 24 h acima de zero | 646 | US$ 7.215 | 2,46× |
+| Volume ≥ US$ 1 mil | 294 | US$ 5.092 | 1,74× |
+| Volume ≥ US$ 10 mil | 49 | US$ 3.006 | 1,02× |
+
 Pediu também uma conferência independente dos 7 itens da auditoria da v6 e uma recomendação entre deixar rodar ou corrigir e reiniciar. A [revisão](wiki/teto-estrutural-copy-perps-hyperliquid.md#revisão-independente-dos-7-itens-2026-12-28) confirmou a dupla contagem, com efeito menor que o descrito: a carteira do Índice ficaria ~23% maior, na mesma direção. Foram 333 consultas públicas desta máquina, todas aceitas, e uma cópia só leitura dos logs da OCI. v5b e v6 seguem intocadas; a escolha é do fundador e ainda não foi feita.
 
 ## Auditoria completa da `v6` (dia 3, 66 contas e linha a linha de `v6_index.py`, 2026-12-25)
