@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Gravador separado da v6 (D-040, 2026-12-28)
+
+O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.
+
 ## *Market making* na Polymarket encerrado (D-039) e revisão dos 7 itens da v6 (2026-12-28)
 
 O fundador escreveu: "Confirmado: pode registrar a decisão de encerramento da frente de market making na Polymarket (D-036)."
