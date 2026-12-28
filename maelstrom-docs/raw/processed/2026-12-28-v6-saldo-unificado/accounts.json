@@ -1,0 +1,662 @@
+[
+ {
+  "group": "index",
+  "address": "0xacf5c9a3213f91182317ef74770ffb41f0c081f5",
+  "mode": "unifiedAccount",
+  "perp_account_value": 4404.749438,
+  "spot_stables": 68658.70627067,
+  "v6_balance": 73063.45570867,
+  "corrected_balance": 68658.70627067,
+  "gross": 30196.4582
+ },
+ {
+  "group": "index",
+  "address": "0xe5250bf1ee0d01c54866702b3e4a12a57939693d",
+  "mode": "portfolioMargin",
+  "perp_account_value": 61720.394841,
+  "spot_stables": 475330.64300563,
+  "v6_balance": 537051.03784663,
+  "corrected_balance": 475330.64300563,
+  "gross": 786158.0
+ },
+ {
+  "group": "index",
+  "address": "0x388b3ea2d5fa291e47ecb9f5570012d84a891180",
+  "mode": "portfolioMargin",
+  "perp_account_value": 0.0,
+  "spot_stables": 0.00162301,
+  "v6_balance": 0.00162301,
+  "corrected_balance": 0.00162301,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0xbcda96074512b8d5a75195b525a0d85c9b94b8d6",
+  "mode": "unifiedAccount",
+  "perp_account_value": 2462.913018,
+  "spot_stables": 46256.81166222,
+  "v6_balance": 48719.72468022,
+  "corrected_balance": 46256.81166222,
+  "gross": 10239.14542
+ },
+ {
+  "group": "index",
+  "address": "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c",
+  "mode": "unifiedAccount",
+  "perp_account_value": 15281.272305,
+  "spot_stables": 602824.452803,
+  "v6_balance": 618105.725108,
+  "corrected_balance": 602824.452803,
+  "gross": 94972.719262
+ },
+ {
+  "group": "index",
+  "address": "0xe9cef9fd872a03cedf9d3e6e90309782b3724ea6",
+  "mode": "unifiedAccount",
+  "perp_account_value": 105204.63,
+  "spot_stables": 632008.8164840001,
+  "v6_balance": 737213.4464840001,
+  "corrected_balance": 632008.8164840001,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0xe0ff25663733c17389c1fab33f9525114b37d9b2",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 192193.51897921,
+  "v6_balance": 192193.51897921,
+  "corrected_balance": 192193.51897921,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x169282afca106313efe2d64afba9db14c5c49911",
+  "mode": "unifiedAccount",
+  "perp_account_value": 281268.875834,
+  "spot_stables": 281268.900189,
+  "v6_balance": 562537.776023,
+  "corrected_balance": 281268.900189,
+  "gross": 3781933.62112
+ },
+ {
+  "group": "index",
+  "address": "0xafaca2cae451403775504d63c57b400615e621cb",
+  "mode": "unifiedAccount",
+  "perp_account_value": 35694.446552,
+  "spot_stables": 102482.82607782,
+  "v6_balance": 138177.27262982,
+  "corrected_balance": 102482.82607782,
+  "gross": 156970.61982
+ },
+ {
+  "group": "index",
+  "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
+  "mode": "unifiedAccount",
+  "perp_account_value": 39614.511049,
+  "spot_stables": 1004953.54195203,
+  "v6_balance": 1044568.05300103,
+  "corrected_balance": 1004953.54195203,
+  "gross": 109133.766
+ },
+ {
+  "group": "index",
+  "address": "0x304b67d1ecde92cdbf931b707744f0087e0a322a",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 2e-07,
+  "v6_balance": 2e-07,
+  "corrected_balance": 2e-07,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0xedbe8bffb953fd19316d01e23ef902c119e5a0d2",
+  "mode": "unifiedAccount",
+  "perp_account_value": 8374.629843,
+  "spot_stables": 36786.51731303,
+  "v6_balance": 45161.147156030005,
+  "corrected_balance": 36786.51731303,
+  "gross": 68110.47482
+ },
+ {
+  "group": "index",
+  "address": "0x3a02d3a9e01ece8dfe1241d1e03f7c0a4bfe78da",
+  "mode": "unifiedAccount",
+  "perp_account_value": 170427.25,
+  "spot_stables": 662420.06732493,
+  "v6_balance": 832847.31732493,
+  "corrected_balance": 662420.06732493,
+  "gross": 155750.0
+ },
+ {
+  "group": "index",
+  "address": "0x9730d8c06ae2a28bada2ca793f464657e9314833",
+  "mode": "unifiedAccount",
+  "perp_account_value": 17361.244615,
+  "spot_stables": 230508.95952843,
+  "v6_balance": 247870.20414343,
+  "corrected_balance": 230508.95952843,
+  "gross": 98019.285104
+ },
+ {
+  "group": "index",
+  "address": "0x7e09dfbba23d078e16f038b1ed4c558185c4be1e",
+  "mode": "unifiedAccount",
+  "perp_account_value": 11988.214642,
+  "spot_stables": 127070.65765386999,
+  "v6_balance": 139058.87229586998,
+  "corrected_balance": 127070.65765386999,
+  "gross": 1904.72568
+ },
+ {
+  "group": "index",
+  "address": "0x1da5bcd75d2bdc41d8372e976f2f665479e73151",
+  "mode": "unifiedAccount",
+  "perp_account_value": 19700.488705,
+  "spot_stables": 115197.57560516,
+  "v6_balance": 134898.06431016,
+  "corrected_balance": 115197.57560516,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x26a23598f914d7edb9afb0fcab27cf6735648bc2",
+  "mode": "unifiedAccount",
+  "perp_account_value": 71860.424275,
+  "spot_stables": 151769.272885,
+  "v6_balance": 223629.69716,
+  "corrected_balance": 151769.272885,
+  "gross": 124712.55468
+ },
+ {
+  "group": "index",
+  "address": "0xa1654cd855e60d55f8065ff22b450f657b159d41",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 486339.889397,
+  "v6_balance": 486339.889397,
+  "corrected_balance": 486339.889397,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x56f804f3cd6ca50fb300648aee57670baca6c22f",
+  "mode": "unifiedAccount",
+  "perp_account_value": 117950.439061,
+  "spot_stables": 118763.902207,
+  "v6_balance": 236714.34126800002,
+  "corrected_balance": 118763.902207,
+  "gross": 1737181.41744
+ },
+ {
+  "group": "index",
+  "address": "0xa141c907368bec9bd9ad9ca3bc72decff2927579",
+  "mode": "unifiedAccount",
+  "perp_account_value": 49827.71675,
+  "spot_stables": 241423.41210255,
+  "v6_balance": 291251.12885255,
+  "corrected_balance": 241423.41210255,
+  "gross": 96348.0
+ },
+ {
+  "group": "index",
+  "address": "0x220d15526ee708ffc199fe0265ddb07f0d5c40aa",
+  "mode": "unifiedAccount",
+  "perp_account_value": 26950.667886,
+  "spot_stables": 370653.20886089,
+  "v6_balance": 397603.87674689,
+  "corrected_balance": 370653.20886089,
+  "gross": 95288.76669
+ },
+ {
+  "group": "index",
+  "address": "0x4ee9acbac31d1513428b9cc61aa07bf8f51eea64",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 150663.81143,
+  "v6_balance": 150663.81143,
+  "corrected_balance": 150663.81143,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x2888be6982957103ea88ac10f4179df0a294e877",
+  "mode": "unifiedAccount",
+  "perp_account_value": 3750.739287,
+  "spot_stables": 288962.65754914,
+  "v6_balance": 292713.39683613996,
+  "corrected_balance": 288962.65754914,
+  "gross": 34078.0
+ },
+ {
+  "group": "index",
+  "address": "0xbe4e91ae63090eeb4165dfcfc35db3a4eb76e75e",
+  "mode": "portfolioMargin",
+  "perp_account_value": 4007.545427,
+  "spot_stables": 63399.49331695,
+  "v6_balance": 67407.03874395,
+  "corrected_balance": 63399.49331695,
+  "gross": 27124.27078
+ },
+ {
+  "group": "index",
+  "address": "0x90b9e2ee54481103ea705b6579ab37305df50538",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 0,
+  "v6_balance": 0.0,
+  "corrected_balance": 0,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0xfeca598e3909b1c5574b4d77828d40a75cc57fd4",
+  "mode": "unifiedAccount",
+  "perp_account_value": 10171.611106,
+  "spot_stables": 60890.38420342,
+  "v6_balance": 71061.99530942,
+  "corrected_balance": 60890.38420342,
+  "gross": 50180.92884
+ },
+ {
+  "group": "index",
+  "address": "0x1e5cf44f64a66dae56104ed91bf15f6147200ac1",
+  "mode": "portfolioMargin",
+  "perp_account_value": 86369.483942,
+  "spot_stables": 190630.36756264,
+  "v6_balance": 276999.85150464,
+  "corrected_balance": 190630.36756264,
+  "gross": 5196.738616
+ },
+ {
+  "group": "index",
+  "address": "0x4ce05777f540341d2edea8d1b6b105c4afe3ac4f",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 288641.681673,
+  "v6_balance": 288641.681673,
+  "corrected_balance": 288641.681673,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x7451d7dc1570f2be4aa3eca8d482dff117570ab7",
+  "mode": "unifiedAccount",
+  "perp_account_value": 45348.609767,
+  "spot_stables": 233927.65921963,
+  "v6_balance": 279276.26898663,
+  "corrected_balance": 233927.65921963,
+  "gross": 76610.0
+ },
+ {
+  "group": "index",
+  "address": "0xc68eed4ed5e3edd8781633b5080c21f1fcbf750c",
+  "mode": "unifiedAccount",
+  "perp_account_value": 113709.6,
+  "spot_stables": 432650.812672,
+  "v6_balance": 546360.412672,
+  "corrected_balance": 432650.812672,
+  "gross": 809390.4
+ },
+ {
+  "group": "index",
+  "address": "0x06099985a803013201a28e8e378c5aeb31a47507",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 445868.775671,
+  "v6_balance": 445868.775671,
+  "corrected_balance": 445868.775671,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x1fbe7279da134c53fa521f5ee65891948e775e17",
+  "mode": "unifiedAccount",
+  "perp_account_value": 15629.20513,
+  "spot_stables": 129637.22694544,
+  "v6_balance": 145266.43207543998,
+  "corrected_balance": 129637.22694544,
+  "gross": 0
+ },
+ {
+  "group": "index",
+  "address": "0x36e6dab460411e402aed071915a21f5c2ff9f223",
+  "mode": "unifiedAccount",
+  "perp_account_value": 23912.450321,
+  "spot_stables": 176712.154789,
+  "v6_balance": 200624.60511,
+  "corrected_balance": 176712.154789,
+  "gross": 144522.0
+ },
+ {
+  "group": "control",
+  "address": "0xae2445cdc416b6a70bbf84a8678a13ea6003e7f8",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 32125.20900386,
+  "v6_balance": 32125.20900386,
+  "corrected_balance": 32125.20900386,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x92ec1dd166d6271a4f2780e8223d00f4ba3d3f44",
+  "mode": "unifiedAccount",
+  "perp_account_value": 15486.438507,
+  "spot_stables": 76074.59855984,
+  "v6_balance": 91561.03706684,
+  "corrected_balance": 76074.59855984,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0xd0640fcb1ef5ac385b57701c5ef7030331c8d80b",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 0.20000026,
+  "v6_balance": 0.20000026,
+  "corrected_balance": 0.20000026,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x56ea2d7eb44f55232d35d3d3a387a12856059bdf",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 200032.34928782,
+  "v6_balance": 200032.34928782,
+  "corrected_balance": 200032.34928782,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x3e6805e8694bb2b717a828c1bfa32df5d6580cc9",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 799288.3808749099,
+  "v6_balance": 799288.3808749099,
+  "corrected_balance": 799288.3808749099,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x19e90c5331a747661bdd2887a6f6156a1eda2ef9",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 571292.71443972,
+  "v6_balance": 571292.71443972,
+  "corrected_balance": 571292.71443972,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x3093189bd4d429cb2f47d03c14b9e9200b6b9425",
+  "mode": "unifiedAccount",
+  "perp_account_value": 32205.148355,
+  "spot_stables": 240011.68302828,
+  "v6_balance": 272216.83138328,
+  "corrected_balance": 240011.68302828,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x2a21cc5d8bcaa0d10078c99606b03ee46c58817d",
+  "mode": "portfolioMargin",
+  "perp_account_value": 75782.803389,
+  "spot_stables": 203929.74369618,
+  "v6_balance": 279712.54708518,
+  "corrected_balance": 203929.74369618,
+  "gross": 204432.0
+ },
+ {
+  "group": "control",
+  "address": "0x69b05701f8175c276ecd0138387a197948e240bb",
+  "mode": "unifiedAccount",
+  "perp_account_value": 55377.114472,
+  "spot_stables": 475847.4920621,
+  "v6_balance": 531224.6065341,
+  "corrected_balance": 475847.4920621,
+  "gross": 597111.4326
+ },
+ {
+  "group": "control",
+  "address": "0x80474420d1d4d42e7bc25cfe0918eff0ddcc8852",
+  "mode": "portfolioMargin",
+  "perp_account_value": 12761.00257,
+  "spot_stables": 53565.84875153,
+  "v6_balance": 66326.85132153,
+  "corrected_balance": 53565.84875153,
+  "gross": 7495.84
+ },
+ {
+  "group": "control",
+  "address": "0x129cfcdced580dcd6c2e0e1d6ac3f608e0c66040",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 40505.203648,
+  "v6_balance": 40505.203648,
+  "corrected_balance": 40505.203648,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0xc201f6eb6c95bad5b7a8e90667c8806cc6180b40",
+  "mode": "portfolioMargin",
+  "perp_account_value": 38192.758632,
+  "spot_stables": -128749.31373899,
+  "v6_balance": -90556.55510699,
+  "corrected_balance": -128749.31373899,
+  "gross": 382189.39248
+ },
+ {
+  "group": "control",
+  "address": "0x591dc00caa73658b99cbd5398484cf5e833dc3d5",
+  "mode": "unifiedAccount",
+  "perp_account_value": 147954.064266,
+  "spot_stables": 291324.88858762,
+  "v6_balance": 439278.95285362,
+  "corrected_balance": 291324.88858762,
+  "gross": 336393.69798
+ },
+ {
+  "group": "control",
+  "address": "0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed",
+  "mode": "unifiedAccount",
+  "perp_account_value": 42110.868307,
+  "spot_stables": 685348.467095,
+  "v6_balance": 727459.335402,
+  "corrected_balance": 685348.467095,
+  "gross": 22487.52
+ },
+ {
+  "group": "control",
+  "address": "0xdef4246fb4055903f4ec0a05209c7263b8fe69e7",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 119040.74128174,
+  "v6_balance": 119040.74128174,
+  "corrected_balance": 119040.74128174,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x1606700d5d8b76c24fae9fa55ec2fc3d531a6cd4",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 166007.819815,
+  "v6_balance": 166007.819815,
+  "corrected_balance": 166007.819815,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x99d0c9540f5103ea463439b2d57739c2a75c30a3",
+  "mode": "unifiedAccount",
+  "perp_account_value": 71034.997796,
+  "spot_stables": 155278.45801298,
+  "v6_balance": 226313.45580897998,
+  "corrected_balance": 155278.45801298,
+  "gross": 203922.9507
+ },
+ {
+  "group": "control",
+  "address": "0x2385aae82b8ff5ec9e72f122f3462b9a1b9db98a",
+  "mode": "unifiedAccount",
+  "perp_account_value": 29427.402234,
+  "spot_stables": 29656.86116827,
+  "v6_balance": 59084.26340227,
+  "corrected_balance": 29656.86116827,
+  "gross": 317721.90349
+ },
+ {
+  "group": "control",
+  "address": "0x3f94463f2921e15350550c5664028711d40d5846",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 348820.42493966,
+  "v6_balance": 348820.42493966,
+  "corrected_balance": 348820.42493966,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 999905.9868944,
+  "v6_balance": 999905.9868944,
+  "corrected_balance": 999905.9868944,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0xb00a304ee0df9f4d90ed0f582571b773c558ea94",
+  "mode": "unifiedAccount",
+  "perp_account_value": 12624.780872,
+  "spot_stables": 49824.11252338,
+  "v6_balance": 62448.89339538,
+  "corrected_balance": 49824.11252338,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0xb7658d7c63b6c1fc7254fe9402a95d044db70dbc",
+  "mode": "portfolioMargin",
+  "perp_account_value": 99061.978243,
+  "spot_stables": 104084.30616952,
+  "v6_balance": 203146.28441252,
+  "corrected_balance": 104084.30616952,
+  "gross": 506259.01826
+ },
+ {
+  "group": "control",
+  "address": "0x9237794d8e5c6eb247b20f2e5edd9ad5f530d8ec",
+  "mode": "unifiedAccount",
+  "perp_account_value": 48093.015495,
+  "spot_stables": 251748.0081918,
+  "v6_balance": 299841.02368680004,
+  "corrected_balance": 251748.0081918,
+  "gross": 306430.0
+ },
+ {
+  "group": "control",
+  "address": "0xf36f6c7e3021377a7df6843504e15bfd19384b9f",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 587702.6109572,
+  "v6_balance": 587702.6109572,
+  "corrected_balance": 587702.6109572,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0xa844d7ac9fa3424c4fd38a25baa23e460ec3e802",
+  "mode": "default",
+  "perp_account_value": 174088.754418,
+  "spot_stables": 0,
+  "v6_balance": 174088.754418,
+  "corrected_balance": 174088.754418,
+  "gross": 190054.15
+ },
+ {
+  "group": "control",
+  "address": "0x58ca77986fe30d06840a4066236ced1e93d0a713",
+  "mode": "unifiedAccount",
+  "perp_account_value": 25448.835724,
+  "spot_stables": 332482.624403,
+  "v6_balance": 357931.460127,
+  "corrected_balance": 332482.624403,
+  "gross": 18436.0
+ },
+ {
+  "group": "control",
+  "address": "0xb99b8711ec0117fc816fd7ac1f9d29e061ec631b",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 400175.1478781,
+  "v6_balance": 400175.1478781,
+  "corrected_balance": 400175.1478781,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x3ea004bbb1004936e526bf97cbd796f0c78273d7",
+  "mode": "disabled",
+  "perp_account_value": 123575.284914,
+  "spot_stables": 0.00172,
+  "v6_balance": 123575.286634,
+  "corrected_balance": 123575.284914,
+  "gross": 11142.0
+ },
+ {
+  "group": "control",
+  "address": "0x51b62b4bf8df6f2795b3da30cb46aa47f9f230a8",
+  "mode": "default",
+  "perp_account_value": 251956.604141,
+  "spot_stables": 0,
+  "v6_balance": 251956.604141,
+  "corrected_balance": 251956.604141,
+  "gross": 12804.006508999999
+ },
+ {
+  "group": "control",
+  "address": "0xce508465b243216fcf372d3146fd62e8f7a7b8e2",
+  "mode": "default",
+  "perp_account_value": 1584658.986691,
+  "spot_stables": 6.1e-05,
+  "v6_balance": 1584658.986752,
+  "corrected_balance": 1584658.986691,
+  "gross": 172758.49433
+ },
+ {
+  "group": "control",
+  "address": "0x7c6670c191c787f2aaa59effe455d11cdb04bb40",
+  "mode": "unifiedAccount",
+  "perp_account_value": 0.0,
+  "spot_stables": 79202.35443442,
+  "v6_balance": 79202.35443442,
+  "corrected_balance": 79202.35443442,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x63088e34cc6440e93c9c2bba1f369ae953941a85",
+  "mode": "unifiedAccount",
+  "perp_account_value": 71588.661024,
+  "spot_stables": 373052.03888751,
+  "v6_balance": 444640.69991151,
+  "corrected_balance": 373052.03888751,
+  "gross": 0
+ },
+ {
+  "group": "control",
+  "address": "0x27c5fdef9a082abd0711c611dbde9d7db9611aae",
+  "mode": "unifiedAccount",
+  "perp_account_value": 135487.913464,
+  "spot_stables": 216959.83797154002,
+  "v6_balance": 352447.75143554003,
+  "corrected_balance": 216959.83797154002,
+  "gross": 323662.53844
+ }
+]

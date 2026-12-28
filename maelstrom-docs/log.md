@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## *Market making* na Polymarket encerrado (D-039) e revisão dos 7 itens da v6 (2026-12-28)
+
+O fundador escreveu: "Confirmado: pode registrar a decisão de encerramento da frente de market making na Polymarket (D-036)."
+
+Pediu também uma conferência independente dos 7 itens da auditoria da v6 e uma recomendação entre deixar rodar ou corrigir e reiniciar. A [revisão](wiki/teto-estrutural-copy-perps-hyperliquid.md#revisão-independente-dos-7-itens-2026-12-28) confirmou a dupla contagem, com efeito menor que o descrito: a carteira do Índice ficaria ~23% maior, na mesma direção. Foram 333 consultas públicas desta máquina, todas aceitas, e uma cópia só leitura dos logs da OCI. v5b e v6 seguem intocadas; a escolha é do fundador e ainda não foi feita.
+
 ## Auditoria completa da `v6` (dia 3, 66 contas e linha a linha de `v6_index.py`, 2026-12-25)
 
 A pedido explícito do fundador, foram auditados linha a linha `tools/hyperliquid/v6_index.py`, `test_v6_index.py`, `gate1_probe.py`, os logs/estado ao vivo na OCI e todas as **66 contas** da `v6` via consultas locais públicas gratuitas (`134` chamadas, `0` erros `429`, sem tocar na OCI), registrando os achados na Seção 8 de [Teto Estrutural do Copy Trading de Perps e Contradições da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md) (`draft`): (1) **dupla contagem sistêmica de `USDC.hold` na conta unificada em 39/66 contas** (`24/33` no Índice = `73%`, `15/33` no Controle = `45%`), encolhendo o peso de traders conservadores frente aos alavancados; (2) **`0/66` contas com *hedge* relevante de `UBTC`/`UETH`/`HYPE`/`ZEC` no spot da Hyperliquid** (os *shorts* de BTC em `0x169282af…` e `0x56f804f3…` eram `20×` isolada / `25×` *cross*, e `0xc68eed4e…` carregava `SHORT ZEC` antigo aberto em `US$ 952,79` com `+US$ 161,5 mil` de `uPnl`); e (3) mais **6 bugs técnicos** catalogados para o desenvolvedor (`0xc201f6eb…` zerado por empréstimo negativo no spot, posições zumbi `≤ US$ 50` quando `target == 0`, ausência de `break` em `HTTP 429`/`502`, derrapagem do ciclo para `365 s` e de *funding* em quedas, falta de filtro `:`/`#` em `trader_exposures` e limitações de log/`SIGTERM`/sinal de `funding`), confirmando a correção matemática de `Book.trade()`/`equity()`/`pay_funding()`. `v5b`, `v6` e `D-012` seguem intocadas.

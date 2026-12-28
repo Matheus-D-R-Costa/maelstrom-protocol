@@ -2,7 +2,7 @@
 titulo: "Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-25
+atualizado: 2026-12-28
 decisoes: []
 supersede: []
 ---
@@ -127,6 +127,37 @@ Registro destinado ao desenvolvedor da `v6` para correção futura ou ponderaç�
 | **7** | **Baixo** | `step`/`main`/`summarize` | **Auditoria e sinal:** `events-*.jsonl` não grava `exposures` por trader (`state.json` sobrescreve), `main()` só captura `SIGINT` (não `SIGTERM` do `systemd`), e `funding` no `summary` usa sinal de `paid` (`−0,40` significa receita de `+US$ 0,40`). |
 
 **Separação metodológica (não misturar bugfix técnico com mudança de estratégia):** os itens **#1–#7** são defeitos técnicos de implementação; já `C1–C3` abaixo e `A1–A3`/`B1–B4` são **mudanças de estratégia** e nunca devem ser aplicadas no meio de um experimento em andamento.
+
+### Revisão independente dos 7 itens (2026-12-28)
+
+Onde diverge da tabela acima, **vale esta revisão**. Base: modo oficial de cada conta (`userAbstraction`), dois retratos das 66 contas com cerca de 5 minutos entre eles, logs da OCI copiados só para leitura e recálculo com as próprias funções de `v6_index.py`. [Saldos por conta](../raw/processed/2026-12-28-v6-saldo-unificado/accounts.json).
+
+**A dupla contagem é real e mais ampla.** São contas unificadas ou de *portfolio margin* **33/33 no Índice e 29/33 no Controle**. A [documentação](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes) diz que nesses modos os saldos ficam no *spot* e o estado dos perps não é significativo. Nos retratos, o `total` do *spot* andou junto com o lucro aberto dos perps, ou seja, já o inclui. Comparar `hold` com `accountValue` só achava parte dos casos.
+
+**O efeito na carteira é bem menor que "metade do peso":**
+
+| Alvo recalculado em 28/12 | Bruto, hoje → corrigido | Semelhança de direção (1 = igual) | Moedas que trocam de lado |
+|---|---|---|---|
+| Índice (A) | 21,2% → 26,1% | 0,998 | 0 |
+| Índice, pesos iguais (B) | 21,8% → 26,6% | 0,999 | 0 |
+| Controle (C) | 21,2% → 21,5% | 0,976 | 0 |
+
+- Nas 22 contas do Índice com posição, o saldo está inflado em **1,15× na mediana**. As duas únicas perto de 2× (`0x169282af…` e `0x56f804f3…`) batem no teto de 3× com ou sem a correção.
+- Corrigir aumentaria a aposta do Índice em ~23% **na mesma direção**. Não teria evitado a perda; provavelmente a aumentaria.
+- **A lista congelada não muda:** no congelamento, toda conta unificada escolhida tinha US$ 10 mil ou mais só no *spot*.
+- É um retrato de um dia. Não dá para refazer os seis dias anteriores com exatidão, porque a v6 não guarda a exposição de cada trader.
+
+| # | Conferência |
+|---|---|
+| **1** | **Confirmado; gravidade média.** O plano já listava como "limite conhecido", mas supunha poucas contas. |
+| **2** | **Não é bug.** Zerar saldo negativo e não redistribuir são regras do plano. `0xc201f6eb…` está vendida em 7,93 BTC nos perps e tem 8,40 BTC no *spot*: é *hedge*, e incluí-la copiaria uma aposta de queda que não existe. O "`0/66` *hedges*" de 25/12 não vale para 28/12. |
+| **3** | **Efeito real, mas é a regra escrita no plano.** Hoje não há nenhuma posição zumbi nos três livros base; cada uma ficaria limitada a US$ 50. |
+| **4** | **Confirmado; risco baixo.** O laço continua depois de um 429, mas o cliente limita a v6 a ~300 de peso por minuto. Com ~220 da v5b, fica longe de 1.200. Nenhum 429 em seis dias. |
+| **5** | **Medições confirmadas; efeito pequeno.** Ciclo mediano de 365 s e 137 cobranças de *funding* em 139,5 h; o *funding* acumulado é de US$ 0,66 no A. O salto de 50% para 100% está no plano. |
+| **6** | **Não se confirma.** A consulta usada só devolve os perps da DEX principal; nenhuma moeda com `:` ou `#` apareceu nas 66 contas. |
+| **7** | **Confirmado na falta de exposições por trader**, a lacuna que mais atrapalha a autópsia. O `SIGTERM` perde no máximo um ciclo, porque o estado é salvo a cada volta. O sinal do *funding* é convenção. |
+
+**Reiniciar agora teria um custo de rigor:** o A está em −1,19% e o B em −2,15%. Descartar esses dias depois de vê-los daria à v6 uma segunda chance que a regra de D-012 não previa.
 
 ### Correções estruturais candidatas adicionais (somente pós-21/01)
 
