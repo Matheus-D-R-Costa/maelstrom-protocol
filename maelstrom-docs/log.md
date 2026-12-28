@@ -4,6 +4,8 @@
 
 O fundador propôs LP ativo em pools de memecoins da Meteora, com entrada só em SOL e saída automática. A leitura fria, só com documentação e fontes publicadas, não achou furo fatal, mas pesou contra: um robô aberto com quase a mesma estratégia teve 78% de acerto e saldo negativo. O fundador pediu: "pode escrever o plano pré-registrado apenas dos Passos 1 e 2 (sem coletar nada ainda, e mantendo v5b, v6 e o gravador intocados) para eu revisar antes da coleta." Sugeriu reportar à parte os LPs recorrentes e de saída rápida, e parar se o piloto mostrar viés. Reforçou que nenhuma operação seria feita do Brasil. Ver o [plano](plans/2026-12-28-meteora-lp-realizado.md). Nenhum dado foi coletado.
 
+**Aprovação (mesmo dia):** o fundador aprovou publicar o script com testes e rodar "apenas o piloto (até 250 consultas públicas, desta máquina, mantendo v5b, v6 e o gravador intocados), parando no fim do piloto". Pediu para confirmar que só criações elegíveis disparam o sorteio; o plano foi explicitado.
+
 ## Gravador separado da v6 (D-040, 2026-12-28)
 
 O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.

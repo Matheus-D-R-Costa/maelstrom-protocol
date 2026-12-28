@@ -1,6 +1,8 @@
 # LP só com SOL na Meteora: quem já fez isso ganhou? (D-041)
 
-**Status:** rascunho para revisão do fundador. Nenhuma consulta de dados foi feita. v5b, v6 e gravador intocados.
+**Status:** aprovado pelo fundador em 2026-12-28, **só o piloto**. O Passo 2 exige nova aprovação. v5b, v6 e gravador intocados.
+
+**Script:** [`lp_realized.py`](../../tools/meteora/lp_realized.py), com [testes](../../tools/meteora/test_lp_realized.py), publicado antes da primeira consulta.
 
 **Pergunta:** quem abriu posições só com SOL abaixo do preço, em pools DLMM de memecoins com taxa alta, terminou com mais ou menos SOL, já contando as taxas?
 
@@ -22,7 +24,7 @@ Partir de pools ou carteiras visíveis hoje favorece quem sobreviveu. O sorteio 
 1. **Sortear blocos** da Solana, uniformes entre 01/10 e 30/11/2026 (UTC), com semente `20261228`.
 2. **Em cada bloco, achar toda criação de posição** no programa DLMM. Ela aparece ali mesmo que o pool tenha morrido, a posição tenha fechado ou o LP tenha desistido.
 3. **Para cada carteira sorteada, ler na API todas as posições elegíveis** abertas no período.
-4. **Corrigir o peso:** quem abre mais posições tem mais chance de ser sorteado. Cada sorteio conta como a média das posições elegíveis daquela carteira.
+4. **Corrigir o peso:** quem abre mais posições tem mais chance de ser sorteado. Cada sorteio conta como a média das posições elegíveis daquela carteira. **Só uma criação elegível dispara o sorteio** (precisão pedida pelo fundador): a criação de uma posição SOL/USDC ou de dois lados não sorteia a carteira. Assim, a chance é proporcional só às posições elegíveis.
 
 O período é anterior às festas e dá pelo menos um mês para a maioria das posições terminar.
 
@@ -34,7 +36,7 @@ O período é anterior às festas e dá pelo menos um mês para a maioria das po
 - **Ainda abertas contam**, pelo valor de mercado no dia da leitura mais as taxas não sacadas.
 
 ## Passo 1: piloto
-**Até 250 consultas:** 150 blocos e 100 à API da Meteora. Eu tinha falado em 50, mas criações de posição são raras em cada bloco e 50 não bastariam para medir a frequência.
+**Até 250 consultas:** 150 ao RPC, incluindo cerca de 15 para achar o começo e o fim do período, e 100 à API da Meteora. Slots em que a Solana não produziu bloco não contam como falta de dado. Eu tinha falado em 50, mas criações de posição são raras em cada bloco e 50 não bastariam para medir a frequência.
 
 | Verificação | Segue se |
 |---|---|
