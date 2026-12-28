@@ -570,7 +570,7 @@ def main(argv: list[str]) -> None:
         raise SystemExit(__doc__)
     root = Path(argv[1])
     if argv[0] == "blocks":
-        rows = collect_blocks(Client(root, {"rpc": FULL["blocks"]}), root, FULL["blocks"], workers=3)
+        rows = collect_blocks(Client(root, {"rpc": FULL["blocks"]}), root, FULL["blocks"])
         (root / "blocks.done").write_text(f"{len(rows)}\n")
     elif argv[0] == "wallets":
         collect_wallets(Client(root, {"api": FULL["api"]}), root)

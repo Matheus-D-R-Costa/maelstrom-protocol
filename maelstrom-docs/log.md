@@ -10,6 +10,8 @@ O fundador propôs LP ativo em pools de memecoins da Meteora, com entrada só em
 
 **Passo 2 aprovado (mesmo dia):** o fundador aprovou "o ajuste do teto da Meteora para até 20 mil consultas (mantendo 3/s, os mesmos critérios, período e amostra mínima, até 10 mil blocos da Solana, só leitura desta máquina, e v5b, v6 e gravador intocados)". Script e testes publicados antes da coleta.
 
+**Coleta parada por HTTP 429 (mesmo dia):** o RPC público da Solana recusou o sétimo bloco. O agente tinha passado de 1 para 3 conexões simultâneas, sem submeter isso ao fundador; o piloto, com uma, leu 141 blocos sem recusa. A relação é provável, não provada. As duas coletas foram encerradas e o script voltou a uma conexão. Nenhum resultado foi somado ou lido. A retomada aguarda o fundador.
+
 ## Gravador separado da v6 (D-040, 2026-12-28)
 
 O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.
