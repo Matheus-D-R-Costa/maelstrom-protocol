@@ -4,6 +4,10 @@
 
 O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.
 
+**Em operação:** gravando desde 2026-12-28 12:25 UTC. O replay só roda depois de 66 ciclos, quando o modo de todas as contas é conhecido.
+
+**Memória da OCI (mesmo dia):** a v5b guarda na RAM o registro de todas as consultas, sem limite (~28 MB por dia, estimado), e a máquina não tinha *swap*. Com autorização do fundador, foi criado `/swapfile` de 2 GB, persistido em `/etc/fstab`, com `vm.swappiness=10` em `/etc/sysctl.d/99-maelstrom-swap.conf`. Nenhum serviço foi reiniciado.
+
 ## *Market making* na Polymarket encerrado (D-039) e revisão dos 7 itens da v6 (2026-12-28)
 
 O fundador escreveu: "Confirmado: pode registrar a decisão de encerramento da frente de market making na Polymarket (D-036)."
