@@ -1,5 +1,9 @@
+import json
 import random
+import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from tools.meteora import lp_realized as m
 
@@ -103,6 +107,111 @@ class RuleTests(unittest.TestCase):
                 return {"result": None if s % 7 == 0 else 1_000_000 + int(s * .39)}
         slot = m.slot_at(C(), 1_000_000 + 400_000, (5_000_000, 1_000_000 + 1_950_000))
         self.assertLessEqual(abs(slot * .39 - 400_000), 601)
+
+
+def P(pnl, dep=10.0, opened=m.START, closed=None, f=1.0, coin="c", **k):
+    return {"id": k.get("id", "x"), "coin": coin, "opened": opened, "closed": closed, "dep": dep, "pnl": pnl, "fees": 1.0, "gap": 0.0, "depth": .3, "f": f}
+
+
+class FakeApi:
+    """Carteira w com 60 pools de memecoin (1 posição cada) e um pool SOL/USDC."""
+    def __init__(self):
+        self.calls = []
+
+    def get(self, path):
+        self.calls.append(path)
+        if path.startswith("/portfolio/open"):
+            return {"pools": [], "hasNext": False}
+        if path.startswith("/portfolio"):
+            k = int(path.rsplit("=", 1)[1])
+            items = [self.item(f"p{i}", "MEME") for i in range(60)] + [self.item("usdc", "USDC"), self.item("small", "MEME", dep=".2")]
+            return {"pools": items[(k - 1) * 50:k * 50], "hasNext": k == 1}
+        name = path.split("/")[2]
+        row = lambda pid, t: {"positionAddress": pid, "createdAt": t, "closedAt": t + 60, "isClosed": True, "pnlSol": "-1", "minPrice": "7", "maxPrice": "10",
+                              "allTimeDeposits": pair(0, 5, 0, 5), "allTimeWithdrawals": pair(0, 3.5, 0, 3.5), "allTimeFees": pair(0, .5, 0, .5)}
+        return {"tokenX": "MEME", "tokenY": m.SOL, "hasNext": True, "positions": [row("late" + name, m.END + 5), row("pos" + name, m.START + 9), row("old" + name, m.START - 9000)]}
+
+    @staticmethod
+    def item(addr, symbol, dep="5"):
+        return {"poolAddress": addr, "tokenXMint": symbol, "tokenYMint": m.SOL, "tokenX": symbol, "tokenY": "SOL", "baseFee": "2", "totalDepositTokenY": dep}
+
+
+class Step2Tests(unittest.TestCase):
+    def setUp(self):
+        self.boot, m.BOOT = m.BOOT, 400
+        self.addCleanup(lambda: setattr(m, "BOOT", self.boot))
+
+    def test_draw_reads_wallet_and_corrects_pool_cut(self):
+        with ThreadPoolExecutor(2) as ex:
+            r = m.draw(FakeApi(), {"owner": "w", "pool": "p3", "position": "posp3", "time": m.START + 9}, set(), ex)
+        w = r["wallet"]
+        self.assertEqual((r["status"], w["pools"], w["read"], len(w["positions"])), ("elegível", 60, 40, 40))
+        self.assertAlmostEqual(sum(p["f"] for p in w["positions"]), 60)      # 1 + 39 × 59/39
+        self.assertIn("posp3", {p["id"] for p in w["positions"]})
+        self.assertFalse(any(p["id"].startswith(("late", "old")) for p in w["positions"]))
+        self.assertAlmostEqual(w["positions"][0]["depth"], .3)
+
+    def test_draw_rejects_missing_and_other_pairs(self):
+        api = FakeApi()
+        with ThreadPoolExecutor(1) as ex:
+            self.assertEqual(m.draw(api, {"owner": "w", "pool": "p3", "position": "nada", "time": m.START + 9}, set(), ex)["status"], "não achada")
+            api.get = lambda path, g=api.get: pool(symbol="USDC") if path.startswith("/pools/") else g(path)
+            self.assertEqual(m.draw(api, {"owner": "w", "pool": "usdc", "position": "posusdc", "time": m.START + 9}, set(), ex)["status"], "inelegível")
+
+    def test_open_position_uses_current_balance_and_unclaimed_fees(self):
+        base = {"positionAddress": "a", "createdAt": 1, "closedAt": None, "isClosed": False, "pnlSol": "-9", "minPrice": "8", "maxPrice": "10",
+                "allTimeDeposits": pair(0, 10, 0, 10), "allTimeWithdrawals": pair(0, 2, 0, 2), "allTimeFees": pair(0, 1, 0, 1),
+                "unrealizedPnl": {"balanceTokenX": {"amountSol": "4"}, "unclaimedFeeTokenY": {"amountSol": ".5"}}}
+        c = m.compact(pool(), base, 1.0)
+        self.assertAlmostEqual(c["pnl"], -2.5)
+        self.assertAlmostEqual(c["fees"], 1.5)
+        self.assertIsNone(c["closed"])
+        self.assertEqual(m.compact(pool(), base | {"unrealizedPnl": None}, 1.0)["pnl"], -9)
+
+    def test_weights_match_draws_rule(self):
+        rows = [{"owner": "w", "position": "a", "status": "elegível", "wallet": {"positions": [P(1, id="a"), P(-1, id="b")]}},
+                {"owner": "w", "position": "u", "status": "inelegível"}, {"owner": "w", "position": "b", "status": "elegível"}]
+        got = {p["id"]: p["w"] for p in m.weighted(rows)["w"]}
+        self.assertEqual(got, m.draws([("w", "a"), ("w", "u"), ("w", "b")], {"w": {"a", "b"}}))
+
+    def test_verdict(self):
+        r = lambda ret, lo, n=200: {"wallets": n, "return": ret, "ci95": [lo, 1]}
+        self.assertEqual(m.verdict(r(0, -1), 100), "PARAR")
+        self.assertEqual(m.verdict(r(.1, .01), 100), "SEGUE")
+        self.assertEqual(m.verdict(r(.1, -.01), 100), "INCONCLUSIVO")
+        self.assertEqual(m.verdict(r(-1, -2, n=199), 100), "INCONCLUSIVO")
+        self.assertEqual(m.verdict(r(-1, -2), 99), "INCONCLUSIVO")
+
+    def test_groups_use_only_october(self):
+        oct_ = [P(1, opened=m.START, closed=m.START + 60) for _ in range(20)]
+        self.assertEqual(m.group(oct_ + [P(-99, opened=m.NOV, closed=m.NOV + 9)]), "G2")
+        self.assertEqual(m.group([p | {"pnl": -1} for p in oct_] + [P(99, opened=m.NOV, closed=m.NOV + 9)]), "G1 sem ganho")
+        self.assertEqual(m.group(oct_[:19] + [P(1, opened=m.NOV, closed=m.NOV + 9)]), "G3")
+        self.assertEqual(m.group([p | {"closed": m.START + 2 * 86400} for p in oct_]), "G3")
+        self.assertEqual(m.group([p | {"closed": m.NOV + 1} for p in oct_]), "G3")
+
+    def test_report_end_to_end(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            draws = [{"owner": f"w{i}", "position": "a", "status": "elegível",
+                      "wallet": {"pools": 1, "read": 1, "positions": [P(-1, coin=f"c{i % 120}", id=f"a{i}", closed=m.START + 99), P(.5, coin="z", id=f"b{i}", opened=m.NOV, closed=m.NOV + 9)]}}
+                     for i in range(210)]
+            (root / "draws.jsonl").write_text("".join(json.dumps(x) + "\n" for x in draws))
+            (root / "blocks.jsonl").write_text(json.dumps({"time": m.START, "pools": [], "creates": []}) + "\n" + '{"parcial')
+            r = m.report(root)
+        self.assertEqual((r["verdict"], r["coins"], r["main"]["wallets"]), ("PARAR", 121, 210))
+        self.assertAlmostEqual(r["main"]["return"], -.025)
+        self.assertAlmostEqual(r["split"]["price"] + r["split"]["fees"], -.025)
+        self.assertAlmostEqual(r["november"]["return"], .05)
+        self.assertEqual(r["positions_in_profit"], .5)
+
+    def test_block_stops_every_connection(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = m.Client(Path(d), {"api": 5})
+            c.stopped = "PAROU: HTTP 429"
+            with self.assertRaises(m.Blocked):
+                c.get("/x")
+            self.assertEqual(c.n["api"], 0)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,9 @@ O fundador propôs LP ativo em pools de memecoins da Meteora, com entrada só em
 
 **Aprovação (mesmo dia):** o fundador aprovou publicar o script com testes e rodar "apenas o piloto (até 250 consultas públicas, desta máquina, mantendo v5b, v6 e o gravador intocados), parando no fim do piloto". Pediu para confirmar que só criações elegíveis disparam o sorteio; o plano foi explicitado.
 
-**Piloto: PASSOU nas cinco verificações,** com 237 consultas. Pools mortos continuam na API. A projeção para o Passo 2 cabe nos limites, mas com pouca folga. Nenhum resultado de LP foi somado. Ver o [relatório](raw/processed/2026-12-28-meteora-piloto-report.md). O Passo 2 aguarda aprovação.
+**Piloto: PASSOU nas cinco verificações,** com 237 consultas. Pools mortos continuam na API. A projeção para o Passo 2 cabe nos limites, mas com pouca folga. Nenhum resultado de LP foi somado. Ver o [relatório](raw/processed/2026-12-28-meteora-piloto-report.md). O Passo 2 aguardava aprovação.
+
+**Passo 2 aprovado (mesmo dia):** o fundador aprovou "o ajuste do teto da Meteora para até 20 mil consultas (mantendo 3/s, os mesmos critérios, período e amostra mínima, até 10 mil blocos da Solana, só leitura desta máquina, e v5b, v6 e gravador intocados)". Script e testes publicados antes da coleta.
 
 ## Gravador separado da v6 (D-040, 2026-12-28)
 

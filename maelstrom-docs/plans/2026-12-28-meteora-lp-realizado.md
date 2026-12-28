@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: quem já fez isso ganhou? (D-041)
 
-**Status:** aprovado pelo fundador em 2026-12-28, **só o piloto**, que **passou** ([relatório](../raw/processed/2026-12-28-meteora-piloto-report.md)). O Passo 2 exige nova aprovação. v5b, v6 e gravador intocados.
+**Status:** aprovado pelo fundador em 2026-12-28. O piloto **passou** ([relatório](../raw/processed/2026-12-28-meteora-piloto-report.md)). O **Passo 2 foi aprovado no mesmo dia**, com o teto da Meteora em 20 mil consultas. v5b, v6 e gravador intocados.
 
 **Script:** [`lp_realized.py`](../../tools/meteora/lp_realized.py), com [testes](../../tools/meteora/test_lp_realized.py), publicado antes da primeira consulta.
 
@@ -84,10 +84,18 @@ Sugestão do fundador, reportada à parte da regra principal.
 ## Limites de coleta
 - **Fontes, sem conta nem chave:** RPC público da Solana e `dlmm.datapi.meteora.ag`, só desta máquina. Nada na OCI.
 - **RPC:** até 10 mil blocos, 1 por segundo e 15 GB de tráfego.
-- **Meteora:** até 10 mil consultas, 3 por segundo; o limite publicado é de 30.
-- **Carteiras com mais de 40 pools:** 40 sorteados, com o peso corrigido.
+- **Meteora:** até **20 mil** consultas (eram 10 mil; mudança aprovada antes de qualquer resultado), 3 por segundo; o limite publicado é de 30.
+- **Carteiras com mais de 40 pools:** o pool do sorteio e mais 39 sorteados, com o peso corrigido.
 - **Tempo:** até 10 horas somadas, com retomada. O script não guarda blocos inteiros, só as posições encontradas.
 - **HTTP 429 ou bloqueio:** a coleta para e eu aviso. Nada é contornado, e não troco por provedor que exija cadastro.
+
+## Detalhes fixados antes da coleta do Passo 2
+- **Blocos:** todos os 10 mil são lidos, sem parar ao chegar em 400 carteiras. Os 141 do piloto são os primeiros do mesmo sorteio e contam. Até 3 conexões, ainda começando no máximo 1 consulta por segundo.
+- **Carteiras na ordem do sorteio:** se o teto de consultas acabar, vale o que foi lido até ali, que continua sendo uma amostra aleatória.
+- **Posições abertas:** resultado refeito com saques, taxas sacadas e não sacadas e saldo atual, menos depósitos. Fechadas usam o `pnlSol` da API.
+- **Falhas:** até 3 tentativas. Depois disso, bloco ou carteira fica de fora e é contado no relatório.
+- **1% maiores posições:** as de maior depósito.
+- **Resultados só no fim:** durante a coleta, acompanho apenas contagens.
 
 ## Limites da resposta
 - São dois meses de um mercado só; volume e taxas da Meteora caíram cerca de 40% de setembro para outubro.
