@@ -1,0 +1,51 @@
+{
+ "calls": {
+  "rpc": 150,
+  "api": 87
+ },
+ "blocks": {
+  "asked": 141,
+  "skipped": 0,
+  "outside": 0,
+  "available": 141,
+  "errors": [],
+  "mean_mb": 0.9496737517730496,
+  "mean_seconds": 2.4217934828278023
+ },
+ "pools": {
+  "asked": 45,
+  "found": 45,
+  "read": 18,
+  "no_volume_24h": 10,
+  "tvl_under_100": 8
+ },
+ "positions": {
+  "created": 21,
+  "asked": 20,
+  "found": 20,
+  "one_sided": 19,
+  "eligible_wallets": 6,
+  "one_sided_pool_not_read": 0,
+  "not_checked_too_many_pages": [
+   2502
+  ]
+ },
+ "pnl": {
+  "checked": 10,
+  "within_1pct": 10
+ },
+ "projection": {
+  "blocks": 8952,
+  "gb": 8.501841206349207,
+  "hours": 6.022449401741095,
+  "fits": true
+ },
+ "checks": {
+  "1_blocos": "OK",
+  "2_pools": "OK",
+  "3_posicoes": "OK",
+  "4_pnl": "OK",
+  "5_projecao": "OK"
+ },
+ "pilot": "PASSOU"
+}

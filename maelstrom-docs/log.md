@@ -6,6 +6,8 @@ O fundador propôs LP ativo em pools de memecoins da Meteora, com entrada só em
 
 **Aprovação (mesmo dia):** o fundador aprovou publicar o script com testes e rodar "apenas o piloto (até 250 consultas públicas, desta máquina, mantendo v5b, v6 e o gravador intocados), parando no fim do piloto". Pediu para confirmar que só criações elegíveis disparam o sorteio; o plano foi explicitado.
 
+**Piloto: PASSOU nas cinco verificações,** com 237 consultas. Pools mortos continuam na API. A projeção para o Passo 2 cabe nos limites, mas com pouca folga. Nenhum resultado de LP foi somado. Ver o [relatório](raw/processed/2026-12-28-meteora-piloto-report.md). O Passo 2 aguarda aprovação.
+
 ## Gravador separado da v6 (D-040, 2026-12-28)
 
 O fundador concordou em não reiniciar a v6 e escreveu: "Autorizado criar e ligar o gravador separado só leitura na OCI, sem tocar na v5b nem na v6, com exatamente a regra pré-registrada que você propôs". Pediu saldos completos do *spot*, parada imediata no primeiro 429 e arquivos diários compactados. Ver o [plano e a regra](plans/2026-12-28-v6-gravador.md), publicados antes da primeira gravação.

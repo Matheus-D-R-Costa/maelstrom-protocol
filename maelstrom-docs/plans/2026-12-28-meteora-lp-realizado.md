@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: quem já fez isso ganhou? (D-041)
 
-**Status:** aprovado pelo fundador em 2026-12-28, **só o piloto**. O Passo 2 exige nova aprovação. v5b, v6 e gravador intocados.
+**Status:** aprovado pelo fundador em 2026-12-28, **só o piloto**, que **passou** ([relatório](../raw/processed/2026-12-28-meteora-piloto-report.md)). O Passo 2 exige nova aprovação. v5b, v6 e gravador intocados.
 
 **Script:** [`lp_realized.py`](../../tools/meteora/lp_realized.py), com [testes](../../tools/meteora/test_lp_realized.py), publicado antes da primeira consulta.
 
