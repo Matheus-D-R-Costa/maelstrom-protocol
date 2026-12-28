@@ -102,6 +102,11 @@ class ReplayTests(unittest.TestCase):
         full = replay([recs[0] | {"accounts": {"a": recorded(300, 100)["accounts"]["a"]}}, recs[2]], self.watch, initial(), True)
         self.assertEqual(r["returns"], full["returns"])
 
+    def test_unknown_mode_is_refused_instead_of_silently_uncorrected(self):
+        r = recorded(300, 100)
+        del r["accounts"]["a"]["mode"]
+        self.assertRaises(ValueError, replay, [r], self.watch, initial(), True)
+
     def test_missing_account_is_an_error_not_a_zero(self):
         c = Recorded({}, False)
         c.rec = {"accounts": {"a": {"spot": None, "perp": None}}}

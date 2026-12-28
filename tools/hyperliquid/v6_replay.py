@@ -62,6 +62,8 @@ def replay(recs: list[dict[str, Any]], watch: dict[str, Any], initial: dict[str,
     modes: dict[str, str] = {}
     for r in reversed(recs):   # antes da primeira leitura de uma conta, vale o primeiro modo conhecido
         modes |= {a: x["mode"] for a, x in r["accounts"].items() if x.get("mode")}
+    if missing := {a for r in recs for a in r["accounts"]} - set(modes):
+        raise ValueError(f"modo desconhecido em {len(missing)} contas: a gravação precisa de 66 ciclos")
     client, now = Recorded(modes, corrected), [0.0]
     first: dict[str, float] = {}
     with tempfile.TemporaryDirectory() as tmp:
