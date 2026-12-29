@@ -1,10 +1,10 @@
 # LP só com SOL na Meteora: o ganho sobrevive à venda da memecoin? (D-042, Passo 2B)
 
-**Status:** **aprovado pelo fundador em 2026-12-29**, só com a Parte 1 (offline) autorizada. O offline **rodou e não acionou a parada** ([relatório](../raw/processed/2026-12-29-meteora-custo-de-venda-offline-report.md)). A coleta da Parte 2 depende de novo ok. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-29**, começando pela Parte 1. O offline **rodou e não acionou a parada** ([relatório](../raw/processed/2026-12-29-meteora-custo-de-venda-offline-report.md)). A **Parte 2 foi autorizada no mesmo dia**, sem mudança na regra. v5b, v6 e gravador intocados.
 
 **Pergunta:** os +0,26% por SOL depositado do [Passo 2](../raw/processed/2026-12-28-meteora-lp-realizado-report.md) continuam positivos depois de pagar a rede e vender a memecoin que voltou?
 
-**Script da Parte 1:** [`exit_cost.py`](../../tools/meteora/exit_cost.py), com [testes](../../tools/meteora/test_exit_cost.py), publicado antes de rodar.
+**Script:** [`exit_cost.py`](../../tools/meteora/exit_cost.py), com [testes](../../tools/meteora/test_exit_cost.py), cada parte publicada antes de rodar.
 
 **Escopo:** só a API pública da Meteora, desta máquina. Zero RPC da Solana e nada na OCI. O Passo 3, robô, conta e capital seguem não autorizados.
 
