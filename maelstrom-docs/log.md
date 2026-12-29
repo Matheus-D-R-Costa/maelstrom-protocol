@@ -12,6 +12,8 @@ Só foram usados dados já salvos: 19% das carteiras de novembro já tinham apar
 
 **Releitura aprovada (mesmo dia):** o fundador aprovou reler 10 blocos antigos já sorteados, incluindo os das duas criações que faltaram. Se todas as criações elegíveis forem reconhecidas com transação e custo, a coleta de dezembro segue até o relatório final. Um eventual rent é conferido à mão; se não aparecer, isso é declarado no relatório.
 
+**Validação passou e coleta iniciada (mesmo dia):** as 12 criações elegíveis dos 10 blocos foram reconhecidas com transação e custo. Nenhum rent não recuperado apareceu, então essa parte só foi testada com dados simulados. Ver a [releitura](raw/processed/2026-12-29-meteora-validacao-custo-rede/revalidation.json).
+
 ## Plano do Passo 2B na Meteora (D-042, 2026-12-29)
 
 Depois do SEGUE da [D-041](DECISIONS.md), o fundador concordou que o próximo teste é medir quanto volta em memecoin e descontar a venda. Escreveu: "Pode escrever e publicar o plano do Passo 2B no repositório (sem rodar o offline nem a coleta ainda) para eu revisar, com essa regra principal (0,005 SOL/posição + venda a 1%, e 0,5%/2% informativos; nenhum recorte reverte um PARAR)." Pediu o retorno líquido e a fração em memecoin em cada recorte, e a checagem de colisão dos endereços cortados no registro de consultas. Ver o [plano](plans/2026-12-29-meteora-custo-de-venda.md).
