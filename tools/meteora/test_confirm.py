@@ -132,6 +132,20 @@ class CollectTests(unittest.TestCase):
             for k, v in saved.items():
                 setattr(lp, k, v)
 
+    def test_revalidate_reads_missed_block_first(self):
+        with tempfile.TemporaryDirectory() as t:
+            old, new = Path(t) / "old", Path(t) / "new"
+            old.mkdir(), new.mkdir()
+            block = lambda i, p: json.dumps({"slot": i, "creates": [{"position": p}]}) + "\n"
+            (old / "blocks.jsonl").write_text("".join(block(i, "q") for i in range(20)) + block(77, K["position"]))
+            (old / "draws.jsonl").write_text("".join(json.dumps({"position": p, "status": "elegível"}) + "\n" for p in ("q", K["position"])))
+            (new / "validation.json").write_text(json.dumps({"rows": [{"position": K["position"], "txs": []}]}))
+            sent = []
+            with mock.patch.object(lp.Client, "rpc", lambda self, m, a: sent.append(a[0]) or {"result": {"transactions": [tx()]}}):
+                r = x.revalidate(old, new)
+            self.assertEqual((sent[0], len(sent), r["with_rent"]), (77, 10, 10))
+            self.assertEqual(r["validation"], "PARAR E AVISAR")      # "q" não apareceu nos blocos
+
     def test_costs_skip_opening_and_resume(self):
         class C:
             sent = []

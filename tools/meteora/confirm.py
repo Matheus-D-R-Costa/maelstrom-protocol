@@ -1,6 +1,6 @@
 """LP só com SOL na Meteora: confirmação em dezembro, com custo de rede medido (D-043). Só leitura pública, sem conta nem chave.
 
-Uso: python3 -m tools.meteora.confirm validate PASTA_DO_PASSO_2 PASTA_DE_SAIDA
+Uso: python3 -m tools.meteora.confirm validate|revalidate PASTA_DO_PASSO_2 PASTA_DE_SAIDA
      python3 -m tools.meteora.confirm blocks|wallets|costs PASTA      (wallets em paralelo com blocks; costs depois dos dois)
      python3 -m tools.meteora.confirm verdict PASTA_DO_PASSO_2 PASTA
 Plano: maelstrom-docs/plans/2026-12-29-meteora-confirmacao-dezembro.md
@@ -21,7 +21,7 @@ from tools.meteora.exit_cost import NET_SOL, SALE, excess, record
 
 SEED, BLOCKS, RPC_CAP, API_CAP, API_COSTS, BYTES = 20261229, 15_000, 18_000, 22_000, 1_000, 20e9
 START, END = (int(datetime(2026, 12, d, tzinfo=timezone.utc).timestamp()) for d in (1, 22))
-MIN_NEW, MIN_MEASURED, HARD, TOP, CHECK_TXS = 100, .9, .05, 20, 20
+MIN_NEW, MIN_MEASURED, HARD, TOP, CHECK_TXS, CHECK_BLOCKS = 100, .9, .05, 20, 20, 10
 SYSTEM = "11111111111111111111111111111111"
 TIPS = {"96gYZGLnJYVFmbjzopPSU6QiEV5fGqZNyN9nmNhvrZU5", "HFqU5x63VTqvQss8hp11i4wVV8bD44PvwucfZ2bU7gRe", "Cw8CFyM9FkoMi7K7Crf6HNQqf4uEMzpKw6QNghXLvLkY",
         "ADaUMid9yfUytqMBgopwjb2DTLSokTSzL1zt6iGPaS49", "DfXygSm4jCyNCybVYYK6DwvWqjKee8pbDmJGcLWNDXjh", "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
@@ -135,6 +135,25 @@ def validate(old: Path, new: Path) -> Row:
     return {"validation": "PASSOU" if all(checks.values()) else "PARAR E AVISAR", "checks": checks, "calls": c.n, "rows": rows}
 
 
+def revalidate(old: Path, new: Path) -> Row:
+    """10 blocos antigos já sorteados, incluindo os das criações que faltaram: a abertura lida do bloco traz transação e custo?"""
+    good = {r["position"] for r in lp.read_rows(old / "draws.jsonl") if r["status"] == "elegível"}
+    want = {b["slot"]: [e["position"] for e in b["creates"] if e["position"] in good] for b in lp.read_rows(old / "blocks.jsonl") if b.get("creates")}
+    before = json.loads((new / "validation.json").read_text())["rows"]
+    missed = {r["position"] for r in before if not any(r["position"] in t["created"] for t in r["txs"])}
+    slots = sorted(s for s in want if want[s])
+    random.Random(SEED).shuffle(slots)
+    slots.sort(key=lambda s: not missed & set(want[s]))
+    c, rows = lp.Client(new, {"rpc": 3 * CHECK_TXS + CHECK_BLOCKS, "api": 60}), []
+    for s in slots[:CHECK_BLOCKS]:
+        block = c.rpc("getBlock", [s, {"encoding": "json", "transactionDetails": "full", "rewards": False, "maxSupportedTransactionVersion": 1}]).get("result") or {}
+        got = {e["position"]: e["tx"] for e in events_with_cost(block) if e["kind"] == "create"}
+        rows.append({"slot": s, "eligible": want[s], "creations": got})
+    ok = all(p in r["creations"] and r["creations"][p]["sig"] and r["creations"][p]["fee"] > 0 and p in r["creations"][p]["created"] for r in rows for p in r["eligible"])
+    return {"validation": "PASSOU" if ok and len(rows) == CHECK_BLOCKS else "PARAR E AVISAR", "eligible": sum(len(r["eligible"]) for r in rows),
+            "creations": sum(len(r["creations"]) for r in rows), "with_rent": sum(t["rent"] > 0 for r in rows for t in r["creations"].values()), "rows": rows}
+
+
 # --- Veredito ---
 def closing(kinds: dict[str, list[str]] | None) -> list[str]:
     return [s for s, ks in (kinds or {}).items() if any("remove" in k.lower() for k in ks)]
@@ -215,9 +234,11 @@ def final(old: Path, root: Path) -> Row:
 
 
 def main(argv: list[str]) -> None:
-    if (argv[:1] == ["validate"] or argv[:1] == ["verdict"]) and len(argv) == 3:
-        old, new = Path(argv[1]), Path(argv[2])
-        name, r = ("validation", validate(old, new)) if argv[0] == "validate" else ("result", final(old, new))
+    pairs = {"validate": ("validation", validate), "revalidate": ("revalidation", revalidate), "verdict": ("result", final)}
+    if argv and argv[0] in pairs and len(argv) == 3:
+        name, job = pairs[argv[0]]
+        new = Path(argv[2])
+        r = job(Path(argv[1]), new)
         text = json.dumps(r, indent=1, ensure_ascii=False)
         (new / f"{name}.json").write_text(text + "\n")
         return print(text)
