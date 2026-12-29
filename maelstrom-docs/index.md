@@ -106,6 +106,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [LP só com SOL na Meteora (plano)](plans/2026-12-28-meteora-lp-realizado.md) — D-041: concluído; resultado realizado em SOL de quem já fez isso.
 - [LP só com SOL na Meteora — piloto](raw/processed/2026-12-28-meteora-piloto-report.md) — **PASSOU**: blocos antigos, pools mortos e posições fechadas são acessíveis; projeção de amostra apertada.
 - [LP só com SOL na Meteora — resultado](raw/processed/2026-12-28-meteora-lp-realizado-report.md) — **SEGUE**, não PASSAR: +0,26% por SOL depositado, sem descontar a venda da memecoin, que pode consumir a margem.
+- [LP só com SOL na Meteora — custo de venda (plano)](plans/2026-12-29-meteora-custo-de-venda.md) — D-042: Passo 2B, aguardando revisão; mede quanto volta em memecoin e desconta a venda.
 - [Gravador das contas da v6 (plano e regra)](plans/2026-12-28-v6-gravador.md) — D-040: serviço separado só leitura na OCI; sinal contrário na versão corrigida do livro A torna a v6 INCONCLUSIVA.
 - [Radar *kill-fast* de chains EVM para arbitragem e liquidações (plano)](plans/2026-12-24-mev-radar-chains-porta.md) — D-037: exceção exploratória só leitura a D-001; mapa de EVMs emergentes via DefiLlama/L2Beat/DexScreener.
 - [Radar *kill-fast* de chains EVM — relatório](raw/processed/2026-12-24-mev-radar-chains-report.md) — **PASSAR (Etapa 1, só mapa)**: 7 consultas gratuitas, 5 EVMs emergentes aprovadas (`Robinhood Chain`, `Ink`, `X Layer`, `Monad`, `Arc`); não prova lucro sem leitura de blocos.
