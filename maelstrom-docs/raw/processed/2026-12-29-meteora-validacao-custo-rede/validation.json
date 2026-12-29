@@ -1,0 +1,335 @@
+{
+ "validation": "PARAR E AVISAR",
+ "checks": {
+  "tem_amostra": true,
+  "todas_lidas": true,
+  "posicao_reconhecida": true,
+  "saque_presente": true,
+  "criacao_reconhecida": false,
+  "taxa_minima": true
+ },
+ "calls": {
+  "rpc": 19,
+  "api": 20
+ },
+ "rows": [
+  {
+   "position": "2VD8EJjTEwL69zW5JjeYFucGUSDgEXyB23gWWHdfvBF6",
+   "kinds": {
+    "4jKSvXDBtpbSaNd1sUH3ThC5ecmxyUMTx3SaMr9FrR6a1VFoCmdVwTGydiUG5oBWasU6uxfffXqKWF3s2jWDXgJV": [
+     "claim_fee",
+     "remove"
+    ],
+    "4fpYQW9YvMb3sBVZN9PgBrNgHumjVRiFtJcd4S47wF54qMJHpfjHzt5suyQsMZH4gqnYtJD6pZCkkxc25sVd18yR": [
+     "claim_fee",
+     "remove"
+    ],
+    "41e7gMgd5Xzko6vXHK8ef3eZ9ymMK3YZYRHH6fWfNZdZVTV667qXLpkTk6yCaYCSe2osssuhwC5piveqQ3jn5wpW": [
+     "add"
+    ],
+    "VUCvbNHNSgV4dFz31qu2be4BPT5Gf5EwqfhMyGSb1ERfR3g1T6cyi5Lx7fXj1N671UteScGcWQRNsFFjKWUAfz8": [
+     "add"
+    ]
+   },
+   "txs": [
+    {
+     "sig": "4jKSvXDBtpbSaNd1sUH3ThC5ecmxyUMTx3SaMr9FrR6a1VFoCmdVwTGydiUG5oBWasU6uxfffXqKWF3s2jWDXgJV",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 5.6983e-05,
+     "rent": 0,
+     "positions": [
+      "2VD8EJjTEwL69zW5JjeYFucGUSDgEXyB23gWWHdfvBF6"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "4fpYQW9YvMb3sBVZN9PgBrNgHumjVRiFtJcd4S47wF54qMJHpfjHzt5suyQsMZH4gqnYtJD6pZCkkxc25sVd18yR",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "2VD8EJjTEwL69zW5JjeYFucGUSDgEXyB23gWWHdfvBF6"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "41e7gMgd5Xzko6vXHK8ef3eZ9ymMK3YZYRHH6fWfNZdZVTV667qXLpkTk6yCaYCSe2osssuhwC5piveqQ3jn5wpW",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "2VD8EJjTEwL69zW5JjeYFucGUSDgEXyB23gWWHdfvBF6"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "VUCvbNHNSgV4dFz31qu2be4BPT5Gf5EwqfhMyGSb1ERfR3g1T6cyi5Lx7fXj1N671UteScGcWQRNsFFjKWUAfz8",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "2VD8EJjTEwL69zW5JjeYFucGUSDgEXyB23gWWHdfvBF6"
+     ],
+     "created": {}
+    }
+   ]
+  },
+  {
+   "position": "4E8GuuGEdiBvfiXtjEKq6EUuZ7k9AuLWxhacbUWzQwpR",
+   "kinds": {
+    "2WvubH6oni2yH1Vx1TceCDHus8kFtHdcWRqsRE6Psp7HKXvDYhHngTeC4M5wsDKRuXdPFmheLTtDCD7V49CH5iKn": [
+     "claim_fee",
+     "remove"
+    ],
+    "4VQ49jr1rh7WsHwCaj971D4Zp7bepBKx54DrS5BAhJ7A4znbibxEXwCuiHDpFa5Lghzom9PQ7GQVeFhFio2z3zxF": [
+     "claim_fee",
+     "remove"
+    ],
+    "SdqkXwJcawxM3SvU4RqbpRp2yTrX8qMKMYcvrFYh1ubn95S2RAkEUzRpuJSiNLh2uTXs768DFFnC1YWMh5n4yVB": [
+     "add"
+    ],
+    "5csQBNLGQdiMmQxWCTEhYoEXV962vtJJf111EEG6SMSRr4154kJhmhQTyVeNmZxCMvBnMYeKHTE7SVQxTK9CWKu1": [
+     "add"
+    ]
+   },
+   "txs": [
+    {
+     "sig": "2WvubH6oni2yH1Vx1TceCDHus8kFtHdcWRqsRE6Psp7HKXvDYhHngTeC4M5wsDKRuXdPFmheLTtDCD7V49CH5iKn",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "4E8GuuGEdiBvfiXtjEKq6EUuZ7k9AuLWxhacbUWzQwpR"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "4VQ49jr1rh7WsHwCaj971D4Zp7bepBKx54DrS5BAhJ7A4znbibxEXwCuiHDpFa5Lghzom9PQ7GQVeFhFio2z3zxF",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "4E8GuuGEdiBvfiXtjEKq6EUuZ7k9AuLWxhacbUWzQwpR"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "SdqkXwJcawxM3SvU4RqbpRp2yTrX8qMKMYcvrFYh1ubn95S2RAkEUzRpuJSiNLh2uTXs768DFFnC1YWMh5n4yVB",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "4E8GuuGEdiBvfiXtjEKq6EUuZ7k9AuLWxhacbUWzQwpR"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "5csQBNLGQdiMmQxWCTEhYoEXV962vtJJf111EEG6SMSRr4154kJhmhQTyVeNmZxCMvBnMYeKHTE7SVQxTK9CWKu1",
+     "signatures": 1,
+     "fee": 5e-06,
+     "tip": 1e-05,
+     "rent": 0,
+     "positions": [
+      "4E8GuuGEdiBvfiXtjEKq6EUuZ7k9AuLWxhacbUWzQwpR"
+     ],
+     "created": {}
+    }
+   ]
+  },
+  {
+   "position": "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC",
+   "kinds": {
+    "ScQvCQP3EwgPdtffFdxQAjNG5Txg8qPuKbqnYc9ttGRHi5MsP1tXnbSdraGVsPM6kjrFMWUmEarjNAud9PDjEhK": [
+     "claim_fee",
+     "remove"
+    ],
+    "3KTYwnVdv4oKznKFc6xyAJ5ijmwtfadvTyWLnhVHoycueWSpDb3qwt8Q7Ru9CHrxVwXzbFZt7we3HFXfrjVoszDW": [
+     "claim_fee",
+     "remove"
+    ],
+    "3N1Ac99Dpt82r63LmomJTUxRzaFzmSKNwFAeJiYtVC8SqPvMqrtHfH6pMWxYuVKzKbAvZCAASVVETFvGnvZ7nbEf": [
+     "add"
+    ],
+    "5zA1LuQtWxgiSHTyu1b8Dwqiyw6HoEjjhFgdduBcSNJkq18QZcbCMLiXPCESUomAiMTvBcsBggLgrbDyoswK74Um": [
+     "add"
+    ],
+    "2HXxHdZK8wRsgD7VEwmYb5KkQbZsj3FyhGAaMJ5jqhXWeFGntvbEVbcPapVmL1Bp6Lir1XNDgFGxgLvWcbr7KhW2": [
+     "add"
+    ],
+    "3nHwxiFE4vFA6CpnvSMifRDvKAEbXMssuF9yWWGEcL17p9MecGUT6STtSdf2HRpr4EcagTdS1zw1Han7kGD1RG7F": [
+     "add"
+    ],
+    "65Q2rctERoMSkdrBvTKEzHgHLyuCMmDc6MxYsk5AccbJYCgWfMYXTkWZoqJvKhJ7vXhJSefoAYRBkwEzjAgXXkpi": [
+     "add"
+    ]
+   },
+   "txs": [
+    {
+     "sig": "ScQvCQP3EwgPdtffFdxQAjNG5Txg8qPuKbqnYc9ttGRHi5MsP1tXnbSdraGVsPM6kjrFMWUmEarjNAud9PDjEhK",
+     "signatures": 1,
+     "fee": 2.9129e-05,
+     "tip": 7.238e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "3KTYwnVdv4oKznKFc6xyAJ5ijmwtfadvTyWLnhVHoycueWSpDb3qwt8Q7Ru9CHrxVwXzbFZt7we3HFXfrjVoszDW",
+     "signatures": 1,
+     "fee": 4.5149e-05,
+     "tip": 1.2044e-05,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "3N1Ac99Dpt82r63LmomJTUxRzaFzmSKNwFAeJiYtVC8SqPvMqrtHfH6pMWxYuVKzKbAvZCAASVVETFvGnvZ7nbEf",
+     "signatures": 1,
+     "fee": 1.7162e-05,
+     "tip": 3.648e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "5zA1LuQtWxgiSHTyu1b8Dwqiyw6HoEjjhFgdduBcSNJkq18QZcbCMLiXPCESUomAiMTvBcsBggLgrbDyoswK74Um",
+     "signatures": 1,
+     "fee": 1.4923e-05,
+     "tip": 2.976e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "2HXxHdZK8wRsgD7VEwmYb5KkQbZsj3FyhGAaMJ5jqhXWeFGntvbEVbcPapVmL1Bp6Lir1XNDgFGxgLvWcbr7KhW2",
+     "signatures": 1,
+     "fee": 2.5626e-05,
+     "tip": 6.187e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "3nHwxiFE4vFA6CpnvSMifRDvKAEbXMssuF9yWWGEcL17p9MecGUT6STtSdf2HRpr4EcagTdS1zw1Han7kGD1RG7F",
+     "signatures": 1,
+     "fee": 1.1031e-05,
+     "tip": 1.809e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "65Q2rctERoMSkdrBvTKEzHgHLyuCMmDc6MxYsk5AccbJYCgWfMYXTkWZoqJvKhJ7vXhJSefoAYRBkwEzjAgXXkpi",
+     "signatures": 2,
+     "fee": 3.5699e-05,
+     "tip": 7.709e-06,
+     "rent": 0,
+     "positions": [
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC"
+     ],
+     "created": {
+      "4mUGc996ZT19yWYaAjcPPggXkje3y1fc2MvWZAAqfCGC": 0.04189984
+     }
+    }
+   ]
+  },
+  {
+   "position": "NQaLcC2Us4ZVCjmwpBn2QNiabCgTJ4wNpuNNxGhRMni",
+   "kinds": {
+    "3C3WrgQa4scpKn1pp6NZcmyYEWxiBV816FgTnwif4YY8yj6SGVzx6TG6e38xbnd1sLArp6RPyue9nebPLYfoit7v": [
+     "claim_fee",
+     "remove",
+     "claim_fee",
+     "remove"
+    ],
+    "5B7VkZzxHH4oi27gKGPYLy9RrEyHRZrbu7RhQh7se6yuM7fCct4Yk31LXBbSGFUdAvECwDi9vd12v4zNS7KZCr1p": [
+     "add",
+     "add"
+    ]
+   },
+   "txs": [
+    {
+     "sig": "3C3WrgQa4scpKn1pp6NZcmyYEWxiBV816FgTnwif4YY8yj6SGVzx6TG6e38xbnd1sLArp6RPyue9nebPLYfoit7v",
+     "signatures": 1,
+     "fee": 5.9516e-05,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "NQaLcC2Us4ZVCjmwpBn2QNiabCgTJ4wNpuNNxGhRMni"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "5B7VkZzxHH4oi27gKGPYLy9RrEyHRZrbu7RhQh7se6yuM7fCct4Yk31LXBbSGFUdAvECwDi9vd12v4zNS7KZCr1p",
+     "signatures": 2,
+     "fee": 7.2295e-05,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "NQaLcC2Us4ZVCjmwpBn2QNiabCgTJ4wNpuNNxGhRMni"
+     ],
+     "created": {
+      "NQaLcC2Us4ZVCjmwpBn2QNiabCgTJ4wNpuNNxGhRMni": 0.0424688
+     }
+    }
+   ]
+  },
+  {
+   "position": "4Y9zqR6yj1qt8j2C3rJEPd1HjcTQFA6KDADMJ6cTXYjN",
+   "kinds": {
+    "3nsLKyqcKucdQLBYgPwMJRP4UEWPk4a2GQno5CtDGrSnVzhFWpqM6dSddwaYby8BMxgkc65BxeZWFS9pmadmepcv": [
+     "claim_fee",
+     "remove"
+    ],
+    "21DERfQzNcMzG6iUzgKxxjHpefDeHo4UA48oGxkExJLbuPgknkXfMB4qrFb3dz4jW48sktPP66fTUCWPngpCJCLv": [
+     "add"
+    ]
+   },
+   "txs": [
+    {
+     "sig": "3nsLKyqcKucdQLBYgPwMJRP4UEWPk4a2GQno5CtDGrSnVzhFWpqM6dSddwaYby8BMxgkc65BxeZWFS9pmadmepcv",
+     "signatures": 1,
+     "fee": 2.0785e-05,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "4Y9zqR6yj1qt8j2C3rJEPd1HjcTQFA6KDADMJ6cTXYjN"
+     ],
+     "created": {}
+    },
+    {
+     "sig": "21DERfQzNcMzG6iUzgKxxjHpefDeHo4UA48oGxkExJLbuPgknkXfMB4qrFb3dz4jW48sktPP66fTUCWPngpCJCLv",
+     "signatures": 2,
+     "fee": 3.0797e-05,
+     "tip": 0.0,
+     "rent": 0,
+     "positions": [
+      "4Y9zqR6yj1qt8j2C3rJEPd1HjcTQFA6KDADMJ6cTXYjN"
+     ],
+     "created": {
+      "4Y9zqR6yj1qt8j2C3rJEPd1HjcTQFA6KDADMJ6cTXYjN": 0.04189984
+     }
+    }
+   ]
+  }
+ ]
+}
