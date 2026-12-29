@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools.meteora import exit_cost as x
+from tools.meteora import exit_cost as x, lp_realized
 from tools.meteora.lp_realized import NOV, SOL
 
 
@@ -13,6 +13,11 @@ def pos(pnl=0.0, fees=0.0, dep=10.0, opened=NOV + 10, minutes=10, f=1.0, w=1.0, 
 
 
 class ExitCost(unittest.TestCase):
+    def setUp(self):   # menos reamostragens: os testes não dependem da precisão do intervalo
+        p = mock.patch.object(lp_realized, "BOOT", 200)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_price_and_cap(self):
         lost = pos(pnl=-1, fees=1)                      # preço tirou 2 de 10: no máximo 8 voltaram em memecoin
         self.assertAlmostEqual(x.price(lost), -.2)
@@ -68,6 +73,11 @@ def fresh(**k):
 
 
 class PartTwo(unittest.TestCase):
+    def setUp(self):   # menos reamostragens: os testes não dependem da precisão do intervalo
+        p = mock.patch.object(lp_realized, "BOOT", 200)
+        p.start()
+        self.addCleanup(p.stop)
+
     def test_record_both_orientations(self):
         for side in (False, True):
             r = x.record(page(side), raw(sol_x=side), "P")

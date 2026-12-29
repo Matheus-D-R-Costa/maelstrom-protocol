@@ -6,6 +6,8 @@ O fundador questionou esperar até 19–21/01, já que quase todas as posições
 
 Só foram usados dados já salvos: 19% das carteiras de novembro já tinham aparecido em outubro; as criações elegíveis caíram de 120 para 34 por mil blocos, o que levou a amostra a 15 mil blocos; e o cenário de venda duro, na amostra antiga, dá +0,07% com intervalo que inclui zero. Nenhuma consulta foi feita.
 
+**Plano aprovado (mesmo dia):** o fundador concordou com os quatro pontos e autorizou "publicar o script e os testes, validar a leitura do custo de rede em até 20 transações de outubro ou novembro e, passando na validação, tocar a coleta de dezembro (01/12 a 21/12) até o relatório final com commit e push". Permitiu subir o teto de tráfego: 15 mil blocos dariam cerca de 13,8 GB, perto demais dos 15 GB, e o teto passou a 20 GB. Script e testes publicados antes da primeira consulta.
+
 ## Plano do Passo 2B na Meteora (D-042, 2026-12-29)
 
 Depois do SEGUE da [D-041](DECISIONS.md), o fundador concordou que o próximo teste é medir quanto volta em memecoin e descontar a venda. Escreveu: "Pode escrever e publicar o plano do Passo 2B no repositório (sem rodar o offline nem a coleta ainda) para eu revisar, com essa regra principal (0,005 SOL/posição + venda a 1%, e 0,5%/2% informativos; nenhum recorte reverte um PARAR)." Pediu o retorno líquido e a fração em memecoin em cada recorte, e a checagem de colisão dos endereços cortados no registro de consultas. Ver o [plano](plans/2026-12-29-meteora-custo-de-venda.md).

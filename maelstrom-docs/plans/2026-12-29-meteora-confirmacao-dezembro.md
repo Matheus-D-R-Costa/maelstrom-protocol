@@ -1,6 +1,8 @@
 # LP só com SOL na Meteora: o ganho se repete em dezembro? (D-043, confirmação)
 
-**Status:** escrito a pedido do fundador em 2026-12-29 e **aguardando revisão**. Nenhuma coleta foi autorizada. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-29**, da validação ao relatório final. O teto de tráfego subiu de 15 para 20 GB antes de qualquer consulta. v5b, v6 e gravador intocados.
+
+**Script:** [`confirm.py`](../../tools/meteora/confirm.py), com [testes](../../tools/meteora/test_confirm.py), publicado antes da primeira consulta.
 
 **Pergunta:** os +0,15% líquidos por SOL depositado do [Passo 2B](../raw/processed/2026-12-29-meteora-custo-de-venda-report.md) se repetem em datas novas, com carteiras nunca lidas e com o custo de rede medido?
 
@@ -81,7 +83,7 @@ Todos já líquidos, com intervalo de 95% e fração em memecoin.
 ## Limites de coleta
 | Fonte | Teto | Ritmo |
 |---|---|---|
-| **RPC da Solana** | 18 mil consultas e 15 GB, com blocos e transações | 1 conexão, 1 consulta a cada 3 s |
+| **RPC da Solana** | 18 mil consultas e 20 GB, com blocos e transações | 1 conexão, 1 consulta a cada 3 s |
 | **Meteora** | 22 mil consultas | até 3 por segundo |
 
 - **Tempo:** cerca de 12,5 horas de blocos, com as carteiras em paralelo, mais cerca de 2 horas de transações. Máximo de 20 horas somadas, com retomada.

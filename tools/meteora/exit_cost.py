@@ -149,6 +149,13 @@ def collect(old: Path, new: Path) -> None:
 
 
 # --- Parte 2: veredito ---
+def excess(n: dict[str, Any]) -> float:
+    """SOL a mais quando o preço implícito da memecoin sacada passa do limite da faixa, com 5% de tolerância."""
+    edge = n["hi"] if n["withdraw_sol"] > 0 else n["lo"]
+    over = n["withdraw_meme_sol"] - edge * n["withdraw_meme_amount"]
+    return over if n["withdraw_meme_sol"] > SLACK * edge * n["withdraw_meme_amount"] else 0.0
+
+
 def join(by: By, fresh: dict[str, dict[str, Any]], fees: dict[str, Any]) -> tuple[By, list[dict[str, Any]]]:
     """Posições de ontem com a memecoin relida, e as que sumiram ou vieram diferentes. O resultado é sempre o de ontem."""
     out, lost = {}, []
@@ -160,10 +167,8 @@ def join(by: By, fresh: dict[str, dict[str, Any]], fees: dict[str, Any]) -> tupl
             if not same:
                 lost.append(p)
                 continue
-            edge = n["hi"] if n["withdraw_sol"] > 0 else n["lo"]
-            high = n["withdraw_meme_sol"] > SLACK * edge * n["withdraw_meme_amount"]
             out[o].append(p | {"meme": n["withdraw_meme_sol"] + n["fees_meme_sol"] + n["left_meme_sol"], "fees_meme": n["fees_meme_sol"],
-                               "excess": n["withdraw_meme_sol"] - edge * n["withdraw_meme_amount"] if high else 0.0, "base_fee": fees.get(n["pool"])})
+                               "excess": excess(n), "base_fee": fees.get(n["pool"])})
     return out, lost
 
 
