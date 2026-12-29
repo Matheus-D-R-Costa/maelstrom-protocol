@@ -1,0 +1,331 @@
+{
+ "stop": false,
+ "price_gain_over_1pct": {
+  "positions": 6.931569887649076e-05,
+  "deposits": 0.0002319560794497769
+ },
+ "price_gain_over_flat": {
+  "positions": 0.03264680213431113,
+  "deposits": 0.02952772091024724
+ },
+ "price_loss": {
+  "positions": 0.7576480786437719,
+  "deposits": 0.7731361177043162
+ },
+ "price_loss_over_flat": {
+  "positions": 0.41031059820823496,
+  "deposits": 0.4061308072073269
+ },
+ "f_meme_cap_without_fees": 0.3958520603606086,
+ "network_only": {
+  "wallets": 364,
+  "positions": 78229,
+  "return": 0.0020043723963464617,
+  "ci95": [
+   0.0010792664809159058,
+   0.0031959347699200315
+  ],
+  "status": "no azul"
+ },
+ "return_if_f_meme_at_cap": {
+  "0.5%": 2.5112094543418544e-05,
+  "1.0%": -0.0019541482072596246,
+  "2.0%": -0.005912668810865711
+ },
+ "size_all": {
+  "1-5": {
+   "wallets": 343,
+   "positions": 48260,
+   "return": 0.00012238107338799695,
+   "ci95": [
+    -0.0008373862197612699,
+    0.0010704920661862153
+   ],
+   "status": "não está no azul"
+  },
+  "5-20": {
+   "wallets": 244,
+   "positions": 20322,
+   "return": 0.0018585941420667142,
+   "ci95": [
+    0.0002838544980539469,
+    0.0034114254809591796
+   ],
+   "status": "no azul"
+  },
+  "20-50": {
+   "wallets": 92,
+   "positions": 7549,
+   "return": 0.0031403059413511792,
+   "ci95": [
+    0.0004231110874167484,
+    0.006787895051749405
+   ],
+   "status": "no azul"
+  },
+  "50-200": {
+   "wallets": 43,
+   "positions": 2075,
+   "return": 0.0022259868177401778,
+   "ci95": [
+    0.0010492477674271597,
+    0.004682680660756431
+   ],
+   "status": "no azul"
+  },
+  ">200": {
+   "wallets": 4,
+   "positions": 20,
+   "return": 0.011619253779936113,
+   "ci95": [
+    0.0026792035121553,
+    0.017654463572020964
+   ],
+   "status": "amostra insuficiente"
+  }
+ },
+ "size_G2_november": {
+  "1-5": {
+   "wallets": 164,
+   "positions": 9577,
+   "return": -0.0002694099115601166,
+   "ci95": [
+    -0.0018056759766758837,
+    0.001533921360944556
+   ],
+   "status": "não está no azul"
+  },
+  "5-20": {
+   "wallets": 116,
+   "positions": 4543,
+   "return": 0.0037373014866175815,
+   "ci95": [
+    0.001414139429762286,
+    0.006193127221786683
+   ],
+   "status": "no azul"
+  },
+  "20-50": {
+   "wallets": 47,
+   "positions": 1458,
+   "return": 0.008752359852347243,
+   "ci95": [
+    0.0017974089607791777,
+    0.022746882301450527
+   ],
+   "status": "no azul"
+  },
+  "50-200": {
+   "wallets": 20,
+   "positions": 669,
+   "return": 0.0020010753814493952,
+   "ci95": [
+    0.0007501805336261648,
+    0.0039282863410194276
+   ],
+   "status": "amostra insuficiente"
+  },
+  ">200": {
+   "wallets": 2,
+   "positions": 10,
+   "return": 0.0026792035121553,
+   "ci95": [
+    0.0006942002408476511,
+    0.0028935536657964454
+   ],
+   "status": "amostra insuficiente"
+  }
+ },
+ "top20_october_in_november": {
+  "wallets": 18,
+  "positions": 1935,
+  "return": 0.0023866595480042155,
+  "ci95": [
+   0.0012360022678051935,
+   0.005530549432695948
+  ],
+  "status": "descritivo"
+ },
+ "top20_profiles": [
+  {
+   "wallet": "8ryctv",
+   "positions_month": 1054.8717948717947,
+   "median_dep": 15.290626620000001,
+   "median_minutes": 476.1166666666667,
+   "median_depth": 0.7774269593872039,
+   "sol_month": 305.8797227671807,
+   "return": 0.015375440442482765
+  },
+  {
+   "wallet": "28F7nE",
+   "positions_month": 0,
+   "median_dep": null,
+   "median_minutes": null,
+   "median_depth": null,
+   "sol_month": 0,
+   "return": null
+  },
+  {
+   "wallet": "Ckhj7x",
+   "positions_month": 1224.1025641025642,
+   "median_dep": 19.999996799999998,
+   "median_minutes": 3.5,
+   "median_depth": 0.6517153140052976,
+   "sol_month": 161.3844052013091,
+   "return": 0.005676400211643805
+  },
+  {
+   "wallet": "gh7gW8",
+   "positions_month": 555.6666666666667,
+   "median_dep": 124.99999815600003,
+   "median_minutes": 171.65,
+   "median_depth": 0.5875249029971422,
+   "sol_month": 269.1661797192703,
+   "return": 0.0039831428045420236
+  },
+  {
+   "wallet": "5Emv7U",
+   "positions_month": 296.61538461538464,
+   "median_dep": 9.999999928,
+   "median_minutes": 1.6333333333333333,
+   "median_depth": 0.49670199491054123,
+   "sol_month": -27.080353910883222,
+   "return": -0.010056908886649292
+  },
+  {
+   "wallet": "vvr9Pc",
+   "positions_month": 468.4358974358974,
+   "median_dep": 2.99999994,
+   "median_minutes": 1.9666666666666666,
+   "median_depth": 0.49166901485964676,
+   "sol_month": 5.2244363645578025,
+   "return": 0.004117635672889273
+  },
+  {
+   "wallet": "Gj6bcB",
+   "positions_month": 89.12820512820512,
+   "median_dep": 14.999999964,
+   "median_minutes": 19.0,
+   "median_depth": 0.7735422865816249,
+   "sol_month": -3.425358999018147,
+   "return": -0.0022191606482316944
+  },
+  {
+   "wallet": "39ghSr",
+   "positions_month": 345.3333333333333,
+   "median_dep": 8.923968848,
+   "median_minutes": 5.133333333333334,
+   "median_depth": 0.49670199491054134,
+   "sol_month": 1.209637963279593,
+   "return": 0.00034185222837727425
+  },
+  {
+   "wallet": "ALfQF6",
+   "positions_month": 1807.6923076923078,
+   "median_dep": 4.999999707999999,
+   "median_minutes": 6.133333333333334,
+   "median_depth": 0.49670199491054134,
+   "sol_month": -21.801266805656734,
+   "return": -0.0025798493841791116
+  },
+  {
+   "wallet": "36yD3U",
+   "positions_month": 1215.5641025641025,
+   "median_dep": 5.009989762,
+   "median_minutes": 149.98333333333332,
+   "median_depth": 0.749972385878205,
+   "sol_month": 28.08302845390974,
+   "return": 0.0029997683833683383
+  },
+  {
+   "wallet": "4MGLdf",
+   "positions_month": 438.3846153846154,
+   "median_dep": 36.199999644,
+   "median_minutes": 526.8666666666667,
+   "median_depth": 0.9447311753115121,
+   "sol_month": 51.431140914617245,
+   "return": 0.0020045195980787226
+  },
+  {
+   "wallet": "2g9bUU",
+   "positions_month": 868.4615384615385,
+   "median_dep": 4.999999676,
+   "median_minutes": 3.216666666666667,
+   "median_depth": 0.6302887876708811,
+   "sol_month": 12.334013565953114,
+   "return": 0.0024426412634568264
+  },
+  {
+   "wallet": "BzNC9F",
+   "positions_month": 1276.974358974359,
+   "median_dep": 3.7199968900000004,
+   "median_minutes": 27.033333333333335,
+   "median_depth": 0.49670199491054134,
+   "sol_month": 34.1593059631847,
+   "return": 0.006879272187647049
+  },
+  {
+   "wallet": "2BqTvk",
+   "positions_month": 2666.666666666667,
+   "median_dep": 58.280382556,
+   "median_minutes": 5.083333333333333,
+   "median_depth": 0.7145652114898802,
+   "sol_month": 217.2939832401635,
+   "return": 0.0014236546067122602
+  },
+  {
+   "wallet": "3cRDkE",
+   "positions_month": 589.1282051282051,
+   "median_dep": 3.2183347529999997,
+   "median_minutes": 43.13333333333333,
+   "median_depth": 0.5016851434757834,
+   "sol_month": -13.054697232969598,
+   "return": -0.005754698698396305
+  },
+  {
+   "wallet": "ACQTiY",
+   "positions_month": 1038.3076923076922,
+   "median_dep": 4.844656022,
+   "median_minutes": 123.85,
+   "median_depth": 0.5000417877129129,
+   "sol_month": 50.39716919210362,
+   "return": 0.006378540216870924
+  },
+  {
+   "wallet": "FehDPJ",
+   "positions_month": 312.5128205128205,
+   "median_dep": 27.999999965,
+   "median_minutes": 21.683333333333334,
+   "median_depth": 0.496701994910541,
+   "sol_month": 42.13369610406042,
+   "return": 0.005873446658152905
+  },
+  {
+   "wallet": "9nfR7n",
+   "positions_month": 466.6666666666667,
+   "median_dep": 9.999999967,
+   "median_minutes": 50.7,
+   "median_depth": 0.4440458879028629,
+   "sol_month": 9.015160689681094,
+   "return": 0.0019641970441527717
+  },
+  {
+   "wallet": "5gjCD1",
+   "positions_month": 0,
+   "median_dep": null,
+   "median_minutes": null,
+   "median_depth": null,
+   "sol_month": 0,
+   "return": null
+  },
+  {
+   "wallet": "96cA8A",
+   "positions_month": 405.38461538461536,
+   "median_dep": 4.49999988,
+   "median_minutes": 161.6,
+   "median_depth": 0.5288128120412801,
+   "sol_month": 11.304230309871926,
+   "return": 0.004864539981106454
+  }
+ ]
+}
