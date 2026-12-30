@@ -1,6 +1,6 @@
 # LP na Meteora com short em perpétuo: a porta de tamanho (D-047)
 
-**Status:** **aprovado pelo fundador em 2026-12-30**, com os quatro pontos de revisão, até o relatório final. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, com os quatro pontos de revisão, até o relatório final. **Concluído no mesmo dia: PARAR nos quatro grupos**; ver o [relatório](../raw/processed/2026-12-30-meteora-short-tamanho-report.md). Dezembro, janeiro, v5b, v6 e gravador intocados.
 
 **Script:** [`perp_size.py`](../../tools/meteora/perp_size.py), com [testes](../../tools/meteora/test_perp_size.py), publicado antes da primeira consulta. Detalhes fixados nele:
 - o símbolo ignora maiúsculas e um `$` inicial (`$WIF` = `WIF`); o preço continua separando as cópias;

@@ -1,0 +1,609 @@
+{
+ "verdicts": {
+  "A": "PARAR",
+  "B": "PARAR",
+  "C": "PARAR",
+  "D": "PARAR"
+ },
+ "groups": {
+  "A": {
+   "verdict": "PARAR",
+   "needed": 18407.729781547623,
+   "fees_november": 10.865000865043395,
+   "fees_all_coins": 2840751.508024132,
+   "fees_share": 3.8246924570324296e-06,
+   "deposits_share": 0.0003174230955180796,
+   "income": 1.0865000865043395,
+   "coins": 529,
+   "coins_with_perp": 5,
+   "usdc_deposits_share": 0.0,
+   "by_asset": {
+    "WLFI": 9.637994849716739,
+    "MET": 0.9682891752159446,
+    "PUMP": 0.2541613274556174,
+    "JUP": 0.0045555126550952865,
+    "kBONK": 0.0
+   }
+  },
+  "B": {
+   "verdict": "PARAR",
+   "needed": 0.49236980730509017,
+   "needed_if_fees_are_net": 0.43706193559439155,
+   "coverage": 1.0,
+   "pools": 26,
+   "assets": 1,
+   "tvl": 8751054.275059538,
+   "fees_november": 406198.74946164753,
+   "income": 40619.87494616475,
+   "liquidity": 875105.4275059542,
+   "capital": 1166807.2366746056,
+   "monthly_return_needed": 0.017140791873214545,
+   "without_top_asset": {
+    "asset": "SOL",
+    "needed": null
+   },
+   "without_top_pool": {
+    "pool": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "needed": 0.9752547048615612
+   },
+   "last_24h_over_november_day": 0.6827785250148894,
+   "by_asset": {
+    "SOL": {
+     "fees": 406198.7494616475,
+     "pools": 26,
+     "tvl": 8751054.275059542,
+     "share": 0.1,
+     "oi": 292956511.7065799,
+     "perp_volume": 100406735.48162001,
+     "income": 40619.87494616475
+    }
+   }
+  },
+  "C": {
+   "verdict": "PARAR",
+   "needed": 0.6937656662126155,
+   "needed_if_fees_are_net": 0.6176597310072474,
+   "coverage": 1.0,
+   "pools": 59,
+   "assets": 24,
+   "tvl": 23103936.426140405,
+   "fees_november": 334542.71421590267,
+   "income": 28828.17783298991,
+   "liquidity": 1329191.6778820744,
+   "capital": 1772255.5705094326,
+   "monthly_return_needed": 0.011285054104386889,
+   "without_top_asset": {
+    "asset": "HYPE",
+    "needed": 0.8919814534527185
+   },
+   "without_top_pool": {
+    "pool": "ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB",
+    "needed": 0.8637022758408595
+   },
+   "last_24h_over_november_day": 0.9489093007234826,
+   "by_asset": {
+    "HYPE": {
+     "fees": 64061.869691853135,
+     "pools": 3,
+     "tvl": 1606394.0882981773,
+     "share": 0.1,
+     "oi": 1226972247.3011384,
+     "perp_volume": 522798460.68671966,
+     "income": 6406.1869691853135
+    },
+    "TRUMP": {
+     "fees": 93580.93882922755,
+     "pools": 3,
+     "tvl": 7248523.961214732,
+     "share": 0.060498139974902,
+     "oi": 8770444.344339998,
+     "perp_volume": 633734.3584050002,
+     "income": 5661.47273627335
+    },
+    "MET": {
+     "fees": 44903.00964496908,
+     "pools": 9,
+     "tvl": 553458.0054439801,
+     "share": 0.1,
+     "oi": 1379128.62486,
+     "perp_volume": 461890.9067599998,
+     "income": 4490.300964496909
+    },
+    "BTC": {
+     "fees": 29170.853439979703,
+     "pools": 8,
+     "tvl": 1762277.2423319241,
+     "share": 0.1,
+     "oi": 2633680747.229765,
+     "perp_volume": 2165379041.3372655,
+     "income": 2917.0853439979705
+    },
+    "ZEC": {
+     "fees": 22129.996415433092,
+     "pools": 3,
+     "tvl": 468287.43721307133,
+     "share": 0.1,
+     "oi": 383481503.0749998,
+     "perp_volume": 571173160.2794013,
+     "income": 2212.9996415433093
+    },
+    "XMR": {
+     "fees": 19240.867219306987,
+     "pools": 2,
+     "tvl": 218953.6461984546,
+     "share": 0.1,
+     "oi": 54682208.88624,
+     "perp_volume": 17867830.459599994,
+     "income": 1924.0867219306988
+    },
+    "PUMP": {
+     "fees": 17182.43651508264,
+     "pools": 2,
+     "tvl": 1242980.7564907141,
+     "share": 0.1,
+     "oi": 77119991.932282,
+     "perp_volume": 52565354.05757697,
+     "income": 1718.2436515082643
+    },
+    "JUP": {
+     "fees": 11175.932881011626,
+     "pools": 6,
+     "tvl": 323217.3227463466,
+     "share": 0.1,
+     "oi": 6773625.9552,
+     "perp_volume": 1213010.1727800006,
+     "income": 1117.5932881011627
+    },
+    "kBONK": {
+     "fees": 9856.176485922173,
+     "pools": 1,
+     "tvl": 153351.30365114508,
+     "share": 0.1,
+     "oi": 1655063.631122,
+     "perp_volume": 673055.5346760005,
+     "income": 985.6176485922174
+    },
+    "PENGU": {
+     "fees": 5205.554460904684,
+     "pools": 3,
+     "tvl": 1467361.6873364297,
+     "share": 0.08318452693934503,
+     "oi": 2441235.7562,
+     "perp_volume": 2607296.269233999,
+     "income": 433.02158528735333
+    },
+    "UNI": {
+     "fees": 2741.5898680905566,
+     "pools": 1,
+     "tvl": 13174.081308873028,
+     "share": 0.1,
+     "oi": 19397435.948799998,
+     "perp_volume": 6626875.763370002,
+     "income": 274.15898680905565
+    },
+    "VVV": {
+     "fees": 2399.489724741557,
+     "pools": 1,
+     "tvl": 14125.71359976074,
+     "share": 0.1,
+     "oi": 77278442.44285198,
+     "perp_volume": 22367526.103199977,
+     "income": 239.9489724741557
+    },
+    "STRK": {
+     "fees": 1540.9915655529148,
+     "pools": 1,
+     "tvl": 180653.2564496524,
+     "share": 0.1,
+     "oi": 23684950.07100601,
+     "perp_volume": 32804930.49570499,
+     "income": 154.0991565552915
+    },
+    "BNB": {
+     "fees": 1002.3886849115237,
+     "pools": 1,
+     "tvl": 55935.45262283646,
+     "share": 0.1,
+     "oi": 19260305.19675,
+     "perp_volume": 2540386.031029999,
+     "income": 100.23886849115237
+    },
+    "JTO": {
+     "fees": 763.8464440101664,
+     "pools": 1,
+     "tvl": 24169.361146083924,
+     "share": 0.1,
+     "oi": 961881.5057000001,
+     "perp_volume": 141014.62872,
+     "income": 76.38464440101664
+    },
+    "MELANIA": {
+     "fees": 8998.851256971207,
+     "pools": 1,
+     "tvl": 6477516.401952956,
+     "share": 0.006443062141520318,
+     "oi": 834700.81401,
+     "perp_volume": 58695.564123,
+     "income": 57.980157850963714
+    },
+    "USELESS": {
+     "fees": 283.9179379065682,
+     "pools": 2,
+     "tvl": 30568.022049866024,
+     "share": 0.1,
+     "oi": 6036608.74916,
+     "perp_volume": 1345984.81726,
+     "income": 28.391793790656823
+    },
+    "WIF": {
+     "fees": 211.66872662251726,
+     "pools": 1,
+     "tvl": 13717.360316096376,
+     "share": 0.1,
+     "oi": 1330816.92821,
+     "perp_volume": 1979810.5878000003,
+     "income": 21.166872662251727
+    },
+    "VIRTUAL": {
+     "fees": 48.937551365846865,
+     "pools": 1,
+     "tvl": 58507.48232310045,
+     "share": 0.1,
+     "oi": 1833976.39402,
+     "perp_volume": 653877.9038580001,
+     "income": 4.893755136584687
+    },
+    "ETH": {
+     "fees": 41.42510988990157,
+     "pools": 2,
+     "tvl": 56641.85859820489,
+     "share": 0.1,
+     "oi": 1017688815.91488,
+     "perp_volume": 535553992.97896016,
+     "income": 4.142510988990157
+    },
+    "FARTCOIN": {
+     "fees": 1.5594361180189344,
+     "pools": 2,
+     "tvl": 71371.42869921584,
+     "share": 0.1,
+     "oi": 6141453.304284,
+     "perp_volume": 973675.7030249999,
+     "income": 0.15594361180189345
+    },
+    "ZORA": {
+     "fees": 0.41232603121124645,
+     "pools": 2,
+     "tvl": 787290.0146725449,
+     "share": 0.01847882709937708,
+     "oi": 290963.921164,
+     "perp_volume": 22633.801385,
+     "income": 0.00761930143932498
+    },
+    "SPX": {
+     "fees": 0.0,
+     "pools": 2,
+     "tvl": 236746.55065812444,
+     "share": 0.1,
+     "oi": 1967095.9980179998,
+     "perp_volume": 368121.9615270002,
+     "income": 0.0
+    },
+    "RENDER": {
+     "fees": 0.0,
+     "pools": 1,
+     "tvl": 38713.990818116545,
+     "share": 0.1,
+     "oi": 1132658.904,
+     "perp_volume": 407743.894213,
+     "income": 0.0
+    }
+   }
+  },
+  "D": {
+   "verdict": "PARAR",
+   "needed": 0.42694048972882903,
+   "needed_if_fees_are_net": 0.38108111408969503,
+   "coverage": 1.0,
+   "pools": 52,
+   "assets": 24,
+   "tvl": 9705394.87681882,
+   "fees_november": 483302.9547603004,
+   "income": 46844.936194041904,
+   "liquidity": 898817.3089087581,
+   "capital": 1198423.0785450109,
+   "monthly_return_needed": 0.01668859717244575,
+   "without_top_asset": {
+    "asset": "HYPE",
+    "needed": 0.6297337905129665
+   },
+   "without_top_pool": {
+    "pool": "81GpCm4d13y8TozYtThabuSCLQN2o3bbrvDogXFPn8sA",
+    "needed": 0.5203694296566568
+   },
+   "last_24h_over_november_day": 1.1246536044706288,
+   "by_asset": {
+    "HYPE": {
+     "fees": 150854.84341047856,
+     "pools": 5,
+     "tvl": 2590684.0738452584,
+     "share": 0.1,
+     "oi": 1226972247.3011384,
+     "perp_volume": 522798460.68671966,
+     "income": 15085.484341047857
+    },
+    "PUMP": {
+     "fees": 54756.16962030168,
+     "pools": 3,
+     "tvl": 1730584.4485172578,
+     "share": 0.1,
+     "oi": 77119991.932282,
+     "perp_volume": 52565354.05757697,
+     "income": 5475.616962030169
+    },
+    "JUP": {
+     "fees": 49102.70543587591,
+     "pools": 6,
+     "tvl": 1623224.873472708,
+     "share": 0.1,
+     "oi": 6773625.9552,
+     "perp_volume": 1213010.1727800006,
+     "income": 4910.270543587591
+    },
+    "BTC": {
+     "fees": 42506.81269380756,
+     "pools": 5,
+     "tvl": 949993.6117800331,
+     "share": 0.1,
+     "oi": 2633680747.229765,
+     "perp_volume": 2165379041.3372655,
+     "income": 4250.681269380756
+    },
+    "ZEC": {
+     "fees": 39805.6571009693,
+     "pools": 3,
+     "tvl": 264699.0434076501,
+     "share": 0.1,
+     "oi": 383481503.0749998,
+     "perp_volume": 571173160.2794013,
+     "income": 3980.56571009693
+    },
+    "MET": {
+     "fees": 46450.62987394929,
+     "pools": 5,
+     "tvl": 1013724.6918488059,
+     "share": 0.06802283874257713,
+     "oi": 1379128.62486,
+     "perp_volume": 461890.9067599998,
+     "income": 3159.7037054067882
+    },
+    "DOGE": {
+     "fees": 28717.356093318376,
+     "pools": 2,
+     "tvl": 134380.21487824677,
+     "share": 0.1,
+     "oi": 16363990.255193999,
+     "perp_volume": 8357701.964973,
+     "income": 2871.7356093318376
+    },
+    "kPEPE": {
+     "fees": 17603.301102337406,
+     "pools": 1,
+     "tvl": 56688.585230951816,
+     "share": 0.1,
+     "oi": 18322860.263096,
+     "perp_volume": 6580441.93283,
+     "income": 1760.3301102337407
+    },
+    "XMR": {
+     "fees": 15547.440036121901,
+     "pools": 1,
+     "tvl": 64769.02349200649,
+     "share": 0.1,
+     "oi": 54682208.88624,
+     "perp_volume": 17867830.459599994,
+     "income": 1554.7440036121902
+    },
+    "USELESS": {
+     "fees": 11927.300378764674,
+     "pools": 3,
+     "tvl": 317834.78198698896,
+     "share": 0.1,
+     "oi": 6036608.74916,
+     "perp_volume": 1345984.81726,
+     "income": 1192.7300378764673
+    },
+    "VVV": {
+     "fees": 6327.439759874789,
+     "pools": 1,
+     "tvl": 33130.663748320985,
+     "share": 0.1,
+     "oi": 77278442.44285198,
+     "perp_volume": 22367526.103199977,
+     "income": 632.743975987479
+    },
+    "WLFI": {
+     "fees": 5025.974240868407,
+     "pools": 1,
+     "tvl": 17588.650583294708,
+     "share": 0.1,
+     "oi": 5049247.84917,
+     "perp_volume": 1689481.460531,
+     "income": 502.5974240868407
+    },
+    "ETH": {
+     "fees": 3318.50368887971,
+     "pools": 2,
+     "tvl": 81753.9951580618,
+     "share": 0.1,
+     "oi": 1017688815.91488,
+     "perp_volume": 535553992.97896016,
+     "income": 331.850368887971
+    },
+    "SKR": {
+     "fees": 2832.8164204424174,
+     "pools": 1,
+     "tvl": 11790.46798556095,
+     "share": 0.1,
+     "oi": 122527.351338,
+     "perp_volume": 281354.1639790001,
+     "income": 283.2816420442418
+    },
+    "GRASS": {
+     "fees": 2324.121897879091,
+     "pools": 2,
+     "tvl": 36450.447049310045,
+     "share": 0.1,
+     "oi": 6490749.1635,
+     "perp_volume": 1545141.301932,
+     "income": 232.41218978790914
+    },
+    "INJ": {
+     "fees": 1717.7158363364151,
+     "pools": 1,
+     "tvl": 21163.461955995914,
+     "share": 0.1,
+     "oi": 2181482.3057999997,
+     "perp_volume": 1161246.2771799997,
+     "income": 171.7715836336415
+    },
+    "RENDER": {
+     "fees": 1573.1470604411797,
+     "pools": 1,
+     "tvl": 30816.997902727097,
+     "share": 0.1,
+     "oi": 1132658.904,
+     "perp_volume": 407743.894213,
+     "income": 157.314706044118
+    },
+    "kBONK": {
+     "fees": 982.0555268002743,
+     "pools": 1,
+     "tvl": 17489.35481704903,
+     "share": 0.1,
+     "oi": 1655063.631122,
+     "perp_volume": 673055.5346760005,
+     "income": 98.20555268002744
+    },
+    "TAO": {
+     "fees": 690.0977029462613,
+     "pools": 1,
+     "tvl": 25983.515374623505,
+     "share": 0.1,
+     "oi": 25827780.406499982,
+     "perp_volume": 90374556.18205003,
+     "income": 69.00977029462614
+    },
+    "STRK": {
+     "fees": 421.66967784500343,
+     "pools": 1,
+     "tvl": 23612.058648698272,
+     "share": 0.1,
+     "oi": 23684950.07100601,
+     "perp_volume": 32804930.49570499,
+     "income": 42.16696778450034
+    },
+    "PENGU": {
+     "fees": 407.19645049681304,
+     "pools": 1,
+     "tvl": 36268.4075552812,
+     "share": 0.1,
+     "oi": 2441235.7562,
+     "perp_volume": 2607296.269233999,
+     "income": 40.719645049681304
+    },
+    "TRUMP": {
+     "fees": 250.89088324337484,
+     "pools": 1,
+     "tvl": 14735.54260329693,
+     "share": 0.1,
+     "oi": 8770444.344339998,
+     "perp_volume": 633734.3584050002,
+     "income": 25.089088324337485
+    },
+    "FARTCOIN": {
+     "fees": 159.10986832202963,
+     "pools": 2,
+     "tvl": 69484.59608225858,
+     "share": 0.1,
+     "oi": 6141453.304284,
+     "perp_volume": 973675.7030249999,
+     "income": 15.910986832202964
+    },
+    "ZORA": {
+     "fees": 0.0,
+     "pools": 2,
+     "tvl": 538543.3688944352,
+     "share": 0.02701397305859637,
+     "oi": 290963.921164,
+     "perp_volume": 22633.801385,
+     "income": 0.0
+    }
+   }
+  }
+ },
+ "checks": {
+  "btc_open_interest": 2633680747.229765,
+  "units_ok": true,
+  "protocol_over_fees": 0.11080146212618977,
+  "unread": 0,
+  "pools_listed": 507,
+  "perps": 177
+ },
+ "matched": {
+  "9gP2kCy3wA1ctvYWQk75guqXuHfrEomqydHLtcTCqiLa": "BNB",
+  "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij": "BTC",
+  "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "BTC",
+  "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R": "DOGE",
+  "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "ETH",
+  "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": "FARTCOIN",
+  "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs": "GRASS",
+  "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g": "HYPE",
+  "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz": "INJ",
+  "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": "JTO",
+  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": "JUP",
+  "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P": "MELANIA",
+  "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL": "MET",
+  "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": "PENGU",
+  "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "PUMP",
+  "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof": "RENDER",
+  "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3": "SKR",
+  "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr": "SPX",
+  "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "STRK",
+  "taoC6xyv2v8tDLcev4uaGUgV4vdQsWJrGft2kcBRrBY": "TAO",
+  "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "TRUMP",
+  "uniHfuPhEQSrtpzXpJZDCSq53yaejKKpNhFUiKoHKHV": "UNI",
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "USELESS",
+  "3iQL8BFS2vE7mww4ehAqQHAsbmRNCrPxizWAT2Zfyr9y": "VIRTUAL",
+  "VVV4UdRywr7SLafPHzqXwRCw7myXkmgCtitXUvj8g8c": "VVV",
+  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "WIF",
+  "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g": "WLFI",
+  "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp": "XMR",
+  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "ZEC",
+  "soKqZS9pASwBNS46G388nhK7XVtPaTyReffXEd3zora": "ZORA",
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "kBONK",
+  "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m": "kPEPE"
+ },
+ "refused": {
+  "C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump": {
+   "symbol": "BTC",
+   "price": 0.003111745351209521,
+   "why": "não verificado"
+  },
+  "PreC1KtJ1sBPPqaeeqL6Qb15GTLCYVvyYEwxhdfTwfx": {
+   "symbol": "XAI",
+   "price": 92.93374830743088,
+   "why": "preço diferente"
+  },
+  "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": {
+   "symbol": "PENGU",
+   "price": 0.0036571343159510425,
+   "why": "preço diferente"
+  },
+  "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL": {
+   "symbol": "MET",
+   "price": 0.16339478679313985,
+   "why": "preço diferente"
+  }
+ }
+}
