@@ -10,6 +10,8 @@ O fundador respondeu "Aprovo integralmente as duas escolhas" e autorizou a Etapa
 
 O fundador aprovou "escrever e publicar o plano revisado da D-054 (Caminho A)", com fotos do estado no mesmo nó, "sem fazer nenhuma consulta ainda". Pediu uma trava no piloto para a fração de posições que nascem e morrem entre duas fotos. Plano, script e testes foram publicados para revisão. O fundador respondeu "Aprovado na íntegra" e autorizou arquivar o registro do 429, rodar o piloto e, "somente se o piloto passar em todas as checagens", a coleta completa.
 
+O piloto rodou sem bloqueio e falhou em três itens: 29,9% de posições invisíveis, AERO certo em 7 de 10 e preço em 8 de 10. A projeção também revelou uma amostra concentrada em 6 momentos. A coleta não começou, e nenhum resultado de LP foi calculado.
+
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
 Arquivado e versionado em `raw/processed/` o terceiro parecer independente recebido em 2026-12-30 ([restrições, vaults e Pump.fun](raw/processed/2026-12-30-maelstrom-restricoes-vaults-pumpfun.md)), indexado em [index.md](index.md). Material estritamente exploratório: não cria decisão `D-NNN` e não altera `D-050`, `D-053`, `v5b`, `v6` nem o gravador (D-040).

@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **plano revisado e aprovado na íntegra pelo fundador** (2026-12-30), antes de qualquer nova consulta. A primeira versão, por busca de eventos, foi aprovada e [parou no piloto por HTTP 429](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/2f21283/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). Esta versão mede por **fotos do estado**. Nenhuma consulta foi feita depois da parada e nenhum resultado de LP foi visto. D-050, v5b, v6 e gravador intocados.
+**Status:** **plano revisado e aprovado na íntegra pelo fundador** (2026-12-30), antes de qualquer nova consulta. **O piloto rodou e falhou em 3 dos 8 itens; a coleta não começou** (veja o fim da página). A primeira versão, por busca de eventos, foi aprovada e [parou no piloto por HTTP 429](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/2f21283/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). Esta versão mede por **fotos do estado**. Nenhuma consulta foi feita depois da parada e nenhum resultado de LP foi visto. D-050, v5b, v6 e gravador intocados.
 
 **Não mudou:** pergunta, grupos, período, amostra mínima, corte de 1% e vereditos.
 
@@ -154,3 +154,25 @@ Código em `tools/lp/aero_lp.py` (fotos) e `tools/lp/aero_math.py` (conta e regr
 - **Primeiro piloto:** parou porque o script supunha blocos de 2 segundos. A Base passou a 0,2 segundo em 05/11. O relógio agora é lido da rede, com erro de até 0,8 segundo.
 - **Segundo piloto:** a primeira busca de eventos (`eth_getLogs`) recebeu HTTP 429, num trecho de 100 blocos. As 34 consultas anteriores passaram.
 - **Decisão do fundador:** trocar eventos por fotos do estado, com teto de 25 mil consultas.
+
+## Resultado do piloto por fotos (2026-12-30)
+**Não passou. A coleta completa não começou** e nenhum resultado de LP foi calculado. Foram 307 consultas novas, sem nenhum bloqueio; o total é 342. As últimas 150 rodaram a uma a cada 0,62 segundo. Dados em [`pilot.json`](../raw/processed/2026-12-30-aero-slipstream-lp/pilot.json).
+
+| Verificação | Resultado | |
+|---|---|---|
+| Relógio | erro máximo de 0,8 s | passou |
+| Contador de NFTs | separa existentes de futuros | passou |
+| **Posições invisíveis** | **425 de 1.422, ou 29,9%** (limite 10%) | **falhou** |
+| Dono no gauge | 20 de 20 lidos, 10 de 10 confirmados | passou |
+| **AERO** | **7 de 10 dentro de 2%** (mínimo 9) | **falhou** |
+| Fórmula de tokens | 10 de 10 | passou |
+| **Preço** | **8 de 10 dentro de 1%**; AERO passou do limite em 10/11 (1,001%) e 16/12 (1,134%) | **falhou** |
+| Projeção | cabe no teto, com 450 por grupo e precisão de 1 minuto | passou |
+
+**O que os dados salvos mostram, sem novas consultas:**
+- **Posições invisíveis:** 41,6% num intervalo e 22,2% no outro. Entre duas fotos de 10 minutos, 60,6% nasceram e morreram.
+- **O giro rápido visível está nas criptos.** Das elegíveis que entraram no gauge na primeira metade do intervalo, 65 de 99 criptos saíram em menos de 5 minutos, contra 4 de 225 ações. O grupo das invisíveis não é conhecido.
+- **AERO, causa provável:** a conta usa o acumulador gravado, que só anda quando alguém mexe no pool. O gauge soma também o AERO ainda não gravado. As três falhas são de dois pools, USDC/EDEL e WETH/msETH. A correção não foi testada.
+- **Preço:** a causa não foi determinada. Pode ser o pool, o DefiLlama ou diferença de horário.
+
+**Falha do desenho, que nenhuma trava pegava:** nascem tantas posições que a projeção enche a amostra com **6 intervalos de 10 minutos**. Seriam 450 posições por grupo, mas só 6 momentos do período. Os dois do piloto caíram em sábados, 07/11 e 28/11, com a bolsa fechada. O intervalo por dono e por pool não corrige isso. Mesmo se o piloto tivesse passado, a amostra seria fraca.

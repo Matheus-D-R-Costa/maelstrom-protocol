@@ -1,19 +1,86 @@
 {
+ "clock": [
+  [
+   0,
+   1686789347
+  ],
+  [
+   53178127,
+   1793145601
+  ],
+  [
+   53556127,
+   1793901601.0
+  ],
+  [
+   76560122,
+   1798502400.0
+  ]
+ ],
+ "drift_seconds": [
+  0.0,
+  0.0,
+  -0.8,
+  -0.6,
+  -0.4,
+  -0.2,
+  0.0,
+  0.0
+ ],
  "refs": {
   "0x4200000000000000000000000000000000000006": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
   "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
   "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": "0xd0acf293547457fb4fe9ee32ca93e89497626816"
  },
- "archive": [
-  true,
-  false,
-  false,
-  false,
-  false,
-  false
+ "counter_ok": true,
+ "slots": 2,
+ "tally": {
+  "born": 1422,
+  "hidden": 425,
+  "between_photos": 862,
+  "staked": 895,
+  "small": 34
+ },
+ "found": {
+  "ações": 334,
+  "criptos": 189
+ },
+ "calls_slot": 100.5,
+ "changes_each": 1.0019120458891013,
+ "owners_ok": [
+  10,
+  20,
+  20
  ],
+ "aero": [
+  7,
+  10
+ ],
+ "amounts": [
+  10,
+  10
+ ],
+ "price_gap": [
+  0.00851,
+  0.00047,
+  0.01001,
+  0.00038,
+  0.00067,
+  0.00064,
+  0.00212,
+  0.00082,
+  0.01134,
+  0.00166
+ ],
+ "per_group": 450,
+ "fine": 1,
+ "slots_needed": 6,
+ "calls": 12311,
+ "hidden_share": 0.29887482419127986,
+ "between_photos_share": 0.6061884669479606,
  "fails": [
-  "estado antigo ou relógio dos blocos"
- ],
- "node_error": null
+  "posições invisíveis",
+  "AERO",
+  "preço"
+ ]
 }
