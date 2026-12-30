@@ -140,3 +140,17 @@ Código em `tools/aero/gate.py`, com 20 testes simulados.
 - **Fatia da Fundação:** não será medida nesta etapa.
 - **Piloto:** não calcula margem nem teto. "Reconstruível" exige redes com ≥ 90% da renda legíveis, registro de no máximo 12 horas nas bordas de três janelas para ≥ 90% da renda, e votos do Autopilot refeitos com erro de até 10%.
 - **Só SEGUE** libera a etapa seguinte.
+
+## Etapa 2 completa: regras fixadas antes dos dados
+Aprovada pelo fundador em 2026-12-30, com até 2.900 consultas. Código em `tools/aero/ceiling.py`, com 16 testes simulados.
+
+- **Comparação principal:** as três opções públicas **"Maxi"**, somadas: renda total por voto alocado. As "Internal", cada "Maxi" e o votante médio são informativos.
+- **Mesmas redes para os dois lados:** Base, Robinhood e Ethereum. Só contam os votos que o Maxi tem nelas.
+- **Conta exata:** cada taxa é dividida pelos votos que existiam naquele registro. Nossa entrada dilui o pool.
+- **Nosso tamanho:** a fatia dos votos que renderia US$ 46 mil por semana na renda média medida.
+- **5 melhores pools:** os que mais renderam ao nosso teto no período. Saem dos dois lados, e a alocação é refeita.
+- **Janela válida:** Maxi com pelo menos 1 milhão de votos alocados. São necessárias 24 das 28.
+- **Regra simples:** a melhor alocação para as 48 horas anteriores, aplicada às seguintes.
+- **Preço:** no meio de cada janela. Sem preço, ou com confiança abaixo de 0,9, vale zero.
+- **INCONCLUSIVO** também se a renda medida diferir da DefiLlama em mais de 20%.
+- **Exigência:** 15%, porque o Maxi cobra 0%.

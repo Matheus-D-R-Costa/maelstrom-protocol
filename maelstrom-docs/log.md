@@ -10,6 +10,8 @@ O fundador aprovou os cinco pontos e a execução: "concordo com a sua leitura h
 
 Com 212 consultas e sem bloqueio, as Etapas 0 e 1 deram SEGUE. A conferência on-chain da Etapa 1 não terminou, pelo teto de 40 consultas. O piloto respondeu primeiro "não reconstruível" por erro do agente na conta de taxas; corrigido, com o mesmo corte, deu 97,4% de renda legível. O [relatório](raw/processed/2026-12-30-aero-gestor-report.md) propõe comparar com as opções "Maxi" do Autopilot, e não com as "Internal", antes de calcular qualquer margem.
 
+O fundador aprovou as duas propostas: comparar "contra as três opções públicas \"Maxi\"" e "rodar a versão exata com até 2.900 consultas públicas gratuitas", com conferência independente. Script e testes foram publicados antes da coleta.
+
 ## Plano da taxa dinâmica na Meteora (D-048, 2026-12-30)
 
 O fundador concordou "100% em aceitar o PARAR e encerrar o item 2 sem reabrir pela soma dos grupos" e aprovou "seguir para o último item da lista fechada: taxa dinâmica, começando primeiro só por verificar o que os dados já em disco permitem testar (sem coleta, sem calcular retornos ainda e mantendo dezembro, janeiro, v5b, v6 e o gravador intocados)". Reafirmou: "se esse último item também falhar, encerramos a Meteora com tranquilidade".
