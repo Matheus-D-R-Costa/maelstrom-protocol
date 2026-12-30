@@ -6,6 +6,8 @@ O fundador aprovou "registrar a Liquity V2 como encerrada (com resultado INCONCL
 
 O fundador leu o plano e respondeu "Aprovo o plano integralmente", autorizando o cálculo offline até o relatório. Script e testes foram publicados antes de qualquer retorno.
 
+O resultado foi **PARAR**: a regra de 5 dias perdeu 19% ao ano e a de 3 dias, 42%, no custo taker. Sem custo, a primeira renderia 0,5% ao ano e a segunda perderia 16,5%. A conferência independente bateu. [Relatório](raw/processed/2026-12-30-hyperliquid-reversao-report.md).
+
 ## Porta de tamanho da Liquity V2 (D-051, 2026-12-30)
 
 O fundador leu a análise dos dois pareceres e respondeu "Aprovo 100% essa checagem rápida da Liquity V2 (BOLD)", com até 20 consultas gratuitas na Ethereum e "o corte duro de PARAR se a média ficar abaixo de US$ 1 milhão/mês (ou só passar por causa de um único mês)". Descartou os leilões da Yearn, cujo volume num exemplo generoso ficou 24 vezes abaixo do necessário; deixou Liquidador e Solver "fora por enquanto"; e guardou a cópia de transições de *hedge* para depois de 21/01. Se der PARAR, "descansamos a fila sem abrir nada novo até sábado 02/01". Regra, script e testes foram publicados antes de qualquer consulta.

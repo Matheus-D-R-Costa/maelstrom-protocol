@@ -1,6 +1,6 @@
 # Reversão de curto prazo entre perps: teste offline (D-052)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30). Script e testes publicados antes de qualquer retorno. Zero consultas; D-050, v5b, v6 e gravador intocados.
+**Status:** **executado: PARAR**; [relatório](../raw/processed/2026-12-30-hyperliquid-reversao-report.md). Aprovado integralmente pelo fundador em 2026-12-30. Script e testes publicados antes de qualquer retorno. Zero consultas; D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** vender os perps que mais subiram em poucos dias e comprar os que mais caíram paga taxas, *funding* e derrapagem?
 
