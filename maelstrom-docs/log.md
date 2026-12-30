@@ -6,6 +6,8 @@ O fundador respondeu "Aprovo aceitar o PARAR e encerrar a reversão curta, sem m
 
 O fundador respondeu "Aprovo integralmente o plano e os dois cortes". Script e testes foram publicados antes de qualquer dado.
 
+**Nenhuma DEX deu SEGUE.** PancakeSwap V3, LFJ e nest CL deram PARAR; Uniswap V4, Project X e Aero Slipstream ficaram INCONCLUSIVAS, porque o GeckoTerminal respondeu 429 na 21ª de 60 consultas. A Aero paga cerca de US$ 4,7 milhões por mês em incentivos a pares voláteis, mas parte só repõe as taxas que o LP cede. [Relatório](raw/processed/2026-12-30-primos-meteora-report.md).
+
 ## Liquity encerrada e plano da reversão curta (D-052, 2026-12-30)
 
 O fundador aprovou "registrar a Liquity V2 como encerrada (com resultado INCONCLUSIVO), sem gastar mais nenhuma consulta". Em seguida propôs testar offline a reversão de 3 a 5 dias entre perps e autorizou publicar um plano "com no máximo 1 ou 2 regras clássicas simples, sem busca em grade e sem calcular nenhum retorno ainda". A conferência dos dados mostrou o Top 20 com 1,4% de *funding* faltante e o Top 30 com 26%, por isso o plano usa só o Top 20.

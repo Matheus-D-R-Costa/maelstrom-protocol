@@ -1,6 +1,6 @@
 # Primos da Meteora fora da Solana: porta de tamanho (D-053)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com os dois cortes. Script e testes publicados antes de qualquer dado. A Meteora continua encerrada; D-050, v5b, v6 e gravador intocados.
+**Status:** **executado, sem nenhum SEGUE**; [relatório](../raw/processed/2026-12-30-primos-meteora-report.md). Aprovado integralmente pelo fundador em 2026-12-30, com os dois cortes. Script e testes publicados antes de qualquer dado. A Meteora continua encerrada; D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** alguma DEX de liquidez concentrada paga o bastante aos LPs de pares voláteis para caber US$ 20 mil por mês, com alguma vantagem mensurável sobre a Meteora?
 

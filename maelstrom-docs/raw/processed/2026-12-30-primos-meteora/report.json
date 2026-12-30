@@ -1,0 +1,293 @@
+{
+ "PancakeSwap V3": {
+  "chain": "BSC",
+  "names": {
+   "dailyFees": [
+    "Pancake AMM V3"
+   ],
+   "dailySupplySideRevenue": [
+    "Pancake AMM V3"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   3881514.0,
+   5381664.0,
+   7238286.0
+  ],
+  "lp": [
+   2610468.0,
+   3615702.0,
+   4882477.0
+  ],
+  "incentives": [
+   1475.9605113534244,
+   1475.9605113534244,
+   1475.9605113534244
+  ],
+  "ceiling": 3617177.9605113533,
+  "incentives_known": true,
+  "lp_is_upper_bound": false,
+  "covered_days": 90,
+  "fees_day": 91397.0,
+  "verdict": "PARAR",
+  "why": "bolo abaixo de US$ 1 milhão mesmo com toda a parte não vista",
+  "eligible_month": 0,
+  "unseen_month": 908919.4193705446,
+  "without_top3": 0,
+  "coverage": 0.7490270329636703,
+  "incentive_share": 0.0,
+  "fees_1pct": 0,
+  "fees_2pct": 0,
+  "volatile_any_fee": 1640675.3038184913,
+  "incentives_listed": 1475.9605113534244,
+  "incentives_sellable": 0,
+  "pools_read": 80,
+  "without_fee": 0,
+  "volume_without_fee": 0,
+  "volume_read": 234484492.50466648,
+  "top": []
+ },
+ "Uniswap V4": {
+  "chain": "Base",
+  "names": {
+   "dailyFees": [
+    "Uniswap V4"
+   ],
+   "dailySupplySideRevenue": [
+    "Uniswap V4"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   5748806.0,
+   1240264.0,
+   3100733.0
+  ],
+  "lp": [
+   5637652.0,
+   1105936.0,
+   2912704.0
+  ],
+  "incentives": [
+   0,
+   0,
+   0
+  ],
+  "ceiling": 2912704.0,
+  "incentives_known": true,
+  "lp_is_upper_bound": false,
+  "covered_days": 90,
+  "fees_day": 344653.0,
+  "verdict": "INCONCLUSIVO",
+  "why": "pools lidos somam menos de 80% das taxas",
+  "eligible_month": 0,
+  "unseen_month": 2912704.0,
+  "without_top3": 0,
+  "coverage": 0.0,
+  "incentive_share": 0.0,
+  "fees_1pct": 0,
+  "fees_2pct": 0,
+  "volatile_any_fee": 0,
+  "incentives_listed": 0,
+  "incentives_sellable": 0,
+  "pools_read": 0,
+  "without_fee": 0,
+  "volume_without_fee": 0,
+  "volume_read": 0,
+  "top": []
+ },
+ "Aero Slipstream": {
+  "chain": "Base",
+  "names": {
+   "dailyFees": [
+    "Aero Slipstream",
+    "Aerodrome Slipstream"
+   ],
+   "dailySupplySideRevenue": [
+    "Aero Slipstream",
+    "Aerodrome Slipstream"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   7562416.0,
+   7614434.0,
+   8862740.0
+  ],
+  "lp": [
+   1921118.0,
+   1418906.0,
+   2815952.0
+  ],
+  "incentives": [
+   7674240.913515304,
+   7674240.913515304,
+   7674240.913515304
+  ],
+  "ceiling": 9595358.913515303,
+  "incentives_known": true,
+  "lp_is_upper_bound": false,
+  "covered_days": 90,
+  "fees_day": 205359.0,
+  "verdict": "INCONCLUSIVO",
+  "why": "pools lidos somam menos de 80% das taxas",
+  "eligible_month": 4728678.8541242955,
+  "unseen_month": 1921118.0,
+  "without_top3": 3300072.197692488,
+  "coverage": 0.0,
+  "incentive_share": 1.0,
+  "fees_1pct": 0,
+  "fees_2pct": 0,
+  "volatile_any_fee": 0,
+  "incentives_listed": 4728678.8541242955,
+  "incentives_sellable": 4728678.8541242955,
+  "pools_read": 0,
+  "without_fee": 0,
+  "volume_without_fee": 0,
+  "volume_read": 0,
+  "top": []
+ },
+ "LFJ": {
+  "chain": "Avalanche",
+  "names": {
+   "dailyFees": [
+    "Joe V2",
+    "Joe V2.1",
+    "Joe V2.2"
+   ],
+   "dailySupplySideRevenue": [
+    "Joe V2",
+    "Joe V2.1",
+    "Joe V2.2"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   11953.55,
+   28049.63,
+   92349.19
+  ],
+  "lp": [
+   9585.02,
+   24086.76,
+   81448.89
+  ],
+  "incentives": [
+   0,
+   0,
+   0
+  ],
+  "ceiling": 24086.76,
+  "incentives_known": true,
+  "lp_is_upper_bound": false,
+  "covered_days": 90,
+  "fees_day": 420.3,
+  "verdict": "PARAR",
+  "why": "tudo que paga aos LPs fica abaixo de US$ 1 milhão"
+ },
+ "Project X": {
+  "chain": "Hyperliquid L1",
+  "names": {
+   "dailyFees": [
+    "Project X"
+   ],
+   "dailySupplySideRevenue": [
+    "Project X"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   1648749.0,
+   1588254.0,
+   1437987.0
+  ],
+  "lp": [
+   1412992.0,
+   1361138.0,
+   1232344.0
+  ],
+  "incentives": [
+   0,
+   0,
+   0
+  ],
+  "ceiling": 1361138.0,
+  "incentives_known": true,
+  "lp_is_upper_bound": false,
+  "covered_days": 90,
+  "fees_day": 55762.0,
+  "verdict": "INCONCLUSIVO",
+  "why": "pools lidos somam menos de 80% das taxas",
+  "eligible_month": 0,
+  "unseen_month": 1361138.0,
+  "without_top3": 0,
+  "coverage": 0.0,
+  "incentive_share": 0.0,
+  "fees_1pct": 0,
+  "fees_2pct": 0,
+  "volatile_any_fee": 0,
+  "incentives_listed": 0,
+  "incentives_sellable": 0,
+  "pools_read": 0,
+  "without_fee": 0,
+  "volume_without_fee": 0,
+  "volume_read": 0,
+  "top": []
+ },
+ "nest CL": {
+  "chain": "Hyperliquid L1",
+  "names": {
+   "dailyFees": [
+    "nest CL"
+   ],
+   "dailySupplySideRevenue": [
+    "nest CL"
+   ],
+   "dailyTokenIncentives": []
+  },
+  "last_day": 20816,
+  "fees": [
+   666491.0,
+   880303.0,
+   709936.0
+  ],
+  "lp": [
+   666491.0,
+   880303.0,
+   709936.0
+  ],
+  "incentives": [
+   427762.0685705753,
+   427762.0685705753,
+   427762.0685705753
+  ],
+  "ceiling": 1137698.0685705752,
+  "incentives_known": true,
+  "lp_is_upper_bound": true,
+  "covered_days": 90,
+  "fees_day": 19682.0,
+  "verdict": "PARAR",
+  "why": "bolo abaixo de US$ 1 milhão mesmo com toda a parte não vista",
+  "eligible_month": 0,
+  "unseen_month": 875138.1228776438,
+  "without_top3": 0,
+  "coverage": 0.0,
+  "incentive_share": 0.0,
+  "fees_1pct": 0,
+  "fees_2pct": 0,
+  "volatile_any_fee": 0,
+  "incentives_listed": 165202.12287764382,
+  "incentives_sellable": 0,
+  "pools_read": 0,
+  "without_fee": 0,
+  "volume_without_fee": 0,
+  "volume_read": 0,
+  "top": []
+ }
+}

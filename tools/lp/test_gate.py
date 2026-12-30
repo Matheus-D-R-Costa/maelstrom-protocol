@@ -41,7 +41,7 @@ class Gate(unittest.TestCase):
 
     def test_names(self):
         import re
-        ok = {"PancakeSwap V3": ["PancakeSwap AMM V3"], "Uniswap V4": ["Uniswap V4"], "Aero Slipstream": ["Aerodrome Slipstream", "Aero Slipstream"],
+        ok = {"PancakeSwap V3": ["PancakeSwap AMM V3", "Pancake AMM V3"], "Uniswap V4": ["Uniswap V4"], "Aero Slipstream": ["Aerodrome Slipstream", "Aero Slipstream"],
               "LFJ": ["Joe V2.2", "Trader Joe LB V2.2", "LFJ V2.1", "Joe V2.1"]}
         no = {"PancakeSwap V3": ["PancakeSwap AMM"], "Uniswap V4": ["Uniswap V3"], "Aero Slipstream": ["Aero V2", "Velodrome Slipstream", "Aerodrome V1"], "LFJ": ["Joe DEX", "LFJ POE"]}
         for d in ok:
@@ -59,9 +59,26 @@ class Gate(unittest.TestCase):
         self.assertIsNone(s["Uniswap V4"]["ceiling"])
         self.assertEqual(g.report(self.root)["Uniswap V4"]["verdict"], "INCONCLUSIVO")
 
+    def test_missing_incentives_are_not_zero(self):
+        self.put("Aval-dailySupplySideRevenue", overview("Joe V2.2", 100))
+        self.assertEqual(g.report(self.root)["LFJ"]["verdict"], "INCONCLUSIVO")
+        self.put("yields", {"data": [self.reward(chain="Avalanche", project="joe-v2.2", symbol="WAVAX-USDC")]})
+        self.assertAlmostEqual(g.summary(self.root)["LFJ"]["ceiling"], 3e6 + 3000)
+        self.put("yields", {"data": []})
+        self.assertEqual(g.report(self.root)["LFJ"]["verdict"], "PARAR")
+
+    def test_fees_are_only_an_upper_bound(self):
+        self.put("BSC-dailyFees", overview("Pancake AMM V3", 3e5))
+        self.put("pools-PancakeSwap-V3-x-1", page([(f"M{i}", "WBNB", 1, 3e6) for i in range(10)]))
+        self.put("yields", {"data": [self.reward()]})
+        self.put("token-bsc-0xa", {"data": {"attributes": {"price_usd": "1", "volume_usd": {"h24": "9e9"}}}})
+        r = g.report(self.root)["PancakeSwap V3"]
+        self.assertTrue(r["lp_is_upper_bound"])
+        self.assertEqual(r["verdict"], "INCONCLUSIVO")
+
     def test_hyperevm_choice(self):
         rows = [("Hyperliquid Spot Orderbook", 99), ("Project X", 9), ("HyperSwap V2", 8), ("HyperSwap V3", 7), ("Curve DEX", 6), ("Nest", 5)]
-        self.assertEqual(g.hyperevm({"protocols": [{"name": n, "total30d": v} for n, v in rows]}), ["Project X", "HyperSwap V3"])
+        self.assertEqual(g.hyperevm({"protocols": [{"name": n, "total30d": v, "category": "Dexs"} for n, v in rows] + [{"name": "Unit", "total30d": 50, "category": "Bridge"}]}), ["Project X", "HyperSwap V3"])
 
     def test_verdict(self):
         self.assertEqual(g.verdict(4e6, 0, 2e6, .9, .3)[0], "SEGUE")

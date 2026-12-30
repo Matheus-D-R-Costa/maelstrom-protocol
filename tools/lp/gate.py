@@ -22,7 +22,7 @@ MAX_CALLS, PAUSE, MAX_PAGES, DAY = 60, 6, 8, 86400
 FLOOR, GOAL, EXTRA, COVER, HIGH, DEPTH = 1e6, 3.4e6, .25, .80, 1.0, 10
 CHAINS = {"BSC": "bsc", "Base": "base", "Avalanche": "avax", "Hyperliquid L1": "hyperevm"}
 # (rede no DefiLlama, nome no DefiLlama, nome no GeckoTerminal)
-DEXES = {"PancakeSwap V3": ("BSC", r"pancakeswap.*v3", r"pancakeswap v3"), "Uniswap V4": ("Base", r"uniswap.*v4", r"uniswap v4"),
+DEXES = {"PancakeSwap V3": ("BSC", r"^pancake(swap)?.*v3", r"^pancake(swap)?.*v3"), "Uniswap V4": ("Base", r"uniswap.*v4", r"uniswap v4"),
          "Aero Slipstream": ("Base", r"^aero(drome)?.*slipstream", r"^aero(drome)?.*slipstream"),
          "LFJ": ("Avalanche", r"^(trader ?)?joe.*(v2|lb|liquidity)|^lfj.*(v2|lb|liquidity)", r"^(lfj|(trader ?)?joe).*v2\.")}
 NOT_POOL = r"order ?book|spot|v2|stable|curve|balancer|aggregat|hyperliquid|pump|launch"      # fora da escolha na HyperEVM
@@ -92,7 +92,7 @@ def blocks(days: dict[int, float], last: int) -> list[float]:
 
 def hyperevm(volumes: Row) -> list[str]:
     """As duas maiores DEXs de pool por volume de 30 dias, fora livro de ordens, V2 e agregadores."""
-    rows = [(float(p.get("total30d") or 0), p.get("displayName") or p["name"]) for p in volumes.get("protocols") or []]
+    rows = [(float(p.get("total30d") or 0), p.get("displayName") or p["name"]) for p in volumes.get("protocols") or [] if p.get("category") == "Dexs"]
     return [n for _, n in sorted(rows, reverse=True) if not re.search(NOT_POOL, n, re.I)][:2]
 
 
@@ -105,20 +105,28 @@ def totals(root: Path) -> None:
 
 def dexes(root: Path) -> dict[str, tuple[str, str, str]]:
     names = hyperevm(saved(root, "Hype-volume") or {})
-    return DEXES | {n: ("Hyperliquid L1", "^" + re.escape(n) + "$", re.escape(n)) for n in names}
+    return DEXES | {n: ("Hyperliquid L1", "^" + re.escape(n) + "$", "^" + re.escape(n.split()[0]) + r"\b") for n in names}
 
 
 def summary(root: Path) -> dict[str, Row]:
     out = {}
+    listed = (saved(root, "yields") or {}).get("data")
     for dex, (chain, pattern, _) in dexes(root).items():
         got = {k: daily(saved(root, f"{chain[:4]}-{k}"), pattern) for k in KINDS}
         fees, lp, extra = (got[k][0] for k in KINDS)
+        guess = not lp and bool(fees)                                   # sem série do LP: as taxas totais servem só de teto
+        if guess:
+            got["dailySupplySideRevenue"], lp = got["dailyFees"], fees
         last = max(lp or fees or {0: 0}) - 1                            # último dia pode estar incompleto
         three = {k: blocks(got[k][0], last) for k in KINDS}
+        known = saved(root, f"{chain[:4]}-dailyTokenIncentives") is not None
+        if not known and listed is not None:                            # série fora do ar: soma da lista de pools de hoje, em qualquer par
+            three["dailyTokenIncentives"] = [sum(r["reward"] for r in rewards(listed, chain, dex, every=True))] * 3
+            known = True
         total = [a + b for a, b in zip(three["dailySupplySideRevenue"], three["dailyTokenIncentives"])]
         out[dex] = {"chain": chain, "names": {k: got[k][1] for k in KINDS}, "last_day": last, "fees": three["dailyFees"],
                     "lp": three["dailySupplySideRevenue"], "incentives": three["dailyTokenIncentives"], "ceiling": statistics.median(total),
-                    "covered_days": sum(last - i in lp for i in range(90)), "fees_day": fees.get(last, 0.0)}
+                    "incentives_known": known, "lp_is_upper_bound": guess, "covered_days": sum(last - i in lp for i in range(90)), "fees_day": fees.get(last, 0.0)}
         if not lp:
             out[dex]["ceiling"] = None                                  # sem dado não é zero
     return out
@@ -129,13 +137,13 @@ def volatile(tokens: list[str]) -> bool:
     return any(not MAJOR.match(t.upper().replace("₮", "T").strip()) for t in tokens)
 
 
-def rewards(pools: list[Row], chain: str, dex: str) -> list[Row]:
-    """Pools de par volátil com incentivo, em dólares por 30 dias."""
+def rewards(pools: list[Row], chain: str, dex: str, every: bool = False) -> list[Row]:
+    """Pools de par volátil (ou todos) com incentivo, em dólares por 30 dias."""
     key = {"PancakeSwap V3": r"pancakeswap.*v3", "Uniswap V4": r"uniswap-v4", "Aero Slipstream": r"^aero(drome)?.*slipstream", "LFJ": r"joe|lfj"}.get(dex) or \
         re.sub(r"[^a-z0-9]+", ".*", dex.lower())
     out = []
     for p in pools:
-        if p.get("chain") == chain and re.search(key, p.get("project", ""), re.I) and (p.get("apyReward") or 0) > 0 and volatile(p["symbol"].split("-")):
+        if p.get("chain") == chain and re.search(key, p.get("project", ""), re.I) and (p.get("apyReward") or 0) > 0 and (every or volatile(p["symbol"].split("-"))):
             month = p["tvlUsd"] * 30 / 365 / 100
             fee = 0.0 if dex == "Aero Slipstream" else (p.get("apyBase") or 0) * month          # Aero: incentivo ou taxa, nunca os dois
             out.append({"pool": p["symbol"], "meta": p.get("poolMeta"), "reward": p["apyReward"] * month, "fee": fee, "tokens": p.get("rewardTokens") or []})
@@ -146,7 +154,7 @@ def incentives(root: Path) -> None:
     fetch(root, "yields", YIELDS)
     data = (saved(root, "yields") or {}).get("data") or []
     for dex, s in summary(root).items():
-        found = rewards(data, s["chain"] if s["chain"] != "Avalanche" else "Avalanche", dex)
+        found = rewards(data, s["chain"], dex)
         if s["ceiling"] is None or s["ceiling"] < FLOOR or sum(r["reward"] for r in found) < FLOOR * EXTRA:
             continue
         by: dict[str, float] = {}
@@ -223,6 +231,8 @@ def verdict(value: float, unseen: float, without: float, cover: float, extra: fl
 def judge(root: Path, dex: str, s: Row, data: list[Row] | None) -> Row:
     if s["ceiling"] is None:
         return {"verdict": "INCONCLUSIVO", "why": "sem dado de taxas do LP"}
+    if not s["incentives_known"]:
+        return {"verdict": "INCONCLUSIVO", "why": "sem dado de incentivos"}
     if s["ceiling"] < FLOOR:
         return {"verdict": "PARAR", "why": "tudo que paga aos LPs fica abaixo de US$ 1 milhão"}
     lp = statistics.median(s["lp"])
@@ -245,6 +255,8 @@ def judge(root: Path, dex: str, s: Row, data: list[Row] | None) -> Row:
     value, prize = sum(each), sum(r["reward"] for r in good)
     unseen = lp * (1 - cover) + (statistics.median(s["incentives"]) if data is None else max(0.0, sum(r["reward"] for r in paid) - prize))
     word, why = verdict(value, unseen, sum(each[3:]), cover, prize / value if value else 0.0)
+    if s["lp_is_upper_bound"] and word == "SEGUE":
+        word, why = "INCONCLUSIVO", "parte do LP desconhecida"
     top = sorted(rich.items(), key=lambda x: -x[1])[:8]
     return {"verdict": word, "why": why, "eligible_month": value, "unseen_month": unseen, "without_top3": sum(each[3:]), "coverage": cover, "incentive_share": prize / value if value else 0.0,
             "fees_1pct": sum(rich.values()), "fees_2pct": sum(v for i, v in rich.items() if listed[i]["fee"] >= 2), "volatile_any_fee": sum(w * scale for i, w in weight.items() if volatile(listed[i]["tokens"])),
