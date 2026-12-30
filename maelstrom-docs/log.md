@@ -14,6 +14,8 @@ O piloto rodou sem bloqueio e falhou em três itens: 29,9% de posições invisí
 
 O fundador autorizou a "última revisão do plano da D-054", com "zero consultas até minha revisão" e "a regra firme de que, se este piloto também falhar, a D-054 encerra como INCONCLUSIVO sem quarta versão". Pediu boa cobertura de pregão e fim de semana e a separação das posições que nascem e morrem no mesmo bloco. Plano, script e testes foram publicados. O fundador respondeu "Aprovado na íntegra" e autorizou o piloto e, "somente se o piloto passar em tudo", a coleta completa.
 
+**Encerrada como INCONCLUSIVA.** O piloto final falhou em AERO (17 de 30) e preço (9 de 10, com 1,0007% em uma data). A coleta não começou e nenhum resultado de LP foi calculado. Das 159 posições elegíveis do piloto, só 2 ficaram mais de 1 dia no gauge.
+
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
 Arquivado e versionado em `raw/processed/` o terceiro parecer independente recebido em 2026-12-30 ([restrições, vaults e Pump.fun](raw/processed/2026-12-30-maelstrom-restricoes-vaults-pumpfun.md)), indexado em [index.md](index.md). Material estritamente exploratório: não cria decisão `D-NNN` e não altera `D-050`, `D-053`, `v5b`, `v6` nem o gravador (D-040).

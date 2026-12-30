@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **última revisão, aprovada na íntegra pelo fundador** (2026-12-30), antes de qualquer nova consulta. A coleta não começou e nenhum resultado de LP foi visto. Nenhuma consulta foi feita depois do [piloto que falhou](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/e7bbeb3/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). D-050, v5b, v6 e gravador intocados.
+**Status:** **ENCERRADA como INCONCLUSIVA** (2026-12-30). O piloto final falhou em 2 dos 8 itens, e a regra combinada não permite quarta versão. A coleta não começou e **nenhum resultado de LP foi calculado** (veja o fim da página). O fundador aprovou esta última revisão antes das consultas, depois do [piloto anterior, que também falhou](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/e7bbeb3/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). D-050, v5b, v6 e gravador intocados.
 
 **Regra de parada, decidida pelo fundador:** se este piloto também falhar, a D-054 fecha como **INCONCLUSIVA**, sem quarta versão.
 
@@ -203,3 +203,35 @@ Código em `tools/lp/aero_lp.py` (fotos) e `tools/lp/aero_math.py` (conta e regr
 - **Preço:** a causa não foi determinada. Pode ser o pool, o DefiLlama ou diferença de horário.
 
 **Falha do desenho, que nenhuma trava pegava:** nascem tantas posições que a projeção enche a amostra com **6 intervalos de 10 minutos**. Seriam 450 posições por grupo, mas só 6 momentos do período. Os dois do piloto caíram em sábados, 07/11 e 28/11, com a bolsa fechada. O intervalo por dono e por pool não corrige isso. Mesmo se o piloto tivesse passado, a amostra seria fraca.
+
+## Encerramento: piloto final (2026-12-30)
+**Veredito: INCONCLUSIVO, por falha do piloto.** Não é um PARAR: o teste não mediu se os LPs ganham ou perdem. Foram 810 consultas novas, sem bloqueio; o total é 1.152 de 25 mil. Dados em [`pilot.json`](../raw/processed/2026-12-30-aero-slipstream-lp/pilot.json).
+
+| Verificação | Resultado | |
+|---|---|---|
+| Relógio | erro máximo de 0,8 s | passou |
+| Contador de NFTs | separa existentes de futuros | passou |
+| Posições invisíveis | 15 de 375, ou 4,0% (limite 10%) | passou |
+| Dono no gauge | 20 de 20 lidos, 10 de 10 confirmados | passou |
+| **AERO** | **17 de 30 dentro de 2%** (mínimo 27) | **falhou** |
+| Fórmula de tokens | 10 de 10 | passou |
+| **Preço** | **9 de 10 dentro de 1%**; AERO em 10/11 ficou em 1,0007% | **falhou** |
+| Projeção | 180 momentos e saída com precisão de 1 minuto, em 19.100 consultas | passou |
+
+**Por que o AERO falhou: erro meu na conferência.** Na foto final, minha conta bateu com o gauge nas 30 posições. Nas 13 que falharam, o gauge ainda declarava zero na foto inicial, segundos após a entrada, e minha conta já contava algum AERO. A causa provável é um prazo de multa maior que os 5 blocos que supus; não li essa configuração. A conta da coleta também usava os 5 blocos, então o erro não era só do teste.
+
+**Por que o preço falhou:** ler os dois preços no mesmo horário quase não mudou nada em 10/11. A hipótese do horário não explica essa data, e a causa continua desconhecida. **Este item reprova o piloto sozinho,** mesmo sem o erro do AERO.
+
+**O que o piloto mostrou sobre os LPs, sem valor de veredito.** São só 12 momentos, contados por posição e não por capital:
+
+| Saíram do gauge em | Ações (75) | Criptos (84) |
+|---|---:|---:|
+| até 1 minuto | 1 | 47 |
+| 1 a 5 minutos | 2 | 20 |
+| 5 minutos a 1 hora | 66 | 12 |
+| 1 hora a 1 dia | 6 | 3 |
+| mais de 1 dia | **0** | **2** |
+
+- **Quase ninguém fica parado.** Só 2 de 159 posições passaram de 1 dia. Isso combina com robôs que refazem a faixa o tempo todo, mas o piloto não seguiu os donos para confirmar.
+- **As invisíveis:** 12 viveram menos de 2 segundos dentro do gauge, e 3 nasceram e morreram no mesmo bloco.
+- **Lição de desenho:** cada refazer de faixa cria outro NFT. Medir por posição corta a estratégia de um mesmo dono em pedaços.

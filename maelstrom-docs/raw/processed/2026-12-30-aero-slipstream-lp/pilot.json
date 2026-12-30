@@ -1,0 +1,215 @@
+{
+ "clock": [
+  [
+   0,
+   1686789347
+  ],
+  [
+   53178127,
+   1793145601
+  ],
+  [
+   53556127,
+   1793901601.0
+  ],
+  [
+   76560122,
+   1798502400.0
+  ]
+ ],
+ "drift_seconds": [
+  0.0,
+  0.0,
+  -0.8,
+  -0.6,
+  -0.4,
+  -0.2,
+  0.0,
+  0.0
+ ],
+ "refs": {
+  "0x4200000000000000000000000000000000000006": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+  "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+  "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": "0xd0acf293547457fb4fe9ee32ca93e89497626816"
+ },
+ "counter_ok": true,
+ "moments": [
+  [
+   1795073100,
+   "noite"
+  ],
+  [
+   1793603820,
+   "fim de semana"
+  ],
+  [
+   1794496880,
+   "pregão"
+  ],
+  [
+   1793693720,
+   "noite"
+  ],
+  [
+   1794159340,
+   "fim de semana"
+  ],
+  [
+   1794520060,
+   "noite"
+  ],
+  [
+   1794160600,
+   "fim de semana"
+  ],
+  [
+   1795698540,
+   "noite"
+  ],
+  [
+   1793382360,
+   "pregão"
+  ],
+  [
+   1794206020,
+   "fim de semana"
+  ],
+  [
+   1795688960,
+   "noite"
+  ],
+  [
+   1795256960,
+   "fim de semana"
+  ]
+ ],
+ "tally": {
+  "staked": 324,
+  "other_group": 153,
+  "moments": 12,
+  "born": 375,
+  "hidden": 15,
+  "up_to_1_min": 164,
+  "small": 12
+ },
+ "found": {
+  "ações": 75,
+  "criptos": 84
+ },
+ "calls_moment": 50.5,
+ "unseen": {
+  "menos de 2 s, no gauge": 12,
+  "nasceu e morreu no mesmo bloco": 3
+ },
+ "steps_moment": {
+  "1": 26.333333333333332,
+  "2": 18.083333333333332,
+  "5": 10.083333333333334,
+  "10": 7.166666666666667
+ },
+ "lives": {
+  "ações": {
+   "até 10 s": 1,
+   "até 1 min": 0,
+   "até 5 min": 2,
+   "até 1 h": 66,
+   "até 1 dia": 6,
+   "mais de 1 dia": 0
+  },
+  "criptos": {
+   "até 10 s": 23,
+   "até 1 min": 24,
+   "até 5 min": 20,
+   "até 1 h": 12,
+   "até 1 dia": 3,
+   "mais de 1 dia": 2
+  }
+ },
+ "owners_ok": [
+  10,
+  20,
+  20
+ ],
+ "aero": [
+  17,
+  30
+ ],
+ "amounts": [
+  10,
+  10
+ ],
+ "prices": [
+  {
+   "day": 1793232000,
+   "token": "AERO",
+   "seconds_off": -425,
+   "gap": 0.008511666195057055
+  },
+  {
+   "day": 1793232000,
+   "token": "WETH",
+   "seconds_off": 0,
+   "gap": 0.00047349164268895017
+  },
+  {
+   "day": 1794268800,
+   "token": "AERO",
+   "seconds_off": -186,
+   "gap": 0.010006769721617736
+  },
+  {
+   "day": 1794268800,
+   "token": "WETH",
+   "seconds_off": 0,
+   "gap": 0.0003837028293953715
+  },
+  {
+   "day": 1795305600,
+   "token": "AERO",
+   "seconds_off": -178,
+   "gap": 0.0006718925052333624
+  },
+  {
+   "day": 1795305600,
+   "token": "WETH",
+   "seconds_off": 0,
+   "gap": 0.0006377251827098807
+  },
+  {
+   "day": 1796342400,
+   "token": "AERO",
+   "seconds_off": -181,
+   "gap": 0.002519544574979271
+  },
+  {
+   "day": 1796342400,
+   "token": "WETH",
+   "seconds_off": 0,
+   "gap": -0.0008175592438439683
+  },
+  {
+   "day": 1797379200,
+   "token": "AERO",
+   "seconds_off": 169,
+   "gap": 0.009845695829848511
+  },
+  {
+   "day": 1797379200,
+   "token": "WETH",
+   "seconds_off": 0,
+   "gap": -0.0016594671844866182
+  }
+ ],
+ "count": 180,
+ "fine": 1,
+ "calls": 19100,
+ "hidden_share": 0.04,
+ "expected": {
+  "ações": 1125,
+  "criptos": 1260
+ },
+ "fails": [
+  "AERO",
+  "preço"
+ ]
+}
