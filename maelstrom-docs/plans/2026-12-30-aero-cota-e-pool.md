@@ -1,6 +1,6 @@
 # Aero: a cota do Beefy e o pool inteiro ganham de segurar? (D-055)
 
-**Status:** **aprovado pelo fundador com um ajuste** (2026-12-30), já feito. **A coleta aguarda o aval dele** a duas correções na conta (veja o fim da página). **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado na íntegra pelo fundador** (2026-12-30), com os três ajustes do fim da página. Etapa 0 autorizada; coleta e relatório, só se ela passar em tudo. **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** um Vault automático de liquidez na Aero, em pares voláteis, termina com mais do que segurando os mesmos tokens?
 
@@ -130,4 +130,4 @@ A correção só alarga a margem, nunca estreita.
 
 **3. Média composta no lugar da simples: outro furo meu.** Cair 20% depois de subir 25% volta ao mesmo lugar, mas a média simples mostra +2,5%. Num exemplo com ganho real de 2% e oscilação de 6%, ela mostrava 3,3%. A média composta não tem esse viés e nunca dá um resultado maior que a simples. Isso deixa SEGUE mais difícil e PARAR um pouco mais fácil.
 
-**Os itens 2 e 3 aguardam o aval do fundador antes da coleta.**
+**O fundador aprovou os três itens antes da coleta.**

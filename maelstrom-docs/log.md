@@ -11,7 +11,7 @@ Leitura só com dados salvos, sem calcular retorno:
 
 O fundador autorizou "escrever e publicar o plano da D-055 com essas duas medidas (cota do Beefy + pool inteiro, ações e criptos separadas)", com "zero consultas até minha revisão". Pediu para tratar a taxa do Beefy e anotar outros gestores. A leitura do código mostrou 94 vaults, dos quais só 20 distribuem AERO. Plano, script e testes foram publicados.
 
-O fundador propôs trocar a trava de margem de 1 ponto por "deixar o próprio intervalo de 97,5% (t de Student) decidir" e autorizou a execução, com a ressalva: "Se você enxergar algum furo estatístico nessa troca, me avisa antes de coletar!". A troca está correta. Ao testá-la, apareceu um furo anterior: a margem não somava os efeitos de vault e de semana. Outro furo veio junto: a média simples das semanas inflava o ganho de cotas que oscilam. Os dois foram corrigidos, e a coleta espera o aval. Zero consultas.
+O fundador propôs trocar a trava de margem de 1 ponto por "deixar o próprio intervalo de 97,5% (t de Student) decidir" e autorizou a execução, com a ressalva: "Se você enxergar algum furo estatístico nessa troca, me avisa antes de coletar!". A troca está correta. Ao testá-la, apareceu um furo anterior: a margem não somava os efeitos de vault e de semana. Outro furo veio junto: a média simples das semanas inflava o ganho de cotas que oscilam. Os dois foram corrigidos. O fundador respondeu "Aprovado na íntegra" e mandou rodar a Etapa 0 e, só se ela passar em tudo, a coleta e o relatório.
 
 ## Aero Slipstream: plano do resultado real dos LPs (D-054, 2026-12-30)
 
