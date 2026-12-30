@@ -1,6 +1,8 @@
 # LP só com SOL na Meteora: a escolha da moeda vira regra? (D-045)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nada foi rodado nem coletado. v5b, v6 e gravador intocados.
+**Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
+
+**Script do piloto:** [`coin.py`](../../tools/meteora/coin.py), com [testes](../../tools/meteora/test_coin.py), publicado antes da primeira consulta. O código da Etapa 1 será publicado depois do piloto e antes da coleta, porque depende do tamanho das respostas da API.
 
 **Pergunta:** uma regra simples, conhecida **antes** da entrada, separa as moedas em que esses LPs ganham? E sobra ganho suficiente para nós?
 
