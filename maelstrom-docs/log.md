@@ -6,6 +6,8 @@ Com a Meteora encerrada, o fundador e o agente discutiram quem paga um motor de 
 
 Ao ler as fontes para o desenho, o agente descobriu que a premissa estava velha: a Aerodrome virou Aero em 21/10/2026, a votação semanal deu lugar à alocação contínua, e o Autopilot oficial já paga em USDC. Há concorrentes, um deles com o mesmo produto e a mesma taxa de 10%. O [plano](plans/2026-12-30-aero-gestor-de-alocacao.md) foi refeito sobre o sistema atual, com expectativa menor.
 
+O fundador aprovou os cinco pontos e a execução: "concordo com a sua leitura honesta de que as chances caíram, mas que por até 300 consultas gratuitas vale totalmente medir em vez de chutar". Pediu parada "no primeiro PARAR, bloqueio ou ao fim do piloto". Script e testes foram publicados antes de qualquer consulta de mercado.
+
 ## Plano da taxa dinâmica na Meteora (D-048, 2026-12-30)
 
 O fundador concordou "100% em aceitar o PARAR e encerrar o item 2 sem reabrir pela soma dos grupos" e aprovou "seguir para o último item da lista fechada: taxa dinâmica, começando primeiro só por verificar o que os dados já em disco permitem testar (sem coleta, sem calcular retornos ainda e mantendo dezembro, janeiro, v5b, v6 e o gravador intocados)". Reafirmou: "se esse último item também falhar, encerramos a Meteora com tranquilidade".

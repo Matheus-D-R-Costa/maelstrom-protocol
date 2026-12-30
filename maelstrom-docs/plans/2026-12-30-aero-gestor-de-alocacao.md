@@ -1,6 +1,6 @@
 # Gestor automático de alocação na Aero: Etapas 0 a 2 (D-049)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Só documentação e código públicos foram lidos. Nenhum dado de mercado ou estado on-chain foi consultado. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador** (2026-12-30), nos cinco pontos e com até 300 consultas, até o fim do piloto. Script e testes publicados antes de qualquer consulta de mercado. v5b, v6 e gravador intocados.
 
 **Pergunta:** dá para gerir a alocação de donos de sAERO, sem custódia, rendendo o bastante acima do gestor oficial para pagar uma taxa de 10%?
 
@@ -130,3 +130,13 @@ Outros protocolos ve(3,3), compra de AERO, empréstimo contra sAERO e qualquer c
 3. **Exigência de 3,5% líquidos** para o cliente, igual aos +15% se o oficial for grátis.
 4. **Regra simples** acrescentada ao teto.
 5. **Parada após o piloto** da Etapa 2.
+
+## Regras do script, fixadas antes dos dados
+Código em `tools/aero/gate.py`, com 20 testes simulados.
+
+- **Etapa 0:** o código de `Voter`, `VotingEscrow` e `LeafVoter` em uso precisa ser igual ao repositório público; senão, INCONCLUSIVO. O escrow é viável se até 3 donos reais conseguem passar o NFT a um contrato em **simulação**, sem enviar nada à rede.
+- **Etapa 1:** renda paga aos donos de sAERO segundo a DefiLlama, só nos pools novos. Pools antigos entram como informativo, para não contar duas vezes incentivos trazidos deles. Dia faltando dá INCONCLUSIVO.
+- **Conferência:** refaço a semana de 21 a 27/12 na Base direto dos contratos. Os preços vêm da mesma fonte; as quantias, não. Token sem preço vale zero.
+- **Fatia da Fundação:** não será medida nesta etapa.
+- **Piloto:** não calcula margem nem teto. "Reconstruível" exige redes com ≥ 90% da renda legíveis, registro de no máximo 12 horas nas bordas de três janelas para ≥ 90% da renda, e votos do Autopilot refeitos com erro de até 10%.
+- **Só SEGUE** libera a etapa seguinte.
