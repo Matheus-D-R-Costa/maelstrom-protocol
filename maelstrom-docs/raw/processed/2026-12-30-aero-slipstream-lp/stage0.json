@@ -1,0 +1,1907 @@
+{
+ "listed": 569,
+ "stocks": {
+  "0xb2000000000000000000000d8ce462e99ee7a47b": {
+   "symbol": "AMDc",
+   "pool": "0x138cb591c4a7d854d796e1906af8228d84cb7642",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000016e38fd364d271ba28": {
+   "symbol": "ANTc",
+   "pool": "0x599c4225fe90214795a0be228d20d7680f8ced15",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000016f9dfe862feba122b": {
+   "symbol": "BEc",
+   "pool": "0xde2bfe5409ad9e825cdb3562a06edafb9d753dfc",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000187f7071d6e321a7d2": {
+   "symbol": "SKHYc",
+   "pool": "0xebc746a47ebb274de1dbdc9a465e6c5c2301c5da",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000019f6e7c675b73c2e4d": {
+   "symbol": "CRCLc",
+   "pool": "0x294666ad6a415e8c33af801225c04079bb4f1133",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000001e800a7f5189430cd0": {
+   "symbol": "TSLAc",
+   "pool": "0x7a33000372f3f028f074182ccb9d16cbeefbf920",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000002d0ba3164cc74f58b7": {
+   "symbol": "GOOGLc",
+   "pool": "0x16c70f04c3080a127486cdf5a4c33c066bbf47c3",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000034533ed3961f222cd4": {
+   "symbol": "ADBEc",
+   "pool": "0x80997e422e1d03f8d41fe831a306df674128050d",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000347afba223d7b6b63c": {
+   "symbol": "ORCLc",
+   "pool": "0x62b5452e80e50b047dcf6dd3fb6a1d266c678eb5",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000397293cb8cda9a10c5": {
+   "symbol": "SNDKc",
+   "pool": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000043a599976181bcf336": {
+   "symbol": "HIMSc",
+   "pool": "0x41d7793faa4ca181b6f021423ff3f9015c00b2ff",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000004884b426556b92883d": {
+   "symbol": "MSTRc",
+   "pool": "0x988b949de9d3a3d2172f22c19694c7a5148c9e87",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000004acdc9a922fcfbcc7f": {
+   "symbol": "SNOWc",
+   "pool": "0x20812d6c78d972eea8df85319ec721db1e67b31f",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000004aff16039ba04bdfbc": {
+   "symbol": "INTCc",
+   "pool": "0x3d384288fa79b51de882b06b617ab7989ccad4f3",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000054e32549296d805cb2": {
+   "symbol": "IQQc",
+   "pool": "0x6a8d692bbb4f5985cc22dcb6d2ba0a6a50f555d9",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000058b8c947e44011dfe6": {
+   "symbol": "NFLXc",
+   "pool": "0x67ba8dbedc6d7f93f0f5967aa2420715f1edc756",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000006f944897540579d3f2": {
+   "symbol": "HOODc",
+   "pool": "0x25b45ff27bd03dafa0c0bf458762ffd0911fa9de",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000078ee7ce2fe4908108c": {
+   "symbol": "NVDAc",
+   "pool": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000007b9fcbd005511acbd5": {
+   "symbol": "SPCXc",
+   "pool": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000007d16372840df4dabbe": {
+   "symbol": "PLTRc",
+   "pool": "0xa0473ced0cd1bfb857e3e04b5fa4b6af18c5e44d",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb20000000000000000000082cd2c7801305808df": {
+   "symbol": "NOWc",
+   "pool": "0xe2935cd42271a31afdedaeebc1e491214202e6b0",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000008bc8786b856e61707c": {
+   "symbol": "METAc",
+   "pool": "0xd072410fa13d242e1d53721bcf7af02e3455dc96",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb2000000000000000000008fde21a1f5c69fec0b": {
+   "symbol": "WDCc",
+   "pool": "0x8468bfd8a3c5bb04c44dabf3329d7902f340b12b",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000ab99cfa739e253872b": {
+   "symbol": "MSFTc",
+   "pool": "0x2740c0faab738f6e346e545fde02aef9b1a01ee7",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000c2e324d24d7eecd1fb": {
+   "symbol": "AAPLc",
+   "pool": "0xf5fcb9cdafce67d50afef298f88e709d2b946ba6",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000cf36d05963a3e2205c": {
+   "symbol": "AAOIc",
+   "pool": "0xfb35d41801893197b5a4d477d0bf6737d2ad6106",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000d2f4cf2f7debb244bb": {
+   "symbol": "MCDc",
+   "pool": "0x743f16ee460ab7401321e7f35c3fd187eff7d711",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000d9192b6b456483c2e8": {
+   "symbol": "AMZNc",
+   "pool": "0x532e0f46d1e528507fc9454d5847c231f23bddf6",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000e215e9b76ecba02468": {
+   "symbol": "MRNAc",
+   "pool": "0x4ae3780242f43ef63c471fb8c2e9d30ec5fd5821",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000ec3c4c7395cc609813": {
+   "symbol": "MRVLc",
+   "pool": "0x611ab290422d534d9595b01e648911fefa963137",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000eda6c2c6f11e0f838f": {
+   "symbol": "LITEc",
+   "pool": "0x16b8228cd097865d8f5a534b95e42e17d84551b0",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000edd89a22daa6fc7810": {
+   "symbol": "IVVc",
+   "pool": "0xffb4a6e8705b25dcb593b4ac1756b8fd3a558aa9",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000efd976d1442314ec82": {
+   "symbol": "SOXXc",
+   "pool": "0x17a2011dcdf730f1577ccc8665558041dcac42ee",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000f1a0f91e34892e4718": {
+   "symbol": "LLYc",
+   "pool": "0x2b7ee4623ec6afbc1e587b2668c0ed8f3ff44949",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000f720c26062bc3067da": {
+   "symbol": "TTWOc",
+   "pool": "0x18907cae5a9c7b45f85c5d2e1f7508c27c134f83",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000fc737aea6196ab5a4c": {
+   "symbol": "AVGOc",
+   "pool": "0x086a1447d0851f0aea9d09d6c547fec8e97be413",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000fd2f87532b90095211": {
+   "symbol": "MUc",
+   "pool": "0x41e21950362b1014bc629252ecfff8fca5f1646c",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  },
+  "0xb200000000000000000000ffef181db6dc5ed6a3": {
+   "symbol": "KOc",
+   "pool": "0x59c7a81e752fca11b89e29fa98e56a6f2ead5fb3",
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   },
+   "authorized": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "paused": false,
+   "transfer": true,
+   "admins": [
+    "0x38467be00970af18076fd08f6b4cf38ba91572b1",
+    "0xec0f05c174e54fbf0fe16ad930a8afebce612812"
+   ],
+   "fails": []
+  }
+ },
+ "pass": [
+  "0xb2000000000000000000000d8ce462e99ee7a47b",
+  "0xb20000000000000000000016e38fd364d271ba28",
+  "0xb20000000000000000000016f9dfe862feba122b",
+  "0xb200000000000000000000187f7071d6e321a7d2",
+  "0xb20000000000000000000019f6e7c675b73c2e4d",
+  "0xb2000000000000000000001e800a7f5189430cd0",
+  "0xb2000000000000000000002d0ba3164cc74f58b7",
+  "0xb20000000000000000000034533ed3961f222cd4",
+  "0xb200000000000000000000347afba223d7b6b63c",
+  "0xb200000000000000000000397293cb8cda9a10c5",
+  "0xb20000000000000000000043a599976181bcf336",
+  "0xb2000000000000000000004884b426556b92883d",
+  "0xb2000000000000000000004acdc9a922fcfbcc7f",
+  "0xb2000000000000000000004aff16039ba04bdfbc",
+  "0xb20000000000000000000054e32549296d805cb2",
+  "0xb20000000000000000000058b8c947e44011dfe6",
+  "0xb2000000000000000000006f944897540579d3f2",
+  "0xb20000000000000000000078ee7ce2fe4908108c",
+  "0xb2000000000000000000007b9fcbd005511acbd5",
+  "0xb2000000000000000000007d16372840df4dabbe",
+  "0xb20000000000000000000082cd2c7801305808df",
+  "0xb2000000000000000000008bc8786b856e61707c",
+  "0xb2000000000000000000008fde21a1f5c69fec0b",
+  "0xb200000000000000000000ab99cfa739e253872b",
+  "0xb200000000000000000000c2e324d24d7eecd1fb",
+  "0xb200000000000000000000cf36d05963a3e2205c",
+  "0xb200000000000000000000d2f4cf2f7debb244bb",
+  "0xb200000000000000000000d9192b6b456483c2e8",
+  "0xb200000000000000000000e215e9b76ecba02468",
+  "0xb200000000000000000000ec3c4c7395cc609813",
+  "0xb200000000000000000000eda6c2c6f11e0f838f",
+  "0xb200000000000000000000edd89a22daa6fc7810",
+  "0xb200000000000000000000efd976d1442314ec82",
+  "0xb200000000000000000000f1a0f91e34892e4718",
+  "0xb200000000000000000000f720c26062bc3067da",
+  "0xb200000000000000000000fc737aea6196ab5a4c",
+  "0xb200000000000000000000fd2f87532b90095211",
+  "0xb200000000000000000000ffef181db6dc5ed6a3"
+ ]
+}

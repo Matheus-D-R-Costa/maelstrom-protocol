@@ -106,6 +106,24 @@ class Collect(unittest.TestCase):
         for change in ({"paused": None}, {"transfer": False}, {"authorized": [True, False]}, {"authorized": []}, {"policies": {a.SCOPES[0]: (None, None)}}):
             self.assertTrue(a.access(good | change), change)
 
+    def test_official_list_reads_every_page(self):
+        n = a.Node(self.root, "stage0")
+        n.http = mock.Mock(side_effect=[{"tokens": [{"contract_address": "0xA"}], "next_page_token": "a+b"}, {"tokens": [{"contract_address": "0xB"}]}])
+        self.assertEqual((a.official(n), a.official(n)), ({"0xa", "0xb"},) * 2)
+        self.assertIn("page_token=a%2Bb", n.http.call_args[0][0])
+        n.seen.clear()
+        n.http = mock.Mock(side_effect=[{"tokens": [{"contract_address": "0xA"}], "next_page_token": "x"}, None])
+        with self.assertRaises(a.Stop):
+            a.official(n)
+
+    def test_new_stock_needs_the_same_rules(self):
+        n = a.Node(self.root, "main")
+        n.seen["official"] = ["0xold", "0xsame", "0xother", "0xpaused", "0xfailed"]
+        zero = {"pass": ["0xold"], "stocks": {t: {"policies": {s: (5, None) for s in a.SCOPES}} for t in ("0xold", "0xfailed")}}
+        rule = {"0xsame": (5, 0), "0xother": (6, 0), "0xpaused": (5, 1)}
+        n.many = lambda calls: [pad(rule[t][sig.startswith("isPaused")]) for t, sig, _ in calls]
+        self.assertEqual(a.cleared(n, zero, [*rule, "0xold", "0xfailed", "0xcrypto"]), {"0xold", "0xsame"})
+
     def test_calendar(self):
         s = [[datetime.fromtimestamp(t, timezone.utc).strftime("%a %d/%m %H:%M") for t in x] for x in a.sessions()]
         self.assertEqual(s[0], ["Fri 30/10 20:00", "Mon 02/11 15:30"])

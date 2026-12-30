@@ -17,6 +17,7 @@ import urllib.request
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from tools.aero.gate import MULTICALL, addr, bundle, data, digest, num, unbundle
 from tools.lp import aero_math as am
@@ -174,6 +175,24 @@ def access(row: Row) -> list[str]:
     return bad
 
 
+def official(n: Node) -> set[str]:
+    """Endereços de todas as ações da Coinbase, página por página."""
+    if "official" not in n.seen:
+        found: list[str] = []
+        page: Any = n.seen.get("stocks") or n.http(STOCKS, None, "lista de ações")
+        for _ in range(10):
+            if not page or not page.get("tokens"):
+                raise Stop("PAROU: lista oficial de ações ausente ou incompleta")
+            found += [t["contract_address"].lower() for t in page["tokens"]]
+            if not page.get("next_page_token"):
+                break
+            page = n.http(f"{STOCKS}&page_token={quote(page['next_page_token'], safe='')}", None, "lista de ações")
+        else:
+            raise Stop("PAROU: lista oficial de ações longa demais")
+        n.keep("official", sorted(set(found)))
+    return set(n.seen["official"])
+
+
 def simulate(n: Node, moves: list[tuple[str, str]]) -> list[bool]:
     """Cada pool envia 1 unidade do token a um endereço novo, sem gravar nada."""
     calls = [{"from": pool, "to": token, "data": "0x" + data("transfer(address,uint256)", (FRESH[0], 1)).hex()} for token, pool in moves]
@@ -186,10 +205,7 @@ def simulate(n: Node, moves: list[tuple[str, str]]) -> list[bool]:
 
 def stage0(n: Node, listed: list[Row]) -> Row:
     """`listed`: pools da Aero com AERO na lista já baixada na D-053."""
-    official = n.seen.get("stocks") or n.keep("stocks", n.http(STOCKS, None, "lista de ações") or {})
-    names = {a.lower() for a in re.findall(r"0x[0-9a-fA-F]{40}", json.dumps(official))}
-    if not names or (official or {}).get("next_page_token"):
-        raise Stop("PAROU: lista oficial de ações ausente ou incompleta")
+    names = official(n)
     rows = [(t.lower(), [x.lower() for x in p["underlyingTokens"]], int(re.search(r"CL(\d+)", p["poolMeta"])[1])) for p in listed for t in p["underlyingTokens"] if t.lower() in names]
     pools = [addr(b) if b else ZERO for b in n.many([(FACTORY, "getPool(address,address,int24)", (*sorted(ts), s)) for _, ts, s in rows])]
     first = {t: p for (t, _, _), p in zip(reversed(rows), reversed(pools)) if p != ZERO}
@@ -214,7 +230,20 @@ def stage0(n: Node, listed: list[Row]) -> Row:
                "authorized": [bool(b and num(b, 0)) for b in allowed[18 * i:18 * i + 18]], "paused": bool(num(paused[i], 0)) if paused[i] else None, "transfer": moved[i],
                "admins": sorted({addr(who[p]) for p in ids[k * i:k * i + k] if p and who.get(p)})}
         out[t] = row | {"fails": access(row)}
-    return {"official": len(names), "stocks": out, "pass": [t for t in tokens if not out[t]["fails"]]}
+    return {"listed": len(names), "stocks": out, "pass": [t for t in tokens if not out[t]["fails"]]}
+
+
+def cleared(n: Node, zero: Row, tokens: Iterable[str]) -> set[str]:
+    """Ações aprovadas na Etapa 0, mais as que surgirem na amostra com exatamente as mesmas regras de transferência e sem pausa."""
+    passed, scopes = set(zero["pass"]), SCOPES[:3]
+    known = {tuple(zero["stocks"][t]["policies"][s][0] for s in scopes) for t in passed}
+    new = sorted((set(tokens) & official(n)) - set(zero["stocks"]))
+    got = n.many([(t, "policyId(bytes32)", ("0x" + digest(s).hex(),)) for t in new for s in scopes] + [(t, "isPaused(uint8)", (0,)) for t in new]) if new else []
+    for i, t in enumerate(new):
+        ids, paused = got[3 * i:3 * i + 3], got[3 * len(new) + i]
+        if all(ids) and tuple(num(b, 0) for b in ids) in known and paused and not num(paused, 0):
+            passed.add(t)
+    return passed
 
 
 def string(b: bytes | None) -> str:
@@ -380,8 +409,9 @@ def pilot(n: Node, zero: Row) -> Row:
     staked = {e["id"]: e for e in stakes if e["kind"] == "stake" and e["block"] <= birth[e["id"]] + STAKE}
     pools, tokens = describe(n, sorted({e["gauge"] for e in staked.values()}), hi)
     by_gauge = {p["gauge"]: p for p in pools.values()}
-    stocks = {a.lower() for a in re.findall(r"0x[0-9a-fA-F]{40}", json.dumps(n.seen["stocks"]))}
-    kind = {i: group(by_gauge[e["gauge"]], tokens, stocks, set(zero["pass"])) for i, e in staked.items() if e["gauge"] in by_gauge}
+    stocks = official(n)
+    passed = cleared(n, zero, tokens)
+    kind = {i: group(by_gauge[e["gauge"]], tokens, stocks, passed) for i, e in staked.items() if e["gauge"] in by_gauge}
     share = {g: sum(k == g for k in kind.values()) / max(1, len(birth)) for g in ("ações", "criptos")}
     ids = [i for i, _ in windows[0] if kind.get(i)][:200] or [i for i, _ in windows[0]][:200]
     end = lo + 7 * DAY // SPB
@@ -477,13 +507,14 @@ def main_run(n: Node, zero: Row, trial: Row) -> None:
     lo, hi = block_at(START), block_at(STOP)
     pools, tokens = describe(n, sorted({e["gauge"] for e in stake.values()}), hi)
     by_gauge = {p["gauge"]: a for a, p in pools.items()}
-    stocks = {a.lower() for a in re.findall(r"0x[0-9a-fA-F]{40}", json.dumps(n.seen["stocks"]))}
+    stocks = official(n)
+    passed = cleared(n, zero, tokens)
     px, chosen, count, small, blind = Prices(n, trial["refs"], pools, tokens), {}, {"ações": 0, "criptos": 0}, 0, 0
     for i in order:
         if i not in stake or stake[i]["gauge"] not in by_gauge or birth[i]["block"] >= hi:
             continue
         pool = by_gauge[stake[i]["gauge"]]
-        g = group(pools[pool], tokens, stocks, set(zero["pass"]))
+        g = group(pools[pool], tokens, stocks, passed)
         if g is None or count[g] >= limit:
             continue
         b = birth[i]
