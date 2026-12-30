@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Draft de captação de TVL, crowdfunding, pontos e airdrop (2026-12-30)
+
+A pedido explícito do fundador ("Anote isso na wiki como draft por favor"), foi criada a página hub em `status: draft` [Captação de TVL, Crowdfunding, Pontos e Airdrop — Estratégia de Go-to-Market](wiki/captacao-tvl-crowdfunding-airdrop.md), registrando o sequenciamento exploratório de aquisição de usuários/TVL (*cap* progressivo, pontos/desconto vitalício de *performance fee*, *Syndicate* com *rev-share* em `USDC` real e *Build in Public* técnico) e financiamento de auditoria/desenvolvimento sem dívida bancária (*grants* de ecossistema e *crowdfunding* Web3 condicionado a parecer jurídico *offshore*), mantendo a proibição de lançar token ou *airdrop* antes de motor provado + TVL real. Atualizados [index.md](index.md) (50 páginas) e as referências cruzadas em [Estratégia de Negócio](wiki/estrategia-negocio-cascata-escolhas.md). Nenhuma decisão `D-NNN` foi criada ou reaberta; `v5b`, `v6`, gravador (D-040) e a coleta da Etapa 1 da D-045 seguem intocados.
+
 ## Plano da escolha de moeda na Meteora (D-045, 2026-12-30)
 
 Depois da Etapa 1 da [D-044](DECISIONS.md), o fundador escreveu: "vamos ENCERRAR de vez a frente de cópia de carteiras (Etapa 2 cancelada) e também não perseguir a faixa < 15% com taxa ≥ 5%". Não quis deixar a Meteora parada até 19–21/01 e pediu: "Pode escrever e publicar agora o plano da hipótese de escolha de moeda (sem coletar nada ainda e sem mexer na OCI), para eu revisar." Sugeriu poucas variáveis pré-definidas, dados novos fora do Natal e do Ano-Novo e uma estimativa mínima de capacidade em SOL por mês. Ver o [plano](plans/2026-12-30-meteora-escolha-de-moeda.md).

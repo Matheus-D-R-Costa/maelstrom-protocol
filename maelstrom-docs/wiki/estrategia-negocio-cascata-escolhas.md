@@ -97,6 +97,7 @@ Em vez de `PT/YT` com vencimento, dois desenhos contínuos (*realtime*, sem data
 - Exercício estratégico do fundador com o assistente em 2026-12-23, baseado em *Playing to Win* (Lafley & Martin), *Zero to One* (Peter Thiel) e comparação estrutural com arquiteturas DeFi (Adrix/Pendle, *f(x) Protocol* e mercados de colateral `ERC-4626`).
 
 ## Páginas relacionadas
+- [Captação de TVL, Crowdfunding, Pontos e Airdrop — Estratégia de Go-to-Market](captacao-tvl-crowdfunding-airdrop.md)
 - [Camada DeFi Realtime na HyperEVM — Wrapper Líquido vs. Splitter Contínuo](camada-defi-realtime-hyperliquid.md)
 - [Maelstrom — Produto e Escopo](produto-maelstrom.md)
 - [Monetização e Oportunidades — Hyperliquid](monetizacao-hyperliquid.md)
