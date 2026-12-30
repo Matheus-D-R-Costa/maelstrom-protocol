@@ -1,0 +1,56 @@
+[
+ {
+  "timeframe": "5m",
+  "start": 1790982000,
+  "end": 1791071999,
+  "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+  "http": 400,
+  "message": "time range too large",
+  "candles": null
+ },
+ {
+  "timeframe": "5m",
+  "start": 1791067200,
+  "end": 1791071100,
+  "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+  "http": 200,
+  "message": null,
+  "candles": 14
+ },
+ {
+  "timeframe": "5m",
+  "start": 1791067200,
+  "end": 1791096900,
+  "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+  "http": 200,
+  "message": null,
+  "candles": 100
+ },
+ {
+  "timeframe": "5m",
+  "start": 1791067200,
+  "end": 1791126900,
+  "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+  "http": 400,
+  "message": "time range too large",
+  "candles": null
+ },
+ {
+  "timeframe": "24h",
+  "start": 1774828800,
+  "end": 1798633535,
+  "pool": "GFKksyQkFs4ndLQ46MT9MHbda2iHvY39FjEaYU9ikAfU",
+  "http": 400,
+  "message": "time range too large",
+  "candles": null
+ },
+ {
+  "timeframe": "5m",
+  "start": 1791067200,
+  "end": 1791110100,
+  "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+  "http": 400,
+  "message": "time range too large",
+  "candles": null
+ }
+]

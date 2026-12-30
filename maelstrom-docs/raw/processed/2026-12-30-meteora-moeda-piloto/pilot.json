@@ -1,0 +1,788 @@
+{
+ "pilot": "PARAR E AVISAR",
+ "checks": {
+  "1_velas_antigas": false,
+  "2_preco": false,
+  "3_volume_em_dolar": false,
+  "4_cabe_no_teto": true
+ },
+ "with_candles": 0,
+ "pools": 40,
+ "dead": 35,
+ "inverted": 0,
+ "price_checked": 0,
+ "price_ok": 0,
+ "volume_checked": 40,
+ "volume_ratio_median": 0.9999999999999998,
+ "with_hour_before": 0,
+ "with_move": 0,
+ "span_days": 1,
+ "stage1_calls": 6053,
+ "long": [
+  {
+   "pool": "AG1EhPjsBrkxQWkViuLXF6pQnHwfr9f9sdNneeoykcEJ",
+   "days": 60.92954861111111,
+   "whole": 0,
+   "whole_ok": false,
+   "week": 0,
+   "week_ok": false
+  },
+  {
+   "pool": "D1rDVEp78cvBctREKZmpLdRnPNe3Ufmgq6ZjMYye9kmq",
+   "days": 60.45974537037037,
+   "whole": 0,
+   "whole_ok": false,
+   "week": 0,
+   "week_ok": false
+  },
+  {
+   "pool": "3WY9N19nTtPSqrbWTeaFn2HfJ9MfdyLRSrRvy97GnDgY",
+   "days": 60.39453703703704,
+   "whole": 0,
+   "whole_ok": false,
+   "week": 0,
+   "week_ok": false
+  },
+  {
+   "pool": "5u7PMsDxbaALbV9viti9Y4pEBVJqWSSp69uEsXGtiANq",
+   "days": 60.235671296296296,
+   "whole": 0,
+   "whole_ok": false,
+   "week": 0,
+   "week_ok": false
+  },
+  {
+   "pool": "Ekm4LYkihEdQgZx2UReDMJ3eCDDjExPQLG94WfWmfyWr",
+   "days": 60.15366898148148,
+   "whole": 0,
+   "whole_ok": false,
+   "week": 0,
+   "week_ok": false
+  }
+ ],
+ "rows": [
+  {
+   "pool": "7ZWScWWGDMV2MjjAqgumJfMfZpkLtfwAxq76V1uRBRRR",
+   "opened": 1790956394,
+   "found": true,
+   "created": 1790955386,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 1008,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000007,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "7aq64yUupL9DHgDQjqwkKktbqpRRtxaxK6sWjjAZd6si",
+   "opened": 1794249760,
+   "found": true,
+   "created": 1794249550,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 210,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "HaZeKaYvuPCmoaP3ePt4miXkCM5VD1ELEie5YrdynAKL",
+   "opened": 1792394166,
+   "found": true,
+   "created": 1792386554,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 7612,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999991,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "GFKksyQkFs4ndLQ46MT9MHbda2iHvY39FjEaYU9ikAfU",
+   "opened": 1792281805,
+   "found": true,
+   "created": 1774878484,
+   "dead": false,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 17403321,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.0,
+   "day_ratio": null
+  },
+  {
+   "pool": "2Bamo8qYJWpvWxSGGnrCpN6fj894ozWLdw12rUnXJK8u",
+   "opened": 1791101523,
+   "found": true,
+   "created": 1791100556,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 967,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999988,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "BaMkUfWGhpjLhAMfs8nThoaB7VBccHJgoiw4H4yQhC7J",
+   "opened": 1790938387,
+   "found": true,
+   "created": 1790935578,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 2809,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000002,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "7Q7Hcj6jKhmtf3YZM6AWHKxLrCq88nvcPKhi2eTtsn7t",
+   "opened": 1794672761,
+   "found": true,
+   "created": 1794668520,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 4241,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000007,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "HaEcdZLacjchx9sQ7WeqostQ9LRyvqhQEpkdNiJyzrpB",
+   "opened": 1794572824,
+   "found": true,
+   "created": 1794572618,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 206,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000009,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "37FGZH7LwSNJb1HTA8XTSiyP5dWLPrKDo5FYGFQMNCou",
+   "opened": 1793118538,
+   "found": true,
+   "created": 1793037194,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 81344,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999993,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "EhD8DaCE6Bnco587uheVvMo8Q4K1rAZ5rWge3L9dh94V",
+   "opened": 1791070853,
+   "found": true,
+   "created": 1790883027,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 187826,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.999999999999999,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "8NtA9cWkfs8UC3CdCU3r87JGza8KPWn5mvotCCH2oGhw",
+   "opened": 1795174593,
+   "found": true,
+   "created": 1795172150,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 2443,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999999,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "5zbcXagpc7XBnDMUVak4Qo2hYh8pRJo2exq43Lpf5Aj5",
+   "opened": 1792677574,
+   "found": true,
+   "created": 1792077905,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 599669,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999996,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "KePckupLx7okTwkrUeoS9XAvCw1KDWoaVVbGVqLAakj",
+   "opened": 1795003898,
+   "found": true,
+   "created": 1790657483,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 4346415,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000002,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "4jtetjnwKL1nRrBFeYrdugM5JTsZFRxEPFb7hsnx23YK",
+   "opened": 1792337467,
+   "found": true,
+   "created": 1792331492,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 5975,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.000000000000001,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "4YFoZqhESCaYTZ8Kost6ZiH2VyH7gfEDqeiRaNfbdVuD",
+   "opened": 1792567196,
+   "found": true,
+   "created": 1792562215,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 4981,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999996,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "2G1d3PNvGSod8Dp2dPectDWu8sbkfqUEoisAcGnXJpb9",
+   "opened": 1793384855,
+   "found": true,
+   "created": 1793383486,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 1369,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999991,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "7NbMpMnsNGqBPgTYwzs96kbNVuPARBrk8q43NgmNiy58",
+   "opened": 1790938439,
+   "found": true,
+   "created": 1790930240,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 8199,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000004,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "9n1PXfaMjHsHRCqnY6mjFk7J7xAWVak8SSJpPvdQfr7V",
+   "opened": 1793286829,
+   "found": true,
+   "created": 1793272172,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 14657,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000009,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "DSZ96htZhXirxU8RoZ2umZG43RrFVUq3e1uf5zYQBKL2",
+   "opened": 1791610139,
+   "found": true,
+   "created": 1791609299,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 840,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999992,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "D9NgR8tbXr5Rez23ru9VtFuo2oijZjF8FEqzS7XDo3EC",
+   "opened": 1790814143,
+   "found": true,
+   "created": 1790813713,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 430,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999982,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "EqYqYtVRvNB2w4ucisWq9tkg68nB86XMF8Wm3xY1BkQg",
+   "opened": 1791407654,
+   "found": true,
+   "created": 1791406808,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 846,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000004,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "6yFbtmHU65gY6VwFuv7d8NbDkawhbfRNArATdGqSj8qB",
+   "opened": 1795341417,
+   "found": true,
+   "created": 1788535541,
+   "dead": false,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 6805876,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.0,
+   "day_ratio": null
+  },
+  {
+   "pool": "8gaysp525Hb2dU9iQxd3T8hRWY1z5CfEH4WwxheY4DzL",
+   "opened": 1792866776,
+   "found": true,
+   "created": 1792767335,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 99441,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999999,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "DW6uZg3XZw5ySEpPrsWA7qjE2FK4WnYG3nCSkyRb3Y79",
+   "opened": 1794167484,
+   "found": true,
+   "created": 1794166730,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 754,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999984,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "4NRGnzzzy92Goz49BX1qqdXBUyLnEPDy2S2Td9QsBgyN",
+   "opened": 1793540906,
+   "found": true,
+   "created": 1793501837,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 39069,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999998,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "DbnGdLNMHJJhqqS3PZtE9qkFf8Te2UFEijJHmhvzu8Sa",
+   "opened": 1791038452,
+   "found": true,
+   "created": 1790943183,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 95269,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000022,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "51YdxFtxfwA1o1p7b7wsaDXPNMmHjUnhwuE8NSJo3hH3",
+   "opened": 1792191229,
+   "found": true,
+   "created": 1792190697,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 532,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000004,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "yok4fU8RKoM8PKzV2a9AUb8uisFRxR73g3Y44Q4U4vC",
+   "opened": 1791588695,
+   "found": true,
+   "created": 1791588157,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 538,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999998,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "32btik4fugt2vib5HchzhLoHU56Lm75BEKs2fXtXiKXT",
+   "opened": 1793437061,
+   "found": true,
+   "created": 1793436742,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 319,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999987,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "uw84JwsBzRVcQM1ykWGTwzxhPQB8tWECbYGaQA6VhBC",
+   "opened": 1791958754,
+   "found": true,
+   "created": 1759367067,
+   "dead": false,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 32591687,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.0,
+   "day_ratio": null
+  },
+  {
+   "pool": "CnK82s8exdsK9nwqQ55kd9wcxoA22NwTchZJCBdu8LDa",
+   "opened": 1793304392,
+   "found": true,
+   "created": 1780321932,
+   "dead": false,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 12982460,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.0,
+   "day_ratio": null
+  },
+  {
+   "pool": "4m2f9xrFSpTVKWwKUaHQcHX4D1PwwuDt2ajmA1ktfda1",
+   "opened": 1795352482,
+   "found": true,
+   "created": 1795339140,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 13342,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999994,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "5EtxJyQ15QmnZbxuBUfiYjrQVZiJthFFgtpi127fqv91",
+   "opened": 1790878203,
+   "found": true,
+   "created": 1790873860,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 4343,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000009,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "DnmL7vYnNTACb8e6a4EpbeeeNDW8hwp1EvQZ4BWKCgjK",
+   "opened": 1794327316,
+   "found": true,
+   "created": 1788153251,
+   "dead": false,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 6174065,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.0,
+   "day_ratio": null
+  },
+  {
+   "pool": "29mWKKiJZFNkry2E44dZDXnKbbmTLsEuwhs3rNU4ARQx",
+   "opened": 1790889455,
+   "found": true,
+   "created": 1790889318,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 137,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000009,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "AvxaUq28YN9jLdb1LbmcsqTf3dwL6kP43Fq9uGc6Wv5M",
+   "opened": 1791351072,
+   "found": true,
+   "created": 1791349700,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 1372,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000007,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "5qpSzLD1FUHjEnzv7hXmTUvQWGM7FEZn2wYYKm2HLz8H",
+   "opened": 1793459828,
+   "found": true,
+   "created": 1793458811,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 1017,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000004,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "6JHiYdnb2vtY3cawe7thU9NtJNo1atuatxXxt3hdVQC2",
+   "opened": 1790879455,
+   "found": true,
+   "created": 1790879411,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 44,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 0.9999999999999996,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "A2n2oLVrjefnfUjiGPJTgcL9TGstKXoS8aSvDVuqs1Ni",
+   "opened": 1794429797,
+   "found": true,
+   "created": 1794429611,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 186,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.000000000000001,
+   "day_ratio": 0.0
+  },
+  {
+   "pool": "9mxZXCAWP8PFPP6AhthCZg3aBLKEi2XgPqMAYPBz1omX",
+   "opened": 1792969028,
+   "found": true,
+   "created": 1792964282,
+   "dead": true,
+   "inverted": false,
+   "candles": 0,
+   "dense": false,
+   "price_ok": null,
+   "features": {
+    "age": 4746,
+    "volume": null,
+    "move": null
+   },
+   "volume_ratio": 1.0000000000000004,
+   "day_ratio": 0.0
+  }
+ ],
+ "calls": {
+  "api": 130
+ }
+}
