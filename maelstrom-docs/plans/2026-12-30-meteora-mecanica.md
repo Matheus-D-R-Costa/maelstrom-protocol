@@ -22,10 +22,10 @@ Aprovada pelo fundador. Nada entra nela depois de ver resultado.
 |---|---|---|
 | 1 | Formato e situação na abertura | este plano: **PARAR** |
 | 2 | Proteção com short em perpétuo | [porta de tamanho](2026-12-30-meteora-short-porta-de-tamanho.md): **PARAR** |
-| 3 | Taxa dinâmica | [taxa recente do pool](2026-12-30-meteora-taxa-dinamica.md) |
+| 3 | Taxa dinâmica | [taxa recente do pool](2026-12-30-meteora-taxa-dinamica.md): **PARAR** |
 | Prova | Janeiro | confirma **uma única** regra |
 
-Um PARAR encerra de vez a mecânica testada. Se a lista toda falhar, a Meteora é encerrada.
+Um PARAR encerra de vez a mecânica testada. Se a lista toda falhar, a Meteora é encerrada. **Os três itens deram PARAR em 2026-12-30: a Meteora está encerrada, e janeiro não será coletado.**
 
 ## A unidade certa: a cadeia
 **Cadeia** é a sequência de posições da mesma carteira no mesmo pool em que cada uma abre até 5 minutos depois do fim da anterior, ou enquanto ela está aberta.

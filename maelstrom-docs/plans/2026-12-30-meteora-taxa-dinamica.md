@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: entrar quando o pool está pagando muito (D-048)
 
-**Status:** **aprovado pelo fundador em 2026-12-30**, com os três pontos de revisão, até o relatório final e com zero consultas. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, com os três pontos de revisão, até o relatório final e com zero consultas. **Concluído no mesmo dia: PARAR**; ver o [relatório](../raw/processed/2026-12-30-meteora-taxa-recente-report.md). Dezembro, janeiro, v5b, v6 e gravador intocados.
 
 **Script:** [`recent_fee.py`](../../tools/meteora/recent_fee.py), com [testes](../../tools/meteora/test_recent_fee.py), publicado antes de qualquer retorno. Usa as contas e o veredito da D-046. A exigência de medida em ≥ 70% dos depósitos vale também em novembro.
 
