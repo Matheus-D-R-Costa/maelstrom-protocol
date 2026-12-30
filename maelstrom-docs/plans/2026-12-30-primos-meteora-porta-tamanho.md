@@ -1,6 +1,6 @@
 # Primos da Meteora fora da Solana: porta de tamanho (D-053)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum dado foi coletado. A Meteora continua encerrada; D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com os dois cortes. Script e testes publicados antes de qualquer dado. A Meteora continua encerrada; D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** alguma DEX de liquidez concentrada paga o bastante aos LPs de pares voláteis para caber US$ 20 mil por mês, com alguma vantagem mensurável sobre a Meteora?
 
@@ -83,3 +83,15 @@ PARAR na maioria. A PancakeSwap é a que tem mais chance de passar no tamanho, p
 
 ## Execução, se aprovado
 Script e testes simulados publicados antes da primeira consulta. Depois, coleta, conferência independente, relatório, commit e push.
+
+## Detalhes do script, fixados antes dos dados
+Código em `tools/lp/gate.py`, com 10 testes simulados. Para escrevê-lo, li só a documentação das APIs e os adaptadores abertos do DefiLlama.
+
+- **Parte do LP:** série própria do DefiLlama. Na PancakeSwap, a divisão por faixa segue o adaptador: 68% nos pools de 1%.
+- **Taxa do pool:** a que aparece no nome do pool no GeckoTerminal. Pool sem taxa no nome conta como **não visto**, nunca como zero.
+- **Do dia para o mês:** os pools de 24 horas dividem o valor mensal da DEX em proporção à taxa que cada um pagou.
+- **Atalho:** se tudo que a DEX paga aos LPs, em qualquer par, somado aos incentivos, não chegar a US$ 1 milhão, ela para sem o passo 3.
+- **Aero:** soma o Slipstream antigo e o novo. O DefiLlama conta como parte do LP só as taxas de quem não faz *stake*; o incentivo cobre quem faz.
+- **HyperEVM:** as duas maiores por volume, fora livro de ordens, versões V2, stableswap e agregadores.
+- **Lista de incentivos por pool:** o DefiLlama a marca como descontinuada no acesso gratuito. Se falhar, a série de incentivos por DEX entra só como teto: pode ajudar a dar PARAR, nunca SEGUE.
+- **Já conhecido antes dos dados:** a documentação cita taxas de até cerca de 0,8% nos pools da LFJ, abaixo do corte de 1%.
