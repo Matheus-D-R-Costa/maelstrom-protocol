@@ -1,0 +1,46 @@
+{
+ "verdict": "RECONSTRUÍVEL",
+ "why": "renda e votos passados lidos",
+ "chains": {
+  "base": {
+   "pools": 332,
+   "recalculated": 149,
+   "fees_6_days": 945943,
+   "largest": 48375,
+   "fresh": 0.9911004326233906,
+   "checkpoints": 613909,
+   "programs": 307,
+   "full_calls": 2469
+  },
+  "robinhood": {
+   "pools": 71,
+   "recalculated": 22,
+   "fees_6_days": 102258,
+   "largest": 18623,
+   "fresh": 0.8358852375390344,
+   "checkpoints": 22714,
+   "programs": 11,
+   "full_calls": 97
+  },
+  "ethereum": {
+   "pools": 44,
+   "recalculated": 7,
+   "fees_6_days": 97470,
+   "largest": 15355,
+   "fresh": 0.9517770704981303,
+   "checkpoints": 15424,
+   "programs": 17,
+   "full_calls": 67
+  }
+ },
+ "fresh_income": 0.9739010044744024,
+ "relay_votes_traced": 1.0,
+ "full_calls": 2633,
+ "calls": 159,
+ "note": "Substitui a primeira saída do piloto, que dava NÃO RECONSTRUÍVEL por erro na conta de taxas. Mesmo corte, mesmas janelas.",
+ "first_output": {
+  "verdict": "NÃO RECONSTRUÍVEL",
+  "why": "registros recentes em só 0% da renda",
+  "fresh_income": 9.141209436773293e-16
+ }
+}

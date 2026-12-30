@@ -254,10 +254,40 @@ def history(c: Client, chain: str, rows: list[Row], times: list[int]) -> None:
 
 
 def fees(row: Row, t0: int, t1: int) -> list[float]:
-    """Taxas pagas aos votantes entre dois instantes, em unidades de cada token."""
+    """Taxas pagas aos votantes entre dois instantes, em unidades de cada token. Usa `exact` se os votos mudaram muito."""
+    if (t0, t1) in row.get("exact", {}):
+        return row["exact"][t0, t1]
     a, b = row["at"][t0], row["at"][t1]
     votes = (a["votes"] + b["votes"]) / 2 if a["votes"] and b["votes"] else max(a["votes"], b["votes"])
     return [max(0, b["fee"][k] - a["fee"][k]) * votes / 1e24 for k in (0, 1)]
+
+
+def exact(points: list[tuple[bytes, bytes]]) -> list[float]:
+    """Soma registro a registro: o que o acumulador subiu vezes os votos que existiam até ali."""
+    signed = lambda x: x - (1 << 256) if x >> 255 else x
+    out = [0.0, 0.0]
+    for (acc, p), (acc2, p2) in zip(points, points[1:]):
+        votes = max(0, signed(num(p, 0)) - signed(num(p, 1)) * (num(p2, 2) - num(p, 2))) + num(p, 3)
+        for k in (0, 1):
+            out[k] += (num(acc2, k) - num(acc, k)) * votes / 1e24
+    return out
+
+
+def refine(c: Client, chain: str, rows: list[Row], spans: list[tuple[int, int]]) -> int:
+    """Conta exata onde os votos mudaram mais de duas vezes no período: com poucos votos no meio, a média explode."""
+    todo = []
+    for r in rows:
+        for a, b in spans:
+            low, high = sorted((r["at"][a]["votes"], r["at"][b]["votes"]))
+            if high > 2 * low:
+                todo.append((r, a, b))
+    ends = c.many(chain, [(r["rewards"], "getPriorSupplyIndex(uint256)", (t,)) for r, a, b in todo for t in (a, b)])
+    ranges = [range(num(x, 0) if x else 0, (num(y, 0) if y else 0) + 1) for x, y in zip(ends[::2], ends[1::2])]
+    got = iter(c.many(chain, [(r["rewards"], sig, (i,)) for (r, _, _), n in zip(todo, ranges) for i in n
+                              for sig in ("feeRewardPerVotingPowerAt(uint256)", "globalRewardPointHistory(uint256)")]))
+    for (r, a, b), n in zip(todo, ranges):
+        r.setdefault("exact", {})[a, b] = exact([(next(got) or b"", next(got) or b"") for _ in n])
+    return len(todo)
 
 
 def streamed(program: bytes, t0: int, t1: int) -> tuple[str, float]:
@@ -395,6 +425,7 @@ def pilot(c: Client, one: Row, relays: list[Row]) -> Row:
         rows = gauges(c, chain)
         history(c, chain, rows, times)
         rows = [r for r in rows if any(r["at"][t]["votes"] for t in times)]
+        refine(c, chain, rows, [(w, w + 2 * DAY) for w in windows])
         amounts = {(i, w): list(zip(r["tokens"], fees(r, w, w + 2 * DAY))) for i, r in enumerate(rows) for w in windows}
         price = prices(c, chain, {t for a in amounts.values() for t, v in a if v}, windows[1])
         for (i, w), a in amounts.items():
@@ -407,7 +438,7 @@ def pilot(c: Client, one: Row, relays: list[Row]) -> Row:
         votes = c.many(chain, [(r["rewards"], "balanceOfNFTAt(uint256,uint256)", (t, now)) for r, t in pairs])
         for (_, t), v in zip(pairs, votes):
             seen[t] += num(v, 0) if v else 0
-        reads = len(rows) * 4 * (WINDOWS + 1) + len(pairs) * WINDOWS
+        reads = 2 * sum(r["points"] for r in rows) + len(pairs) * WINDOWS   # todos os registros, sem incentivos
         out[chain] = {"gauges": len(rows), "relay_pairs": len(pairs), "calls": c.n - before, "full_calls": -(-reads // BATCH)}
     numbers = [CHAINS[n][0] for n in need if n in CHAINS]
     root = c.many("base", [(VOTER, "allocationChainAmounts(uint256,uint256)", (t, n)) for t in ids for n in numbers])

@@ -1,0 +1,215 @@
+{
+ "verdict": "SEGUE",
+ "why": "escrow imutável viável; operador desligado",
+ "code": {
+  "voter/Voter.sol": {
+   "files": 24,
+   "different": [],
+   "match": "match"
+  },
+  "core/VotingEscrow.sol": {
+   "files": 24,
+   "different": [],
+   "match": "match"
+  },
+  "voter/LeafVoter.sol": {
+   "files": 22,
+   "different": [],
+   "match": "match"
+  }
+ },
+ "operator_enabled": 0,
+ "cooldown_hours": 47.0,
+ "stakes": 33153,
+ "aero_staked": 1109292744.5651815,
+ "relay_deployers": 1,
+ "relays": [
+  {
+   "relay": "0x871d4388589b3d0259089534c0711ea8b7f06e7b",
+   "token_id": 10028,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0x549cd3ee763cecb68c742f17cdf7caf2e2d0349d",
+   "token_id": 10106,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0xd8b73d72b2e447f3e3258e2083ebf2410b1c0ee5",
+   "token_id": 10262,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0x6b1c4829073e8c3fc4a56d5631e6d2d1d745119c",
+   "token_id": 10426,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0x0a65a482482af4fa00438424d5cd1dfefb93bbe2",
+   "token_id": 10495,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0x339992af7ecee43b5a13af03e392ee77c6ab342e",
+   "token_id": 10504,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0x9c932e89a8ae0cab1defe3f416056266aac7a021",
+   "token_id": 10509,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0129148546287714
+  },
+  {
+   "relay": "0x8682518bb652d58dd673ce594e85cec9ea338695",
+   "token_id": 10522,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0xe81e2321867633a5f0dc440b2910dbe7724f5666",
+   "token_id": 10539,
+   "name": "",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1.0
+  },
+  {
+   "relay": "0xf588f86577c472d83e5f84403951aa0b92fc1dd6",
+   "token_id": 20365,
+   "name": "Autopilot sAERO Maxi",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 22159264.498382293
+  },
+  {
+   "relay": "0xafa7ca53e0a63d94218728842ed286308435dd86",
+   "token_id": 20366,
+   "name": "Autopilot USDC Maxi",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 70575708.67962553
+  },
+  {
+   "relay": "0xb34a22d4f12c3888f336f833ad87321d1e97fae8",
+   "token_id": 20367,
+   "name": "Autopilot Internal 001",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 148209003.78836256
+  },
+  {
+   "relay": "0x61e7e019de1d6970b23f42754dc500d28bb66085",
+   "token_id": 20369,
+   "name": "Autopilot Internal 002",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 75510660.09343098
+  },
+  {
+   "relay": "0x71f9fcbb27e0896c718392344dc0f8398ad47b5e",
+   "token_id": 20370,
+   "name": "Autopilot Internal 003",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 30830809.158018526
+  },
+  {
+   "relay": "0x5907fff0d2706577d169d9035ada5482d469ca72",
+   "token_id": 20371,
+   "name": "Autopilot Internal 004",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 208468751.36231676
+  },
+  {
+   "relay": "0x47b113c43c43d0f0b80b868bbd14f530aee18139",
+   "token_id": 20372,
+   "name": "Autopilot Internal 005",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1352433.3731876304
+  },
+  {
+   "relay": "0x412ee0cd2875a23f5555c8d384f9a0d3e4e1bf59",
+   "token_id": 20373,
+   "name": "Autopilot Internal 006",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 4999985.201339103
+  },
+  {
+   "relay": "0xc58a08af8769a9b9d335a96098909b86e066b2d7",
+   "token_id": 20374,
+   "name": "Autopilot Internal 007",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 36000001.06201092
+  },
+  {
+   "relay": "0x575756e76725e867e6ce6d70f2d8d5f91d4b5c20",
+   "token_id": 31424,
+   "name": "Autopilot AERO Maxi",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 2443846.035229423
+  },
+  {
+   "relay": "0x16f4ebb3ea3f4a2f3cd126774105ebe874fbf582",
+   "token_id": 31427,
+   "name": "Autopilot Testing 001",
+   "protocol_fee": 0.0,
+   "allocator_fee": 0.0,
+   "max_fee": 0.2,
+   "aero": 1716585.6029828573
+  }
+ ],
+ "relays_unread": 0,
+ "transfers": [
+  true,
+  true,
+  true
+ ],
+ "requests": 13
+}

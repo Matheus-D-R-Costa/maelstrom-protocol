@@ -1,0 +1,29 @@
+{
+ "verdict": "NÃO RECONSTRUÍVEL",
+ "why": "registros recentes em só 0% da renda",
+ "chains": {
+  "base": {
+   "gauges": 332,
+   "relay_pairs": 212,
+   "calls": 44,
+   "full_calls": 89
+  },
+  "robinhood": {
+   "gauges": 71,
+   "relay_pairs": 98,
+   "calls": 13,
+   "full_calls": 22
+  },
+  "ethereum": {
+   "gauges": 44,
+   "relay_pairs": 94,
+   "calls": 12,
+   "full_calls": 16
+  }
+ },
+ "fresh_income": 9.141209436773293e-16,
+ "relay_votes_traced": 1.0,
+ "full_calls": 127,
+ "calls": 70,
+ "requests": 70
+}

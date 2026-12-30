@@ -132,6 +132,27 @@ class Income(unittest.TestCase):
         self.assertEqual(g.fees(row, 0, 1), [200.0, 100.0])
         self.assertEqual(g.fees(row, 1, 2), [0.0, 0.0])
 
+    def test_dust_votes_do_not_explode(self):
+        """Caso real do piloto: taxa creditada quando quase não havia votos, e muitos votos depois."""
+        dust = [(words(0, 0), words(0, 0, 10, 1, 0)), (words(5 * 10**24, 0), words(0, 0, 20, 10**24, 0)), (words(5 * 10**24, 10**6), words(0, 0, 30, 10**24, 0))]
+        self.assertAlmostEqual(g.exact(dust)[0], 5.0)
+        self.assertAlmostEqual(g.exact(dust)[1], 10.0**6)
+        row = {"at": {0: {"votes": 1, "fee": [0, 0]}, 1: {"votes": 10**24, "fee": [5 * 10**24, 0]}}}
+        self.assertGreater(g.fees(row, 0, 1)[0], 10**24)
+        self.assertEqual(g.fees(row | {"exact": {(0, 1): [5.0, 0.0]}}, 0, 1), [5.0, 0.0])
+
+    def test_exact_decays_votes(self):
+        self.assertEqual(g.exact([(words(0, 0), words(100, 2, 0, 50, 0)), (words(10**24, 0), words(0, 0, 10, 0, 0))])[0], 130.0)
+
+    def test_refine_only_where_votes_moved(self):
+        def answer(to, name, args):
+            return words(args[0]) if name == "getPriorSupplyIndex" else \
+                words(args[0] * 10**24, 0) if name.startswith("fee") else words(0, 0, args[0], 7, 0)
+        rows = [{"rewards": A, "at": {1: {"votes": 5}, 3: {"votes": 10}}}, {"rewards": B, "at": {1: {"votes": 0}, 3: {"votes": 10}}}]
+        self.assertEqual(g.refine(Fake(answer), "base", rows, [(1, 3)]), 1)
+        self.assertNotIn("exact", rows[0])
+        self.assertAlmostEqual(rows[1]["exact"][1, 3][0], 14.0)
+
     def test_streamed_overlap(self):
         p = words(int(T0, 16), 0, 3 * 10**18, 50, 150, 0)
         self.assertEqual(g.streamed(p, 100, 200), (T0, 150.0))

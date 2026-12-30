@@ -1,6 +1,6 @@
 # Gestor automático de alocação na Aero: Etapas 0 a 2 (D-049)
 
-**Status:** **aprovado pelo fundador** (2026-12-30), nos cinco pontos e com até 300 consultas, até o fim do piloto. Script e testes publicados antes de qualquer consulta de mercado. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador** (2026-12-30), nos cinco pontos e com até 300 consultas, até o fim do piloto. Script e testes publicados antes de qualquer consulta de mercado. Executado até o fim do piloto: [relatório](../raw/processed/2026-12-30-aero-gestor-report.md). v5b, v6 e gravador intocados.
 
 **Pergunta:** dá para gerir a alocação de donos de sAERO, sem custódia, rendendo o bastante acima do gestor oficial para pagar uma taxa de 10%?
 
