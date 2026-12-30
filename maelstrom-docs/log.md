@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Plano da mecânica na Meteora (D-046, 2026-12-30)
+
+Com os filtros da [D-045](DECISIONS.md) encerrados, o fundador e o agente discutiram o que faltava testar. O fundador aprovou duas hipóteses com dados em disco (formato dos bins e situação na abertura) e uma lista fechada: "depois, no máximo proteção com short em perpétuo e taxa dinâmica (cada uma com plano próprio se chegarmos lá); e janeiro reservado para confirmar uma única regra limpa. Se essa lista fechada falhar, encerramos a Meteora em paz". Pediu contabilidade por cadeia inteira, um primeiro diagnóstico de taxas na mesma moeda e dia, e cobertura mínima de carteiras por formato. Ver o [plano](plans/2026-12-30-meteora-mecanica.md).
+
+Para o desenho, o agente contou frequências nos dados de outubro e novembro, sem calcular retorno por formato, situação ou cadeia. O formato aparece em dois picos nítidos em 11.261 posições; 39 carteiras Spot e 121 Bid-Ask cobrem 63% dos depósitos de novembro. Reabrir após subida é igualmente comum em vencedoras e perdedoras. Nenhuma consulta foi feita e dezembro não foi tocado.
+
 ## Diretriz de pesquisa: kill-fast por variante e esgotamento por ângulos (2026-12-30)
 
 A pedido explícito do fundador ("anote que toda hipotese que olharmos temos que analisar de todos os angulos e visões até esgotar ela! anote onde falamos do kill-fast e tals"), foram atualizadas [Critérios de Avanço e Interrupção](wiki/criterios-avanco-interrupcao.md), [Estratégia de Negócio — Cascata de Escolhas e Monopólio](wiki/estrategia-negocio-cascata-escolhas.md) e [index.md](index.md) para explicitar a distinção entre *kill-fast* estrito sobre cada variante pré-registrada e análise exaustiva de todos os ângulos/visões antes de encerrar uma fonte inteira, preservando a fronteira anti-*p-hacking* (novo pré-registro e dado limpo fora da amostra a cada ângulo). Nenhuma decisão `D-NNN` foi aberta ou alterada; `v5b`, `v6` e gravador (D-040) seguem intocados.
