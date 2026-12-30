@@ -1,5 +1,6 @@
 import json
 import math
+import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,6 +37,18 @@ class Rules(unittest.TestCase):
         self.assertEqual(c.estimate([], "x", "d", ("week",)), (0.0, math.inf))
         self.assertEqual(c.estimate(rows[:1], "x", "d", ("week",))[1], math.inf)
 
+    def test_interval_holds_when_vault_and_week_move_together(self):
+        """Verdade 0, com vault e semana persistentes: a margem erra no máximo cerca de 2,5% das vezes. Só um agrupamento por vez erraria 5%."""
+        rng, out, alone = random.Random(3), 0, 0
+        for _ in range(1500):
+            ve, we = [rng.gauss(0, 8) for _ in range(30)], [rng.gauss(0, 2) for _ in range(8)]
+            rows = [{"vault": v, "week": w, "x": ve[v] + we[w] + rng.gauss(0, 4), "d": 1.0} for v in range(30) for w in range(8)]
+            rate, half = c.estimate(rows, "x", "d", ("vault", "week"))
+            out += abs(rate) > half
+            alone += abs(rate) > max(c.estimate(rows, "x", "d", (k,))[1] for k in ("vault", "week"))
+        self.assertLess(out / 1500, .03)
+        self.assertGreater(alone / 1500, .03)
+
     def test_verdicts(self):
         see = lambda rows, failed=0, roof="COBRE": c.judge(rows, failed, roof)["verdict"]
         self.assertEqual(see(self.rows()), "SEGUE")
@@ -47,7 +60,10 @@ class Rules(unittest.TestCase):
         self.assertEqual(see(self.rows(vaults=14)), "INCONCLUSIVO")
         self.assertEqual(see(self.rows(weeks=5)), "INCONCLUSIVO")
         self.assertEqual(see(self.rows(), failed=9), "INCONCLUSIVO")
-        self.assertEqual(see(self.rows(-5, noise=60)), "INCONCLUSIVO")       # sem precisão não há PARAR
+        for net, noise, want in ((-.1, 60, "INCONCLUSIVO"), (-5, 60, "INCONCLUSIVO"), (-5, 12, "PARAR"), (5, 12, "SEGUE"), (3, 60, "INCONCLUSIVO")):      # o intervalo decide: ruído não vira PARAR, efeito grande aparece
+            got = c.judge(self.rows(net, noise=noise), 0, "COBRE")
+            self.assertEqual(got["verdict"], want, (net, noise, got["gross_interval"]))
+            self.assertGreater(got["half_width_30d"], .01)
         few = [r | ({"net": 1.0, "gross": 1.0} if r["vault"] < 3 else {"net": -.0001, "gross": -.0001}) for r in self.rows()]
         self.assertNotEqual(see(few), "SEGUE")
 
@@ -192,7 +208,6 @@ class World(unittest.TestCase):
         self.assertEqual(first["pools_first_week"], {"ações": self.N, "criptos": self.N + 3})      # mais os 3 pools de AERO
         self.assertLess(used, 100)
         self.assertLess(spent, 1700)
-        self.assertFalse(blind["stop"])
         self.assertNotIn("net", json.dumps(blind))
         self.assertEqual(out["verdict"], {"ações": "SEGUE", "criptos": "SEGUE"})
         x = out["mediana"]["ações"]
@@ -212,11 +227,25 @@ class World(unittest.TestCase):
         self.assertEqual(out["mediana"]["criptos"]["pool"]["verdict"], "NÃO COBRE")
         self.assertEqual(out["verdict"], {"ações": "PARAR", "criptos": "PARAR"})
 
-    def test_noisy_world_stops_before_the_result(self):
-        self.noise = 6
+    def test_going_up_and_back_is_not_a_gain(self):
+        """Cota que oscila 25% e não rende: a média simples das semanas mostraria lucro; a composta, não."""
+        path = [1.0, 1.25] * 4 + [1.0]
+        px = c.Prices(None, {}, {"p": {"token0": "0x01", "token1": lp.USDC, "gauge": "g", "referral": 0.0}}, {lp.USDC: {"decimals": 6}, "0x01": {"decimals": 18}})
+        d = {"px": px, "vaults": [{"id": "v", "pool": "p", "group": "criptos"}], "fees": [[0.0]] * 8, "spots": {c.START + k * c.WEEK: [None] for k in range(9)},
+             "cotas": {c.START + k * c.WEEK: [{"x": 0.0, "y": 5e-9 * x, "all": (0, 5e9 * x), "moo": 1.0}] for k, x in enumerate(path)}}
+        with mock.patch.object(lp, "CLOCK", c.CLOCK), mock.patch.object(c, "given_back", lambda *x: 0.0):
+            px.sqrt = {(lp.block_at(t), "p"): 1e-6 for t in d["cotas"]}
+            with mock.patch.object(c, "MIN_MOO", 0):
+                rows, failed, _ = c.cota_rows(d)
+        self.assertEqual((len(rows), sum(failed.values())), (8, 0))
+        self.assertAlmostEqual(sum(r["net"] for r in rows), 0)
+        self.assertGreater(sum(math.exp(r["net"]) - 1 for r in rows), .1)
+
+    def test_noise_is_inconclusive_not_a_loss(self):
+        self.noise = 25
         with tempfile.TemporaryDirectory() as d:
             _, _, blind, _, out = self.run_all(d)
-        self.assertTrue(blind["stop"])
+        self.assertGreater(blind["groups"]["ações"]["half_width_30d"], .01)
         self.assertEqual(out["verdict"], {"ações": "INCONCLUSIVO", "criptos": "INCONCLUSIVO"})
 
     def test_piece(self):

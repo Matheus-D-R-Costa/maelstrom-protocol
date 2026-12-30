@@ -25,7 +25,7 @@ START, WEEKS, STEP, WEEK = 1793577600, 8, 6 * 3600, 7 * 86400          # segunda
 STOP = START + WEEKS * WEEK
 CLOCK = [(0, 1686789347), (53178127, 1793145601), (53556127, 1793901601), (76560122, 1798502400)]       # medido na D-054
 CUT, LEVEL, SELL, TOP = .01, .975, .003, 3                          # 1% por 30 dias; venda do AERO no teto
-MIN_VAULTS, MIN_POOLS, MIN_WEEKS, MAX_FAILED, WIDE = 15, 8, 6, .05, .01
+MIN_VAULTS, MIN_POOLS, MIN_WEEKS, MAX_FAILED = 15, 8, 6, .05
 MIN_USD, MIN_MOO, MIN_POOL_USD = 1000, 100, 50_000
 GROUPS, INCOMES = ("ações", "criptos"), ("aero", "fees")
 
@@ -52,17 +52,26 @@ def student(df: int, level: float = LEVEL) -> float:
 
 
 def estimate(rows: list[Row], top: str, base: str, by: tuple[str, ...]) -> tuple[float, float]:
-    """Razão das somas e a maior meia-largura entre os agrupamentos, com t de Student no número de grupos."""
+    """Razão das somas e meia-largura: a maior entre cada agrupamento sozinho e os dois juntos, com t de Student pelo menor número de grupos."""
     total = sum(r[base] for r in rows)
     if not rows or total <= 0:
         return 0.0, math.inf
-    rate, half = sum(r[top] for r in rows) / total, 0.0
-    for name in by:
+    rate = sum(r[top] for r in rows) / total
+
+    def spread(names: tuple[str, ...]) -> tuple[float, int]:
         part: dict[Any, float] = {}
         for r in rows:
-            part[r[name]] = part.get(r[name], 0.0) + r[top] - rate * r[base]
+            key = tuple(r[k] for k in names)
+            part[key] = part.get(key, 0.0) + r[top] - rate * r[base]
         g = len(part)
-        half = max(half, student(g - 1) * math.sqrt(g / (g - 1) * sum(x * x for x in part.values())) / total if g > 1 else math.inf)
+        return (g / (g - 1) * sum(x * x for x in part.values()) / total ** 2 if g > 1 else math.inf), g
+
+    alone = [spread((k,)) for k in by]
+    if any(g < 2 for _, g in alone):
+        return rate, math.inf
+    half = max(student(g - 1) * math.sqrt(v) for v, g in alone)
+    if len(by) == 2:                                       # um vault pode ser bom sempre e uma semana ruim para todos: os dois efeitos se somam
+        half = max(half, student(min(g for _, g in alone) - 1) * math.sqrt(max(0.0, sum(v for v, _ in alone) - spread(by)[0])))
     return rate, half
 
 
@@ -70,7 +79,7 @@ def precision(rows: list[Row], failed: int) -> Row:
     """Só a meia-largura e o tamanho da amostra. Não devolve média nem sinal: roda antes de qualquer resultado."""
     _, half = estimate(rows, "gross", "days", ("vault", "week"))
     out = {"vaults": len({r["vault"] for r in rows}), "weeks": len({r["week"] for r in rows}), "pieces": len(rows), "failed": failed, "half_width_30d": None if math.isinf(half) else round(30 * half, 5)}
-    ok = out["vaults"] >= MIN_VAULTS and out["weeks"] >= MIN_WEEKS and failed <= MAX_FAILED * (len(rows) + failed) and 30 * half <= WIDE
+    ok = out["vaults"] >= MIN_VAULTS and out["weeks"] >= MIN_WEEKS and failed <= MAX_FAILED * (len(rows) + failed)
     return out | {"enough": ok}
 
 
@@ -90,7 +99,7 @@ def judge(rows: list[Row], failed: int, roof: str) -> Row:
     if roof == "NÃO COBRE":
         return size | {"verdict": "PARAR", "why": "nem AERO nem taxas cobrem a perda no pool inteiro"}
     if not size["enough"]:
-        return size | {"verdict": "INCONCLUSIVO", "why": "amostra ou precisão abaixo do mínimo"}
+        return size | {"verdict": "INCONCLUSIVO", "why": "amostra abaixo do mínimo"}
     month = lambda x, k, w="days": 30 * estimate(x, k, w, ("vault", "week"))[0]
     (net, half), (gross, wide) = (tuple(30 * v for v in estimate(rows, k, "days", ("vault", "week"))) for k in ("net", "gross"))
     gain: dict[str, float] = {}
@@ -100,8 +109,8 @@ def judge(rows: list[Row], failed: int, roof: str) -> Row:
     weighted = month([r | {"net": r["net"] * r["usd"], "days": r["days"] * r["usd"]} for r in rows], "net")
     out = size | {"net": net, "net_interval": [net - half, net + half], "gross": gross, "gross_interval": [gross - wide, gross + wide], "dollars": month(rows, "dollars"), "by_size": weighted,
                   "without_top3": month([r for r in rows if r["vault"] not in best], "net")}
-    if gross <= 0 or gross + wide < CUT:
-        return out | {"verdict": "PARAR", "why": "perde para segurar os tokens, mesmo devolvendo a taxa do Beefy" if gross <= 0 else "intervalo inteiro abaixo de 1%, mesmo devolvendo a taxa"}
+    if gross + wide < CUT:
+        return out | {"verdict": "PARAR", "why": "intervalo inteiro abaixo de 1%, mesmo devolvendo a taxa do Beefy"}
     if net >= CUT and net - half > 0 and min(out["dollars"], weighted, out["without_top3"]) > 0:
         return out | {"verdict": "SEGUE", "why": "passou em todas"}
     return out | {"verdict": "INCONCLUSIVO", "why": "entre os cortes"}
@@ -349,7 +358,8 @@ def cota_rows(d: Row) -> tuple[list[Row], dict[str, int], Row]:
                     raise KeyError("cota ou taxa não lida")
                 end, hold = px.value(v["pool"], b1, b["x"], b["y"]), px.value(v["pool"], b1, a["x"], a["y"])
                 back = given_back(d, i, w, usd)
-                rows.append({"vault": v["id"], "group": v["group"], "pool": v["pool"], "week": w, "days": 7.0, "usd": usd, "net": end / hold - 1, "gross": end / hold - 1 + back, "dollars": end / each - 1,
+                rows.append({"vault": v["id"], "group": v["group"], "pool": v["pool"], "week": w, "days": 7.0, "usd": usd, "net": math.log(end / hold), "gross": math.log(end / hold + back), "dollars": math.log(end / each),      # composto: subir e voltar soma zero
+                            
                              "income": "AERO" if in_gauge(d, i, t0) else "taxas"})
             except KeyError:
                 failed[v["group"]] += 1
@@ -425,8 +435,7 @@ def redeem(n: Node, vaults: list[Row], state: list[Row | None], block: int) -> l
 def blind(d: Row) -> Row:
     """O que se pode ver antes do resultado: tamanho da amostra e precisão."""
     rows, failed, skipped = cota_rows(d)
-    out = {g: precision([r for r in rows if r["group"] == g], failed[g]) for g in GROUPS}
-    return {"groups": out, "skipped": skipped, "stop": not any(x["enough"] for x in out.values())}
+    return {"groups": {g: precision([r for r in rows if r["group"] == g], failed[g]) for g in GROUPS}, "skipped": skipped}
 
 
 def report(d: Row) -> Row:
@@ -472,8 +481,6 @@ def main() -> None:
     if mode == "photos":
         show("precision", blind(d) | {"calls": n.total})
         return
-    if json.loads((root / "precision.json").read_text())["stop"]:
-        raise lp.Stop("PAROU: a precisão não basta; nenhum resultado foi calculado")
     show("report", report(d) | {"missing_reads": n.missing})
 
 

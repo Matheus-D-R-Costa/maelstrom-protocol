@@ -1,6 +1,6 @@
 # Aero: a cota do Beefy e o pool inteiro ganham de segurar? (D-055)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Plano, script e testes prontos. **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador com um ajuste** (2026-12-30), já feito. **A coleta aguarda o aval dele** a duas correções na conta (veja o fim da página). **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** um Vault automático de liquidez na Aero, em pares voláteis, termina com mais do que segurando os mesmos tokens?
 
@@ -30,7 +30,7 @@
 ## Medida 1: a cota
 Uso a cota que reinveste tudo (`moo`). Ela já inclui preço, taxas, AERO, gás e trocas.
 
-- **Conta:** valor da cota no fim da semana, dividido pelo valor dos tokens que ela tinha no começo, menos 1.
+- **Conta:** valor da cota no fim da semana, dividido pelo valor dos tokens que ela tinha no começo. As semanas são somadas em logaritmo, ou seja, compostas, como quem fica com a cota recebe.
 - **Período:** 8 semanas, de segunda a segunda, de **02/11 a 28/12/2026** (UTC).
 - **Entra na semana** o vault que, na segunda-feira, já existe, tem US$ 1.000 ou mais e pelo menos US$ 100 na cota que reinveste. A escolha nunca olha o que veio depois.
 - **Peso igual por vault e semana.** O resultado ponderado por dinheiro precisa ter o mesmo sinal para dar SEGUE.
@@ -63,12 +63,13 @@ Conferida nesta ordem:
 | Veredito | Condição |
 |---|---|
 | **PARAR** | no pool inteiro, os intervalos de AERO **e** de taxas ficam inteiros abaixo da perda |
-| **INCONCLUSIVO** | menos de 15 vaults ou 6 semanas, mais de 5% de falhas, ou margem acima de 1 ponto por 30 dias |
-| **PARAR** | com a taxa devolvida, cota ≤ 0 **ou** intervalo inteiro abaixo de 1% |
+| **INCONCLUSIVO** | menos de 15 vaults ou 6 semanas, ou mais de 5% de falhas |
+| **PARAR** | com a taxa devolvida, intervalo inteiro da cota abaixo de 1% |
 | **SEGUE** | cota líquida ≥ 1%, com intervalo acima de zero; e resultado em dólar, ponderado por dinheiro e sem os 3 melhores vaults, todos > 0 |
 | **INCONCLUSIVO** | qualquer outro caso |
 
-- **Intervalo de 97,5%,** porque são dois grupos. Calculo por vault e por semana (na medida 2, por pool e por semana) e uso o mais largo, com a correção de Student para poucas semanas.
+- **Intervalo de 97,5%,** porque são dois grupos. Calculo por vault, por semana e **pelos dois juntos** (na medida 2, por pool e semana) e uso o mais largo, com a correção de Student para poucas semanas.
+- **O intervalo decide, sem trava de margem.** Ruído leva a INCONCLUSIVO, e um efeito grande aparece mesmo com margem de 1,5 ponto.
 - **O corte de 1%** é o mesmo da D-054.
 - **SEGUE não é PASSAR.** Só permite propor o próximo plano.
 - **Se os dois grupos derem PARAR,** a Aero é encerrada de vez.
@@ -89,10 +90,10 @@ Nada aqui compara cota com segurar. **Se um item falhar, paro e aviso.**
 
 Também anoto a taxa real do Beefy e quantos vaults estão mesmo no gauge.
 
-### Etapa 1: fotos e precisão às cegas. Até 2.350 consultas
+### Etapa 1: fotos e margem às cegas. Até 2.350 consultas
 1. Uma foto dos pools a cada 6 horas e das cotas por dia: 225 fotos.
 2. O script calcula **só a margem de erro** e o tamanho da amostra. Não mostra média nem sinal. Um teste garante que ganhar 5% ou perder 5% dá a mesma saída.
-3. **Se nenhum grupo tiver margem de até 1 ponto, paro ali,** sem abrir resultado, e a D-055 fecha INCONCLUSIVA.
+3. A margem é só informativa. O relatório roda sempre, com o pool inteiro avaliado primeiro.
 
 ### Etapa 2: resultado, sem rede
 Relatório a partir do disco, conferência independente, commit e push.
@@ -112,4 +113,21 @@ Relatório a partir do disco, conferência independente, commit e push.
 - **O código que li é o auditado em 2024.** O que roda na Base pode ser mais novo: o explorador recusou a leitura (HTTP 403), e não insisti. Por isso a Etapa 0 testa o comportamento, sem confiar no código.
 
 ## Script
-`tools/lp/aero_cota.py`, com 9 testes simulados. Um roda as três etapas contra uma rede falsa com ganho, outro com perda e outro com ruído demais. Três erros plantados de propósito nas fórmulas foram pegos. Reaproveita o leitor, o relógio e os grupos de `tools/lp/aero_lp.py`.
+`tools/lp/aero_cota.py`, com 11 testes simulados. Um roda as três etapas contra uma rede falsa com ganho, outro com perda e outro com ruído demais. Três erros plantados de propósito nas fórmulas foram pegos. Reaproveita o leitor, o relógio e os grupos de `tools/lp/aero_lp.py`.
+
+## Ajustes antes de qualquer consulta (2026-12-30)
+**1. Trava de margem de 1 ponto: retirada, por proposta do fundador.** Ela descartaria casos claros, como +5% ± 1,5. A troca não afrouxa nada: com margem de até 1 ponto, toda cota ≤ 0 já teria o intervalo inteiro abaixo de 1%. A condição "cota ≤ 0" era redundante com a trava e perigosa sem ela, então saiu junto.
+
+**2. Margem de erro corrigida: furo meu, achado ao testar a troca.** Eu calculava a margem por vault e por semana, separados, e usava a maior. Se um vault é sempre bom **e** uma semana é ruim para todos, os dois efeitos se somam. Em 14 cenários com 4.000 sorteios cada:
+
+| Erro com a verdade no limite | Alvo | Antes | Corrigido |
+|---|---:|---:|---:|
+| Verdade fora do intervalo | 2,5% | até 5,1% | até 2,9% |
+| PARAR falso | 1,25% | até 2,4% | até 1,4% |
+| SEGUE falso | 1,25% | até 2,7% | até 1,6% |
+
+A correção só alarga a margem, nunca estreita.
+
+**3. Média composta no lugar da simples: outro furo meu.** Cair 20% depois de subir 25% volta ao mesmo lugar, mas a média simples mostra +2,5%. Num exemplo com ganho real de 2% e oscilação de 6%, ela mostrava 3,3%. A média composta não tem esse viés e nunca dá um resultado maior que a simples. Isso deixa SEGUE mais difícil e PARAR um pouco mais fácil.
+
+**Os itens 2 e 3 aguardam o aval do fundador antes da coleta.**
