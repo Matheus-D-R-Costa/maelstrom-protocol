@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Plano de cópia ou regra própria na Meteora (D-044, 2026-12-30)
+
+Depois do CONFIRMADO da [D-043](DECISIONS.md), o fundador decidiu continuar a frente em vez de esperar as leituras de janeiro e escreveu: "Pode escrever e publicar o plano desse próximo teste (selecionar carteiras só pelo passado e medir quanto sobra para quem copia com atraso), sem coleta e sem robô ainda, para eu revisar." Pediu um filtro de duração mínima antes do sinal, a medição ou o limite da diluição do nosso capital e uma primeira checagem com os dados em disco, para separar "qual carteira copiar" de regras que um robô próprio repetiria. Ver o [plano](plans/2026-12-30-meteora-copia-ou-regra.md).
+
+Para desenhar a regra, o agente olhou só campos, contagens, durações e tamanhos das posições salvas, e a documentação pública da API. Nenhum retorno foi calculado e nenhum dado foi coletado.
+
 ## Plano da confirmação na Meteora (D-043, 2026-12-29)
 
 O fundador questionou esperar até 19–21/01, já que quase todas as posições fecham em 7 dias, e escreveu: "Se você não vir nenhum furo metodológico em usar 01/12 a 21/12 agora, pode já escrever e publicar o plano desse teste de confirmação (sem coletar nada ainda) para eu revisar". Pediu custo real de rede, um cenário de venda mais duro e diagnósticos pré-registrados. O agente concordou com o período. Ver o [plano](plans/2026-12-29-meteora-confirmacao-dezembro.md).
