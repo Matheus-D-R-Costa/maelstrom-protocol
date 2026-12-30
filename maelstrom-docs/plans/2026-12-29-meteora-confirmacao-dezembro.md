@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: o ganho se repete em dezembro? (D-043, confirmação)
 
-**Status:** **aprovado pelo fundador em 2026-12-29**, da validação ao relatório final. O teto de tráfego subiu de 15 para 20 GB antes de qualquer consulta. **Validação do custo de rede:** a primeira parou em 5 de 6 checagens; a releitura de 10 blocos antigos, aprovada pelo fundador, passou. Coleta de dezembro em andamento. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-29**, da validação ao relatório final. O teto de tráfego subiu de 15 para 20 GB antes de qualquer consulta. **Validação do custo de rede:** a primeira parou em 5 de 6 checagens; a releitura de 10 blocos antigos, aprovada pelo fundador, passou. **Concluído em 2026-12-30: CONFIRMADO, não PASSAR**, com +0,39% líquido por SOL depositado; ver o [relatório](../raw/processed/2026-12-29-meteora-confirmacao-report.md). v5b, v6 e gravador intocados.
 
 **Script:** [`confirm.py`](../../tools/meteora/confirm.py), com [testes](../../tools/meteora/test_confirm.py), publicado antes da primeira consulta.
 

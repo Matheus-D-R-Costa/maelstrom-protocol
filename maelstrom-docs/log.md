@@ -14,6 +14,8 @@ Só foram usados dados já salvos: 19% das carteiras de novembro já tinham apar
 
 **Validação passou e coleta iniciada (mesmo dia):** as 12 criações elegíveis dos 10 blocos foram reconhecidas com transação e custo. Nenhum rent não recuperado apareceu, então essa parte só foi testada com dados simulados. Ver a [releitura](raw/processed/2026-12-29-meteora-validacao-custo-rede/revalidation.json).
 
+**Confirmação concluída: CONFIRMADO (2026-12-30, 01:24):** 15 mil blocos, 323 carteiras (257 novas) e 34.039 consultas, sem bloqueio. O líquido foi de +0,39% por SOL depositado (intervalo de 95%: +0,17% a +0,67%) e de +0,44% só nas carteiras novas. As três travas passaram, e o cenário duro de venda também fica acima de zero. A concentração continua: sem as 20 carteiras que mais contribuem, sobra +0,04%, com intervalo que inclui zero. Conta refeita com código separado. Ver o [relatório](raw/processed/2026-12-29-meteora-confirmacao-report.md). CONFIRMADO não é PASSAR; a decisão volta ao fundador.
+
 ## Plano do Passo 2B na Meteora (D-042, 2026-12-29)
 
 Depois do SEGUE da [D-041](DECISIONS.md), o fundador concordou que o próximo teste é medir quanto volta em memecoin e descontar a venda. Escreveu: "Pode escrever e publicar o plano do Passo 2B no repositório (sem rodar o offline nem a coleta ainda) para eu revisar, com essa regra principal (0,005 SOL/posição + venda a 1%, e 0,5%/2% informativos; nenhum recorte reverte um PARAR)." Pediu o retorno líquido e a fração em memecoin em cada recorte, e a checagem de colisão dos endereços cortados no registro de consultas. Ver o [plano](plans/2026-12-29-meteora-custo-de-venda.md).
