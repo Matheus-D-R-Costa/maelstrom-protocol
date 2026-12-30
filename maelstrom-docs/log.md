@@ -6,6 +6,8 @@ Depois do CONFIRMADO da [D-043](DECISIONS.md), o fundador decidiu continuar a fr
 
 Para desenhar a regra, o agente olhou só campos, contagens, durações e tamanhos das posições salvas, e a documentação pública da API. Nenhum retorno foi calculado e nenhum dado foi coletado.
 
+**Etapa 1 aprovada (mesmo dia):** o fundador aprovou os quatro pontos (atraso de 30 segundos, cópia de 10% em posições de ≥ 20 SOL, rede de 0,002 SOL e duração mediana de ≥ 10 minutos) e pediu uma linha informativa com ≥ 10 SOL. Escreveu: "Autorizo publicar o script e os testes da Etapa 1 e rodar SOMENTE a Etapa 1 (zero consultas de API), parando no relatório com a conferência independente." Script e testes publicados antes de calcular qualquer retorno.
+
 ## Plano da confirmação na Meteora (D-043, 2026-12-29)
 
 O fundador questionou esperar até 19–21/01, já que quase todas as posições fecham em 7 dias, e escreveu: "Se você não vir nenhum furo metodológico em usar 01/12 a 21/12 agora, pode já escrever e publicar o plano desse teste de confirmação (sem coletar nada ainda) para eu revisar". Pediu custo real de rede, um cenário de venda mais duro e diagnósticos pré-registrados. O agente concordou com o período. Ver o [plano](plans/2026-12-29-meteora-confirmacao-dezembro.md).

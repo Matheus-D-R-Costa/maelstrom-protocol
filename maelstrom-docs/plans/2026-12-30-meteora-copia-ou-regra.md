@@ -1,6 +1,8 @@
 # LP só com SOL na Meteora: dá para capturar o ganho? (D-044)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nada foi rodado nem coletado. v5b, v6 e gravador intocados.
+**Status:** **quatro pontos e Etapa 1 aprovados pelo fundador em 2026-12-30**, com zero consultas e parada no relatório. A Etapa 2 depende de novo ok. v5b, v6 e gravador intocados.
+
+**Script da Etapa 1:** [`persist.py`](../../tools/meteora/persist.py), com [testes](../../tools/meteora/test_persist.py), publicado antes de calcular qualquer retorno.
 
 **Pergunta:** o ganho [confirmado em dezembro](../raw/processed/2026-12-29-meteora-confirmacao-report.md) pode ser capturado por nós, copiando com atraso carteiras escolhidas só pelo passado, ou com uma regra própria de pool e faixa?
 
@@ -83,6 +85,11 @@ Mais de 90% das posições têm outras carteiras da amostra na mesma moeda e no 
 | 2 | **PARAR a cópia** | na divisão B, líquido das ganhadoras ≤ 0 ou diferença para as perdedoras ≤ 0; ou, com amostra suficiente, cópia de 10% ≤ 0 |
 | 3 | **VALE COLETAR** | líquido das ganhadoras > 0 e diferença > 0 em ≥ 80% das reamostragens; na divisão A, diferença > 0; e cópia de 10% > 0 com amostra suficiente |
 | 4 | **INCONCLUSIVO** | o resto; a decisão volta ao fundador |
+
+**Detalhes fixados no script, antes do resultado:**
+- **Os 80%** exigem, na mesma reamostragem, ganhadoras acima de zero **e** acima das perdedoras. É a leitura mais dura.
+- **Pergunta 2:** as duas divisões são somadas com os pesos de cada amostra. Carteira que aparece nas duas conta uma vez. Uma linha com ≥ 10 SOL, pedida pelo fundador, é só informativa.
+- **Pergunta 3:** a diferença é medida dentro de cada grupo de posições iguais, com o peso dos depósitos das ganhadoras e 2 mil reamostragens. O relatório diz quanto dos depósitos teve par para comparar. Faixas de depósito: 1–5, 5–20 e ≥ 20 SOL.
 
 - **A Pergunta 3 não muda o veredito;** ela indica o caminho. Se a cópia parar e a regra própria parecer boa, isso vira outro plano, não um PASSAR.
 - **É uma triagem, não uma prova.** Sem persistência real, a exigência de 80% ainda deixaria passar por acaso cerca de 1 em cada 5 vezes. Com vantagem real parecida com a das repetidas, estimo por alto que passaria só em metade das vezes.
