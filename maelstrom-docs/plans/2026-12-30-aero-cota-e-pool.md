@@ -131,3 +131,21 @@ A correção só alarga a margem, nunca estreita.
 **3. Média composta no lugar da simples: outro furo meu.** Cair 20% depois de subir 25% volta ao mesmo lugar, mas a média simples mostra +2,5%. Num exemplo com ganho real de 2% e oscilação de 6%, ela mostrava 3,3%. A média composta não tem esse viés e nunca dá um resultado maior que a simples. Isso deixa SEGUE mais difícil e PARAR um pouco mais fácil.
 
 **O fundador aprovou os três itens antes da coleta.**
+
+## Resultado da Etapa 0 (2026-12-30): passou em tudo
+Foram 75 consultas, sem bloqueio. [`stage0.json`](../raw/processed/2026-12-30-aero-cota/stage0.json), refeito offline com o mesmo resultado.
+
+| Verificação | Resultado |
+|---|---|
+| Relógio | erro de até 1 segundo |
+| Tokens na ordem do pool | 94 de 94 |
+| Vaults legíveis | 93 de 94 (falhou WETH/LCAP, nas posições) |
+| Resgate simulado | 10 de 10 |
+| Pools de preço do AERO | 5 |
+| Pools da primeira semana legíveis | 69 de 69 (23 de ações e 46 de criptos) |
+
+**Duas correções ao que este plano dizia:**
+- **87 dos 94 vaults estão no gauge e recebem AERO,** não 20. Os rótulos da lista pública enganavam. O script lê isso no contrato, então a conta não muda.
+- **A taxa somada é de cerca de 18,1%,** não 9,5%: o contrato informa 9,5% em cada uma das duas camadas. Se só uma cobrar de fato, a devolução sai maior que a real, o que deixa PARAR mais difícil.
+
+**Um defeito na escolha dos pools de preço, visto antes da coleta:** só quatro pools de AERO tinham dinheiro, e o quinto da lista estava vazio. No fim do período, os quatro concordam em até 0,07%, e o vazio mostra +11%. **A regra aprovada fica como está,** e ele pode levar a INCONCLUSIVO no teste de menor e maior preço. O relatório trará também um diagnóstico **sem o pool vazio, que não muda o veredito.**

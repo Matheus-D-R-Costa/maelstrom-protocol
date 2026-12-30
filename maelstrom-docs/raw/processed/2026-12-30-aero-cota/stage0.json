@@ -1,0 +1,42 @@
+{
+ "quotes": {
+  "0x581c8ab616ad08fb38bc541a8e1c0d5559b4aefa": 0,
+  "0x422df9aa896e883c9cdcbad309c0785b7364a1cf": 129331,
+  "0xe6a7317df4a9a7540663b99a07d1e019caa8afa4": 551451,
+  "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3": 645741,
+  "0xd0acf293547457fb4fe9ee32ca93e89497626816": 812594
+ },
+ "refs": {
+  "0x4200000000000000000000000000000000000006": "0x2a430bebd2082d8e05d56d64dede8944279bbc24",
+  "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+  "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": "0xd0acf293547457fb4fe9ee32ca93e89497626816"
+ },
+ "drift_seconds": [
+  -1,
+  0,
+  0
+ ],
+ "vaults": 94,
+ "paired": 94,
+ "readable": 93,
+ "redeem": [
+  10,
+  10
+ ],
+ "fees_seen": [
+  0.18097
+ ],
+ "earning": {
+  "AERO": 87,
+  "taxas": 7,
+  "label_agrees": 27
+ },
+ "aero_quotes": 5,
+ "aero_spread": 0.11127,
+ "pools_first_week": {
+  "ações": 23,
+  "criptos": 46
+ },
+ "pools_readable": 69,
+ "fails": []
+}
