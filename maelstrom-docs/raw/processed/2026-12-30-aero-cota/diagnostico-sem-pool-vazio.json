@@ -1,0 +1,427 @@
+{
+ "fora": [
+  "0x581c8ab616ad08fb38bc541a8e1c0d5559b4aefa"
+ ],
+ "aviso": "diagnóstico; não muda o veredito",
+ "mediana": {
+  "ações": {
+   "pool": {
+    "pools": 45,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 8.147360754051636,
+     "interval": [
+      -9.636075897698973,
+      25.930797405802245
+     ]
+    },
+    "fees": {
+     "income_over_loss": 0.6934996934090354,
+     "interval": [
+      0.4226739488372265,
+      0.9643254379808444
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 21,
+    "weeks": 8,
+    "pieces": 143,
+    "failed": 0,
+    "half_width_30d": 0.10021,
+    "enough": true,
+    "net": -0.01513110771578766,
+    "net_interval": [
+     -0.05703396408411525,
+     0.026771748652539933
+    ],
+    "gross": 0.047107511917332534,
+    "gross_interval": [
+     -0.05310740584723399,
+     0.14732242968189907
+    ],
+    "dollars": -0.038007819510251395,
+    "by_size": -0.01926051384537664,
+    "without_top3": -0.023865784063688295,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   },
+   "by_income": {
+    "AERO": {
+     "vaults": 21,
+     "net": -0.01513110771578766,
+     "half_width": 0.04190285636832759
+    },
+    "taxas": {
+     "vaults": 0,
+     "net": null,
+     "half_width": null
+    }
+   },
+   "by_when": {
+    "pregão": {
+     "pools": 45,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 2.7427327672942727,
+      "interval": [
+       -0.6264545565193718,
+       6.111920091107917
+      ]
+     },
+     "fees": {
+      "income_over_loss": 0.8506156363391726,
+      "interval": [
+       0.35547441935346,
+       1.3457568533248851
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    },
+    "noite": {
+     "pools": 45,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 1.896480624130672,
+      "interval": [
+       0.4323074882609361,
+       3.3606537600004076
+      ]
+     },
+     "fees": {
+      "income_over_loss": 0.6310136063340661,
+      "interval": [
+       0.33351974322145445,
+       0.9285074694466777
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    },
+    "fim de semana": {
+     "pools": 45,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 27.273349836180962,
+      "interval": [
+       -49.091809206207664,
+       103.63850887856958
+      ]
+     },
+     "fees": {
+      "income_over_loss": 0.7321278269830267,
+      "interval": [
+       0.41978593645907536,
+       1.0444697175069781
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    }
+   }
+  },
+  "criptos": {
+   "pool": {
+    "pools": 89,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 50.617993411412314,
+     "interval": [
+      -96.81325587363303,
+      198.04924269645767
+     ]
+    },
+    "fees": {
+     "income_over_loss": 2.100362200829764e-06,
+     "interval": [
+      2.100362200829764e-06,
+      2.100362200829764e-06
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 24,
+    "weeks": 8,
+    "pieces": 167,
+    "failed": 0,
+    "half_width_30d": 0.02494,
+    "enough": true,
+    "net": -0.007623771683255289,
+    "net_interval": [
+     -0.03467327470199895,
+     0.019425731335488375
+    ],
+    "gross": 0.013281506773705268,
+    "gross_interval": [
+     -0.01165535699583748,
+     0.03821837054324802
+    ],
+    "dollars": -0.17818088241761607,
+    "by_size": -0.014574214807359931,
+    "without_top3": -0.013487326396642976,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   },
+   "by_income": {
+    "AERO": {
+     "vaults": 24,
+     "net": -0.007623771683255289,
+     "half_width": 0.027049503018743662
+    },
+    "taxas": {
+     "vaults": 0,
+     "net": null,
+     "half_width": null
+    }
+   },
+   "by_when": {
+    "pregão": {
+     "pools": 89,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 3.130154342036158,
+      "interval": [
+       -1.5123458750749488,
+       7.772654559147265
+      ]
+     },
+     "fees": {
+      "income_over_loss": 0.999709960573687,
+      "interval": [
+       0.6283954151635815,
+       1.3710245059837924
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    },
+    "noite": {
+     "pools": 89,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 106.25207266958103,
+      "interval": [
+       -220.87219200118693,
+       433.376337340349
+      ]
+     },
+     "fees": {
+      "income_over_loss": 2.100362200829764e-06,
+      "interval": [
+       2.100362200829764e-06,
+       2.100362200829764e-06
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    },
+    "fim de semana": {
+     "pools": 89,
+     "weeks": 8,
+     "aero": {
+      "income_over_loss": 9.26630232675259,
+      "interval": [
+       -12.911977383230251,
+       31.444582036735433
+      ]
+     },
+     "fees": {
+      "income_over_loss": 1.1955741564693039,
+      "interval": [
+       0.9578208571700677,
+       1.43332745576854
+      ]
+     },
+     "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+    }
+   }
+  }
+ },
+ "skipped": {
+  "small": 255,
+  "not_born": 67
+ },
+ "pool_pieces": 21028,
+ "menor": {
+  "ações": {
+   "pool": {
+    "pools": 45,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 8.138203081526932,
+     "interval": [
+      -9.63032405734388,
+      25.906730220397744
+     ]
+    },
+    "fees": {
+     "income_over_loss": 0.6934996934090354,
+     "interval": [
+      0.4226739488372265,
+      0.9643254379808444
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 21,
+    "weeks": 8,
+    "pieces": 143,
+    "failed": 0,
+    "half_width_30d": 0.09989,
+    "enough": true,
+    "net": -0.01513110771578766,
+    "net_interval": [
+     -0.05703396408411525,
+     0.026771748652539933
+    ],
+    "gross": 0.04690233922317156,
+    "gross_interval": [
+     -0.052984892620986164,
+     0.1467895710673293
+    ],
+    "dollars": -0.038007819510251395,
+    "by_size": -0.01926051384537664,
+    "without_top3": -0.023865784063688295,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   }
+  },
+  "criptos": {
+   "pool": {
+    "pools": 89,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 50.58290234750229,
+     "interval": [
+      -96.76167509030586,
+      197.92747978531042
+     ]
+    },
+    "fees": {
+     "income_over_loss": 2.100362200829764e-06,
+     "interval": [
+      2.100362200829764e-06,
+      2.100362200829764e-06
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 24,
+    "weeks": 8,
+    "pieces": 167,
+    "failed": 0,
+    "half_width_30d": 0.02494,
+    "enough": true,
+    "net": -0.007623771683255289,
+    "net_interval": [
+     -0.03467327470199895,
+     0.019425731335488375
+    ],
+    "gross": 0.013218051740769357,
+    "gross_interval": [
+     -0.011724458016469236,
+     0.03816056149800795
+    ],
+    "dollars": -0.17818088241761607,
+    "by_size": -0.014574214807359931,
+    "without_top3": -0.013487326396642976,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   }
+  }
+ },
+ "maior": {
+  "ações": {
+   "pool": {
+    "pools": 45,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 8.16280351917149,
+     "interval": [
+      -9.648582632896261,
+      25.97418967123924
+     ]
+    },
+    "fees": {
+     "income_over_loss": 0.6934996934090354,
+     "interval": [
+      0.4226739488372265,
+      0.9643254379808444
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 21,
+    "weeks": 8,
+    "pieces": 143,
+    "failed": 0,
+    "half_width_30d": 0.10036,
+    "enough": true,
+    "net": -0.01513110771578766,
+    "net_interval": [
+     -0.05703396408411525,
+     0.026771748652539933
+    ],
+    "gross": 0.047230832268179326,
+    "gross_interval": [
+     -0.05312867998173228,
+     0.14759034451809094
+    ],
+    "dollars": -0.038007819510251395,
+    "by_size": -0.01926051384537664,
+    "without_top3": -0.023865784063688295,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   }
+  },
+  "criptos": {
+   "pool": {
+    "pools": 89,
+    "weeks": 8,
+    "aero": {
+     "income_over_loss": 50.97869354085597,
+     "interval": [
+      -97.55341193216032,
+      199.51079901387226
+     ]
+    },
+    "fees": {
+     "income_over_loss": 2.100362200829764e-06,
+     "interval": [
+      2.100362200829764e-06,
+      2.100362200829764e-06
+     ]
+    },
+    "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+   },
+   "cota": {
+    "vaults": 24,
+    "weeks": 8,
+    "pieces": 167,
+    "failed": 0,
+    "half_width_30d": 0.02494,
+    "enough": true,
+    "net": -0.007623771683255289,
+    "net_interval": [
+     -0.03467327470199895,
+     0.019425731335488375
+    ],
+    "gross": 0.013332520616226173,
+    "gross_interval": [
+     -0.011608013962676062,
+     0.03827305519512841
+    ],
+    "dollars": -0.17818088241761607,
+    "by_size": -0.014574214807359931,
+    "without_top3": -0.013487326396642976,
+    "verdict": "INCONCLUSIVO",
+    "why": "entre os cortes"
+   }
+  }
+ },
+ "verdict": {
+  "ações": "INCONCLUSIVO",
+  "criptos": "INCONCLUSIVO"
+ }
+}

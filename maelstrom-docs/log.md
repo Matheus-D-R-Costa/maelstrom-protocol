@@ -13,6 +13,8 @@ O fundador autorizou "escrever e publicar o plano da D-055 com essas duas medida
 
 O fundador propôs trocar a trava de margem de 1 ponto por "deixar o próprio intervalo de 97,5% (t de Student) decidir" e autorizou a execução, com a ressalva: "Se você enxergar algum furo estatístico nessa troca, me avisa antes de coletar!". A troca está correta. Ao testá-la, apareceu um furo anterior: a margem não somava os efeitos de vault e de semana. Outro furo veio junto: a média simples das semanas inflava o ganho de cotas que oscilam. Os dois foram corrigidos. O fundador respondeu "Aprovado na íntegra" e mandou rodar a Etapa 0 e, só se ela passar em tudo, a coleta e o relatório.
 
+**Resultado:** Etapa 0 passou em tudo; coleta com 1.350 consultas no total e nenhum bloqueio. **INCONCLUSIVO** para ações (cota líquida −1,5% por 30 dias, de −5,7 a +2,7) e criptos (−0,8%, de −3,5 a +1,9). A conferência independente bateu. [Relatório](raw/processed/2026-12-30-aero-cota-report.md).
+
 ## Aero Slipstream: plano do resultado real dos LPs (D-054, 2026-12-30)
 
 O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinco DEXs como encerradas (PancakeSwap V3, LFJ, nest CL, Uniswap V4 e Project X, sem gastar mais consultas)" e "escrever e publicar o plano do teste de retorno realizado dos LPs na Aero Slipstream (Base) — ainda sem coletar nenhum dado". Sugeriu a Etapa 0 de acesso sem KYC, a atenção ao fim de semana nas ações e a checagem de quem lucra, LP comum ou ALM. O agente propôs a comparação contra segurar os tokens e o corte de 1% por 30 dias, que aguardavam revisão. [Plano](plans/2026-12-30-aero-slipstream-lp-realizado.md).

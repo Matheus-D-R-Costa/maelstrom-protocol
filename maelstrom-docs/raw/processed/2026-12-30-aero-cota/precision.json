@@ -1,0 +1,25 @@
+{
+ "groups": {
+  "ações": {
+   "vaults": 21,
+   "weeks": 8,
+   "pieces": 143,
+   "failed": 0,
+   "half_width_30d": 0.10025,
+   "enough": true
+  },
+  "criptos": {
+   "vaults": 24,
+   "weeks": 8,
+   "pieces": 167,
+   "failed": 0,
+   "half_width_30d": 0.02493,
+   "enough": true
+  }
+ },
+ "skipped": {
+  "small": 255,
+  "not_born": 67
+ },
+ "calls": 1350
+}

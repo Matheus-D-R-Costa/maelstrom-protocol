@@ -1,0 +1,106 @@
+{
+ "aviso": "exploratório, escolhido depois de ver o resultado; não muda o veredito",
+ "pool_AERO_antigo_x_novo": "0x49c74270636f929a6b22c22af19f9c736e2d03d3",
+ "ações": {
+  "sem_AERO_antigo_x_novo": {
+   "pools": 45,
+   "weeks": 8,
+   "aero": {
+    "income_over_loss": 8.148256266841322,
+    "interval": [
+     -9.635621116223135,
+     25.93213364990578
+    ]
+   },
+   "fees": {
+    "income_over_loss": 0.6934996934090354,
+    "interval": [
+     0.4226739488372265,
+     0.9643254379808444
+    ]
+   },
+   "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+  },
+  "tambem_sem_os_3_que_mais_recebem_AERO": {
+   "fora": [
+    "USDC/HOODc",
+    "USDC/TTWOc",
+    "USDC/HIMSc"
+   ],
+   "pools": 42,
+   "weeks": 8,
+   "aero": {
+    "income_over_loss": 1.0956700155199035,
+    "interval": [
+     0.735820244949293,
+     1.455519786090514
+    ]
+   },
+   "fees": {
+    "income_over_loss": 0.7855344109449109,
+    "interval": [
+     0.5288942456778984,
+     1.0421745762119234
+    ]
+   },
+   "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+  },
+  "cota": {
+   "vaults_positivos": 7,
+   "vaults": 21,
+   "capital_medio_usd": 998460,
+   "PARAR_se_usasse_a_cota_liquida": false
+  }
+ },
+ "criptos": {
+  "sem_AERO_antigo_x_novo": {
+   "pools": 88,
+   "weeks": 8,
+   "aero": {
+    "income_over_loss": 50.64495834567724,
+    "interval": [
+     -96.86623934652427,
+     198.15615603787876
+    ]
+   },
+   "fees": {
+    "income_over_loss": 1.0922909146616862,
+    "interval": [
+     0.9040063144272189,
+     1.2805755148961535
+    ]
+   },
+   "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+  },
+  "tambem_sem_os_3_que_mais_recebem_AERO": {
+   "fora": [
+    "USDC/GEN",
+    "USDC/deJAAA",
+    "WETH/VVV"
+   ],
+   "pools": 85,
+   "weeks": 8,
+   "aero": {
+    "income_over_loss": 1.9461395154543877,
+    "interval": [
+     0.42871147573647894,
+     3.4635675551722964
+    ]
+   },
+   "fees": {
+    "income_over_loss": 1.1178038060348325,
+    "interval": [
+     0.86198501804659,
+     1.373622594023075
+    ]
+   },
+   "verdict": "COBRE OU NÃO DÁ PARA NEGAR"
+  },
+  "cota": {
+   "vaults_positivos": 11,
+   "vaults": 24,
+   "capital_medio_usd": 678590,
+   "PARAR_se_usasse_a_cota_liquida": false
+  }
+ }
+}

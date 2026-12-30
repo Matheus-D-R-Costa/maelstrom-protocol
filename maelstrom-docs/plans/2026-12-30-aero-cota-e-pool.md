@@ -1,6 +1,6 @@
 # Aero: a cota do Beefy e o pool inteiro ganham de segurar? (D-055)
 
-**Status:** **aprovado na íntegra pelo fundador** (2026-12-30), com os três ajustes do fim da página. Etapa 0 autorizada; coleta e relatório, só se ela passar em tudo. **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
+**Status:** **executado** (2026-12-30), depois de aprovado na íntegra com três ajustes. **INCONCLUSIVO** para ações e para criptos: veja o [relatório](../raw/processed/2026-12-30-aero-cota-report.md). **Zero consultas** ao nó ou a dados de mercado, e nenhum retorno visto. D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** um Vault automático de liquidez na Aero, em pares voláteis, termina com mais do que segurando os mesmos tokens?
 
