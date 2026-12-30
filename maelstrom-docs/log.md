@@ -9,6 +9,8 @@ Leitura só com dados salvos, sem calcular retorno:
 - **Multa:** nos pools de ações, o gauge ainda declarava zero após até 115 blocos; em AERO/USDC, já pagava aos 12. O prazo muda por gauge, e o contrato tem leitura pública para isso.
 - **Preço do AERO:** no mesmo bloco, outros pools da rede ficaram de 1,0% abaixo a 0,6% acima do pool de referência.
 
+O fundador autorizou "escrever e publicar o plano da D-055 com essas duas medidas (cota do Beefy + pool inteiro, ações e criptos separadas)", com "zero consultas até minha revisão". Pediu para tratar a taxa do Beefy e anotar outros gestores. A leitura do código mostrou 94 vaults, dos quais só 20 distribuem AERO. Plano, script e testes foram publicados.
+
 ## Aero Slipstream: plano do resultado real dos LPs (D-054, 2026-12-30)
 
 O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinco DEXs como encerradas (PancakeSwap V3, LFJ, nest CL, Uniswap V4 e Project X, sem gastar mais consultas)" e "escrever e publicar o plano do teste de retorno realizado dos LPs na Aero Slipstream (Base) — ainda sem coletar nenhum dado". Sugeriu a Etapa 0 de acesso sem KYC, a atenção ao fim de semana nas ações e a checagem de quem lucra, LP comum ou ALM. O agente propôs a comparação contra segurar os tokens e o corte de 1% por 30 dias, que aguardavam revisão. [Plano](plans/2026-12-30-aero-slipstream-lp-realizado.md).

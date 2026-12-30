@@ -1,0 +1,2225 @@
+{
+ "source": "github.com/beefyfinance (beefy-api e beefy-v2), lidos em 2026-12-30; sem rendimento",
+ "ended_on_current_aero": 0,
+ "vaults": [
+  {
+   "id": "aero-cow-base-aero-cbbtc",
+   "cow": "0xd4d3a2a42fb0d1046870331e4921892d6643b306",
+   "moo": "0xd15c1c4eb67815fb70f2d0f96afb50fdef9e7fc7",
+   "pays": "0xa6b43dcac2cb2b91711d9d0ec43297c7132611a8",
+   "pool": "0xe6a7317df4a9a7540663b99a07d1e019caa8afa4",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-aero-usdc",
+   "cow": "0x2e2924843b968b433a774d94769bac6992dd038b",
+   "moo": "0x537ddfa3fce2658910eef8c2cf4673d242e6b985",
+   "pays": "0x58eb8fa22866f5d64db5047a6a3293a1cd2edd63",
+   "pool": "0x422df9aa896e883c9cdcbad309c0785b7364a1cf",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-aero-weth",
+   "cow": "0xdc8384cb396be5c5b3f2bf86e349efa5d20a9b71",
+   "moo": "0x07f1ec005b3c25ba445ca7ebf5487cbeebc98029",
+   "pays": "0x91c4180ce52eca1d8e9f96fedf94844528a7ee80",
+   "pool": "0xc85d5cb72d1aad6f152a8decad228ae4a59ac9b3",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-aero-wsteth",
+   "cow": "0x044a87fbb11054a1497abf72fca4a468789d439c",
+   "moo": "0xa7d6005a1ca721db0cc16ee8fd33af4dca764026",
+   "pays": "0x3d933a9880ec958cbf13ef3c7e3bcb7a9444a96d",
+   "pool": "0x656485a0ce4c7c8275c751f6aafbf60f658c552c",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-amznc-usdc",
+   "cow": "0x7a83f56a9d2a7f6c327ada3d2b7f0ce6ba489361",
+   "moo": "0x1ff5c4d292f9eacae1fa10c68f2c546ef8fc7a8a",
+   "pays": "0x2c783785f76059ed6f2c1aaa3ff3f0f8a9aff06b",
+   "pool": "0x532e0f46d1e528507fc9454d5847c231f23bddf6",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-bnkr-weth",
+   "cow": "0x125281d0676aa426eb8ea92cfa9d83cd7fbd7a7c",
+   "moo": "0x4a0b5fc1069a49b1d3408e64e24b3bffa1961892",
+   "pays": "0x08ed0c372112d3e8af7be08a416ad2fd6a582f5c",
+   "pool": "0xcfddb3690fa5782c0de447ed62a502da65e9ce00",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbada-cbbtc",
+   "cow": "0x131c9243958f5a2a4b60f847c65a8014c354c7d7",
+   "moo": "0xeb93eaf04b099cba9db5b55cd016bbde5a9883b8",
+   "pays": "0x95bb2ae794052d932cdbc6d57437cdce33b6ff35",
+   "pool": "0x0e85532219b9da15564d9edba3e7980ec65382ac",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbbtc-cbdoge",
+   "cow": "0x881748102a40c70b04b9badc4d9efeb6077fe1ba",
+   "moo": "0x489bfee84d67752c11b6de131362545e54f9c2bc",
+   "pays": "0xc5fb2e604f7f51a5393b0b62ceaf4701cea87e64",
+   "pool": "0xc9821a94042cceda9fa74a42ad5f4e3f3d2f5eac",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbbtc-usdc",
+   "cow": "0x0eaf9fce20ca82c3e1d0cfe685a6562d2be66cf1",
+   "moo": "0xabd008e9e194f59e5c468026ba371c3dcc87a897",
+   "pays": "0xfd6dc15dba2e77844ebcef77e02cdc284812bd57",
+   "pool": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbeth-cbbtc",
+   "cow": "0x0c2390c5c98ef19567ddf57991be8e1de1453073",
+   "moo": "0xc24c12354f7d3194e563ebb451bbfb0b6a900643",
+   "pays": "0x194603165c43a7ac6b1d953eb64ef5cf80e02bb8",
+   "pool": "0x5e3c5083f27654fac92126cb3fbd8773306cd90d",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbeth-weth",
+   "cow": "0x9c959bd009a737bfa6ec080f62ab3b32a7729355",
+   "moo": "0x98bf8d7f295c65f918fe5904e68d1435ff8b7bee",
+   "pays": "0x042a235a0ad9fa215a5ab527e7b3571df7a00975",
+   "pool": "0x03bf20662f76312aec31ef28d4a024e1eca108af",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbltc-cbbtc",
+   "cow": "0xc2f188094467307c549d839b9cea81ad957f9478",
+   "moo": "0xa57a1cb7451ab14b65b7f4282f9173e11064b4cb",
+   "pays": "0x6783d55f7111418ca748defbf11dfad90353bf5d",
+   "pool": "0xdaef6b74b841a393b5f9c5443840b5e39a9b09da",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbxrp-cbbtc",
+   "cow": "0x25455a3a348692e6abd495e888d9860d4bf756db",
+   "moo": "0x6e4c826991cc5cd319da9df8e719f40ff85b0b3a",
+   "pays": "0x837bdb50e42437bda11a4a20a3c7c607d30b0750",
+   "pool": "0x63e2f44e2aaefd747ff32bec73035e7c35090099",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbxrp-weth",
+   "cow": "0x63f5610e934c01663a81dea02ac1deabe6484681",
+   "moo": "0xb89ace59ff697422e3dc71b6c5964ced0d9990f6",
+   "pays": "0xe20d61236205e54de0a18ed73e8e72307ccfedd1",
+   "pool": "0xf0844016f0e92099d3d56ee13c6a50df59e08781",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-cbzec-usdc",
+   "cow": "0x64c5c987815ccb115d8ba7c121a979b1aac05f2d",
+   "moo": "0x185b6aa1c870816edd044a753a2d647a6ab17494",
+   "pays": "0xae614b34746b74211dd9d872576df59c36bedf7d",
+   "pool": "0xe7030be388b8e247abe0c9fa876673e83fbcbd3c",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-chip-usdc",
+   "cow": "0x5668fd352d04542761d0b6ae7aafed688f0803f0",
+   "moo": "0xe6d5941b8a95edfad25d1502d0baac9914c2a9b0",
+   "pays": "0x14ba54f3967bf0cdd56953ca111dc5d4fc8731b9",
+   "pool": "0x7779415171077fa77568d9e1fb5c66e3ee03d9c2",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-clanker-weth",
+   "cow": "0x9e9740b9a0e3f11c2a52addcdcd7a7d0c21987b5",
+   "moo": "0xe9b11b5a130efa8444bdfb7cb89814642c9e1179",
+   "pays": "0xc664484bbb2a4ba2ae62e90b89d7de341f270401",
+   "pool": "0x79ab6854c53b5a8e30f187f901a416a4f26e2306",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-eurc-cbbtc",
+   "cow": "0x9fe2483e56852a3e1c7c8bfbd068645917049583",
+   "moo": "0x84dc6128c0c54b4862d82d051c46db562bde8f35",
+   "pays": "0xa072611e72dbae982b68750a61a276f146641aee",
+   "pool": "0xcc8c6092fb6aeddad8d55b95655a91c6c4cdc90c",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-eurc-usdc",
+   "cow": "0x882a1b61b625465bd4db16b0d7582f6d6f442901",
+   "moo": "0x166d5a2935d6fc0581200d3694df0cbc962476a6",
+   "pays": "0x45a3a9bbd2608ccc4d1c6a21809bc8f63bdfd958",
+   "pool": "0xdc65a7a69e1d647b12e87de6c1c7a84db80c0703",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-eurc-weth",
+   "cow": "0x8cd872d48287cb879d79e23e1ccd2e6b11975565",
+   "moo": "0xfa185e8083ced9ada700ca6ce1397760318da8dd",
+   "pays": "0x45a4eb28f0df22145fba821b6b5fc694e225de4f",
+   "pool": "0x4dbdcb087992404ea9b14fa83cc695b02797f39a",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-hype-weth",
+   "cow": "0x72f066a8d563115f86694f1fe12914068fd442b9",
+   "moo": "0x8b48c0ea7f9017821b5812f73736b8da3a92d7ab",
+   "pays": "0x19b15b070be84c7944032ad0d98626b24ba37351",
+   "pool": "0x042adaf267e0ddb89cd1b264a16ada127e0285ce",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-icp-weth",
+   "cow": "0x48aa5b8ece72531250b825859a2edc0a562b9cfb",
+   "moo": "0xecbb1a0ee1223d277e3302c9c8df0c5f1932b2a1",
+   "pays": "0x0b933f7acc59ad12ad00084e6e3baa7e0930a526",
+   "pool": "0x3eca1a7d881e12d2c7d8111269cea0bcbf12192a",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-lcap-usdc",
+   "cow": "0xae3a49d226a1f5f6fea6d480d7a4e759cdb2785f",
+   "moo": "0x3673f1437c9a3be426ec3f4e3b6c0a99ed8507e5",
+   "pays": "0x2cf0198a87a8ad0231e284a3c598e69b6b15188a",
+   "pool": "0xc62b82c30aeddc2dbe34b076af0af864677b8b89",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-link-weth",
+   "cow": "0xc8beefd2fe1226f8c68f9eb88fb325bcda2b1d5a",
+   "moo": "0xec3046fe7618ede54e9856ca8863be4749e068dd",
+   "pays": "0xb969db941d949c92f216cd377a014579e995d4d2",
+   "pool": "0x0ae5f0a9d1b7824d340c56070dc3a329e4a75a75",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-moca-usdc",
+   "cow": "0xf1cad9885d51cc8f40e045a4975af3b89e6010ea",
+   "moo": "0xc95dd8071c4d50fd7e3df73944c6b4fb22ee6309",
+   "pays": "0x8c8d9e3165173d0713e6d584995b4c5dc89e5a44",
+   "pool": "0x225d996a33b1d058a09c44a14def30556fa40ec9",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-moobifi-weth",
+   "cow": "0xc3e6bfe657c3d5be97a070dda973f3dab26b8e21",
+   "moo": "0xbee4dda6a89ed1fd174ff2cd72c25c139d61ddf4",
+   "pays": "0x382d0978b28841c62f1ce592dcb5e119a3cfb8a3",
+   "pool": "0xeebe78d734dc4bac027061cee9bc12c5803fe4f8",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-msftc-usdc",
+   "cow": "0xaa4743151ac49bf80d13c51e2b2836b143b64732",
+   "moo": "0x8061731243c1aefcd50fdd4f69a7618cdfb3edd5",
+   "pays": "0xafd742b664b6693983225a5d170a366350e70cc8",
+   "pool": "0x2740c0faab738f6e346e545fde02aef9b1a01ee7",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-mstrc-cbbtc",
+   "cow": "0x11c5bc00e0de988c58c369a807feac31375837b3",
+   "moo": "0x47fb50be8e1888ab198ca6963b8eb50f1d9c238c",
+   "pays": "0xc8ca05e3549c3b5a860ab96324a6d7ece9696c0b",
+   "pool": "0x988b949de9d3a3d2172f22c19694c7a5148c9e87",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-mstrc-usdc",
+   "cow": "0xd145b66f74b73a441ec15eff80eeb653d8e45dff",
+   "moo": "0x005b8aa7ab7bb665902d4e9509b9d4e9fb87bc2b",
+   "pays": "0x0415ca939e138d952afaa9717ce65a0b84ba6712",
+   "pool": "0x66dcd42e6314b287110922ae36cb2a8bdeecc153",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-msusd-mseth",
+   "cow": "0xd291d92d7ce86d4b8802dce9c447f2fa111af384",
+   "moo": "0x126d0bab488731a1a3b46c96a8465ea999d554a6",
+   "pays": "0xd82ed52eff7c668c552630b3f6603af127d40725",
+   "pool": "0x883e9c376f4119f9c475b3e80af4002f00f6964a",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-muc-usdc",
+   "cow": "0x540e3642f583f0366cbb2d9507940e59c9ceb299",
+   "moo": "0x6b08908a8e1a7197e95d525e5f24ee0bf677369e",
+   "pays": "0x1df9c3746548d6fd6c9e0d3e673cda81a933094f",
+   "pool": "0x41e21950362b1014bc629252ecfff8fca5f1646c",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-paxg-usdc",
+   "cow": "0x5b529bc86fa80d79523c707a3fd51a4f937035fa",
+   "moo": "0x197119eb51a1443c0acf68e590f810267db31abc",
+   "pays": "0xd89755b75564c40cfd2d1ee71eb831cb06900f56",
+   "pool": "0x108c5c97155d35847c61683f1a254d9c0470a591",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-pltrc-usdc",
+   "cow": "0x6f96d1002b2c0671bbbdd381ca2d3de030282cf4",
+   "moo": "0x1361b4db8b1d8f452b7d3f91bc36b240e32a80ba",
+   "pays": "0xca9291d76147eade1e351f80ec38352332ef7fce",
+   "pool": "0xa0473ced0cd1bfb857e3e04b5fa4b6af18c5e44d",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-sndkc-usdc",
+   "cow": "0x30c23fb48a81392c4e453cacd714bfad848d1661",
+   "moo": "0xf336516cdfa8546b92a399305817f525accf87f9",
+   "pays": "0xff555a23dcbb5251107adc7fc35914e27e8cb21a",
+   "pool": "0x2836e062a3fe75943a7f4a552e2365b98e414e75",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-sol-cbbtc",
+   "cow": "0xfa6d9d58903fa8555cfc43a09db5fb0723554abe",
+   "moo": "0xe954abbcf1881eb900bc73d85aae51025b00252f",
+   "pays": "0xd83f5b7e46461fcd35d3c9c0f6bd76777f77cc2f",
+   "pool": "0xc01c2800186207270ba5386532a8173c5b7dd194",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-sol-usdc",
+   "cow": "0x7a41c9c5b5ca765c0e4ad023cebbf14cc2d6ca3b",
+   "moo": "0xaa704a65dcd59e7ccc00f80211a3959041241ef7",
+   "pays": "0x85cd5cea16b948c2375052d4a142313ca5ebf6f3",
+   "pool": "0x868eed6bad4bd368cd053b766f84cc727697589a",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-tbtc-cbbtc",
+   "cow": "0xdd1913f0974ecde00cce6c269d8c17dd5f8af728",
+   "moo": "0x8135538034a1362a853c8e1b3da920321e606f8e",
+   "pays": "0x8b08e5ab9204facf9f6e034f886b5671cd614995",
+   "pool": "0x72b070ccc1675b466cbd04551e73282444fe8c80",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-tbtc-weth",
+   "cow": "0xe68c4b6299c34702444e1f1bcc12e5de72530318",
+   "moo": "0x7d8fb3a2643edd35b793745b561600a89e948672",
+   "pays": "0x1792f928458f9fd4680aed1a6c5e41dc154c83a8",
+   "pool": "0xe1fd00f24731a01bc6baab51217e3a84239b2d46",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-tslac-usdc",
+   "cow": "0x6f7149ac939f178bde4bd346b7c9234fa641b6a0",
+   "moo": "0xd534d5fe383ae824333c9215de93d8026efedeba",
+   "pays": "0xf127490dc5db17d07ef79c4e4cda8a45ba6a7c2d",
+   "pool": "0x7a33000372f3f028f074182ccb9d16cbeefbf920",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-up-cbbtc",
+   "cow": "0x93657088c39676e7b58caa114b5ec7af35fd7354",
+   "moo": "0x94f62c565eca2315bee1fe8483f3448b78fec5b9",
+   "pays": "0xa4958548860669f534f7e2a1c187d54c65ce0128",
+   "pool": "0xc6d8e2ec135ff406a4abe0571476aee128fd7359",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-aaplc",
+   "cow": "0x7e8c552289cab5c83c488fd6127a9e5c1a4729f1",
+   "moo": "0xd34249514227594bb3bcddf24a74fe1901d5077e",
+   "pays": "0x1abd3be3cf097420603c90533a196ab5ece28288",
+   "pool": "0xf5fcb9cdafce67d50afef298f88e709d2b946ba6",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-amdc",
+   "cow": "0x087f5791102bf13aaaa659002970d5d1f87facc9",
+   "moo": "0xf258dce970f53cac991311156958102676dcb339",
+   "pays": "0x7d6b1c62a333fdbbebd0a752f60260c2e6499d31",
+   "pool": "0x138cb591c4a7d854d796e1906af8228d84cb7642",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-antc",
+   "cow": "0x1c7877051af66a0bc519f1245eb1facfdb2f2a41",
+   "moo": "0x0b0793fb37ceacc5670cd6e1fced0e2cb5b574fb",
+   "pays": "0xf607d44d12460fa06e0d0bad67efb76493f51443",
+   "pool": "0x599c4225fe90214795a0be228d20d7680f8ced15",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-cbhype",
+   "cow": "0x14534454323e08e35112fb837139f1e1680f4b98",
+   "moo": "0x30b594bda5038f742e76b8a20ad498ee6dbd6777",
+   "pays": "0x3436f0c3590e30a0575d68b1bfd1e140c0b5f119",
+   "pool": "0xd80f5c0c76818cc52f0056d51713facc12311bc2",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-cbrsc",
+   "cow": "0x0046535a7aa562218773ffe22e63ad6e705fa84b",
+   "moo": "0x7f7b598245b15a39777f682d11bf806262a007b4",
+   "pays": "0x1e2ea0641f558455588041cb654814e3808df364",
+   "pool": "0x13f6980268f1c629416be0218deae018b8d0cea4",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-diem",
+   "cow": "0xcd7e7b96b0edc3305a33770dc89c1785b684d57f",
+   "moo": "0xa68e65bca46a043f052477f9fae9b35c3a63a274",
+   "pays": "0x8d88b7c428c6af47130142f3eb22958bed339179",
+   "pool": "0xf69cd40bc4c661d0dbabb3d74b4f2a228ad63270",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-gen",
+   "cow": "0x4c95b1e20967ed28480dc1804a02a9106b095fcf",
+   "moo": "0xa5bbb1b7153334716bd2b45172d9fa4185e70e66",
+   "pays": "0x056bc71232d51ca890a82f1932e53b21758e7f9c",
+   "pool": "0x4760b87bd7d5babeab498987b94541f00ce8f04d",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-googlc",
+   "cow": "0x8cbec857244ec728a44e6650f62a0abe53319ff3",
+   "moo": "0x8ff449bd7b0073c68c6b5b355b684c7c0d0fea22",
+   "pays": "0xd6bd4bba7b1e1738d035b5aaa8e02cdeeda07a89",
+   "pool": "0x16c70f04c3080a127486cdf5a4c33c066bbf47c3",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-himsc",
+   "cow": "0xf488988ff08c23a6aadf691d5486ef51f1653385",
+   "moo": "0x988fd5a5c357082659251e35eb7b5c6d727b7ceb",
+   "pays": "0x49e67e057a5aa758f04a0f344e29ea56032f500d",
+   "pool": "0x41d7793faa4ca181b6f021423ff3f9015c00b2ff",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-infi",
+   "cow": "0x5229775bf1637ac9651702a132b5a5277295a6bc",
+   "moo": "0x24cfe66eac77b43ac71323064c02dea0e24a6d57",
+   "pays": "0x77a4fe98af802c4bcba2dcccf89c98546497d3f6",
+   "pool": "0xedb67e8e9f77b8e48a4ff81b376699d5c8ba2c98",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-inj",
+   "cow": "0x97ad4ec4325d00975f238c6950d812fff977d4bc",
+   "moo": "0x9962e8ede2bfa61120b43876e859da0aa86d8d67",
+   "pays": "0x52c8ea0caa9695a1b4016372165c06282c247ec3",
+   "pool": "0x4aaa3b7e83d3a85237e7e32eba7e723f59e83f88",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-intcc",
+   "cow": "0x6c24a02266e92ac5029358c88e2e63935593a9ac",
+   "moo": "0x2cb70836dd8f9a350ff2f25805d4b213bf553468",
+   "pays": "0xa20816e4f615997a40eeb59ff53dff8298364eae",
+   "pool": "0x3d384288fa79b51de882b06b617ab7989ccad4f3",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-link",
+   "cow": "0x96c0e2498bd240df124e3e2e026c167184095265",
+   "moo": "0x5ff53c0b5dc66df094cd445c6e8a95b4b248731b",
+   "pays": "0x44aad180f786c9c9c9d05bfa8c36eb711b070019",
+   "pool": "0x8963dbac7ec963878e416187599a6576590fc7b5",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-llyc",
+   "cow": "0x8c99631f6453cb4e6d512ba44e9097425ca77eca",
+   "moo": "0x9dc030a252e21ea86b1ade8bd30077ab36f0bef1",
+   "pays": "0xbc6a58b6fee9658902da823801effef9ef406953",
+   "pool": "0x2b7ee4623ec6afbc1e587b2668c0ed8f3ff44949",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-metac",
+   "cow": "0x8d32dcf9f7787d9cc0ac78cde512c386cbf19650",
+   "moo": "0x32db27106d3eea59a2586e81c4c02ac7a5ddec49",
+   "pays": "0x961b5f953826aad7e9ddd302dca6d981470ba59d",
+   "pool": "0xd072410fa13d242e1d53721bcf7af02e3455dc96",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-nflxc",
+   "cow": "0x707e147ec2c8726ea3d16a381500474e0a3c0718",
+   "moo": "0x9ad4b75debc7f460d300e062540b5f29d35d3256",
+   "pays": "0xdc0c0230cc193aa33087ea538ed80baf2b06d306",
+   "pool": "0x67ba8dbedc6d7f93f0f5967aa2420715f1edc756",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-nvdac",
+   "cow": "0xa282064541bb45caa046fb9f21a240671abb7f46",
+   "moo": "0xd317fdf7e7e3ba9dc9a73cae2e54732646866025",
+   "pays": "0xb7fa17a2f1ec8e1ddd6891e53492c86b9f2572dd",
+   "pool": "0xf668e21993f0acd7ab00bb1cfbaed0df28a3c8ec",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-orclc",
+   "cow": "0x12a74a794aea94d026cd59f5806382727e106eeb",
+   "moo": "0x9cd97b7bd7365270a6e15af4167deaa766edaad1",
+   "pays": "0x45ac0ddc7cfba1ee10817f1094b83a589ec4a824",
+   "pool": "0x62b5452e80e50b047dcf6dd3fb6a1d266c678eb5",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-pod",
+   "cow": "0xa1f99f22ef878ee1901c00922d4db10686b9f47e",
+   "moo": "0xd6e5c5bf8a6219e22b20bba4e4bd0f7053b1ba5e",
+   "pays": "0x9aa0ee500550881f5cefee29330aef616475fb7d",
+   "pool": "0xc4d5e62261648a3ceb127924f741c0929f040f13",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-skhyc",
+   "cow": "0xd64489a21fcdde2e07813dcdb38218079c760488",
+   "moo": "0xee85c17b5e7795f2dc6e697b6371377dc5f44eb0",
+   "pays": "0xa64decf944e7aff2a21eefbe10d34cafd6885d70",
+   "pool": "0xebc746a47ebb274de1dbdc9a465e6c5c2301c5da",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-spcxc",
+   "cow": "0x2618eeec4686a000529fc822b8f47c0e4853acdc",
+   "moo": "0x08c60deabcbd835e52d5bf8f8800959b54db8774",
+   "pays": "0x5f813a5b976dd53d9be811287e1c033ee6aaa10f",
+   "pool": "0x880db7dda4407d99508574e680d067d1164b3cfe",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-tao",
+   "cow": "0xdc534c5fc326ced5ac8694359724c0528989c328",
+   "moo": "0x1073df1fd8886f909ac2a1e9220ec7197b23188d",
+   "pays": "0x3d0a8c38e41acf5913a357d84101feb1c5c7c9f8",
+   "pool": "0x0b4bdb67d9e755bd8d15328ef809edf03c28adb8",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-ttwoc",
+   "cow": "0x76352b140c114fe69e004cf1a2fd07f9fbf094e7",
+   "moo": "0x3602fc35f1e754d5015b79fa71414ba5af429fa6",
+   "pays": "0xd253f51dd5998b5ac35bc471ab885f0185af20d9",
+   "pool": "0x18907cae5a9c7b45f85c5d2e1f7508c27c134f83",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-vvv",
+   "cow": "0x1982bfd423c52633980e971eacb6d13c71d18919",
+   "moo": "0x292a0551a9d92a99c2109dd938c9bff28bd6a13a",
+   "pays": "0x3190de33130e0543b4650019b470d550b0808f2a",
+   "pool": "0xc5de7f0514e7531dea5d71a30597c4cf131f533a",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-weth",
+   "cow": "0x45c040224bd5dce052c0dfe9c939db9001628fcd",
+   "moo": "0xb77e866c02cabc0739160645728e88592b329b67",
+   "pays": "0xb584764d34c3c35f87057d52a25696884488b9b7",
+   "pool": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-usdc-whuf",
+   "cow": "0x91d8315888f0925d50fbec3773466fce0e7fde58",
+   "moo": "0x7e33dca276412b69a6a48fecdbcb5e4aefc6645d",
+   "pays": "0x777f19d83eb0aaa0dd4087c8dc5ce43ec8417697",
+   "pool": "0xb9ee0db4a1c1c8072972e1b75d16d4e5c1065c03",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-virtual-weth",
+   "cow": "0xfd1d6e8eabdf4e5f302c14fec4dbb2947ef8cb34",
+   "moo": "0xc6c43f10645544e65fbb1cae0b53c924ae50bef5",
+   "pays": "0x11a213b6774dca5eb9877bcbb5a48d84824d601e",
+   "pool": "0x792f465e0434fb1028ea3bfeb05240cb839c4e04",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-vvv-diem",
+   "cow": "0x0cb4d89134af8c686da51238c68a18d536c21f7b",
+   "moo": "0x31d8cf4c67c8ba9985a04a4ac92e28848722cbe0",
+   "pays": "0xaedaaf2d56617cfac57b736b6d2fb509c27ee499",
+   "pool": "0x8fc836d9650a9839e8e5c4edc22912378779ad03",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-vvv-weth",
+   "cow": "0x5d1079c56c4fe697c806e17350dd342b601df18d",
+   "moo": "0x92535c3144f335d467228076e0e5fe1e596408ad",
+   "pays": "0x9889519fa2d57e91e3f4d0b7c6d615d546bc842a",
+   "pool": "0xdebaebe5b2729f7d62072b2ea40472d78d2c1626",
+   "label": "AERO",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-aave",
+   "cow": "0xcf1295bc21410e9c271190840bc6c9910cd348e3",
+   "moo": "0x15bdf20eb3ba4acd94d21c25b46c8ab06a20722e",
+   "pays": "0xa738381084c903549d3dad6315e6f3921d11360a",
+   "pool": "0x52c53a3232c84cb17b05349d68c9fd75df549e03",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-b3",
+   "cow": "0xfe5998f0843fdf2eb80b009e4571af72d7dee578",
+   "moo": "0x68da630a8bee0d1d25cd665b1ef5e99315aea6c2",
+   "pays": "0xc2eacbea2c84f32a65e5f0a36bdef60f5c3c626d",
+   "pool": "0x4cd38b038513dc5a73fba933dafa39f7233c44fa",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-basecat",
+   "cow": "0x44cd23ea2de56511ab00d6c154ce9a988349d21b",
+   "moo": "0x2cf5a9f1d7a980aa61d2ea776695869f5de7d8dd",
+   "pays": "0xda9a7e58343e7815ce9061220ee720ad3f4a8d0c",
+   "pool": "0x3093ab396c617af17c7ce56fa19bf75e473315ee",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-brett",
+   "cow": "0xbecc94bd040bb0e59ba40248ee7fbe8e72e6f4e7",
+   "moo": "0xa18ab55596190ec3a92760b9665e90ef4663ee8b",
+   "pays": "0x3907ad2e9c8a40e3ca86c3d974c9625ed5653ff0",
+   "pool": "0xfa9c1d85b8a9879b2cfe0153e9d25aecaf6e6e2f",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-cbbtc-v2",
+   "cow": "0xf0ab6c0af27611e49fa8355193f2f2782be6f25a",
+   "moo": "0x6f0b9d88420d0d7222413df5276c3f14fabff976",
+   "pays": "0xffeac52d05c462d00523106028c6fe38f433386b",
+   "pool": "0xbb5507daae822ba89c4da61bbfdf4b49a1666bac",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-cbdoge",
+   "cow": "0x4a55b0918f3237896e7588c28146517b0be26c4c",
+   "moo": "0x6febc625a0aece79fe1f38567df5af5cee487677",
+   "pays": "0x52ece4d282fe50c95e38bd2144415cb2141b18d3",
+   "pool": "0x0c8a391bca09c7627726ab910ad04ba5e393f33f",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-cbltc",
+   "cow": "0xc849dd1b1eee82b0a83c65b4c3bde51a1decd8e6",
+   "moo": "0x0db90ca0071dc47770dda8070f17e2204cf8a661",
+   "pays": "0xd03ec6656e59d92c013444f5607ac99f7882f89a",
+   "pool": "0x84d49d46b133c613e53a8bbe0d822410d07c9a9c",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-drv",
+   "cow": "0x3dff832409fbc83aaa36ac0503ba4d44106410fe",
+   "moo": "0x91cfd22647cf6181830249f593a9632a2f788bd1",
+   "pays": "0xc05ea5e5f7f2a6ab531813e16e9456ec288a58dd",
+   "pool": "0x2e8b5774887b71e4f806b6d4d9e6eb26cc4d17da",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-ena",
+   "cow": "0x9beed5c9d776d8af992201bd0c569fc1f86f8df5",
+   "moo": "0xf1db961d9012c56de8edd3690323570f0f51bc7c",
+   "pays": "0x5597b3c9edbe6fb50a71366bdc255dcac5bda3e3",
+   "pool": "0x8803b6e002f0e9c779f611eb7189dec4a65e3502",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-ethfi",
+   "cow": "0x97424dc4c053e19862fc5226398a257efa861c5d",
+   "moo": "0xd4bb622b070f0802142d05d007dce897d5565b7a",
+   "pays": "0x5f0c4972bc89efc5a9feda7c58d487f001d5dc16",
+   "pool": "0x448134560a0f4eb18e1a794e4984a895fad35454",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-googlc",
+   "cow": "0xff9c6912985e77de398bf46a3aa6412ca368ce75",
+   "moo": "0x97a904a3afe3f17828ef36077436ffbdb012e24a",
+   "pays": "0xf0211e3e106c9c3fe92ce6f2034de7d4586d8227",
+   "pool": "0x0cabc1f570fc7e80af454b5bc839b4014b4acfd1",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-kta",
+   "cow": "0xd278e93c43239f2025221794be4819f4a6a47380",
+   "moo": "0x199f4ed63b9ac0325f9a71f9e0bd620966e21fb2",
+   "pays": "0x3a43b024d44df6cd3bc8a8472af767ff06023a43",
+   "pool": "0xc4adb83a1c6322dda47256f48ce667f96dacd11f",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-lcap",
+   "cow": "0xf26524cec175568bd9fe3b03dd7e9a8573cd01ff",
+   "moo": "0xb5c4aa682b8e01c2c7766e255bd204d05afa7af9",
+   "pays": "0xe482629fa4221f8b4f0652c95c9b8c211457121e",
+   "pool": "0xcfb3e708b485082ac2f5798e5cd9c4180c162e26",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-metac",
+   "cow": "0xf4b7a4c6db6f268a654bcbb9d3d493fd6eb77814",
+   "moo": "0x5d3456585fd2cb90014f34a02ec00f3409772ea9",
+   "pays": "0x2a9ae113bacbb0777a16b10489552b9d93499cbb",
+   "pool": "0xb305829bbb29f21f760c8ee23c021e603a2db416",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-morpho",
+   "cow": "0xa8516794c2589a09dda69431c78fe24808172a9f",
+   "moo": "0x332c0e7dcce59dea58dcd14242316712d7d3ebf1",
+   "pays": "0x5965c6c46c5ed45c7b99ed4ab410bc6a97a68f2f",
+   "pool": "0x3626a7c07cf4a7edef2ec5d5d4b25bc8ab2c03f2",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-nvdac",
+   "cow": "0xd230d9cf8e1f33bb86d5a8ebbcb6171edc4aa090",
+   "moo": "0x95b0e69269038a0d4718fdd53b4ff8eb48b9c7b9",
+   "pays": "0xe7e7bb0bcc88845790a099050c1d5a8352671cc3",
+   "pool": "0xce56168c09f4b7fca30523822c48008705c01156",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-pendle",
+   "cow": "0x8428ce70173e4e93c401e74057c40bf478fdff5e",
+   "moo": "0x1e8c11188da70411689ce78b830ee2cdba1c2834",
+   "pays": "0x382d2ca5823925102ac766d632fbb76d0afe736b",
+   "pool": "0xf43582278505be181418c6d5a6ec2df479a2f260",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-spcxc",
+   "cow": "0xbcbcc3a01971fd16d7fb7391abc1a7a582598b51",
+   "moo": "0x99166190b4a3503e28c6627dde9eda3b8901ea3c",
+   "pays": "0x100535cb5ca1117ac7182efd8246bd3f9d81c624",
+   "pool": "0xeb0c9976604b3a0724f2818ca1f443558fc551ac",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-usdt",
+   "cow": "0x7d893408eb9ec20c6deb47cd2f6c51bb0c7afaa4",
+   "moo": "0x4720a3d46ab782903ff2fa16aaf40c431931b359",
+   "pays": "0xfe74ff87cca9428d5f4007e00aab6c86bdd96cb0",
+   "pool": "0x2dbe0e264c7c246e05c6614794899937f264cf7b",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-wsteth",
+   "cow": "0xe567bdf03d388fadf0ed1cff98504ed68d9cb0c4",
+   "moo": "0x7a61f0824296038b365e4612ff65c1fc048a26c3",
+   "pays": "0x076c68b281df7fe32bae81a249fe263faccaa839",
+   "pool": "0x7f5964d8130d4f0c2ed9e7a4d6516bddc218ce95",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-zen",
+   "cow": "0x4f1df9646d79287bcfe196cca2113f1d2cbcf803",
+   "moo": "0xaf8fb2101d801b5c315e62b02a7227a8d19727e1",
+   "pays": "0xdbfa955966be1e6b54a424d484c2c11fc30e7759",
+   "pool": "0x5ca1da1ed90a6cf15974c0a0d2808bfde76314c1",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-weth-zro",
+   "cow": "0x61757228086c769b2371a580635eddddcaf931a5",
+   "moo": "0x2b25815cfeceb77bc9c55d3f38611bbf92319451",
+   "pays": "0x93eb608eaf4b65f955db17da74bcb53237214031",
+   "pool": "0x0f21a72a02dc78217c2987826d061500aecf7707",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-xdp-usdc",
+   "cow": "0xd8128f5becb13968723b9714cbbc40b9c0e51882",
+   "moo": "0xffae466a0d812df5559a5bb33c1efc338f65b21b",
+   "pays": "0x513faf0ca1515a2efb709cd641f86e690fe991b9",
+   "pool": "0xc3cbfbaab532a04e36b6f901d725eaa5113fd781",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-zora-usdc",
+   "cow": "0x01f355b6cf8636fffda920d32c87766d1ed765e7",
+   "moo": "0xb2929bd072b5aa55d49974f9afbb59655d3ad0f5",
+   "pays": "0x619801b7cf1e6d912f42eb5af4278d118f86303b",
+   "pool": "0xe9e5266e4b0e2497da01cbb3e0c460f6e14cd655",
+   "label": "taxas",
+   "status": "active"
+  },
+  {
+   "id": "aero-cow-base-zora-weth",
+   "cow": "0xf8146b559d13df6f6555ef6f1abf58461836e707",
+   "moo": "0x196e7341268e92a9f45faf9d640bcca702772eae",
+   "pays": "0x1441603e4a21c18ee0cb9cdbfbeb14c7531b6d3d",
+   "pool": "0x56501a0ea22299ac17f142b6a48e8d2a27a0ff72",
+   "label": "taxas",
+   "status": "active"
+  }
+ ],
+ "official": [
+  "0xb200000000000000000000000d3176ee4af1102d",
+  "0xb20000000000000000000000f0903148c534ed56",
+  "0xb2000000000000000000000199ae48796c61909e",
+  "0xb200000000000000000000031cab777329555fc7",
+  "0xb200000000000000000000045beafafbe0dc7664",
+  "0xb20000000000000000000005717baa337022c782",
+  "0xb20000000000000000000005befa57b9b871e737",
+  "0xb20000000000000000000006f910a0e7bbd3c168",
+  "0xb20000000000000000000007994b68c442f002da",
+  "0xb20000000000000000000007b4fcc48e2d70dcc6",
+  "0xb200000000000000000000082f7fea8f2ee8f438",
+  "0xb200000000000000000000085153f8368608a8b3",
+  "0xb20000000000000000000009614107be6f562ba8",
+  "0xb2000000000000000000000a22ac22d031b657da",
+  "0xb2000000000000000000000bd75bf439a38bf7df",
+  "0xb2000000000000000000000c1f8acd3c4496a762",
+  "0xb2000000000000000000000c431e2a7c0ce7ea31",
+  "0xb2000000000000000000000c525687857b7dbef7",
+  "0xb2000000000000000000000c5700f72f222e23c2",
+  "0xb2000000000000000000000cd31253817b36f88a",
+  "0xb2000000000000000000000d46361d597f543d06",
+  "0xb2000000000000000000000d8ce462e99ee7a47b",
+  "0xb2000000000000000000000d9947c759429e7fe5",
+  "0xb2000000000000000000000da4a3bd919c4c4408",
+  "0xb2000000000000000000000dce8fb127ada8c4b0",
+  "0xb2000000000000000000000de6a780902db4ec09",
+  "0xb2000000000000000000000e63b7b0b6bc5b9213",
+  "0xb2000000000000000000000ee7e0f15c17cfeaa7",
+  "0xb2000000000000000000000f28146eb28ea2835b",
+  "0xb200000000000000000000105a1f43ff3605c5de",
+  "0xb20000000000000000000010718397aca876a20a",
+  "0xb200000000000000000000115bf2283265fb04db",
+  "0xb20000000000000000000011b20aebe0bd567f1c",
+  "0xb20000000000000000000011eea811eaedb29156",
+  "0xb2000000000000000000001347ccd9e83d5bf3e0",
+  "0xb2000000000000000000001409f816682b7772b7",
+  "0xb2000000000000000000001462e04dd600c172fe",
+  "0xb20000000000000000000015776ea82655c4f034",
+  "0xb200000000000000000000159dec51624452ddae",
+  "0xb20000000000000000000016e38fd364d271ba28",
+  "0xb20000000000000000000016f9dfe862feba122b",
+  "0xb2000000000000000000001775bd17f2289de527",
+  "0xb200000000000000000000178d4c37485ea47ef6",
+  "0xb20000000000000000000017bb66e9301e913a99",
+  "0xb200000000000000000000187f7071d6e321a7d2",
+  "0xb20000000000000000000018fe7ec7d6dfeeb528",
+  "0xb20000000000000000000019641b253b3e2c8a24",
+  "0xb2000000000000000000001997390508a5617d47",
+  "0xb20000000000000000000019f6e7c675b73c2e4d",
+  "0xb2000000000000000000001a114de6d32433f3c0",
+  "0xb2000000000000000000001aaa9010cd65f82c5e",
+  "0xb2000000000000000000001ac12227a8ae0ef3ac",
+  "0xb2000000000000000000001b620cd8ddfd3217d8",
+  "0xb2000000000000000000001b6e407239eb31edcf",
+  "0xb2000000000000000000001bcf0441201d513fa5",
+  "0xb2000000000000000000001bcf8e5022d7f61919",
+  "0xb2000000000000000000001ca01a48688ec7d3cc",
+  "0xb2000000000000000000001d39f29001e6c42fdf",
+  "0xb2000000000000000000001d853c9e7253e381e5",
+  "0xb2000000000000000000001dfd8c413ecd6ec630",
+  "0xb2000000000000000000001e800a7f5189430cd0",
+  "0xb2000000000000000000001e838d4beb66cf8fb7",
+  "0xb2000000000000000000001ecfaccd9047d3b544",
+  "0xb2000000000000000000001efb895a436ef861c6",
+  "0xb2000000000000000000001f6b9c31e43560a924",
+  "0xb2000000000000000000001faa7fa5ef4184ede5",
+  "0xb2000000000000000000001fab744de0b829eed1",
+  "0xb20000000000000000000020790305a981e88a67",
+  "0xb200000000000000000000211a2ed33fad95b0b3",
+  "0xb2000000000000000000002129176e7cbd126bf1",
+  "0xb2000000000000000000002137743d4a01fe4e88",
+  "0xb20000000000000000000022f2f814fd22ad3051",
+  "0xb2000000000000000000002367b60cad6aad1575",
+  "0xb200000000000000000000238865cf9d3940ac07",
+  "0xb200000000000000000000238d18ceedc0d8ffb5",
+  "0xb20000000000000000000024170488e788cbbcb4",
+  "0xb200000000000000000000241fe94fe97fcbf034",
+  "0xb2000000000000000000002451af655ae942308d",
+  "0xb20000000000000000000024c32f1808451e66c9",
+  "0xb2000000000000000000002505cadf02c8a515ed",
+  "0xb200000000000000000000252c42b75f49dacf59",
+  "0xb2000000000000000000002570652530a5e0f771",
+  "0xb200000000000000000000259694b27bf052e7d7",
+  "0xb2000000000000000000002601c5c94f435da168",
+  "0xb20000000000000000000026185b1c66138f8ff0",
+  "0xb20000000000000000000026215d755356e5043f",
+  "0xb200000000000000000000264d3a9dea68aa6631",
+  "0xb2000000000000000000002756093a39e13e08c6",
+  "0xb200000000000000000000281c973bf2555dd94b",
+  "0xb200000000000000000000285cb300d7e27da1ee",
+  "0xb2000000000000000000002a0ec8f8861ce98983",
+  "0xb2000000000000000000002a3e91e59ffc3ced94",
+  "0xb2000000000000000000002af8913bdeef12ee0a",
+  "0xb2000000000000000000002b2f0049f661523ded",
+  "0xb2000000000000000000002b9ac07a0544688079",
+  "0xb2000000000000000000002c8b0e3d7ff26f81a0",
+  "0xb2000000000000000000002c99976e240ed773e6",
+  "0xb2000000000000000000002cd78d7c981e97c330",
+  "0xb2000000000000000000002d0ba3164cc74f58b7",
+  "0xb2000000000000000000002d2b5dc53c61f1ba06",
+  "0xb2000000000000000000002d2e691c53a8d66b7f",
+  "0xb2000000000000000000002dd78499a8d966bede",
+  "0xb2000000000000000000002e7208e01ae5733f2c",
+  "0xb2000000000000000000002f12afa8f583b6ce85",
+  "0xb2000000000000000000002f7bd112b645574214",
+  "0xb2000000000000000000003086b1355bd43e25da",
+  "0xb2000000000000000000003088798f6d0722aaac",
+  "0xb20000000000000000000030945cb9c538d0b326",
+  "0xb200000000000000000000310c4ce428af371286",
+  "0xb200000000000000000000314b9f5f580168766a",
+  "0xb2000000000000000000003224aca1da7e1cdecf",
+  "0xb20000000000000000000033be01089cf02a2025",
+  "0xb20000000000000000000033c413e9c60ca72224",
+  "0xb20000000000000000000034533ed3961f222cd4",
+  "0xb200000000000000000000347afba223d7b6b63c",
+  "0xb2000000000000000000003496c04fcfee6997e0",
+  "0xb20000000000000000000034975347ff1848aab9",
+  "0xb200000000000000000000349ef3aa93a0897476",
+  "0xb200000000000000000000351bd76098b359ada8",
+  "0xb200000000000000000000363b5ec76c4eddd308",
+  "0xb2000000000000000000003658b09c74a0787480",
+  "0xb200000000000000000000386f243773d48a4be7",
+  "0xb20000000000000000000038e9982fe875b7e066",
+  "0xb2000000000000000000003958003d801724f9d3",
+  "0xb2000000000000000000003963c3beaa3eba9bfc",
+  "0xb200000000000000000000397293cb8cda9a10c5",
+  "0xb2000000000000000000003a67b9f116f25513d6",
+  "0xb2000000000000000000003aa0410688baf4da88",
+  "0xb2000000000000000000003ac3d02891f0fc785e",
+  "0xb2000000000000000000003ae0817c304acbb1de",
+  "0xb2000000000000000000003bd46dbde905508b16",
+  "0xb2000000000000000000003bf350e420c13e431a",
+  "0xb2000000000000000000003c2df8c09102157d48",
+  "0xb2000000000000000000003c5564b8161680c86d",
+  "0xb2000000000000000000003cdb2c0f94e4ebf605",
+  "0xb2000000000000000000003d1693a46b844f5e56",
+  "0xb2000000000000000000003e4249c65bd6c037d9",
+  "0xb2000000000000000000003e5e2892158e25dd7b",
+  "0xb2000000000000000000003ebe6a3a1df07db619",
+  "0xb2000000000000000000003ef37a7c863dc1482a",
+  "0xb2000000000000000000003f265ab1f74dd89ac0",
+  "0xb2000000000000000000003fa80315bfd87efed8",
+  "0xb2000000000000000000003fc6f17c8b775bca78",
+  "0xb2000000000000000000003fe90a64263b7f9e74",
+  "0xb2000000000000000000004092621cfc02e8a521",
+  "0xb200000000000000000000410e01834928d10349",
+  "0xb2000000000000000000004161b4168d03841511",
+  "0xb2000000000000000000004217b9b4f6f6acb7b8",
+  "0xb200000000000000000000426663e7212288fa97",
+  "0xb200000000000000000000428e3a3eebbb20692b",
+  "0xb20000000000000000000042cbbae483635c3774",
+  "0xb200000000000000000000431a5c1e48e3b1d130",
+  "0xb200000000000000000000432a1d2bd864acec82",
+  "0xb200000000000000000000439057abbebd3164e6",
+  "0xb20000000000000000000043a599976181bcf336",
+  "0xb2000000000000000000004413a8efb763ad6f5f",
+  "0xb20000000000000000000044a262a1d7ca6abfbe",
+  "0xb20000000000000000000044e3cd7a0e1028e57a",
+  "0xb200000000000000000000450ad3abe5d4846c6e",
+  "0xb20000000000000000000045c4e260a7ba541f81",
+  "0xb2000000000000000000004637e5a787885c720d",
+  "0xb200000000000000000000469f676008e89bc8ec",
+  "0xb200000000000000000000473f033036350312da",
+  "0xb200000000000000000000476c5a355abe1a2794",
+  "0xb20000000000000000000047984ecae84db5fcf9",
+  "0xb20000000000000000000047a6edd44359f79a9e",
+  "0xb20000000000000000000048010cb0301647e666",
+  "0xb2000000000000000000004884b426556b92883d",
+  "0xb20000000000000000000048be148e888f416cb7",
+  "0xb20000000000000000000049b9fc3b3c8c9402ff",
+  "0xb20000000000000000000049d38a179c97e33381",
+  "0xb2000000000000000000004aa2b559ca0a0bbf5d",
+  "0xb2000000000000000000004acdc9a922fcfbcc7f",
+  "0xb2000000000000000000004aff16039ba04bdfbc",
+  "0xb2000000000000000000004bfc005c86bb282e68",
+  "0xb2000000000000000000004cc3e96ceb78541d33",
+  "0xb2000000000000000000004d7b6317eee8fc6cb5",
+  "0xb2000000000000000000004ec7c19212979672f9",
+  "0xb2000000000000000000004f13a2441d3c82ee54",
+  "0xb2000000000000000000004fc7a0c25178a0d633",
+  "0xb2000000000000000000004feb8d277dd14b08bb",
+  "0xb200000000000000000000501ef81f911eb57656",
+  "0xb20000000000000000000050fe6d1ef35b02e8fd",
+  "0xb20000000000000000000051b531471096c5caf6",
+  "0xb200000000000000000000529d9fd98ee11480a5",
+  "0xb20000000000000000000052fd6a6515b695833a",
+  "0xb200000000000000000000535fe96f18204bfd96",
+  "0xb200000000000000000000539d7f7f8a135f3a0c",
+  "0xb20000000000000000000053d000bac95662d1e4",
+  "0xb20000000000000000000054a4a3659b55272125",
+  "0xb20000000000000000000054b11fd279a4f7d4ef",
+  "0xb20000000000000000000054cc666e244916d055",
+  "0xb20000000000000000000054e32549296d805cb2",
+  "0xb2000000000000000000005550e8506124236271",
+  "0xb200000000000000000000559ec0bedaacf436ea",
+  "0xb20000000000000000000055e63c4c1cdc6b7a36",
+  "0xb2000000000000000000005672d78eff30d24665",
+  "0xb200000000000000000000568e6b6a8096aa847c",
+  "0xb200000000000000000000584316b78ae62565fd",
+  "0xb20000000000000000000058b8c947e44011dfe6",
+  "0xb20000000000000000000058f143099d5f79b0ec",
+  "0xb200000000000000000000593460934fec1b43dc",
+  "0xb2000000000000000000005a41bef59807119850",
+  "0xb2000000000000000000005a70ea01741ad171ed",
+  "0xb2000000000000000000005ac674f707e357409c",
+  "0xb2000000000000000000005b1e5ad3c6aeabeddd",
+  "0xb2000000000000000000005b8cece4a5f9306bb4",
+  "0xb2000000000000000000005bcde0a6926919fef9",
+  "0xb2000000000000000000005bd7ae89b9e6189bb5",
+  "0xb2000000000000000000005c16dd6f675bf8ceb7",
+  "0xb2000000000000000000005c41b0018612629072",
+  "0xb2000000000000000000005c8324136de0f4134a",
+  "0xb2000000000000000000005d391f5778c856a625",
+  "0xb2000000000000000000005d6afb89705cd203ea",
+  "0xb2000000000000000000005de7f2e0aca219c070",
+  "0xb2000000000000000000005f70980a7864da6fa6",
+  "0xb200000000000000000000604233ec314d321265",
+  "0xb2000000000000000000006064f8ec027f042294",
+  "0xb20000000000000000000060b0b6e14c9bbd1939",
+  "0xb200000000000000000000613c15f118df2b189b",
+  "0xb20000000000000000000062f12d594ec5f0d9df",
+  "0xb20000000000000000000062f9450166b8366f3c",
+  "0xb20000000000000000000063376b142c0764b489",
+  "0xb2000000000000000000006377b3c06a3e3e9ae5",
+  "0xb2000000000000000000006432a3a7991e718dbb",
+  "0xb2000000000000000000006448a906e8942850fa",
+  "0xb2000000000000000000006454926ad8576dc50e",
+  "0xb200000000000000000000645c1ec509e4261682",
+  "0xb20000000000000000000064832d0d2d38e2f4fc",
+  "0xb20000000000000000000065ca0f772a5502e976",
+  "0xb20000000000000000000065f11d53a1e442bb84",
+  "0xb20000000000000000000065f7d0d6aac5fd4bfd",
+  "0xb20000000000000000000066242d4067724cb7a1",
+  "0xb200000000000000000000674e1325dbdf06b309",
+  "0xb200000000000000000000675818e8a4aca737b0",
+  "0xb20000000000000000000067c8c151f24e1c9924",
+  "0xb20000000000000000000068987dacde1db79cd4",
+  "0xb200000000000000000000690275843b6e246286",
+  "0xb200000000000000000000695b10dd3e1b0ea070",
+  "0xb20000000000000000000069d694d397b9388dac",
+  "0xb2000000000000000000006b1e307720e41ea08c",
+  "0xb2000000000000000000006b70df988a40a6a224",
+  "0xb2000000000000000000006b7f6966ee0453e251",
+  "0xb2000000000000000000006bc65af32d24870a2d",
+  "0xb2000000000000000000006c1c35e679f48af867",
+  "0xb2000000000000000000006d02167c4864e72bd2",
+  "0xb2000000000000000000006d1bc7faa266eb099d",
+  "0xb2000000000000000000006de7888c3fffd803ac",
+  "0xb2000000000000000000006e49ff8cd63ce4a987",
+  "0xb2000000000000000000006e57824dafb1b66f21",
+  "0xb2000000000000000000006ee1c139a723872e09",
+  "0xb2000000000000000000006efb1cc2586965ae78",
+  "0xb2000000000000000000006f944897540579d3f2",
+  "0xb20000000000000000000071f6c75c5892b09beb",
+  "0xb200000000000000000000720133eedf525f93e2",
+  "0xb2000000000000000000007292d3d91c6b559058",
+  "0xb20000000000000000000072b5c2b2d18ee8a2a5",
+  "0xb200000000000000000000747bffa52fe2c2510b",
+  "0xb2000000000000000000007557d0fa8971419237",
+  "0xb2000000000000000000007578836b0ff7780eb4",
+  "0xb200000000000000000000762fd3dca59dc160c7",
+  "0xb20000000000000000000076a288b15b61ec78f6",
+  "0xb2000000000000000000007790ed6e48e06ed935",
+  "0xb20000000000000000000077bbd6469ecfe8c0b4",
+  "0xb20000000000000000000077d13d6c79b6c11c5a",
+  "0xb20000000000000000000078ee7ce2fe4908108c",
+  "0xb200000000000000000000796c05dd2536c7f91c",
+  "0xb20000000000000000000079dc24fe2fbd09110f",
+  "0xb2000000000000000000007a1715f7c6cba6a3d9",
+  "0xb2000000000000000000007a544625d98e8a0dee",
+  "0xb2000000000000000000007a8a3ab2d3b319036d",
+  "0xb2000000000000000000007a90b2d9ed101035a8",
+  "0xb2000000000000000000007b4cae7584cdae2ee9",
+  "0xb2000000000000000000007b9fcbd005511acbd5",
+  "0xb2000000000000000000007c7088757cb3703648",
+  "0xb2000000000000000000007c9127667922fd7982",
+  "0xb2000000000000000000007c92881e458338b34d",
+  "0xb2000000000000000000007cb36dd99e733e56c6",
+  "0xb2000000000000000000007cbdf8fa3861e51721",
+  "0xb2000000000000000000007d16372840df4dabbe",
+  "0xb2000000000000000000007e032680bad472032f",
+  "0xb2000000000000000000007eccd52ceda8960c32",
+  "0xb2000000000000000000007f82332a8339284597",
+  "0xb200000000000000000000801830b13b8e493423",
+  "0xb200000000000000000000808e9cca9ed8e4da61",
+  "0xb20000000000000000000080bae0f654b5cc762c",
+  "0xb20000000000000000000081050ac3d4395df527",
+  "0xb2000000000000000000008258e8647cea5f4a19",
+  "0xb200000000000000000000828945c9970fe196b3",
+  "0xb2000000000000000000008292436d44743bfd96",
+  "0xb20000000000000000000082cd2c7801305808df",
+  "0xb2000000000000000000008310362a22b2f33304",
+  "0xb200000000000000000000837a87d5b129bf756e",
+  "0xb2000000000000000000008451db06977def7b3a",
+  "0xb2000000000000000000008463bf2557b483abf9",
+  "0xb2000000000000000000008466e089da14efdf0a",
+  "0xb20000000000000000000084b031036e4dc7515b",
+  "0xb20000000000000000000085367ee92c15b5f613",
+  "0xb20000000000000000000085c5ca3cb8c1c14a4e",
+  "0xb20000000000000000000086fffb23cbfbb1f1d8",
+  "0xb200000000000000000000879a74c76c73a27d71",
+  "0xb20000000000000000000087d144f2c70cd1a5f6",
+  "0xb20000000000000000000089221e238277d52515",
+  "0xb200000000000000000000895a7e5d1acb8d29e3",
+  "0xb200000000000000000000896d4cf2f1866d9bce",
+  "0xb200000000000000000000898ed394469db1845c",
+  "0xb20000000000000000000089bc72c3e637a02adb",
+  "0xb2000000000000000000008a494d531d88cf55d6",
+  "0xb2000000000000000000008a7508619c717a7106",
+  "0xb2000000000000000000008ac730ee94bdd662d3",
+  "0xb2000000000000000000008b934a18e189efe90f",
+  "0xb2000000000000000000008baf7bb82e4c37743f",
+  "0xb2000000000000000000008bc8786b856e61707c",
+  "0xb2000000000000000000008c02be39ba2cbda822",
+  "0xb2000000000000000000008c06c1b3e7590ac982",
+  "0xb2000000000000000000008c1bad82fa061f818a",
+  "0xb2000000000000000000008c63ff4e1fbe0562b9",
+  "0xb2000000000000000000008cae79b36e9269eb86",
+  "0xb2000000000000000000008ce554342c043602a4",
+  "0xb2000000000000000000008d426f3543babee7bb",
+  "0xb2000000000000000000008d5328e9208773dc58",
+  "0xb2000000000000000000008d84c0d360848dbbde",
+  "0xb2000000000000000000008df9bc22db1d7da2a5",
+  "0xb2000000000000000000008f7ee7d4321cecf830",
+  "0xb2000000000000000000008fc2a8c23cf5937b66",
+  "0xb2000000000000000000008fde21a1f5c69fec0b",
+  "0xb200000000000000000000902f48cba1f39149f7",
+  "0xb20000000000000000000090658e3f9b29e2f5c2",
+  "0xb2000000000000000000009188edfd2fcc8cc81e",
+  "0xb2000000000000000000009272a491812842aa84",
+  "0xb2000000000000000000009286b7559c430facf5",
+  "0xb200000000000000000000935d115e89010e4e0c",
+  "0xb20000000000000000000093d33b313632be196c",
+  "0xb2000000000000000000009426b660396ebcf343",
+  "0xb200000000000000000000945159687d4c2d43d0",
+  "0xb20000000000000000000095528fb26ac48bda96",
+  "0xb200000000000000000000964b7f3f335d7e70b5",
+  "0xb200000000000000000000964eed57d188766e55",
+  "0xb200000000000000000000966cbe5b99be9b981a",
+  "0xb20000000000000000000096a4b561977b9cf205",
+  "0xb200000000000000000000978546fe604b8dcbc6",
+  "0xb200000000000000000000979ef4dd6a001b58b1",
+  "0xb20000000000000000000097ca7d4003399c67e6",
+  "0xb200000000000000000000989432cd85947ee845",
+  "0xb200000000000000000000989dbf0bc78d437a39",
+  "0xb200000000000000000000989dc22d3656717734",
+  "0xb20000000000000000000099848066f3661091fc",
+  "0xb2000000000000000000009a011b0f3d531e045a",
+  "0xb2000000000000000000009a3602cf5d020afa98",
+  "0xb2000000000000000000009a939d1e9e1b909251",
+  "0xb2000000000000000000009b05748ece723cc6a6",
+  "0xb2000000000000000000009b6d9e39d1667cabe1",
+  "0xb2000000000000000000009bba9a926f19cff8e7",
+  "0xb2000000000000000000009be73f3d81564642d7",
+  "0xb2000000000000000000009c1a6794874ddab197",
+  "0xb2000000000000000000009c52748e1d1cbd5fd6",
+  "0xb2000000000000000000009cfe164a21cb5a11c5",
+  "0xb2000000000000000000009db9ea88c3583b1ec8",
+  "0xb2000000000000000000009eb8930c8a25742891",
+  "0xb200000000000000000000a0390525880c1ac72b",
+  "0xb200000000000000000000a071d80fa5b480c448",
+  "0xb200000000000000000000a0de75786c9f8fc58c",
+  "0xb200000000000000000000a15628dcea6934ede0",
+  "0xb200000000000000000000a1d16a625a68f38811",
+  "0xb200000000000000000000a21b5ae62fea392b73",
+  "0xb200000000000000000000a26326a922ffa87f6c",
+  "0xb200000000000000000000a2fda6767891924f2d",
+  "0xb200000000000000000000a310e034e09186fb2d",
+  "0xb200000000000000000000a38c42528965929536",
+  "0xb200000000000000000000a396b64e3df80d5f0f",
+  "0xb200000000000000000000a49b5eed0c1cf792ba",
+  "0xb200000000000000000000a5e12a1842dfcdb118",
+  "0xb200000000000000000000a613d12deafbbb1db7",
+  "0xb200000000000000000000a63e35e673e3776b88",
+  "0xb200000000000000000000a640ec8c1de0efb484",
+  "0xb200000000000000000000a67c3271f0584f6c1d",
+  "0xb200000000000000000000a70e43dff7acc203b0",
+  "0xb200000000000000000000a82a0c88dd258ed141",
+  "0xb200000000000000000000a8c925f62e6d194715",
+  "0xb200000000000000000000a8f1c97d05a15e89e2",
+  "0xb200000000000000000000a8fff5b07c6c45a5d2",
+  "0xb200000000000000000000a9dabfd3f0c5f21304",
+  "0xb200000000000000000000aa0aa80f99c33081e1",
+  "0xb200000000000000000000aa52b466529e88d047",
+  "0xb200000000000000000000aa6470078cc929cf50",
+  "0xb200000000000000000000ab665a0775e19f0dc5",
+  "0xb200000000000000000000ab7e75acbc8d4e6727",
+  "0xb200000000000000000000ab99cfa739e253872b",
+  "0xb200000000000000000000abadf9b1fdb845db73",
+  "0xb200000000000000000000abccda1c6b8236dfb7",
+  "0xb200000000000000000000ac0b2fac555d4bf264",
+  "0xb200000000000000000000acccfe56da68b19a0d",
+  "0xb200000000000000000000ad4ca95ce451578243",
+  "0xb200000000000000000000adb1a3ba6296e5102d",
+  "0xb200000000000000000000b096f2f6021ac39617",
+  "0xb200000000000000000000b11c7e7295fe11fba7",
+  "0xb200000000000000000000b1a29cf17a1819288a",
+  "0xb200000000000000000000b1b9200405fb52a8cf",
+  "0xb200000000000000000000b1e11478cdd89ef7b2",
+  "0xb200000000000000000000b1ffe5d6abedff3562",
+  "0xb200000000000000000000b2a888e1d61b711fe0",
+  "0xb200000000000000000000b2e8dba585b1ffb158",
+  "0xb200000000000000000000b387255897c96fa9b1",
+  "0xb200000000000000000000b44f193b3ffdf17037",
+  "0xb200000000000000000000b576d2d93de1e93c8e",
+  "0xb200000000000000000000b57f99acec3a7490d0",
+  "0xb200000000000000000000b5d38f253f432df018",
+  "0xb200000000000000000000b5e07d13b2d68d60dd",
+  "0xb200000000000000000000b6354bc256dbcd93a8",
+  "0xb200000000000000000000b85fff48d4a26c3145",
+  "0xb200000000000000000000b8f841940325db6b2c",
+  "0xb200000000000000000000b92922f6d0c592a456",
+  "0xb200000000000000000000ba4309e1e35bc09f54",
+  "0xb200000000000000000000ba75b2046aad1c0a13",
+  "0xb200000000000000000000bba79a25edfd4b66c0",
+  "0xb200000000000000000000bbc68170eb0b049e42",
+  "0xb200000000000000000000bc043cf5053540a588",
+  "0xb200000000000000000000bc4d895df1eeed1d06",
+  "0xb200000000000000000000bd0af43e19c4f94a77",
+  "0xb200000000000000000000bd0c7627b663c581a6",
+  "0xb200000000000000000000bd0ea991ec5b5a8a03",
+  "0xb200000000000000000000bd3b33215f594c3864",
+  "0xb200000000000000000000bd5c201c8b3030efc2",
+  "0xb200000000000000000000bd938fa95e3e20c5a1",
+  "0xb200000000000000000000bdb1733f447abf4b6e",
+  "0xb200000000000000000000be12213c22be20bd15",
+  "0xb200000000000000000000bf391678bf2e38cedb",
+  "0xb200000000000000000000bf75a42183508f2614",
+  "0xb200000000000000000000bfeabea0524c94af03",
+  "0xb200000000000000000000c22fff2785bb27b39a",
+  "0xb200000000000000000000c25611c4bda138d298",
+  "0xb200000000000000000000c2e324d24d7eecd1fb",
+  "0xb200000000000000000000c33e458d1f892a7917",
+  "0xb200000000000000000000c367d37d07150182a2",
+  "0xb200000000000000000000c36ce081dd09e86ca2",
+  "0xb200000000000000000000c3de197eac6faa1e64",
+  "0xb200000000000000000000c3e498043bb44e8cbf",
+  "0xb200000000000000000000c597c476fcf9aed3a8",
+  "0xb200000000000000000000c5b17c065e5378d2a5",
+  "0xb200000000000000000000c5c66837c8cebf2dfe",
+  "0xb200000000000000000000c6a2d6413925fc136f",
+  "0xb200000000000000000000c6dbae193c95c4e056",
+  "0xb200000000000000000000c6f4b26bd2be77f18d",
+  "0xb200000000000000000000c715439d0cc5a8c67d",
+  "0xb200000000000000000000c72ef08aae0a18aacf",
+  "0xb200000000000000000000c7ae77ba53222f80b0",
+  "0xb200000000000000000000c7d6120c543159ac73",
+  "0xb200000000000000000000c8a7223510467d8563",
+  "0xb200000000000000000000ca425ab42e07c35bc3",
+  "0xb200000000000000000000ca7c6d1438e7245eb6",
+  "0xb200000000000000000000cae20cb1446462e24c",
+  "0xb200000000000000000000cb6b2f4e33f0471556",
+  "0xb200000000000000000000cb8a1daff13d94e53f",
+  "0xb200000000000000000000cc17eea8c9495e1499",
+  "0xb200000000000000000000cd740c7a29afae38a4",
+  "0xb200000000000000000000cd7dfaef0423f1f103",
+  "0xb200000000000000000000cd7e6b8042cb7c2bb5",
+  "0xb200000000000000000000cdbf3e786ff34dbe51",
+  "0xb200000000000000000000ce4f8fc7ba5ca0359b",
+  "0xb200000000000000000000cf2593d5ffc13bd817",
+  "0xb200000000000000000000cf36d05963a3e2205c",
+  "0xb200000000000000000000cf62d7125cc77d2f96",
+  "0xb200000000000000000000cf9b4854beb312e351",
+  "0xb200000000000000000000cfc4750e6edba676e2",
+  "0xb200000000000000000000d033253abb1104107b",
+  "0xb200000000000000000000d0d00a5e1f2d2eb61a",
+  "0xb200000000000000000000d154b5666b2d1e5a02",
+  "0xb200000000000000000000d227f83fe318931fc7",
+  "0xb200000000000000000000d2a1ee1f57be718e71",
+  "0xb200000000000000000000d2b7d9aee52f6c6bef",
+  "0xb200000000000000000000d2f4cf2f7debb244bb",
+  "0xb200000000000000000000d2f94f19aa759f4690",
+  "0xb200000000000000000000d4d6980d75a55a8a66",
+  "0xb200000000000000000000d5c0393796e92fcab0",
+  "0xb200000000000000000000d61efd9f54a23ef9eb",
+  "0xb200000000000000000000d6351d2eb7ed29bf0b",
+  "0xb200000000000000000000d65c9253b025af8c56",
+  "0xb200000000000000000000d692b04ad8f4cbdd0c",
+  "0xb200000000000000000000d80d163781a37a20f6",
+  "0xb200000000000000000000d8aeccf70906ab125d",
+  "0xb200000000000000000000d8e05c498d81d2ee89",
+  "0xb200000000000000000000d9192b6b456483c2e8",
+  "0xb200000000000000000000da21e7163dc02c0616",
+  "0xb200000000000000000000da6f64c306234127e0",
+  "0xb200000000000000000000da9874b62b55e791b5",
+  "0xb200000000000000000000db15c02e133a9dab99",
+  "0xb200000000000000000000db2eee4ed9679ca6b5",
+  "0xb200000000000000000000db58a53a8a20e8bc7a",
+  "0xb200000000000000000000dba9e310296c1066c0",
+  "0xb200000000000000000000dd40740e9c445e211b",
+  "0xb200000000000000000000defc6fd275e7eec286",
+  "0xb200000000000000000000df14b76c292a32982d",
+  "0xb200000000000000000000df3eb2af7316b29122",
+  "0xb200000000000000000000dfa6c77aea5329d187",
+  "0xb200000000000000000000e0b3220a95204331e5",
+  "0xb200000000000000000000e0b9460c97f38f412f",
+  "0xb200000000000000000000e0bf34f44b93c39754",
+  "0xb200000000000000000000e1b0b17fd671771813",
+  "0xb200000000000000000000e215e9b76ecba02468",
+  "0xb200000000000000000000e27ee68303d79914f1",
+  "0xb200000000000000000000e2c4cb0f18b68cc776",
+  "0xb200000000000000000000e359b2ca361e1905c9",
+  "0xb200000000000000000000e3e784cdf88df2959d",
+  "0xb200000000000000000000e410ae30abdda3aee0",
+  "0xb200000000000000000000e47c019ec313aad347",
+  "0xb200000000000000000000e4a60215e10d6d8c2b",
+  "0xb200000000000000000000e547f9dc9499d79625",
+  "0xb200000000000000000000e649c3975da76d336d",
+  "0xb200000000000000000000e6d729a9705303bd2b",
+  "0xb200000000000000000000e6eb8a05d09d73dad5",
+  "0xb200000000000000000000e6eeb25f3917454cc7",
+  "0xb200000000000000000000e7137ca231c5e35f25",
+  "0xb200000000000000000000e71d4e45d1421251cb",
+  "0xb200000000000000000000e7468429a4d7191545",
+  "0xb200000000000000000000e88efe88d8ade3f0da",
+  "0xb200000000000000000000e8b282538c6cdebdd7",
+  "0xb200000000000000000000e8e50cbbb9a3861a3c",
+  "0xb200000000000000000000e90b1ac2da02106417",
+  "0xb200000000000000000000e9ef1161cfb33fb308",
+  "0xb200000000000000000000ea2df44a307cab279c",
+  "0xb200000000000000000000ebf10bd33ccb8e1ead",
+  "0xb200000000000000000000ec3c4c7395cc609813",
+  "0xb200000000000000000000ec3cd781acad151fdc",
+  "0xb200000000000000000000ec622942b76a2d3b21",
+  "0xb200000000000000000000eda6af31fc74a03054",
+  "0xb200000000000000000000eda6c2c6f11e0f838f",
+  "0xb200000000000000000000edd89a22daa6fc7810",
+  "0xb200000000000000000000ee08e8330c9bd8de2a",
+  "0xb200000000000000000000ee2a0ab3df0dd692e2",
+  "0xb200000000000000000000ee36d68cba26e46c1a",
+  "0xb200000000000000000000ee6fd7de967ea1a0dc",
+  "0xb200000000000000000000ee80a37e1f888644b3",
+  "0xb200000000000000000000ef65afe26a07bab24e",
+  "0xb200000000000000000000ef7f9a89256fa06887",
+  "0xb200000000000000000000ef8d64f65302ec1fb2",
+  "0xb200000000000000000000efd976d1442314ec82",
+  "0xb200000000000000000000f0959853af7ce305dc",
+  "0xb200000000000000000000f0e13d9c1cdfd211c8",
+  "0xb200000000000000000000f111184a74720787e6",
+  "0xb200000000000000000000f172eb345a07c963ea",
+  "0xb200000000000000000000f1a0f91e34892e4718",
+  "0xb200000000000000000000f215e4c890cfb7176b",
+  "0xb200000000000000000000f239d2fe4655cddec9",
+  "0xb200000000000000000000f3049f4aa834b23b64",
+  "0xb200000000000000000000f32003b8f361c06c64",
+  "0xb200000000000000000000f327a373aa86ac86a8",
+  "0xb200000000000000000000f32d61ba597eddfbfd",
+  "0xb200000000000000000000f5049c6a6f3a47348d",
+  "0xb200000000000000000000f6b0417af5f52341fc",
+  "0xb200000000000000000000f720c26062bc3067da",
+  "0xb200000000000000000000f814b4666c2d70a670",
+  "0xb200000000000000000000f9274fe22c626373f2",
+  "0xb200000000000000000000f93d9539781ecb9638",
+  "0xb200000000000000000000fa63cfff5c794dbb95",
+  "0xb200000000000000000000fab55ad3773f2c8ef1",
+  "0xb200000000000000000000fbc17101e786511a5e",
+  "0xb200000000000000000000fbf345c17219abf4a9",
+  "0xb200000000000000000000fc737aea6196ab5a4c",
+  "0xb200000000000000000000fcd9c2a4ee4a2b5481",
+  "0xb200000000000000000000fd10d35a781efb5c2f",
+  "0xb200000000000000000000fd2f87532b90095211",
+  "0xb200000000000000000000fde956536a25725156",
+  "0xb200000000000000000000fe6b283199e6bd432d",
+  "0xb200000000000000000000fe850d3b1339314e46",
+  "0xb200000000000000000000fec679b39992f67627",
+  "0xb200000000000000000000ff8ae70204ac6e257a",
+  "0xb200000000000000000000ffada41c4ed20b8d0f",
+  "0xb200000000000000000000ffb10718f880a48274",
+  "0xb200000000000000000000ffef181db6dc5ed6a3"
+ ],
+ "pass": [
+  "0xb2000000000000000000000d8ce462e99ee7a47b",
+  "0xb20000000000000000000016e38fd364d271ba28",
+  "0xb20000000000000000000016f9dfe862feba122b",
+  "0xb200000000000000000000187f7071d6e321a7d2",
+  "0xb20000000000000000000019f6e7c675b73c2e4d",
+  "0xb2000000000000000000001e800a7f5189430cd0",
+  "0xb2000000000000000000002d0ba3164cc74f58b7",
+  "0xb20000000000000000000034533ed3961f222cd4",
+  "0xb200000000000000000000347afba223d7b6b63c",
+  "0xb200000000000000000000397293cb8cda9a10c5",
+  "0xb20000000000000000000043a599976181bcf336",
+  "0xb2000000000000000000004884b426556b92883d",
+  "0xb2000000000000000000004acdc9a922fcfbcc7f",
+  "0xb2000000000000000000004aff16039ba04bdfbc",
+  "0xb20000000000000000000054e32549296d805cb2",
+  "0xb20000000000000000000058b8c947e44011dfe6",
+  "0xb2000000000000000000006f944897540579d3f2",
+  "0xb20000000000000000000078ee7ce2fe4908108c",
+  "0xb2000000000000000000007b9fcbd005511acbd5",
+  "0xb2000000000000000000007d16372840df4dabbe",
+  "0xb20000000000000000000082cd2c7801305808df",
+  "0xb2000000000000000000008bc8786b856e61707c",
+  "0xb2000000000000000000008fde21a1f5c69fec0b",
+  "0xb200000000000000000000ab99cfa739e253872b",
+  "0xb200000000000000000000c2e324d24d7eecd1fb",
+  "0xb200000000000000000000cf36d05963a3e2205c",
+  "0xb200000000000000000000d2f4cf2f7debb244bb",
+  "0xb200000000000000000000d9192b6b456483c2e8",
+  "0xb200000000000000000000e215e9b76ecba02468",
+  "0xb200000000000000000000ec3c4c7395cc609813",
+  "0xb200000000000000000000eda6c2c6f11e0f838f",
+  "0xb200000000000000000000edd89a22daa6fc7810",
+  "0xb200000000000000000000efd976d1442314ec82",
+  "0xb200000000000000000000f1a0f91e34892e4718",
+  "0xb200000000000000000000f720c26062bc3067da",
+  "0xb200000000000000000000fc737aea6196ab5a4c",
+  "0xb200000000000000000000fd2f87532b90095211",
+  "0xb200000000000000000000ffef181db6dc5ed6a3"
+ ],
+ "stocks": {
+  "0xb2000000000000000000000d8ce462e99ee7a47b": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000016e38fd364d271ba28": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000016f9dfe862feba122b": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000187f7071d6e321a7d2": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000019f6e7c675b73c2e4d": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000001e800a7f5189430cd0": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000002d0ba3164cc74f58b7": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000034533ed3961f222cd4": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000347afba223d7b6b63c": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000397293cb8cda9a10c5": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000043a599976181bcf336": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000004884b426556b92883d": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000004acdc9a922fcfbcc7f": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000004aff16039ba04bdfbc": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000054e32549296d805cb2": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000058b8c947e44011dfe6": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000006f944897540579d3f2": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000078ee7ce2fe4908108c": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000007b9fcbd005511acbd5": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000007d16372840df4dabbe": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb20000000000000000000082cd2c7801305808df": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000008bc8786b856e61707c": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb2000000000000000000008fde21a1f5c69fec0b": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000ab99cfa739e253872b": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000c2e324d24d7eecd1fb": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000cf36d05963a3e2205c": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000d2f4cf2f7debb244bb": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000d9192b6b456483c2e8": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000e215e9b76ecba02468": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000ec3c4c7395cc609813": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000eda6c2c6f11e0f838f": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000edd89a22daa6fc7810": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000efd976d1442314ec82": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000f1a0f91e34892e4718": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000f720c26062bc3067da": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000fc737aea6196ab5a4c": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000fd2f87532b90095211": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  },
+  "0xb200000000000000000000ffef181db6dc5ed6a3": {
+   "policies": {
+    "TRANSFER_SENDER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_RECEIVER_POLICY": [
+     5,
+     null
+    ],
+    "TRANSFER_EXECUTOR_POLICY": [
+     5,
+     null
+    ],
+    "SEIZE_EXEMPT_POLICY": [
+     129,
+     null
+    ]
+   }
+  }
+ }
+}

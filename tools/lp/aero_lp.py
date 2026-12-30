@@ -60,6 +60,8 @@ class Stop(SystemExit):
 class Node:
     """Uma consulta por vez, com teto e memória em disco. Bloqueio encerra tudo; falha comum tem até 3 tentativas."""
 
+    caps, total_cap = CAPS, TOTAL
+
     def __init__(self, root: Path, part: str):
         root.mkdir(parents=True, exist_ok=True)
         self.root, self.part, self.next = root, part, 0.0
@@ -80,7 +82,7 @@ class Node:
     def http(self, url: str, body: Any, label: str) -> Any:
         if self.stop.exists():
             raise Stop("PAROU antes: " + self.stop.read_text())
-        if self.total >= TOTAL or self.mine >= CAPS[self.part]:
+        if self.total >= self.total_cap or self.mine >= self.caps[self.part]:
             raise Stop(f"PAROU: teto de consultas em {self.part}")
         if any(b - 1800 <= time.time() <= b + 9600 for b in D050):
             raise Stop("PAUSA: bloco da D-050; rode de novo depois, e a coleta continua do disco")
@@ -133,12 +135,12 @@ class Node:
         self.error = "sem resposta"
         return None
 
-    def many(self, calls: list[tuple[str, str, tuple[int | str, ...]]], block: int | str = "latest") -> list[bytes | None]:
+    def many(self, calls: list[tuple[str, str, tuple[int | str, ...]]], block: int | str = "latest", size: int = 400) -> list[bytes | None]:
         out: list[bytes | None] = []
         tag = hex(block) if isinstance(block, int) else block
-        for i in range(0, len(calls), 400):
-            got = self.rpc("eth_call", [{"to": MULTICALL, "data": "0x" + bundle(calls[i:i + 400]).hex()}, tag])
-            out += unbundle(bytes.fromhex(got[2:])) if got else [None] * len(calls[i:i + 400])
+        for i in range(0, len(calls), size):
+            got = self.rpc("eth_call", [{"to": MULTICALL, "data": "0x" + bundle(calls[i:i + size]).hex()}, tag])
+            out += unbundle(bytes.fromhex(got[2:])) if got else [None] * len(calls[i:i + size])
         return out
 
 
