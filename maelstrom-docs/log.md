@@ -12,6 +12,8 @@ Com 212 consultas e sem bloqueio, as Etapas 0 e 1 deram SEGUE. A conferência on
 
 O fundador aprovou as duas propostas: comparar "contra as três opções públicas \"Maxi\"" e "rodar a versão exata com até 2.900 consultas públicas gratuitas", com conferência independente. Script e testes foram publicados antes da coleta.
 
+Com 2.247 consultas e sem bloqueio, a Etapa 2 deu INCONCLUSIVO: saber o futuro renderia 52,1% a mais que o Maxi, mas a regra de 48 horas empatou (−0,3%). A conferência independente deu +0,05% nesse item, o que inverteria o veredito ao pé da letra; prevaleceu o script publicado, e a diferença é ruído. A renda refeita dos contratos bateu com a DefiLlama em 99,96%. O agente recomendou encerrar a ideia; a decisão é do fundador: [relatório](raw/processed/2026-12-30-aero-gestor-etapa2-report.md).
+
 ## Plano da taxa dinâmica na Meteora (D-048, 2026-12-30)
 
 O fundador concordou "100% em aceitar o PARAR e encerrar o item 2 sem reabrir pela soma dos grupos" e aprovou "seguir para o último item da lista fechada: taxa dinâmica, começando primeiro só por verificar o que os dados já em disco permitem testar (sem coleta, sem calcular retornos ainda e mantendo dezembro, janeiro, v5b, v6 e o gravador intocados)". Reafirmou: "se esse último item também falhar, encerramos a Meteora com tranquilidade".

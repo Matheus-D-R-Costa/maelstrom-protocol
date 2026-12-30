@@ -146,6 +146,14 @@ class Collection(unittest.TestCase):
         with self.assertRaises(Blocked):
             t.series(c, {("base", T0)})
 
+    def test_price_requests_fit_the_limit(self):
+        c = mock.Mock()
+        c.send.return_value = {"coins": {}}
+        t.series(c, {("base", f"0x{k:040x}") for k in range(100)})
+        sizes = [x.args[0].split("/chart/")[1].split("?")[0].count(",") + 1 for x in c.send.call_args_list]
+        self.assertEqual(sum(sizes), 100)
+        self.assertLessEqual(max(sizes) * (t.WINDOWS + 1), 500)
+
     def test_low_confidence_price_is_dropped(self):
         c = mock.Mock()
         c.send.return_value = {"coins": {f"base:{T0}": {"confidence": .5, "prices": [{"timestamp": 1, "price": 1}]},

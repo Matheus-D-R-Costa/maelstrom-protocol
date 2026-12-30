@@ -20,6 +20,7 @@ from tools.aero.gate import (AERO, CHAINS, COINS, DAY, DIFFER, ESCROW, LEAF, OLD
 
 SPAN, END = 2 * DAY, START + WINDOWS * 2 * DAY
 FEE, KEEP, TOP, STEPS = .10, 1.035, 5, 400
+GROUP = 500 // (WINDOWS + 1)            # a API aceita até 500 preços por pedido
 MIN_WINDOWS, MIN_VOTES, MIN_COVER, TRUST = 24, 1e6, .90, .9
 Piece = tuple[float, float, dict[int, float]]   # dólares, votos do pool, votos de cada opção oficial
 Row = dict[str, Any]
@@ -78,8 +79,8 @@ def series(c: Client, tokens: set[tuple[str, str]]) -> Row:
     """Preço no meio de cada janela. Confiança baixa ou preço ausente vale zero."""
     key = lambda n, t: OLD_AERO if t in AERO else f"{n}:{t}"
     keys, coins = sorted({key(*x) for x in tokens}), {}
-    for i in range(0, len(keys), 60):
-        url = f"{COINS.removesuffix('/prices/historical')}/chart/{','.join(keys[i:i + 60])}?start={START - DAY}&span={WINDOWS + 1}&period=2d&searchWidth=12h"
+    for i in range(0, len(keys), GROUP):
+        url = f"{COINS.removesuffix('/prices/historical')}/chart/{','.join(keys[i:i + GROUP])}?start={START - DAY}&span={WINDOWS + 1}&period=2d&searchWidth=12h"
         got = c.send(url, None, "séries de preço")
         if not got or "coins" not in got:
             raise Blocked("PAROU: preços indisponíveis; rode collect de novo")
