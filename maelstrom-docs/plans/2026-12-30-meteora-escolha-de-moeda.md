@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: a escolha da moeda vira regra? (D-045)
 
-**Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. **O piloto parou (mesmo dia):** a API recusa mais de 100 a 143 velas por resposta, e o script pediu 300; repetição autorizada com até 100 velas e os mesmos critérios. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
+**Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. **O piloto parou (mesmo dia):** a API recusa mais de 100 a 143 velas por resposta, e o script pediu 300; repetido com até 100 velas e os mesmos critérios, **passou nas quatro checagens**. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
 
 **Script do piloto:** [`coin.py`](../../tools/meteora/coin.py), com [testes](../../tools/meteora/test_coin.py), publicado antes da primeira consulta. O código da Etapa 1 será publicado depois do piloto e antes da coleta, porque depende do tamanho das respostas da API.
 
