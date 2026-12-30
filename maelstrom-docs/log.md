@@ -18,6 +18,8 @@ Com 100 velas por resposta, a Etapa 1 precisa de cerca de 9.410 consultas, acima
 
 Ponto de atenção: em 3 das 40 posições, o pool tinha menos de cinco minutos e não havia vela fechada antes da entrada. Volume e movimento de preço podem falhar na trava de 90% dos depósitos se isso for comum entre as posições grandes. A trava não muda. Nenhum retorno foi calculado. Ver o [resultado](raw/processed/2026-12-30-meteora-moeda-piloto/pilot-2.json).
 
+**Etapa 1 aprovada (mesmo dia):** o fundador escreveu: "pode publicar o código e os testes da Etapa 1 e rodar a coleta de outubro e novembro (até 10 mil consultas à API da Meteora, zero RPC da Solana, parada imediata em 401/403/429), gravando os cortes antes de calcular e parando no relatório completo das nove candidatas (mantendo dezembro intocado até minha revisão)." Código e testes publicados antes da coleta.
+
 ## Plano de cópia ou regra própria na Meteora (D-044, 2026-12-30)
 
 Depois do CONFIRMADO da [D-043](DECISIONS.md), o fundador decidiu continuar a frente em vez de esperar as leituras de janeiro e escreveu: "Pode escrever e publicar o plano desse próximo teste (selecionar carteiras só pelo passado e medir quanto sobra para quem copia com atraso), sem coleta e sem robô ainda, para eu revisar." Pediu um filtro de duração mínima antes do sinal, a medição ou o limite da diluição do nosso capital e uma primeira checagem com os dados em disco, para separar "qual carteira copiar" de regras que um robô próprio repetiria. Ver o [plano](plans/2026-12-30-meteora-copia-ou-regra.md).

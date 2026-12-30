@@ -2,7 +2,13 @@
 
 **Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. **O piloto parou (mesmo dia):** a API recusa mais de 100 a 143 velas por resposta, e o script pediu 300; repetido com até 100 velas e os mesmos critérios, **passou nas quatro checagens**. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
 
-**Script do piloto:** [`coin.py`](../../tools/meteora/coin.py), com [testes](../../tools/meteora/test_coin.py), publicado antes da primeira consulta. O código da Etapa 1 será publicado depois do piloto e antes da coleta, porque depende do tamanho das respostas da API.
+**Script do piloto:** [`coin.py`](../../tools/meteora/coin.py), com [testes](../../tools/meteora/test_coin.py), publicado antes da primeira consulta.
+
+**Script da Etapa 1:** [`coin_rule.py`](../../tools/meteora/coin_rule.py), com [testes](../../tools/meteora/test_coin_rule.py), aprovado e publicado antes da coleta. Detalhes fixados nele:
+- os terços usam o peso de cada posição na amostra, e valor igual ao corte fica na faixa de baixo;
+- a diluição de pior caso é 1 − 1 ÷ 1,1, ou 9,1%;
+- a comparação de fora usa só posições em que a variável existe;
+- os cortes são publicados em arquivo próprio antes de qualquer retorno.
 
 **Pergunta:** uma regra simples, conhecida **antes** da entrada, separa as moedas em que esses LPs ganham? E sobra ganho suficiente para nós?
 
