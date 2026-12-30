@@ -21,7 +21,7 @@ Aprovada pelo fundador. Nada entra nela depois de ver resultado.
 | Ordem | Mecânica | Situação |
 |---|---|---|
 | 1 | Formato e situação na abertura | este plano: **PARAR** |
-| 2 | Proteção com short em perpétuo | plano próprio, se chegarmos lá |
+| 2 | Proteção com short em perpétuo | [porta de tamanho](2026-12-30-meteora-short-porta-de-tamanho.md), aguardando revisão |
 | 3 | Taxa dinâmica | plano próprio, se chegarmos lá |
 | Prova | Janeiro | confirma **uma única** regra |
 

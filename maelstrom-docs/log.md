@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Porta de tamanho do short na Meteora (D-047, 2026-12-30)
+
+O fundador concordou "100% em respeitar o PARAR e encerrar de vez formato dos bins e situação na abertura (sem reabrir 'após subida' nem combinações vistas depois)" e aprovou "seguir para o próximo item da lista fechada: proteção com short em perpétuo, começando pela porta barata de tamanho". Perguntou se a porta deveria incluir pools SOL/USDC e TOKEN/USDC, com proteção de uma perna só, e lembrou que o short precisa ser rebalanceado. Autorizou publicar o plano com essa distinção, se fizesse sentido, com "Zero consultas e zero mexida na OCI por enquanto".
+
+O agente concordou e separou quatro grupos no [plano](plans/2026-12-30-meteora-short-porta-de-tamanho.md). Apontou que a [D-029](DECISIONS.md) havia descartado LP concentrado com hedge: o argumento sobre concentração continua valendo, mas a comparação entre taxas e perda por pool nunca foi medida. O corte de 25% usa como referência a amostra em disco, em que sobraram 20% das taxas depois da perda de preço. Só documentação pública foi lida; nenhum dado de mercado foi consultado.
+
 ## Plano da mecânica na Meteora (D-046, 2026-12-30)
 
 Com os filtros da [D-045](DECISIONS.md) encerrados, o fundador e o agente discutiram o que faltava testar. O fundador aprovou duas hipóteses com dados em disco (formato dos bins e situação na abertura) e uma lista fechada: "depois, no máximo proteção com short em perpétuo e taxa dinâmica (cada uma com plano próprio se chegarmos lá); e janeiro reservado para confirmar uma única regra limpa. Se essa lista fechada falhar, encerramos a Meteora em paz". Pediu contabilidade por cadeia inteira, um primeiro diagnóstico de taxas na mesma moeda e dia, e cobertura mínima de carteiras por formato. Ver o [plano](plans/2026-12-30-meteora-mecanica.md).
