@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Plano da escolha de moeda na Meteora (D-045, 2026-12-30)
+
+Depois da Etapa 1 da [D-044](DECISIONS.md), o fundador escreveu: "vamos ENCERRAR de vez a frente de cópia de carteiras (Etapa 2 cancelada) e também não perseguir a faixa < 15% com taxa ≥ 5%". Não quis deixar a Meteora parada até 19–21/01 e pediu: "Pode escrever e publicar agora o plano da hipótese de escolha de moeda (sem coletar nada ainda e sem mexer na OCI), para eu revisar." Sugeriu poucas variáveis pré-definidas, dados novos fora do Natal e do Ano-Novo e uma estimativa mínima de capacidade em SOL por mês. Ver o [plano](plans/2026-12-30-meteora-escolha-de-moeda.md).
+
+Para o desenho, o agente leu a documentação pública da API e usou só dados salvos. Somou o tamanho do mercado inteiro: com 10% de todos os depósitos e o pior caso de diluição, nossa parte seria de cerca de 150 SOL por mês em outubro e novembro e de 750 em dezembro, contra cerca de 340 SOL para US$ 20 mil. Idade, volume e movimento de preço não foram ligados a nenhum resultado. Nada foi coletado.
+
 ## Plano de cópia ou regra própria na Meteora (D-044, 2026-12-30)
 
 Depois do CONFIRMADO da [D-043](DECISIONS.md), o fundador decidiu continuar a frente em vez de esperar as leituras de janeiro e escreveu: "Pode escrever e publicar o plano desse próximo teste (selecionar carteiras só pelo passado e medir quanto sobra para quem copia com atraso), sem coleta e sem robô ainda, para eu revisar." Pediu um filtro de duração mínima antes do sinal, a medição ou o limite da diluição do nosso capital e uma primeira checagem com os dados em disco, para separar "qual carteira copiar" de regras que um robô próprio repetiria. Ver o [plano](plans/2026-12-30-meteora-copia-ou-regra.md).

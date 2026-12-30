@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: dá para capturar o ganho? (D-044)
 
-**Status:** **quatro pontos e Etapa 1 aprovados pelo fundador em 2026-12-30**, com zero consultas e parada no relatório. **Etapa 1 concluída no mesmo dia: VALE COLETAR, por pouco**; o agente não recomenda a Etapa 2 como está. Ver o [relatório](../raw/processed/2026-12-30-meteora-persistencia-report.md). A Etapa 2 depende de novo ok. v5b, v6 e gravador intocados.
+**Status:** **quatro pontos e Etapa 1 aprovados pelo fundador em 2026-12-30**, com zero consultas e parada no relatório. **Etapa 1 concluída no mesmo dia: VALE COLETAR, por pouco**; o agente não recomenda a Etapa 2 como está. Ver o [relatório](../raw/processed/2026-12-30-meteora-persistencia-report.md). **Etapas 2 e 3 canceladas pelo fundador no mesmo dia:** a cópia de carteiras está encerrada. A frente segue na [escolha de moeda](2026-12-30-meteora-escolha-de-moeda.md). v5b, v6 e gravador intocados.
 
 **Script da Etapa 1:** [`persist.py`](../../tools/meteora/persist.py), com [testes](../../tools/meteora/test_persist.py), publicado antes de calcular qualquer retorno.
 
