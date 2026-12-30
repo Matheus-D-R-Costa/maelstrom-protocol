@@ -1,6 +1,6 @@
 # Reversão de curto prazo entre perps: teste offline (D-052)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum retorno foi calculado. Zero consultas; D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30). Script e testes publicados antes de qualquer retorno. Zero consultas; D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** vender os perps que mais subiram em poucos dias e comprar os que mais caíram paga taxas, *funding* e derrapagem?
 
@@ -81,3 +81,13 @@ Com até 1% do volume diário da 20ª moeda, caberiam uns **US$ 4 milhões**. Pa
 
 ## Execução, se aprovado
 Script e testes simulados publicados antes do cálculo, reaproveitando os dados e o código existentes. Depois, resultado, conferência independente, relatório, commit e push.
+
+## Detalhes do script, fixados antes do cálculo
+Código em `tools/hyperliquid/reversal.py`, com 9 testes simulados.
+
+- **Partes independentes:** cada uma cresce com o próprio resultado, sem transferências entre elas. Fica em caixa até sua primeira troca.
+- **Primeira decisão:** fechamento de 31/05/2023. A carteira é vendida, com custo, no último dia.
+- **2023** conta como um dos quatro anos, mesmo começando em junho.
+- **Item 4:** ganho da maior moeda, já com custos, dividido pelo ganho total.
+- **Item 5 na rota maker:** o atraso também é medido com custo maker.
+- **Intervalo:** 5.000 sorteios de blocos de 20 dias, com semente fixa.

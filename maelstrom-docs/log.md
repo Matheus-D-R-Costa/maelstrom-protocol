@@ -4,6 +4,8 @@
 
 O fundador aprovou "registrar a Liquity V2 como encerrada (com resultado INCONCLUSIVO), sem gastar mais nenhuma consulta". Em seguida propôs testar offline a reversão de 3 a 5 dias entre perps e autorizou publicar um plano "com no máximo 1 ou 2 regras clássicas simples, sem busca em grade e sem calcular nenhum retorno ainda". A conferência dos dados mostrou o Top 20 com 1,4% de *funding* faltante e o Top 30 com 26%, por isso o plano usa só o Top 20.
 
+O fundador leu o plano e respondeu "Aprovo o plano integralmente", autorizando o cálculo offline até o relatório. Script e testes foram publicados antes de qualquer retorno.
+
 ## Porta de tamanho da Liquity V2 (D-051, 2026-12-30)
 
 O fundador leu a análise dos dois pareceres e respondeu "Aprovo 100% essa checagem rápida da Liquity V2 (BOLD)", com até 20 consultas gratuitas na Ethereum e "o corte duro de PARAR se a média ficar abaixo de US$ 1 milhão/mês (ou só passar por causa de um único mês)". Descartou os leilões da Yearn, cujo volume num exemplo generoso ficou 24 vezes abaixo do necessário; deixou Liquidador e Solver "fora por enquanto"; e guardou a cópia de transições de *hedge* para depois de 21/01. Se der PARAR, "descansamos a fila sem abrir nada novo até sábado 02/01". Regra, script e testes foram publicados antes de qualquer consulta.
