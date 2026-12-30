@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Pareceres independentes (quarta visão sobre Meteora, Copy Trading e Vaults DeFi, 2026-12-30)
+
+A pedido do fundador, foram arquivados e versionados em `raw/processed/` os dois pareceres independentes produzidos em 2026-12-30: [quarta visão sobre a Meteora DLMM](raw/processed/2026-12-30-meteora-quarta-visao.md) e [motores de Vault — Jupiter, Copy Trading e oportunidades estruturais em DeFi](raw/processed/2026-12-30-motores-vault-jupiter-copy-defi.md), indexados em [index.md](index.md). Ambos são material exploratório de discussão: não reabrem D-048 (Meteora segue encerrada), não criam decisão `D-NNN` e não alteram `v5b`, `v6`, gravador (D-040) nem os blocos agendados da D-050.
+
 ## Aero encerrada e plano da foto do HIP-3 (D-050, 2026-12-30)
 
 O fundador aprovou "encerrar a ideia da Aero sem Etapa 3 (mantendo aberta a nota de reabertura só se o Autopilot passar a cobrar taxa relevante ou surgir muito histórico novo)". Informou duas conferências próprias nos dados em disco: 98,1% da renda são taxas de negociação, o que o agente refez e confirmou (98,05%); e votos atuais com janelas de 6 a 48 horas ficam entre −14,6% e +0,6%, número que o agente não refez.
