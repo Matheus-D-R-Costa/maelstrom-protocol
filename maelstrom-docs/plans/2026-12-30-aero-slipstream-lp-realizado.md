@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **última revisão, aguardando leitura do fundador** (2026-12-30). A coleta não começou e nenhum resultado de LP foi visto. Nenhuma consulta foi feita depois do [piloto que falhou](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/e7bbeb3/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). D-050, v5b, v6 e gravador intocados.
+**Status:** **última revisão, aprovada na íntegra pelo fundador** (2026-12-30), antes de qualquer nova consulta. A coleta não começou e nenhum resultado de LP foi visto. Nenhuma consulta foi feita depois do [piloto que falhou](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/e7bbeb3/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). D-050, v5b, v6 e gravador intocados.
 
 **Regra de parada, decidida pelo fundador:** se este piloto também falhar, a D-054 fecha como **INCONCLUSIVA**, sem quarta versão.
 

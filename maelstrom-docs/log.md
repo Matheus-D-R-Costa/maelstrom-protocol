@@ -12,7 +12,7 @@ O fundador aprovou "escrever e publicar o plano revisado da D-054 (Caminho A)", 
 
 O piloto rodou sem bloqueio e falhou em três itens: 29,9% de posições invisíveis, AERO certo em 7 de 10 e preço em 8 de 10. A projeção também revelou uma amostra concentrada em 6 momentos. A coleta não começou, e nenhum resultado de LP foi calculado.
 
-O fundador autorizou a "última revisão do plano da D-054", com "zero consultas até minha revisão" e "a regra firme de que, se este piloto também falhar, a D-054 encerra como INCONCLUSIVO sem quarta versão". Pediu boa cobertura de pregão e fim de semana e a separação das posições que nascem e morrem no mesmo bloco. Plano, script e testes foram publicados.
+O fundador autorizou a "última revisão do plano da D-054", com "zero consultas até minha revisão" e "a regra firme de que, se este piloto também falhar, a D-054 encerra como INCONCLUSIVO sem quarta versão". Pediu boa cobertura de pregão e fim de semana e a separação das posições que nascem e morrem no mesmo bloco. Plano, script e testes foram publicados. O fundador respondeu "Aprovado na íntegra" e autorizou o piloto e, "somente se o piloto passar em tudo", a coleta completa.
 
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
