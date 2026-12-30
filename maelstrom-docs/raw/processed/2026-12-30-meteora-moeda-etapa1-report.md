@@ -74,7 +74,9 @@ Estas contas foram feitas depois do resultado e não mudam o veredito.
 ## Recomendação do agente
 1. **Respeitar o PARAR** e encerrar a linha de filtros simples de uma hora.
 2. **Não levar "pool antigo" para dezembro trocando a diluição.** Seria mudar a régua depois de ver o resultado, com 41% de chance de a vantagem ser só acaso.
-3. **Deixar a Meteora parada.** Política de saída seria outra hipótese sobre a mesma margem, de +0,15% antes da diluição em outubro e novembro, com o mesmo limite de tamanho para um Vault.
+3. **Deixar a Meteora parada.** Política de saída seria outra hipótese sobre a mesma margem, de +0,15% antes da diluição em outubro e novembro.
+
+**Correção (mesmo dia):** a primeira versão dizia que a política de saída teria "o mesmo limite de tamanho para um Vault". Isso não foi demonstrado. O limite de US$ 5 mil vale para a candidata "pool antigo", não para toda mecânica possível.
 
 Encerrar a Meteora inteira ou avaliar o que ficou de fora é decisão do fundador.
 
