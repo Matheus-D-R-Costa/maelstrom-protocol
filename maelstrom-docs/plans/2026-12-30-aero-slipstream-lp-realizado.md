@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou na primeira verificação** e foi refeito com autorização do fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou duas vezes, a segunda por HTTP 429**, e aguarda o fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** quem pôs liquidez em pares voláteis da Aero na Base e recebeu AERO terminou com mais dólares do que se tivesse só segurado os mesmos tokens?
 
@@ -152,3 +152,10 @@ Código em `tools/lp/aero_lp.py` (coleta) e `tools/lp/aero_math.py` (conta e reg
 - **Trechos maiores:** o piloto testa buscas de até 100 mil blocos. Recusa por tamanho é erro comum, não bloqueio.
 - **Ritmo:** mantido em 1 consulta por segundo, por prioridade de não tomar 429.
 - **Busca cortada:** entradas e saídas do gauge só são lidas na abertura. Depois dela, só serviam ao diagnóstico de fim de semana.
+
+### Segunda tentativa do piloto: HTTP 429 (2026-12-30)
+- **O que passou:** relógio, com erro de até 0,8 segundo, e histórico, 6 de 6 blocos.
+- **O que parou:** a primeira busca de eventos (`eth_getLogs`), num trecho de só 100 blocos, recebeu 429. As 34 consultas anteriores do teste passaram. Não repeti nem troquei de servidor.
+- **Leitura provável, não confirmada:** o nó público restringe esse tipo de busca, e não o ritmo geral.
+- **Mesmo sem o 429, não caberia.** A [documentação da Base](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_getLogs.md) recomenda no máximo 2 mil blocos por busca. Seriam perto de 34 mil consultas só de eventos, contra o teto de 25 mil.
+- **Uso:** 35 consultas ao todo, 27 delas no piloto. **Nenhum resultado de LP foi visto.**
