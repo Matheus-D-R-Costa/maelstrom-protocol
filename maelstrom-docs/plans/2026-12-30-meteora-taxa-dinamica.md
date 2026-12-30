@@ -1,6 +1,8 @@
 # LP só com SOL na Meteora: entrar quando o pool está pagando muito (D-048)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Zero consultas de mercado e nenhum retorno calculado para este plano. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, com os três pontos de revisão, até o relatório final e com zero consultas. Dezembro, janeiro, v5b, v6 e gravador intocados.
+
+**Script:** [`recent_fee.py`](../../tools/meteora/recent_fee.py), com [testes](../../tools/meteora/test_recent_fee.py), publicado antes de qualquer retorno. Usa as contas e o veredito da D-046. A exigência de medida em ≥ 70% dos depósitos vale também em novembro.
 
 **Pergunta:** quando um pool acabou de pagar muita taxa por SOL e por hora, vale a pena entrar?
 

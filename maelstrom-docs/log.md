@@ -6,6 +6,8 @@ O fundador concordou "100% em aceitar o PARAR e encerrar o item 2 sem reabrir pe
 
 A taxa dinâmica no momento da entrada não está em disco. O agente propôs no [plano](plans/2026-12-30-meteora-taxa-dinamica.md) um substituto conhecido antes da entrada: quanto o pool pagou, por SOL e por hora, às posições da amostra fechadas nos 60 minutos anteriores. Ele cobre 88% e 87% dos depósitos, e carteiras diferentes concordam em 76% deles. Há uma só candidata, a metade alta. Nenhum retorno foi calculado e nenhum dado de mercado foi consultado.
 
+**Plano aprovado (mesmo dia):** o fundador aprovou "integralmente os três pontos", entre eles "PARAR encerra a Meteora de vez (fechando a lista combinada, sem gastar as 7.800 consultas)". Autorizou "publicar o script com testes simulados, calcular outubro, publicar o resultado antes de novembro, rodar novembro se outubro permitir e seguir até o relatório final com conferência independente, commit e push", com zero consultas. Script e testes publicados antes de qualquer retorno.
+
 ## Porta de tamanho do short na Meteora (D-047, 2026-12-30)
 
 O fundador concordou "100% em respeitar o PARAR e encerrar de vez formato dos bins e situação na abertura (sem reabrir 'após subida' nem combinações vistas depois)" e aprovou "seguir para o próximo item da lista fechada: proteção com short em perpétuo, começando pela porta barata de tamanho". Perguntou se a porta deveria incluir pools SOL/USDC e TOKEN/USDC, com proteção de uma perna só, e lembrou que o short precisa ser rebalanceado. Autorizou publicar o plano com essa distinção, se fizesse sentido, com "Zero consultas e zero mexida na OCI por enquanto".
