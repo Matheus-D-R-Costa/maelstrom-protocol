@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: a mecânica explica o ganho? (D-046)
 
-**Status:** **aprovado pelo fundador em 2026-12-30**, da cobertura ao relatório final, com zero consultas. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, da cobertura ao relatório final, com zero consultas. **Concluído no mesmo dia: PARAR nas duas hipóteses**; ver o [relatório](../raw/processed/2026-12-30-meteora-mecanica-report.md). Dezembro, janeiro, v5b, v6 e gravador intocados.
 
 **Script:** [`mechanics.py`](../../tools/meteora/mechanics.py), com [testes](../../tools/meteora/test_mechanics.py), publicado antes de qualquer retorno. Detalhes fixados nele:
 - o hábito repetido conta só posições de novembro com formato reconhecido;
@@ -20,7 +20,7 @@ Aprovada pelo fundador. Nada entra nela depois de ver resultado.
 
 | Ordem | Mecânica | Situação |
 |---|---|---|
-| 1 | Formato e situação na abertura | este plano |
+| 1 | Formato e situação na abertura | este plano: **PARAR** |
 | 2 | Proteção com short em perpétuo | plano próprio, se chegarmos lá |
 | 3 | Taxa dinâmica | plano próprio, se chegarmos lá |
 | Prova | Janeiro | confirma **uma única** regra |
