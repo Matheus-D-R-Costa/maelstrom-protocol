@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum dado de mercado foi coletado para este plano. D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** quem pôs liquidez em pares voláteis da Aero na Base e recebeu AERO terminou com mais dólares do que se tivesse só segurado os mesmos tokens?
 
@@ -126,3 +126,15 @@ Um grupo bom nos diagnósticos **não reverte um PARAR**.
 2. Etapa 0 e piloto, com relatório curto. **Paro ali se falhar.**
 3. Se passarem, coleta completa. Durante ela, acompanho só contagens.
 4. Conferência independente, relatório, commit e push.
+
+## Detalhes do script, fixados antes dos dados
+Código em `tools/lp/aero_lp.py` (coleta) e `tools/lp/aero_math.py` (conta e regra), com 15 testes simulados.
+
+- **Preço em dólar:** o do próprio pool, ancorado em stablecoin, WETH, cbBTC ou AERO, nessa ordem. Esses três usam o pool com mais USDC no começo do período. Par sem nenhuma âncora fica fora e é contado.
+- **Stablecoins valem US$ 1.**
+- **Fim do prazo:** exatamente 30 dias após a criação, em blocos de 2 segundos. O piloto confere o relógio.
+- **Gás:** dividido entre os NFTs que a transação tocou. Se o teto de consultas não couber todos os recibos, leio uma amostra aleatória e aplico o custo médio ao resto.
+- **Tamanho da amostra:** o piloto diz quantas posições cabem no teto, até 600 por grupo. Fixo o número antes de ler resultados.
+- **Falha comum da rede:** até 3 tentativas, todas contadas. Bloqueio não tem segunda tentativa.
+- **Regra de ação tokenizada:** só passa lista de bloqueio. Lista de permissão, regra invertida ou união de listas reprova.
+- **Fim de semana:** só trechos sem depósito nem retirada, comparados com trechos de segunda a sexta das mesmas ações.

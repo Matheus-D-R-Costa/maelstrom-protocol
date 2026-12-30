@@ -2,7 +2,9 @@
 
 ## Aero Slipstream: plano do resultado real dos LPs (D-054, 2026-12-30)
 
-O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinco DEXs como encerradas (PancakeSwap V3, LFJ, nest CL, Uniswap V4 e Project X, sem gastar mais consultas)" e "escrever e publicar o plano do teste de retorno realizado dos LPs na Aero Slipstream (Base) — ainda sem coletar nenhum dado". Sugeriu a Etapa 0 de acesso sem KYC, a atenção ao fim de semana nas ações e a checagem de quem lucra, LP comum ou ALM. O agente propôs a comparação contra segurar os tokens e o corte de 1% por 30 dias, que aguardam revisão. [Plano](plans/2026-12-30-aero-slipstream-lp-realizado.md).
+O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinco DEXs como encerradas (PancakeSwap V3, LFJ, nest CL, Uniswap V4 e Project X, sem gastar mais consultas)" e "escrever e publicar o plano do teste de retorno realizado dos LPs na Aero Slipstream (Base) — ainda sem coletar nenhum dado". Sugeriu a Etapa 0 de acesso sem KYC, a atenção ao fim de semana nas ações e a checagem de quem lucra, LP comum ou ALM. O agente propôs a comparação contra segurar os tokens e o corte de 1% por 30 dias, que aguardavam revisão. [Plano](plans/2026-12-30-aero-slipstream-lp-realizado.md).
+
+O fundador respondeu "Aprovo integralmente as duas escolhas" e autorizou a Etapa 0, o piloto e, "somente se ambos passarem", a coleta completa. Script e testes foram publicados antes da primeira consulta.
 
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
