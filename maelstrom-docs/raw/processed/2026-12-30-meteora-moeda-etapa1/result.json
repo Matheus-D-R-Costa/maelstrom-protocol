@@ -1,0 +1,363 @@
+{
+ "verdict": "PARAR",
+ "chosen": null,
+ "market": {
+  "worst": {
+   "return": 0.00029752160954626847,
+   "ours_sol_month": 152.29695312735655
+  },
+  "moderate": {
+   "return": 0.0010813923501723991,
+   "ours_sol_month": 553.5489012635098
+  },
+  "none": {
+   "return": 0.0014674779388390011,
+   "ours_sol_month": 751.1804578081823
+  }
+ },
+ "monthly_positions": 615441.574991625,
+ "candidates": {
+  "age baixa": {
+   "wallets": 333,
+   "coins": 932,
+   "positions": 20568,
+   "return": 2.6194782825083846e-05,
+   "ci_wallets": [
+    -0.0016421893796311224,
+    0.0014960489338551226
+   ],
+   "ci_coins": [
+    -0.0024419038047169273,
+    0.0021394821559730646
+   ],
+   "advantage": -0.0003705486173703829,
+   "without_top5_wallets": -0.0011292907469599776,
+   "without_top5_coins": -0.0011673674227954526,
+   "ours_sol_month": {
+    "worst": 3.5904539877507435,
+    "moderate": 159.36281686835187,
+    "none": 236.0865179886479
+   },
+   "returns": {
+    "worst": 2.6194782825083846e-05,
+    "moderate": 0.0011626592047974422,
+    "none": 0.001722410338007708
+   },
+   "low": -0.0024419038047169273,
+   "checks": {
+    "amostra": true,
+    "retorno": true,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "age média": {
+   "wallets": 351,
+   "coins": 368,
+   "positions": 25854,
+   "return": -0.000705982699705958,
+   "ci_wallets": [
+    -0.0020532711053190176,
+    0.0002725309294216588
+   ],
+   "ci_coins": [
+    -0.0022037943490646745,
+    0.0005313462062176606
+   ],
+   "advantage": -0.001433665737180038,
+   "without_top5_wallets": -0.0013041058366441796,
+   "without_top5_coins": -0.0017173500710376166,
+   "ours_sol_month": {
+    "worst": -108.43021466691798,
+    "moderate": 2.991007090799043,
+    "none": 57.87011631474918
+   },
+   "returns": {
+    "worst": -0.000705982699705958,
+    "moderate": 1.947426985447285e-05,
+    "none": 0.00037678889665289356
+   },
+   "low": -0.0022037943490646745,
+   "checks": {
+    "amostra": true,
+    "retorno": false,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "age alta": {
+   "wallets": 347,
+   "coins": 317,
+   "positions": 31807,
+   "return": 0.0011623039056917253,
+   "ci_wallets": [
+    -5.9591641790656046e-05,
+    0.002977621915755533
+   ],
+   "ci_coins": [
+    0.0002847352843928571,
+    0.0019133233735784444
+   ],
+   "advantage": 0.0015230054352387468,
+   "without_top5_wallets": -1.1395635566167988e-05,
+   "without_top5_coins": 0.0004102996619249966,
+   "ours_sol_month": {
+    "worst": 257.1367138065238,
+    "moderate": 391.1950773043589,
+    "none": 457.2238235047851
+   },
+   "returns": {
+    "worst": 0.0011623039056917253,
+    "moderate": 0.0017682716696004418,
+    "none": 0.0020667334040629435
+   },
+   "low": -5.9591641790656046e-05,
+   "checks": {
+    "amostra": true,
+    "retorno": true,
+    "vantagem": true,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": true,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "volume baixa": {
+   "wallets": 360,
+   "coins": 986,
+   "positions": 27153,
+   "return": -0.00011048570533047467,
+   "ci_wallets": [
+    -0.0015832931275082628,
+    0.0010476788655825453
+   ],
+   "ci_coins": [
+    -0.001558520530170776,
+    0.0010627614703621426
+   ],
+   "advantage": -0.0002173530731480687,
+   "without_top5_wallets": -0.000815356508117195,
+   "without_top5_coins": -0.000821620725011552,
+   "ours_sol_month": {
+    "worst": -17.54175051196722,
+    "moderate": 88.71227940391455,
+    "none": 141.04635384009512
+   },
+   "returns": {
+    "worst": -0.00011048570533047467,
+    "moderate": 0.0005587491826844168,
+    "none": 0.000888372336482796
+   },
+   "low": -0.0015832931275082628,
+   "checks": {
+    "amostra": true,
+    "retorno": false,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "volume média": {
+   "wallets": 357,
+   "coins": 681,
+   "positions": 25688,
+   "return": -1.2800834407947989e-05,
+   "ci_wallets": [
+    -0.0010210336179927832,
+    0.0011243329721770169
+   ],
+   "ci_coins": [
+    -0.0010726767090183497,
+    0.0009221343059240297
+   ],
+   "advantage": -7.56947660139904e-05,
+   "without_top5_wallets": -0.0007403244690194499,
+   "without_top5_coins": -0.0007236746360168731,
+   "ours_sol_month": {
+    "worst": -2.1062858005831044,
+    "moderate": 111.19740484142035,
+    "none": 167.00370023225784
+   },
+   "returns": {
+    "worst": -1.2800834407947989e-05,
+    "moderate": 0.0006757960223510778,
+    "none": 0.0010149556682174635
+   },
+   "low": -0.0010726767090183497,
+   "checks": {
+    "amostra": true,
+    "retorno": false,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "volume alta": {
+   "wallets": 357,
+   "coins": 456,
+   "positions": 24287,
+   "return": 0.00021735341694946187,
+   "ci_wallets": [
+    -0.0017867902202662674,
+    0.0023055405401932235
+   ],
+   "ci_coins": [
+    -0.0018131925188434245,
+    0.0018425852820611978
+   ],
+   "advantage": 0.00027812449952582634,
+   "without_top5_wallets": -0.0015650522451033616,
+   "without_top5_coins": -0.0012261834948815162,
+   "ours_sol_month": {
+    "worst": 38.73618222816264,
+    "moderate": 201.61324570694305,
+    "none": 281.8362769726109
+   },
+   "returns": {
+    "worst": 0.00021735341694946187,
+    "moderate": 0.0011312763761426065,
+    "none": 0.0015814175351481854
+   },
+   "low": -0.0018131925188434245,
+   "checks": {
+    "amostra": true,
+    "retorno": true,
+    "vantagem": true,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "move baixa": {
+   "wallets": 362,
+   "coins": 835,
+   "positions": 26662,
+   "return": -0.0006130717611857075,
+   "ci_wallets": [
+    -0.0025728415630301375,
+    0.000946583080177259
+   ],
+   "ci_coins": [
+    -0.0023402092090434373,
+    0.0007125902439332409
+   ],
+   "advantage": -0.0010074277315871693,
+   "without_top5_wallets": -0.0018281472453126667,
+   "without_top5_coins": -0.0014609976287681202,
+   "ours_sol_month": {
+    "worst": -108.74397877429892,
+    "moderate": 14.925273186852591,
+    "none": 75.83699430204662
+   },
+   "returns": {
+    "worst": -0.0006130717611857075,
+    "moderate": 8.414501310305316e-05,
+    "none": 0.00042755028999154717
+   },
+   "low": -0.0025728415630301375,
+   "checks": {
+    "amostra": true,
+    "retorno": false,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "move média": {
+   "wallets": 362,
+   "coins": 731,
+   "positions": 28094,
+   "return": 0.0008486439561762946,
+   "ci_wallets": [
+    -0.0003613866269910703,
+    0.0022993410701518907
+   ],
+   "ci_coins": [
+    -0.0004851192227093989,
+    0.0023080704864991406
+   ],
+   "advantage": 0.0012537819493385885,
+   "without_top5_wallets": -0.00018737308709108622,
+   "without_top5_coins": -0.00019138119396550836,
+   "ours_sol_month": {
+    "worst": 150.4519619427945,
+    "moderate": 275.77355593376956,
+    "none": 337.4991171532051
+   },
+   "returns": {
+    "worst": 0.0008486439561762946,
+    "moderate": 0.001555536787253225,
+    "none": 0.0019037078831567866
+   },
+   "low": -0.0004851192227093989,
+   "checks": {
+    "amostra": true,
+    "retorno": true,
+    "vantagem": true,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  },
+  "move alta": {
+   "wallets": 355,
+   "coins": 695,
+   "positions": 22372,
+   "return": -0.00015401368210480189,
+   "ci_wallets": [
+    -0.0016310296648351195,
+    0.0012564215386776313
+   ],
+   "ci_coins": [
+    -0.001877862373575547,
+    0.0012689432076258293
+   ],
+   "advantage": -0.00027161334046666975,
+   "without_top5_wallets": -0.0010349239326890064,
+   "without_top5_coins": -0.0010060487046240779,
+   "ours_sol_month": {
+    "worst": -22.61983725288327,
+    "moderate": 110.82410083165573,
+    "none": 176.5502195897122
+   },
+   "returns": {
+    "worst": -0.00015401368210480189,
+    "moderate": 0.0007545778355616364,
+    "none": 0.0012020930606809269
+   },
+   "low": -0.001877862373575547,
+   "checks": {
+    "amostra": true,
+    "retorno": false,
+    "vantagem": false,
+    "sem_5_carteiras": false,
+    "sem_5_moedas": false,
+    "tamanho": false,
+    "cobertura": true
+   },
+   "serves": false
+  }
+ }
+}
