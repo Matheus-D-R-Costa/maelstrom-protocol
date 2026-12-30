@@ -34,4 +34,4 @@ A estimativa usa hipóteses a favor da ideia:
 - **A conferência separada ficou parcial:** ela refez os juros dos primeiros 90 dias. As liquidações ficaram sem conferência.
 
 ## Leitura
-Mesmo que passasse, faltaria provar ganho acima do depósito direto, que é gratuito. Recomendo não gastar mais consultas e encerrar como não perseguida, mantendo o registro formal de INCONCLUSIVO. A decisão é do fundador.
+Mesmo que passasse, faltaria provar ganho acima do depósito direto, que é gratuito. **O fundador encerrou a frente em 2026-12-30,** com resultado INCONCLUSIVO e sem mais consultas.
