@@ -1,5 +1,14 @@
 # Maelstrom — histórico documental
 
+## Aero Slipstream reaberta (D-055, 2026-12-30)
+O fundador escreveu: "decidi reabrir explicitamente a medição da Aero Slipstream (como decisão nova minha, já que nenhum retorno foi calculado, então não há p-hacking)". Pediu uma leitura de dois caminhos antes do próximo plano, "sem fazer novas consultas ainda".
+
+Leitura só com dados salvos, sem calcular retorno:
+- **Donos:** conhecidos em 64 de 159 posições elegíveis, 45 ações e 19 criptos, numa amostra enviesada. O tipo de conta não foi salvo. Cinco carteiras aparecem em 3 a 5 dos 12 momentos.
+- **Vaults públicos:** a base da D-053 lista 62 vaults do Beefy em pools da Aero, com US$ 3,7 milhões. São 45 em pares voláteis, 20 deles de ações, com US$ 2,4 milhões. Nenhum outro gestor de liquidez foi identificado nela.
+- **Multa:** nos pools de ações, o gauge ainda declarava zero após até 115 blocos; em AERO/USDC, já pagava aos 12. O prazo muda por gauge, e o contrato tem leitura pública para isso.
+- **Preço do AERO:** no mesmo bloco, outros pools da rede ficaram de 1,0% abaixo a 0,6% acima do pool de referência.
+
 ## Aero Slipstream: plano do resultado real dos LPs (D-054, 2026-12-30)
 
 O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinco DEXs como encerradas (PancakeSwap V3, LFJ, nest CL, Uniswap V4 e Project X, sem gastar mais consultas)" e "escrever e publicar o plano do teste de retorno realizado dos LPs na Aero Slipstream (Base) — ainda sem coletar nenhum dado". Sugeriu a Etapa 0 de acesso sem KYC, a atenção ao fim de semana nas ações e a checagem de quem lucra, LP comum ou ALM. O agente propôs a comparação contra segurar os tokens e o corte de 1% por 30 dias, que aguardavam revisão. [Plano](plans/2026-12-30-aero-slipstream-lp-realizado.md).
