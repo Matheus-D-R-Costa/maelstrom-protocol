@@ -1,6 +1,6 @@
 # Liquity V2: porta de tamanho (D-051)
 
-**Status:** **aprovado pelo fundador** (2026-12-30). Regra, script e testes publicados antes de qualquer consulta à Ethereum. D-050, v5b, v6 e gravador intocados.
+**Status:** **executado, INCONCLUSIVO** por falta de dados; [relatório](../raw/processed/2026-12-30-liquity-porta-tamanho-report.md). Aprovado pelo fundador em 2026-12-30. Regra, script e testes publicados antes de qualquer consulta à Ethereum. D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** os fundos que absorvem liquidações (Stability Pools do BOLD) recebem dinheiro bastante para sustentar um cofre nosso?
 

@@ -1,0 +1,10 @@
+{
+ "first_half_interest": 364247.8077691995,
+ "first_half_without_liquidation": true,
+ "second_half_interest": 328640.9942302929,
+ "absorbed_debt": 17780201.31811732,
+ "month_average_estimate": 263649.81131755974,
+ "absorbed_debt_needed": 106142223.96001014,
+ "deposits_needed": 46344561.18535074,
+ "largest_weth_deposit_seen": 7746092.201379183
+}

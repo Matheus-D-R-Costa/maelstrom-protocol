@@ -1,11 +1,12 @@
 """Porta de tamanho da Liquity V2 (D-051). Só leitura pública da Ethereum, até 20 consultas.
 
-Uso: python3 -m tools.liquity.gate collect|report PASTA
+Uso: python3 -m tools.liquity.gate collect|report|bound PASTA
 Plano: maelstrom-docs/plans/2026-12-30-liquity-porta-tamanho.md
 """
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 import urllib.error
@@ -45,10 +46,10 @@ def http(root: Path, url: str, body: Row | None = None) -> Row:
         raise SystemExit("PAROU antes: " + (root / "BLOQUEIO.txt").read_text())
     with log.open("a") as f:
         f.write(f"{int(time.time())} {url.split('/')[2]} {body['method'] if body else 'getLogs'}\n")
-    time.sleep(1)
+    time.sleep(10)          # o nó público deixou de responder com 1 s entre consultas
     try:
         req = urllib.request.Request(url, json.dumps(body).encode() if body else None, {"Content-Type": "application/json", "User-Agent": "research-client/1"})
-        with urllib.request.urlopen(req, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=90) as r:
             return json.loads(r.read())
     except urllib.error.HTTPError as e:
         if e.code in (401, 403, 429):
@@ -114,17 +115,20 @@ def collect(root: Path) -> None:
     if raw["head"] is None:
         raw["head"] = int(rpc("eth_blockNumber", [])["result"], 16) - 100
         save()
-    while len(raw["points"]) < POINTS:             # da foto mais antiga para a mais nova
-        block = raw["head"] - STEP * (POINTS - 1 - len(raw["points"]))
-        r = rpc("eth_call", [{"to": "0x" + MULTI, "data": encode(plan())}, hex(block)])
-        if "result" not in r:
-            print("sem resposta histórica:", str(r.get("error"))[:200])
-            if raw["points"] or raw["node"] + 1 >= len(NODES):
-                raise SystemExit("PAROU: sem histórico gratuito")
-            raw["node"] += 1
-        else:
-            raw["points"].append(shape(block, decode(r["result"], len(plan()))))
-        save()
+
+    def photo(i: int) -> None:
+        block = raw["head"] - STEP * (POINTS - 1 - i)
+        while all(p["block"] != block for p in raw["points"]):
+            r = rpc("eth_call", [{"to": "0x" + MULTI, "data": encode(plan())}, hex(block)])
+            if "result" in r:
+                raw["points"] = sorted(raw["points"] + [shape(block, decode(r["result"], len(plan())))], key=lambda p: p["block"])
+            elif raw["points"] or raw["node"] + 1 >= len(NODES):
+                raise SystemExit(f"PAROU: sem histórico gratuito: {str(r.get('error'))[:200]}")
+            else:
+                raw["node"] += 1
+            save()
+    for i in range(POINTS - 1, -1, -2):            # limites dos meses primeiro, do fim para o começo; fotos do meio por último
+        photo(i)
     for name, (_, _, manager) in BRANCHES.items():
         if name not in raw["logs"]:
             r = http(root, LOGS.format(raw["points"][0]["block"] + 1, raw["head"], "0x" + manager, LIQUIDATION))
@@ -132,6 +136,8 @@ def collect(root: Path) -> None:
                 raise SystemExit(f"PAROU: registros incompletos em {name}: {str(r)[:200]}")
             raw["logs"][name] = r["result"]
             save()
+    for i in range(1, POINTS, 2):
+        photo(i)
 
 
 def gain(log: Row) -> tuple[int, float, float]:
@@ -176,14 +182,29 @@ def report(raw: Row) -> Row:
             "days": (pts[-1]["time"] - pts[0]["time"]) / 86400, "months": months}
 
 
+def bound(pts: list[Row]) -> Row:
+    """Diagnóstico escrito depois da coleta parcial; não muda o veredito. Fotos 0 a 6 e a final."""
+    a, b = pts[6], pts[7]
+    fall = {n: math.log(a[n]["P"] / b[n]["P"]) for n in BRANCHES}                 # dívida absorvida ≤ depósito máximo × fall
+    absorbed = sum(fall[n] * max(p[n]["deposits"] for p in pts) for n in BRANCHES)
+    first = sum((y[n]["B"] - x[n]["B"]) * max(x[n]["deposits"] / x[n]["P"], y[n]["deposits"] / y[n]["P"]) for x, y in zip(pts[:6], pts[1:7]) for n in BRANCHES)
+    rate = max(sum(p[n]["yearly"] for n in BRANCHES) / sum(p[n]["debt"] for n in BRANCHES) for p in pts)
+    second = SPLIT * rate * max(p["supply"] for p in pts) * (b["time"] - a["time"]) / YEAR
+    needed = (6 * GOAL - first - second) / .05                                    # multa de 5% paga ao pool
+    return {"first_half_interest": first, "first_half_without_liquidation": all(pts[0][n]["S"] == a[n]["S"] for n in BRANCHES), "second_half_interest": second,
+            "absorbed_debt": absorbed, "month_average_estimate": (first + second + .05 * absorbed) / 6, "absorbed_debt_needed": needed,
+            "deposits_needed": needed / sum(fall.values()), "largest_weth_deposit_seen": max(p["WETH"]["deposits"] for p in pts)}
+
+
 def main() -> None:
     mode, root = sys.argv[1], Path(sys.argv[2])
     root.mkdir(parents=True, exist_ok=True)
     if mode == "collect":
         collect(root)
         return
-    result = report(json.loads((root / "raw.json").read_text()))
-    (root / "report.json").write_text(json.dumps(result, indent=1) + "\n")
+    raw = json.loads((root / "raw.json").read_text())
+    result = report(raw) if mode == "report" else bound(raw["points"])
+    (root / f"{mode}.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))
 
 
