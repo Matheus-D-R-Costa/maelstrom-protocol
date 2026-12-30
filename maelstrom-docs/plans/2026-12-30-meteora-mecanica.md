@@ -22,7 +22,7 @@ Aprovada pelo fundador. Nada entra nela depois de ver resultado.
 |---|---|---|
 | 1 | Formato e situação na abertura | este plano: **PARAR** |
 | 2 | Proteção com short em perpétuo | [porta de tamanho](2026-12-30-meteora-short-porta-de-tamanho.md): **PARAR** |
-| 3 | Taxa dinâmica | plano próprio, se chegarmos lá |
+| 3 | Taxa dinâmica | [taxa recente do pool](2026-12-30-meteora-taxa-dinamica.md), aguardando revisão |
 | Prova | Janeiro | confirma **uma única** regra |
 
 Um PARAR encerra de vez a mecânica testada. Se a lista toda falhar, a Meteora é encerrada.
