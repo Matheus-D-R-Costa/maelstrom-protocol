@@ -1,6 +1,6 @@
 # Fornecer liquidez no HIP-3 Growth Mode: foto barata (D-050)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum dado novo foi coletado: só documentação oficial e os brutos de 23/12 já em disco. v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador** (2026-12-30), nos quatro pontos. Script e testes publicados antes de qualquer consulta. v5b, v6 e gravador intocados.
 
 **Pergunta:** quem deixa ordens no livro desses mercados ganha mais do que perde quando o preço anda logo depois da negociação?
 
@@ -114,3 +114,15 @@ Mercados sem Growth Mode, como o ouro; arbitragem entre criadores, já [encerrad
 2. **Makers fora dos 5 maiores** como nossa régua, medidos em 60 segundos.
 3. **Duas taxas na regra:** Faixa 0 para SEGUE, Faixa 3 para PARAR.
 4. **Dez blocos entre 02 e 06/01,** com o computador ligado nesses horários.
+
+## Regras do script, fixadas antes dos dados
+Código em `tools/hyperliquid/hip3_maker.py`, com 16 testes simulados.
+
+- **Pré-seleção:** o volume de 28 dias é pedido só para os 40 mercados com maior potencial no volume de um dia; deles saem os 20. Sem isso, o teto de 80 consultas não daria.
+- **Quem é o maker:** o lado oposto ao agressor, que o canal informa. Confiro com o topo do livro logo antes do negócio; se menos de 90% baterem, INCONCLUSIVO.
+- **5 maiores:** por volume como maker em cada mercado, refeitos em cada etapa.
+- **Escolha e medição usam a mesma taxa:** a lista da Faixa 0 e a da Faixa 3 podem ser diferentes.
+- **Bloco válido:** pelo menos 90% das 2 horas com conexão. O limite de 5% de perda vale para a soma dos blocos válidos.
+- **Queda de conexão:** negócio cujo preço futuro cai depois de uma queda fica sem margem, não é adivinhado.
+- **Gravação extra:** 5 minutos após cada bloco, para medir os últimos negócios.
+- **Mercado escolhido que não negociar na medição** vale zero.

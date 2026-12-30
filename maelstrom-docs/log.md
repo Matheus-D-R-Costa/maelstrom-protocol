@@ -6,6 +6,8 @@ O fundador aprovou "encerrar a ideia da Aero sem Etapa 3 (mantendo aberta a nota
 
 Autorizou escrever e publicar o [plano da foto do HIP-3 Growth Mode](plans/2026-12-30-hip3-growth-mode-foto.md), "incluindo checagem de taxas maker Tier 0, spread e volume — ainda sem coletar nenhum dado". Os brutos de 23/12 já em disco mostram que, nos dois maiores índices, meio spread no topo do livro é menor que a taxa de 0,30 bp de um maker novo.
 
+O fundador aprovou os quatro pontos e a execução, com conferência independente no final, e deixará o computador "ligado e sem suspender nesses horários". Script e testes foram publicados antes de qualquer consulta.
+
 ## Plano do gestor de alocação na Aero (D-049, 2026-12-30)
 
 Com a Meteora encerrada, o fundador e o agente discutiram quem paga um motor de retorno: quem erra o preço, quem transfere risco, quem paga por conveniência e quem subsidia. O fundador aceitou um motor "que vive de gerir renda de terceiros", com a condição de ser "100% código/contrato rodando 24/7, sem KYC, sem precisar mostrar a cara e sem trabalho manual recorrente". Aprovou a ordem "1º Ideia A (Etapas 0 a 2) → 2º foto barata do HIP-3 Growth Mode → 3º Spoke da Polymarket pós-21/01 (e C guardada na reserva)" e autorizou publicar o plano com "zero coleta de dados de mercado por enquanto". Pediu que um escrow imutável sem saque pelo operador não fosse motivo de PARAR e que a margem contra o votante médio fosse informativa.
