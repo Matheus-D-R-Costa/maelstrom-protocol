@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou na primeira verificação** e aguarda o fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** quem pôs liquidez em pares voláteis da Aero na Base e recebeu AERO terminou com mais dólares do que se tivesse só segurado os mesmos tokens?
 
@@ -138,3 +138,9 @@ Código em `tools/lp/aero_lp.py` (coleta) e `tools/lp/aero_math.py` (conta e reg
 - **Falha comum da rede:** até 3 tentativas, todas contadas. Bloqueio não tem segunda tentativa.
 - **Regra de ação tokenizada:** só passa lista de bloqueio. Lista de permissão, regra invertida ou união de listas reprova.
 - **Fim de semana:** só trechos sem depósito nem retirada, comparados com trechos de segunda a sexta das mesmas ações.
+
+## Andamento (2026-12-30)
+- **Etapa 0: passou.** As 38 ações com pool que paga AERO deixam qualquer endereço negociar. As três regras de transferência são a mesma lista de bloqueio, comum às 38. O confisco existe para quem entrar em outra lista. Foram 8 consultas. Resultado: [`stage0.json`](../raw/processed/2026-12-30-aero-slipstream-lp/stage0.json).
+- **Piloto: parou após 8 consultas.** O histórico está disponível, 6 de 6 blocos. O que falhou foi o relógio: o script supunha um bloco a cada 2 segundos, e a Base passou a um a cada 0,2 segundo. Pelas leituras, a mudança foi por volta de 05/11.
+- **Consequência:** o período tem perto de 23 milhões de blocos, não 2,6 milhões. Pela minha estimativa, o teto de 15 mil consultas não garante a amostra mínima.
+- **Nenhum resultado de LP foi visto.** A multa de saída, de 5 blocos, também passa a valer cerca de 1 segundo, e não 10.

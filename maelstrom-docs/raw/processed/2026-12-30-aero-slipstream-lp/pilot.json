@@ -1,0 +1,19 @@
+{
+ "refs": {
+  "0x4200000000000000000000000000000000000006": "0x4a7af46bc8abc00048c6c7920a1488daf568366c",
+  "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf": "0x42609aa1e58c5dd7e5a012dc74118fff975f0eac",
+  "0x3f5bf3edac59d650d8fdf9657a71f2f904a3a4ee": "0xd0acf293547457fb4fe9ee32ca93e89497626816"
+ },
+ "archive": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "fails": [
+  "estado antigo ou relógio dos blocos"
+ ],
+ "node_error": null
+}

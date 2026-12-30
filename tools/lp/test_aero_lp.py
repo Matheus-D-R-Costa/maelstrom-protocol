@@ -220,5 +220,101 @@ class Collect(unittest.TestCase):
             n.rpc("z", [])
 
 
+class Whole(unittest.TestCase):
+    """Coleta e relatório de ponta a ponta com uma rede falsa de preço constante."""
+
+    POOLS = {"0x" + "a1" * 20: ("0x" + "11" * 20, "VVV"), "0x" + "a2" * 20: ("0x" + "22" * 20, "NVDAc")}
+    REF = {t: "0x" + f"{k:02x}" * 20 for k, t in enumerate(a.REFS, 0xb1)}
+    OWNER = "0x" + "07".rjust(40, "0")
+
+    def answer(self, to, d, block):
+        sig = {a.digest(k)[:4]: k for k in ("pool()", "token0()", "token1()", "gauge()", "tickSpacing()", "isPool(address)", "decimals()", "symbol()", "slot0()", "positions(uint256)", "ownerOf(uint256)",
+                                            "earned(address,uint256[])", "deferredEmissions(address)", "getThreshold()", "entryPoint()")}[d[:4]]
+        arg = [a.num(d[4:], i) for i in range((len(d) - 4) // 32)]
+        gauge = {p: "0x" + p[2:4].replace("a", "c") * 20 for p in self.POOLS}
+        back = {g: p for p, g in gauge.items()}
+        dec = {a.USDC: 6, a.BTC: 8}
+        if sig == "pool()":
+            return pad(int(back[to], 16))
+        if sig in ("token0()", "token1()"):
+            return pad(int(self.POOLS[to][0] if sig == "token0()" else a.USDC, 16))
+        if sig == "gauge()":
+            return pad(int(gauge[to], 16))
+        if sig in ("tickSpacing()", "isPool(address)"):
+            return pad(1)
+        if sig == "decimals()":
+            return pad(dec.get(to, 18))
+        if sig == "symbol()":
+            text = {t: n for t, n in self.POOLS.values()}.get(to, "WETH").encode()
+            return pad(32, len(text)) + text.ljust(32, b"\0")
+        if sig == "slot0()":                                      # tudo vale US$ 1
+            for t, p in self.REF.items():
+                if p == to:
+                    raw = 10.0 ** (6 - dec.get(t, 18)) if t < a.USDC else 10.0 ** (dec.get(t, 18) - 6)
+                    return pad(int(raw ** .5 * 2 ** 96), *[0] * 5)
+            return pad(int(1e-6 * 2 ** 96), *[0] * 5)
+        if sig == "positions(uint256)":
+            return None if arg[0] % 2 else pad(0, 0, 0, 0, 1, self.low, self.high, self.liq, 0, 0, 0, 0)
+        if sig == "ownerOf(uint256)":
+            return pad(int(gauge[list(self.POOLS)[arg[0] // 2 % 2]], 16))
+        return {"earned(address,uint256[])": pad(3 * 10 ** 18), "deferredEmissions(address)": pad(10 ** 18)}.get(sig)
+
+    def http(self, url, body, label):
+        self.calls += 1
+        m, q = body["method"], body["params"]
+        if m == "eth_getLogs":
+            return Chain.http(self, url, body, label)
+        if m == "eth_getCode":
+            return {"result": "0x"}
+        if m == "eth_getTransactionReceipt":
+            return {"result": {"gasUsed": hex(10 ** 6), "effectiveGasPrice": hex(10 ** 10), "logs": []}}      # 0,01 ETH = US$ 0,01
+        d = bytes.fromhex(q[0]["data"][2:])[4:]
+        parts = []
+        for k in range(a.num(d, 1)):
+            at = 64 + a.num(d, 2 + k)
+            to, size = a.addr(d[at:]), a.num(d[at:], 3)
+            parts.append(self.answer(to, d[at + 128:at + 128 + size], int(q[1], 16)))
+        heads, tails, at = b"", b"", 32 * len(parts)
+        for r in parts:
+            body_ = pad(int(r is not None), 64, len(r or b"")) + (r or b"") + b"\0" * (-len(r or b"") % 32)
+            heads, tails, at = heads + pad(at), tails + body_, at + len(body_)
+        return {"result": "0x" + (pad(32, len(parts)) + heads + tails).hex()}
+
+    def test_collection_and_report(self):
+        self.calls, self.asked, self.low, self.high = 0, 0, -277320, -275320
+        lo = a.block_at(a.START)
+        unit = m.amounts(1, self.low, self.high, 1e-6)
+        self.liq = int(500e18 / unit[0])
+        a0, a1 = (int(x) for x in m.amounts(self.liq, self.low, self.high, 1e-6))
+        self.all, value = [], (a0 / 1e18 + a1 / 1e6)
+        for i in range(100, 160):                                 # pares ficam abertas; ímpares fecham em 10 dias e queimam o NFT
+            b, gauge = lo + i * 1000, "0x" + ("c1", "c2")[i // 2 % 2] * 20
+            self.all += [log("in", i, b, self.liq, a0, a1, self.low, self.high, index=1), log("stake", i, b, self.liq, index=2, address=gauge)]
+            if i % 2:
+                e = b + 10 * 43200
+                self.all += [log("claim", i, e, 5 * 10 ** 18, index=1, address=gauge), log("out", i, e, self.liq, a0, a1, index=2), log("collect", i, e, 7, a0, a1, index=3)]
+                self.all.append(log("claim", i, e, 10 ** 24, index=9, address="0x" + "ee" * 20))      # gauge falso não conta
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.http(*x)), mock.patch("builtins.print"), mock.patch.object(m, "DRAWS", 200):
+            n = a.Node(Path(d), "main")
+            n.seen["official"] = [self.POOLS["0x" + "a2" * 20][0]]
+            zero = {"pass": n.seen["official"], "stocks": {n.seen["official"][0]: {"policies": {s: (5, None) for s in a.SCOPES}}}}
+            n.keep("official", n.seen["official"])
+            a.main_run(n, zero, {"step": 10_000, "per_group": 50, "first_id": 100, "last_id": 160, "draw": 60, "refs": self.REF, "fails": []})
+            before = self.calls
+            out = a.report(Path(d))
+            self.assertEqual(self.calls, before)
+            rows = [json.loads(x) for x in (Path(d) / "rows.jsonl").read_text().splitlines()]
+        self.assertEqual([out["groups"][g]["positions"] for g in ("ações", "criptos")], [30, 30])
+        self.assertEqual([out["groups"][g]["failed"] for g in ("ações", "criptos")], [0, 0])
+        for r in rows:
+            odd = r["id"] % 2
+            self.assertAlmostEqual(r["vs_hold"], (5 * .997 - .02) if odd else (2 * .997 - .01), places=3)
+            self.assertAlmostEqual(r["usd_days"], value * (10 if odd else 30), delta=1)
+            self.assertEqual((r["days"], r["type"]), (10 if odd else 30, "carteira comum"))
+        w = out["weekend"]
+        self.assertGreater(w["fim de semana"]["pieces"], 20)
+        self.assertAlmostEqual(w["fim de semana"]["gain"], 0, places=6)      # acumulado constante, preço constante
+
+
 if __name__ == "__main__":
     unittest.main()
