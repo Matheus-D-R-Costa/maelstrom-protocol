@@ -49,4 +49,4 @@ As diferenças vêm de dias de *funding* incompletos, que o script trata como fa
 - A execução maker é hipótese e provavelmente otimista.
 
 ## Consequência
-Pelo plano, a reversão curta de 3 a 5 dias fica encerrada. Outras janelas não serão testadas nem o sinal invertido.
+Pelo plano, a reversão curta de 3 a 5 dias fica encerrada. Outras janelas não serão testadas nem o sinal invertido. O fundador aceitou o PARAR em 2026-12-30.

@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Reversão encerrada e plano dos primos da Meteora (D-053, 2026-12-30)
+
+O fundador respondeu "Aprovo aceitar o PARAR e encerrar a reversão curta, sem minerar mais esse dataset diário". Depois autorizou "escrever e publicar um plano curto e objetivo dessa Porta 0 de tamanho", ainda "sem coletar nenhum dado". Ele sugeriu um corte de US$ 1 milhão por mês; o agente propôs mantê-lo como piso e exigir US$ 3,4 milhões para seguir, porque na Meteora só 12% a 30% das taxas viraram lucro.
+
 ## Liquity encerrada e plano da reversão curta (D-052, 2026-12-30)
 
 O fundador aprovou "registrar a Liquity V2 como encerrada (com resultado INCONCLUSIVO), sem gastar mais nenhuma consulta". Em seguida propôs testar offline a reversão de 3 a 5 dias entre perps e autorizou publicar um plano "com no máximo 1 ou 2 regras clássicas simples, sem busca em grade e sem calcular nenhum retorno ainda". A conferência dos dados mostrou o Top 20 com 1,4% de *funding* faltante e o Top 30 com 26%, por isso o plano usa só o Top 20.
