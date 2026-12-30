@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
+
+Arquivado e versionado em `raw/processed/` o terceiro parecer independente recebido em 2026-12-30 ([restrições, vaults e Pump.fun](raw/processed/2026-12-30-maelstrom-restricoes-vaults-pumpfun.md)), indexado em [index.md](index.md). Material estritamente exploratório: não cria decisão `D-NNN` e não altera `D-050`, `D-053`, `v5b`, `v6` nem o gravador (D-040).
+
 ## Reversão encerrada e plano dos primos da Meteora (D-053, 2026-12-30)
 
 O fundador respondeu "Aprovo aceitar o PARAR e encerrar a reversão curta, sem minerar mais esse dataset diário". Depois autorizou "escrever e publicar um plano curto e objetivo dessa Porta 0 de tamanho", ainda "sem coletar nenhum dado". Ele sugeriu um corte de US$ 1 milhão por mês; o agente propôs mantê-lo como piso e exigir US$ 3,4 milhões para seguir, porque na Meteora só 12% a 30% das taxas viraram lucro.
