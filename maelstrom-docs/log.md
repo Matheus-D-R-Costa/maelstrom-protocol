@@ -6,7 +6,7 @@ O fundador aprovou "encerrar a ideia da Aero sem Etapa 3 (mantendo aberta a nota
 
 Autorizou escrever e publicar o [plano da foto do HIP-3 Growth Mode](plans/2026-12-30-hip3-growth-mode-foto.md), "incluindo checagem de taxas maker Tier 0, spread e volume — ainda sem coletar nenhum dado". Os brutos de 23/12 já em disco mostram que, nos dois maiores índices, meio spread no topo do livro é menor que a taxa de 0,30 bp de um maker novo.
 
-O fundador aprovou os quatro pontos e a execução, com conferência independente no final, e deixará o computador "ligado e sem suspender nesses horários". Script e testes foram publicados antes de qualquer consulta.
+O fundador aprovou os quatro pontos e a execução, com conferência independente no final, e deixará o computador "ligado e sem suspender nesses horários". Script e testes foram publicados antes de qualquer consulta. A Parte 1 deu SEGUE com 71 consultas: US$ 129 mil por mês na conta generosa da regra, contra US$ 20 mil exigidos.
 
 ## Plano do gestor de alocação na Aero (D-049, 2026-12-30)
 

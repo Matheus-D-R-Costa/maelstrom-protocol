@@ -126,3 +126,13 @@ Código em `tools/hyperliquid/hip3_maker.py`, com 16 testes simulados.
 - **Queda de conexão:** negócio cujo preço futuro cai depois de uma queda fica sem margem, não é adivinhado.
 - **Gravação extra:** 5 minutos após cada bloco, para medir os últimos negócios.
 - **Mercado escolhido que não negociar na medição** vale zero.
+
+## Resultado da Parte 1: SEGUE
+**2026-12-30, 13:27 de Brasília.** 71 das 80 consultas, sem bloqueio, IP diferente do da OCI.
+
+- **Conta da regra:** US$ 129 mil por mês com 5% do volume e nenhuma perda por movimento de preço. Precisava de US$ 20 mil.
+- **Com o spread do topo do livro,** mais realista e só informativa: **US$ 24 mil**.
+- **Parte da folga vem de mercados minúsculos,** com menos de US$ 1,5 milhão por dia e spread enorme: 7 dos 20.
+- **Taxa confirmada:** 0,30 bp na Faixa 0 nos 20 mercados. São 206 mercados em Growth Mode, com US$ 2,0 bilhões no dia.
+
+Dados: [`snapshot.json`](../raw/processed/2026-12-30-hip3-maker/snapshot.json). A Parte 2 grava os dez blocos de 02 a 06/01.
