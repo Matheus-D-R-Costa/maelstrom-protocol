@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Plano do gestor de alocação na Aero (D-049, 2026-12-30)
+
+Com a Meteora encerrada, o fundador e o agente discutiram quem paga um motor de retorno: quem erra o preço, quem transfere risco, quem paga por conveniência e quem subsidia. O fundador aceitou um motor "que vive de gerir renda de terceiros", com a condição de ser "100% código/contrato rodando 24/7, sem KYC, sem precisar mostrar a cara e sem trabalho manual recorrente". Aprovou a ordem "1º Ideia A (Etapas 0 a 2) → 2º foto barata do HIP-3 Growth Mode → 3º Spoke da Polymarket pós-21/01 (e C guardada na reserva)" e autorizou publicar o plano com "zero coleta de dados de mercado por enquanto". Pediu que um escrow imutável sem saque pelo operador não fosse motivo de PARAR e que a margem contra o votante médio fosse informativa.
+
+Ao ler as fontes para o desenho, o agente descobriu que a premissa estava velha: a Aerodrome virou Aero em 21/10/2026, a votação semanal deu lugar à alocação contínua, e o Autopilot oficial já paga em USDC. Há concorrentes, um deles com o mesmo produto e a mesma taxa de 10%. O [plano](plans/2026-12-30-aero-gestor-de-alocacao.md) foi refeito sobre o sistema atual, com expectativa menor.
+
 ## Plano da taxa dinâmica na Meteora (D-048, 2026-12-30)
 
 O fundador concordou "100% em aceitar o PARAR e encerrar o item 2 sem reabrir pela soma dos grupos" e aprovou "seguir para o último item da lista fechada: taxa dinâmica, começando primeiro só por verificar o que os dados já em disco permitem testar (sem coleta, sem calcular retornos ainda e mantendo dezembro, janeiro, v5b, v6 e o gravador intocados)". Reafirmou: "se esse último item também falhar, encerramos a Meteora com tranquilidade".
