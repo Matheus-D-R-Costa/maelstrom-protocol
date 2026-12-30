@@ -1,5 +1,11 @@
 # Maelstrom — histórico documental
 
+## Aero encerrada e plano da foto do HIP-3 (D-050, 2026-12-30)
+
+O fundador aprovou "encerrar a ideia da Aero sem Etapa 3 (mantendo aberta a nota de reabertura só se o Autopilot passar a cobrar taxa relevante ou surgir muito histórico novo)". Informou duas conferências próprias nos dados em disco: 98,1% da renda são taxas de negociação, o que o agente refez e confirmou (98,05%); e votos atuais com janelas de 6 a 48 horas ficam entre −14,6% e +0,6%, número que o agente não refez.
+
+Autorizou escrever e publicar o [plano da foto do HIP-3 Growth Mode](plans/2026-12-30-hip3-growth-mode-foto.md), "incluindo checagem de taxas maker Tier 0, spread e volume — ainda sem coletar nenhum dado". Os brutos de 23/12 já em disco mostram que, nos dois maiores índices, meio spread no topo do livro é menor que a taxa de 0,30 bp de um maker novo.
+
 ## Plano do gestor de alocação na Aero (D-049, 2026-12-30)
 
 Com a Meteora encerrada, o fundador e o agente discutiram quem paga um motor de retorno: quem erra o preço, quem transfere risco, quem paga por conveniência e quem subsidia. O fundador aceitou um motor "que vive de gerir renda de terceiros", com a condição de ser "100% código/contrato rodando 24/7, sem KYC, sem precisar mostrar a cara e sem trabalho manual recorrente". Aprovou a ordem "1º Ideia A (Etapas 0 a 2) → 2º foto barata do HIP-3 Growth Mode → 3º Spoke da Polymarket pós-21/01 (e C guardada na reserva)" e autorizou publicar o plano com "zero coleta de dados de mercado por enquanto". Pediu que um escrow imutável sem saque pelo operador não fosse motivo de PARAR e que a margem contra o votante médio fosse informativa.
