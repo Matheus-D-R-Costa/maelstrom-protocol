@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou na primeira verificação** e aguarda o fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
+**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou na primeira verificação** e foi refeito com autorização do fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
 
 **Pergunta:** quem pôs liquidez em pares voláteis da Aero na Base e recebeu AERO terminou com mais dólares do que se tivesse só segurado os mesmos tokens?
 
@@ -144,3 +144,11 @@ Código em `tools/lp/aero_lp.py` (coleta) e `tools/lp/aero_math.py` (conta e reg
 - **Piloto: parou após 8 consultas.** O histórico está disponível, 6 de 6 blocos. O que falhou foi o relógio: o script supunha um bloco a cada 2 segundos, e a Base passou a um a cada 0,2 segundo. Pelas leituras, a mudança foi por volta de 05/11.
 - **Consequência:** o período tem perto de 23 milhões de blocos, não 2,6 milhões. Pela minha estimativa, o teto de 15 mil consultas não garante a amostra mínima.
 - **Nenhum resultado de LP foi visto.** A multa de saída, de 5 blocos, também passa a valer cerca de 1 segundo, e não 10.
+
+### Correção aprovada pelo fundador, antes de novos dados
+- **Relógio:** lido da própria rede e conferido em 8 blocos, com erro máximo de 2 segundos. Todos os prazos passam a ser contados em tempo, não em blocos.
+- **Teto total: 25 mil consultas.** O piloto continua com até 400, contando as 8 já usadas.
+- **Alvo: 450 posições por grupo,** em vez de 600. O mínimo de 300 não muda.
+- **Trechos maiores:** o piloto testa buscas de até 100 mil blocos. Recusa por tamanho é erro comum, não bloqueio.
+- **Ritmo:** mantido em 1 consulta por segundo, por prioridade de não tomar 429.
+- **Busca cortada:** entradas e saídas do gauge só são lidas na abertura. Depois dela, só serviam ao diagnóstico de fim de semana.

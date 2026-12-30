@@ -6,7 +6,7 @@ O fundador respondeu "Aprovo 100% sua recomendação": registrar "as outras cinc
 
 O fundador respondeu "Aprovo integralmente as duas escolhas" e autorizou a Etapa 0, o piloto e, "somente se ambos passarem", a coleta completa. Script e testes foram publicados antes da primeira consulta.
 
-**A Etapa 0 passou** (38 de 38 ações abertas a qualquer endereço). **O piloto parou na primeira verificação:** o script supunha blocos de 2 segundos, e a Base passou a 0,2 segundo no começo de novembro. Nenhum resultado foi visto; o próximo passo depende do fundador.
+**A Etapa 0 passou** (38 de 38 ações abertas a qualquer endereço). **O piloto parou na primeira verificação:** o script supunha blocos de 2 segundos, e a Base passou a 0,2 segundo no começo de novembro. Nenhum resultado foi visto. O fundador autorizou corrigir o relógio, refazer o piloto nas mesmas 400 consultas e subir o teto total para 25 mil, sem mudar a regra de decisão.
 
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 

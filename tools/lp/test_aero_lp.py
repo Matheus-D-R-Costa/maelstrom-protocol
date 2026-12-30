@@ -156,12 +156,30 @@ class Collect(unittest.TestCase):
             logs.append(log("in", i, b, 5, 1, 1, -10, 10))
             logs.append(log("in", i, b + 5, 5, 1, 1, -10, 10))
             if i % 4 == 0:
-                logs.append(log("stake", i, b + (1801 if i % 8 == 0 else 1800), 5, address="0xg"))
+                logs.append(log("stake", i, b + (1802 if i % 8 == 0 else 1799), 5, address="0xg"))
         n = Chain(self.root, logs)
         birth, stake = a.openings(n, ids[::-1] + [5001], 10_000)
         self.assertEqual({i: e["block"] for i, e in birth.items()}, {i: lo + i * 300 for i in ids})
         self.assertEqual(set(stake), {i for i in ids if i % 8 == 4})
         self.assertLess(n.asked, 330)
+
+    def test_clock_finds_the_change_of_pace(self):
+        turn = (53556127, 1793901601)
+        real = lambda b: 1686789347 + 2 * b if b <= turn[0] else turn[1] + (b - turn[0]) // 5
+        with mock.patch.object(a, "CLOCK", list(a.CLOCK)), mock.patch.object(a, "stamp", lambda n, b: real(b)):
+            self.assertLessEqual(max(map(abs, a.set_clock(None))), 1)
+            self.assertEqual(a.CLOCK[2], turn)
+            self.assertLessEqual(abs(real(a.block_at(a.STOP)) - a.STOP), 1)
+            self.assertAlmostEqual(a.when(a.later(turn[0] - 900, 3600)) - a.when(turn[0] - 900), 3600, delta=1)
+            self.assertEqual(a.later(turn[0] - 900, 3600), turn[0] + 9000)
+
+    def test_refused_range_is_split(self):
+        n = Chain(self.root, [log("in", 3, b, 5) for b in (1, 4000, 9999)])
+        answer = n.http
+        n.http = lambda u, q, l: answer(u, q, l) if int(q["params"][0]["toBlock"], 16) - int(q["params"][0]["fromBlock"], 16) < 3000 else {"error": {"code": -32000, "message": "too big"}}
+        self.assertEqual([x["block"] for x in n.logs(0, 9999, [a.SIG["in"]])], [1, 4000, 9999])
+        n.http = lambda *x: {"error": {"code": -32000, "message": "no"}}
+        self.assertIsNone(n.logs(0, 9999, [a.SIG["out"]]))
 
     def test_events(self):
         n = Chain(self.root, [log("in", 3, 1, 5, 6, 7, -20, 40), log("out", 3, 2, 5, 6, 7), log("collect", 3, 3, 9, 6, 7), log("claim", 3, 4, 2 * 10 ** 18, address="0xG", owner=8), log("stake", 3, 1, 5, address="0xG", owner=8, caller=9), log("in", 4, 1, 5, 6, 7, 0, 0)])
@@ -185,8 +203,8 @@ class Collect(unittest.TestCase):
     def test_plan(self):
         p = a.plan(self.trial(), 300)
         self.assertEqual(p["fails"], [])
-        self.assertLessEqual(p["fixed_calls"] + p["calls_each"] * 2 * p["per_group"], 14_700)
-        for bad, why in (({"found": 40}, "sorteio"), ({"liquidity_ok": 19}, "liquidez"), ({"claims_ok": 9}, "AERO"), ({"price_gap": [.02]}, "preço"), ({"txs_each": 90}, "projeção"), ({"last_id": 500}, "projeção"), ({"step": 500}, "projeção")):
+        self.assertLessEqual(p["fixed_calls"] + p["calls_each"] * 2 * p["per_group"], 24_700)
+        for bad, why in (({"found": 40}, "sorteio"), ({"liquidity_ok": 19}, "liquidez"), ({"claims_ok": 9}, "AERO"), ({"price_gap": [.02]}, "preço"), ({"txs_each": 90}, "projeção"), ({"last_id": 500}, "projeção"), ({"step": 200}, "projeção")):
             self.assertIn(why, a.plan(self.trial(**bad), 300)["fails"], bad)
 
     def test_owner_and_fee(self):

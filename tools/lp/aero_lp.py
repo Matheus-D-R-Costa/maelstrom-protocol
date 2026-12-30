@@ -24,10 +24,11 @@ from tools.lp import aero_math as am
 from tools.lp.gate import volatile
 
 NODE, STOCKS, COINS = "https://mainnet.base.org", "https://api.coinbase.com/v1/tokenized-stocks?page_size=500", "https://coins.llama.fi/prices/historical"
-CAPS, TOTAL = {"stage0": 40, "pilot": 400, "main": 15000}, 15000
-GENESIS, SPB, DAY = 1686789347, 2, 86400                     # a Base produz um bloco a cada 2 s; o piloto confere
+CAPS, TOTAL, SIZE = {"stage0": 40, "pilot": 400, "main": 25000}, 25000, 450
+DAY, HOUR, MONTH = 86400, 3600, 30 * 86400
+CLOCK = [(0, 1686789347), (53178127, 1793145601)]            # (bloco, horário): 2 s por bloco até novembro; o piloto acrescenta a mudança
 START, STOP = 1793145600, 1795910400                         # 28/10 e 29/11/2026 00:00 UTC (28/11 incluído)
-HORIZON, STAKE = 30 * DAY // SPB, 3600 // SPB
+STEPS = (100_000, 50_000, 20_000, 10_000, 5_000, 2_000)
 SEED, MIN_USD = 20261230, 100
 NPM, FACTORY = "0x4857db576ee0e45f10525ec59527bfd10beec60b", "0x9cb220581b91b0c83223012fe69688b92ad07a76"
 REGISTRY, ZERO = "0x8453000000000000000000000000000000000002", "0x" + "0" * 40
@@ -134,6 +135,10 @@ class Node:
 
     def logs(self, first: int, last: int, topics: list[Any], address: str | None = None) -> list[Row] | None:
         got = self.rpc("eth_getLogs", [{"fromBlock": hex(first), "toBlock": hex(last), "topics": topics} | ({"address": address} if address else {})])
+        if got is None and last - first >= 1000 and self.error != "sem resposta":      # trecho recusado: tenta as metades
+            half = (first + last) // 2
+            parts = [self.logs(first, half, topics, address), self.logs(half + 1, last, topics, address)]
+            return None if None in parts else parts[0] + parts[1]
         return None if got is None else [{"block": int(x["blockNumber"], 16), "index": int(x["logIndex"], 16), "tx": x["transactionHash"], "address": x["address"].lower(),
                                           "kind": KIND.get(x["topics"][0]), "topics": x["topics"], "data": bytes.fromhex(x["data"][2:])} for x in got]
 
@@ -146,12 +151,45 @@ def signed(b: bytes, i: int) -> int:
     return int.from_bytes(b[32 * i:32 * i + 32], "big", signed=True)
 
 
-def block_at(ts: int) -> int:
-    return (ts - GENESIS) // SPB
+def between(x: float, i: int) -> float:
+    """Interpola no relógio lido da rede; fora dele, segue o ritmo do trecho mais próximo."""
+    k = min(max(bisect.bisect_right([c[i] for c in CLOCK], x), 1), len(CLOCK) - 1)
+    (a, b), (c, d) = CLOCK[k - 1], CLOCK[k]
+    return b + (x - a) * (d - b) / (c - a) if i == 0 else a + (x - b) * (c - a) / (d - b)
+
+
+def block_at(ts: float) -> int:
+    return int(between(ts, 1) + 1e-6)
 
 
 def when(block: int) -> float:
-    return GENESIS + SPB * block
+    return between(block, 0)
+
+
+def later(block: int, seconds: float) -> int:
+    return block_at(when(block) + seconds)
+
+
+def stamp(n: Node, block: int) -> int:
+    got = n.many([(MULTICALL, "getCurrentBlockTimestamp()", ())], block)[0]
+    if not got:
+        raise Stop("PAROU: horário de um bloco não foi lido")
+    return num(got, 0)
+
+
+def set_clock(n: Node) -> list[int]:
+    """Acha a mudança de ritmo entre o começo e o fim do período e devolve os erros, em segundos, em 8 blocos de teste."""
+    first = CLOCK[-1][0]
+    a, b = (first, stamp(n, first)), (55856525, 0)
+    b = (b[0], stamp(n, b[0]))
+    pace = [stamp(n, x + 5000) - stamp(n, x) for x in (a[0], b[0] - 5000)]
+    fast, slow = pace[1] / 5000, pace[0] / 5000
+    cut = round((b[1] - a[1] - fast * (b[0] - a[0])) / (slow - fast)) if slow != fast else 0
+    turn = (a[0] + cut, a[1] + slow * cut)
+    end = int(turn[0] + (STOP + MONTH - turn[1]) / fast)
+    CLOCK[:] = [CLOCK[0], a, turn, (end, turn[1] + fast * (end - turn[0]))]
+    tests = [turn[0] - 1000, turn[0] + 1000, *(int(turn[0] + (end - turn[0]) * k / 6) for k in range(1, 7))]
+    return [round(stamp(n, x) - when(x), 1) for x in tests]
 
 
 # --- Etapa 0 ---
@@ -375,76 +413,81 @@ def matches(receipt: Row) -> bool:
     return bool(claims) and all((to, v) in sent for (_, to), v in claims.items())
 
 
+def probe(n: Node, first: int, last: int, k: int, ids: list[int]) -> bool:
+    """O nó aceita este tamanho de trecho, sem dividir?"""
+    sigs, at, where = FILTERS[k]
+    return n.rpc("eth_getLogs", [{"fromBlock": hex(first), "toBlock": hex(last), "topics": [sigs, *[None] * (at - 1), [topic(i) for i in ids]]} | ({"address": where} if where else {})]) is not None
+
+
 def pilot(n: Node, zero: Row) -> Row:
-    lo, hi = block_at(START), block_at(STOP)
-    clock = [lo + (hi + HORIZON - lo) * k // 5 - (1 if k == 5 else 0) for k in range(6)]
-    clock[-1] = min(clock[-1], block_at(int(time.time()) - 3600))
+    drift = set_clock(n)
+    out: Row = {"clock": CLOCK, "drift_seconds": drift}
+    if max(map(abs, drift)) > 2:
+        return out | {"fails": ["relógio dos blocos"]}
+    lo, hi, end = block_at(START), block_at(STOP), block_at(STOP + MONTH)
+    dates = [block_at(START + (STOP + MONTH - 60 - START) * k / 5) for k in range(6)]
     refs = references(n, lo)
-    times = [n.many([(MULTICALL, "getCurrentBlockTimestamp()", ()), *[(p, "slot0()", ()) for p in refs.values()]], b) for b in clock]
-    archive = [all(r) and num(r[0], 0) == when(b) for r, b in zip(times, clock)]
-    out: Row = {"refs": refs, "archive": archive}
+    archive = [all(n.many([(p, "slot0()", ()) for p in refs.values()], b)) for b in dates]
+    out |= {"refs": refs, "archive": archive}
     if len(refs) < 3 or not all(archive):
-        return out | {"fails": ["estado antigo ou relógio dos blocos"], "node_error": getattr(n, "error", None)}
-    step = next((s for s in (10_000, 5_000, 2_000, 1_000, 500) if n.logs(lo, lo + s - 1, [SIG["in"], topic(1)], NPM) is not None), 0)
-    out["step"] = step
-    if not step:
-        return out | {"fails": ["busca de eventos"], "node_error": n.error}
+        return out | {"fails": ["estado antigo"], "node_error": getattr(n, "error", None)}
     a, b = first_id(n, lo)[0], first_id(n, hi)[0]
     rng, windows, found, drawn = random.Random(SEED + 1), [], 0, 0
-    span = 500
-    for w in [lo] + sorted(rng.sample(range(lo + DAY // SPB, hi - span), 7)):
-        got = minted(n, w, w + min(step, 1800 if w == lo else span) - 1) or []
+    for w in [lo] + sorted(rng.sample(range(later(lo, DAY), hi - 3000), 7)):
+        got = minted(n, w, w + 1799 if w == lo else later(w, 600)) or []
         ids = {i for i, _ in got}
         if ids:
             pick = rng.sample(range(min(ids), max(ids) + 1), min(6, max(ids) - min(ids) + 1))
             drawn, found = drawn + len(pick), found + sum(i in ids for i in pick)
         windows.append(sorted(got))
-    out |= {"first_id": a, "last_id": b, "drawn": drawn, "found": found}
-    # segue as posições da primeira janela por 7 dias, e a parcela com AERO de todas as janelas
+    many = sorted(rng.sample(range(a, b), min(800, b - a)))
+    step = next((s for s in STEPS if probe(n, lo, lo + s - 1, 0, many) and probe(n, end - s, end - 1, 1, many)), 0)
+    out |= {"first_id": a, "last_id": b, "drawn": drawn, "found": found, "step": step}
+    if not step:
+        return out | {"fails": ["busca de eventos"], "node_error": n.error}
     stakes, birth = [], {i: bl for w in windows for i, bl in w}
     for w in windows:
         if w:
-            a0, a1 = w[0][1], w[-1][1] + STAKE
-            stakes += [e for k in range(a0, a1 + 1, step) for e in follow(n, [i for i, _ in w][:1000], k, min(k + step - 1, a1), (2,)) or []]
-    staked = {e["id"]: e for e in stakes if e["kind"] == "stake" and e["block"] <= birth[e["id"]] + STAKE}
+            stakes += follow(n, [i for i, _ in w][:1000], w[0][1], later(w[-1][1], HOUR), (2,)) or []
+    staked = {e["id"]: e for e in sorted(stakes, key=lambda e: -e["block"]) if e["kind"] == "stake" and e["block"] <= later(birth[e["id"]], HOUR)}
     pools, tokens = describe(n, sorted({e["gauge"] for e in staked.values()}), hi)
     by_gauge = {p["gauge"]: p for p in pools.values()}
-    stocks = official(n)
-    passed = cleared(n, zero, tokens)
+    stocks, passed = official(n), cleared(n, zero, tokens)
     kind = {i: group(by_gauge[e["gauge"]], tokens, stocks, passed) for i, e in staked.items() if e["gauge"] in by_gauge}
     share = {g: sum(k == g for k in kind.values()) / max(1, len(birth)) for g in ("ações", "criptos")}
-    ids = [i for i, _ in windows[0] if kind.get(i)][:200] or [i for i, _ in windows[0]][:200]
-    end = lo + 7 * DAY // SPB
-    trail: list[Row] = []
-    for k in range(lo, end, step):
-        trail += follow(n, ids, k, min(k + step, end) - 1) or []
-    net = {i: sum((e["kind"] == "in") * e["liquidity"] - (e["kind"] == "out") * e["liquidity"] for e in trail if e["id"] == i and e["kind"] in ("in", "out")) for i in ids}
-    check = ids[:20]
-    held = n.many([(NPM, "positions(uint256)", (i,)) for i in check], end - 1)
-    out["liquidity_ok"] = sum((num(b, 7) if b else 0) == net[i] for i, b in zip(check, held))
+    ids = [i for i, _ in windows[0] if kind.get(i)][:200]
+    week, trail = later(lo, 7 * DAY), []
+    for k in range(lo, week, step):
+        trail += follow(n, ids, k, min(k + step, week) - 1, (0, 1)) or []
+    net = {i: sum(((e["kind"] == "in") - (e["kind"] == "out")) * e["liquidity"] for e in trail if e["id"] == i and e["kind"] in ("in", "out")) for i in ids}
+    held = n.many([(NPM, "positions(uint256)", (i,)) for i in ids[:20]], week - 1)
+    out["liquidity_ok"] = sum((num(b, 7) if b else 0) == net[i] for i, b in zip(ids[:20], held))
     claims = list(dict.fromkeys(e["tx"] for e in trail if e["kind"] == "aero"))[:10]
-    out["claims"] = len(claims)
     out["claims_ok"] = sum(matches(r) for r in (n.rpc("eth_getTransactionReceipt", [t]) for t in claims) if r)
     px, near = Prices(n, refs, pools, tokens), []
-    for b in clock[:5]:
+    for b in dates[:5]:
         px.load(b, [])
-        got = n.http(f"{COINS}/{int(when(b))}/base:{AERO},base:{WETH}", None, "preço") or {}
-        near += [abs(px.ref(b, t) / got["coins"][f"base:{t}"]["price"] - 1) if f"base:{t}" in got.get("coins", {}) else 9 for t in (AERO, WETH)]
+        got = (n.http(f"{COINS}/{int(when(b))}/base:{AERO},base:{WETH}", None, "preço") or {}).get("coins", {})
+        near += [abs(px.ref(b, t) / got[f"base:{t}"]["price"] - 1) if f"base:{t}" in got else 9 for t in (AERO, WETH)]
     out["price_gap"] = [round(x, 5) for x in near]
-    early = [e for e in trail if e["block"] < lo + 2 * DAY // SPB]
-    per = lambda key: (len({(e["id"], e[key]) for e in trail}) + (len({(e["id"], e[key]) for e in trail}) - len({(e["id"], e[key]) for e in early})) * 23 / 5) / max(1, len(ids))
-    out |= {"windows_minted": len(birth), "staked": len(staked), "share": share, "followed": len(ids), "blocks_each": per("block"), "txs_each": per("tx")}
+    early = later(lo, 2 * DAY)
+
+    def each(key: str) -> float:                              # 7 dias vistos, mais 23 no ritmo dos dias 3 a 7
+        every, start = {(e["id"], e[key]) for e in trail}, {(e["id"], e[key]) for e in trail if e["block"] < early}
+        return (len(every) + (len(every) - len(start)) * 23 / 5) / max(1, len(ids))
+
+    out |= {"windows_minted": len(birth), "staked": len(staked), "share": share, "followed": len(ids), "blocks_each": each("block"), "txs_each": each("tx")}
     return out | plan(out, n.total)
 
 
 def plan(p: Row, used: int) -> Row:
     """Quantas posições cabem no teto, e as reprovações do piloto."""
-    lo, hi = block_at(START), block_at(STOP)
-    fixed = 2 * -(-(hi - lo + STAKE) // p["step"]) + 3 * -(-(hi - lo + HORIZON) // p["step"]) + 900
+    lo = block_at(START)
+    fixed = 2 * -(-(block_at(STOP + HOUR) - lo) // p["step"]) + 2 * -(-(block_at(STOP + MONTH) - lo) // p["step"]) + 900
     room = TOTAL - used - fixed
     each = 4 + p["blocks_each"] + p["txs_each"]             # mais fim do prazo, saldo final e dono
     groups = [g for g, s in p["share"].items() if s > 0]
-    size = min(600, int(room * .9 / each / max(1, len(groups)))) if groups else 0
+    size = min(SIZE, int(room * .9 / each / max(1, len(groups)))) if groups else 0
     ids = p["last_id"] - p["first_id"]
     draw = {g: size * 3 / p["share"][g] for g in groups}
     fails = [w for w, bad in {"sorteio": p["drawn"] < 40 or p["found"] < .95 * p["drawn"], "liquidez": p["liquidity_ok"] < 20, "AERO": p["claims_ok"] < 10,
@@ -456,8 +499,9 @@ def plan(p: Row, used: int) -> Row:
 def openings(n: Node, ids: list[int], step: int) -> tuple[dict[int, Row], dict[int, Row]]:
     """Criação e primeira entrada no gauge. Os números crescem com o tempo, então cada trecho só procura os próximos."""
     order, birth, stake, done = sorted(ids), {}, {}, 0
-    for k in range(block_at(START), block_at(STOP) + STAKE, step):
-        last = min(k + step, block_at(STOP) + STAKE) - 1
+    finish_at = block_at(STOP + HOUR)
+    for k in range(block_at(START), finish_at, step):
+        last = min(k + step, finish_at) - 1
         while done < len(order):
             part = order[done:done + 800]
             got = follow(n, part, k, last, (0,))
@@ -470,13 +514,13 @@ def openings(n: Node, ids: list[int], step: int) -> tuple[dict[int, Row], dict[i
             full, done = new >= done + 800, max(done, new)
             if not full:
                 break
-        near = [i for i in order[max(0, done - 3000):done] if birth.get(i, {"block": 0})["block"] >= k - STAKE]
+        near = [i for i in order[max(0, done - 3000):done] if birth.get(i, {"block": 0})["block"] >= later(k, -HOUR)]
         for j in range(0, len(near), 800):
             got = follow(n, near[j:j + 800], k, last, (2,))
             if got is None:
                 raise Stop("PAROU: trecho de gauge sem resposta")
             for e in sorted(got, key=lambda e: (e["block"], e["index"])):
-                if e["kind"] == "stake" and e["block"] <= birth[e["id"]]["block"] + STAKE:
+                if e["kind"] == "stake" and e["block"] <= later(birth[e["id"]]["block"], HOUR):
                     stake.setdefault(e["id"], e)
     return birth, stake
 
@@ -529,23 +573,24 @@ def main_run(n: Node, zero: Row, trial: Row) -> None:
             continue
         count[g] += 1
         chosen[i] = {"id": i, "group": g, "pool": pool, "gauge": stake[i]["gauge"], "owner": stake[i]["owner"], "by_other": stake[i]["caller"] != stake[i]["owner"],
-                     "low": b["low"], "high": b["high"], "birth": b["block"], "usd": v, "events": []}
+                     "low": b["low"], "high": b["high"], "birth": b["block"], "end": later(b["block"], MONTH), "usd": v, "events": []}
     print(json.dumps({"sorteadas": len(order), "criadas": len(birth), "no gauge": len(stake), "escolhidas": count, "pequenas": small, "sem preço": blind}, ensure_ascii=False), flush=True)
-    for k in range(lo, hi + HORIZON, step):
-        last = min(k + step, hi + HORIZON) - 1
-        live = [i for i, p in chosen.items() if p["birth"] <= last and p["birth"] + HORIZON >= k]
+    stop = block_at(STOP + MONTH) + 1
+    for k in range(lo, stop, step):
+        last = min(k + step, stop) - 1
+        live = [i for i, p in chosen.items() if p["birth"] <= last and p["end"] >= k]
         for j in range(0, len(live), 1000):
-            got = follow(n, live[j:j + 1000], k, last)
+            got = follow(n, live[j:j + 1000], k, last, (0, 1))
             if got is None:
                 raise Stop("PAROU: trecho de acompanhamento sem resposta")
             for e in got:
-                if e["block"] <= chosen[e["id"]]["birth"] + HORIZON and e.get("gauge", chosen[e["id"]]["gauge"]) == chosen[e["id"]]["gauge"]:
+                if e["block"] <= chosen[e["id"]]["end"] and e.get("gauge", chosen[e["id"]]["gauge"]) == chosen[e["id"]]["gauge"]:
                     chosen[e["id"]]["events"].append(e)
     (n.root / "positions.json.gz").write_bytes(gzip.compress(json.dumps({"positions": list(chosen.values()), "pools": pools, "tokens": tokens, "refs": trial["refs"],
         "counts": {"drawn": len(order), "born": len(birth), "staked": len(stake), "small": small, "blind": blind}}).encode()))
     wanted: dict[int, set[str]] = {}
     for p in chosen.values():
-        for b in [e["block"] for e in p["events"] if e["kind"] in ("in", "out", "collect", "aero")] + [p["birth"] + HORIZON]:
+        for b in [e["block"] for e in p["events"] if e["kind"] in ("in", "out", "collect", "aero")] + [p["end"]]:
             wanted.setdefault(b, set()).add(p["pool"])
     print("blocos com preço a ler:", len(wanted), flush=True)
     for b in sorted(wanted):
@@ -566,7 +611,7 @@ def main_run(n: Node, zero: Row, trial: Row) -> None:
 
 
 def finish(n: Node, p: Row, px: Prices) -> Row | None:
-    end = p["birth"] + HORIZON
+    end = p["end"]
     liquidity = sum((e["kind"] == "in") * e.get("liquidity", 0) - (e["kind"] == "out") * e.get("liquidity", 0) for e in p["events"])
     if (end, p["pool"]) not in px.sqrt:
         return None
@@ -595,7 +640,7 @@ def weekend(n: Node, positions: list[Row], px: Prices) -> Row:
     state: dict[tuple[int, int], tuple[Any, Any]] = {}
     for t in marks:
         b = block_at(t)
-        live = [p for p in stocks if p["birth"] < b < p["birth"] + HORIZON]
+        live = [p for p in stocks if p["birth"] < b < p["end"]]
         if not live:
             continue
         for j in range(0, len(live), 130):
@@ -650,7 +695,7 @@ def report(root: Path) -> Row:
     px, hi = Prices(n, d["refs"], d["pools"], d["tokens"]), block_at(STOP)
     wanted: dict[int, set[str]] = {}
     for p in d["positions"]:
-        for b in [e["block"] for e in p["events"] if e["kind"] in ("in", "out", "collect", "aero")] + [p["birth"] + HORIZON]:
+        for b in [e["block"] for e in p["events"] if e["kind"] in ("in", "out", "collect", "aero")] + [p["end"]]:
             wanted.setdefault(b, set()).add(p["pool"])
         px.load(p["birth"], [p["pool"]])
     for b, ps in wanted.items():
@@ -677,7 +722,7 @@ def report(root: Path) -> Row:
         left = [e["block"] for e in p["events"] if e["kind"] == "out"]
         rows.append(r | {k: p[k] for k in ("id", "group", "pool", "owner")} | {"type": owner_kind(code[p["owner"]], wallet[p["owner"]], p["by_other"]), "with_aero": AERO in pair,
                     "name": "/".join(d["tokens"][d["pools"][p["pool"]][k]]["symbol"] for k in ("token0", "token1")), "width": 1.0001 ** (p["high"] - p["low"]) - 1,
-                    "days": (max(left) - p["birth"]) * SPB / DAY if left and end["a0"] + end["a1"] == 0 else 30.0})
+                    "days": (when(max(left)) - when(p["birth"])) / DAY if left and end["a0"] + end["a1"] == 0 else 30.0})
     out: Row = {"counts": d["counts"], "gas_read": [len(costs), len({e["tx"] for p in d["positions"] for e in p["events"]})], "groups": {}, "weekend": weekend(n, d["positions"], px)}
     for g in ("ações", "criptos"):
         mine = [r for r in rows if r["group"] == g]
@@ -707,6 +752,8 @@ def details(rows: list[Row]) -> Row:
 
 def main() -> None:
     mode, root = sys.argv[1], Path(sys.argv[2])
+    if mode in ("main", "report"):
+        CLOCK[:] = [tuple(x) for x in json.loads((root / "pilot.json").read_text())["clock"]]
     if mode == "report":
         out = report(root)
     else:
