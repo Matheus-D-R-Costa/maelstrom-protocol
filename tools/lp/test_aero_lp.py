@@ -48,7 +48,7 @@ class Math(unittest.TestCase):
         self.assertEqual(m.amounts(1e6, -1000, 1000, .1)[1], 0)
 
     def rows(self, gain, n=400, dollars=None):
-        return [{"owner": f"o{i % 200}", "pool": f"p{i % 20}", "vs_hold": gain + (i % 7 - 3) * .1, "vs_hold_swaps": 0, "dollars": gain if dollars is None else dollars, "usd_days": 3000.0} for i in range(n)]
+        return [{"owner": f"o{i % 200}", "pool": f"p{i % 20}", "moment": i % 40, "when": ("pregão", "noite", "fim de semana")[i % 40 % 3], "vs_hold": gain + (i % 7 - 3) * .1, "vs_hold_swaps": 0, "dollars": gain if dollars is None else dollars, "usd_days": 3000.0} for i in range(n)]
 
     def test_verdicts(self):
         with mock.patch.object(m, "DRAWS", 400):
@@ -58,6 +58,11 @@ class Math(unittest.TestCase):
             self.assertEqual(m.judge(self.rows(3, dollars=-1), 0)["why"], "entre os cortes")
             self.assertEqual(m.judge(self.rows(-1, 299), 0)["why"], "amostra abaixo do mínimo")
             self.assertEqual(m.judge(self.rows(3), 30)["why"], "mais de 5% de falhas")
+            for change in ({"moment": 1}, {"when": "noite"}):
+                self.assertEqual(m.judge([r | change for r in self.rows(3)], 0)["why"], "amostra abaixo do mínimo")
+            one = [r | {"vs_hold": 300 if r["moment"] == 3 else 1} for r in self.rows(3)]        # um só momento carrega o ganho
+            low, high = m.judge(one, 0)["interval"]
+            self.assertGreaterEqual(high - low, m.interval(one, "moment")[1] - m.interval(one, "moment")[0])
             lucky = self.rows(-1)
             for r in lucky:
                 if r["owner"] in ("o1", "o2", "o3"):
@@ -138,21 +143,39 @@ class Collect(unittest.TestCase):
             self.assertAlmostEqual(a.when(a.later(turn[0] - 900, 3600)) - a.when(turn[0] - 900), 3600, delta=1)
             self.assertEqual(a.later(turn[0] - 900, 3600), turn[0] + 9000)
 
+    def test_moments(self):
+        utc = lambda *x: datetime(2026, *x, tzinfo=timezone.utc).timestamp()
+        for x, want in (((10, 28, 13, 29), "noite"), ((10, 28, 13, 30), "pregão"), ((10, 28, 20, 0), "noite"), ((10, 30, 20, 0), "fim de semana"), ((11, 2, 14, 29), "fim de semana"), ((11, 2, 14, 30), "pregão"),
+                        ((11, 26, 16, 0), "noite"), ((11, 27, 17, 59), "pregão"), ((11, 27, 18, 0), "fim de semana"), ((11, 28, 16, 0), "fim de semana")):
+            self.assertEqual(a.session(utc(*x)), want, x)
+        every = a.order()
+        self.assertEqual((len(every), len(set(every))), ((a.STOP - a.START) // a.WINDOW,) * 2)
+        kinds = [a.session(t) for t in every]
+        for size in (a.TRIAL, *a.MOMENTS):
+            for k in set(kinds):
+                self.assertAlmostEqual(kinds[:size].count(k), size * kinds.count(k) / len(kinds), delta=1.01)
+        self.assertGreaterEqual(kinds[:a.TRIAL].count("pregão"), 2)
+        self.assertGreaterEqual(kinds[:60].count("pregão"), 10)
+
+    def test_stops_for_d050(self):
+        n = a.Node(self.root, "main")
+        self.assertEqual((len(a.D050), datetime.fromtimestamp(a.D050[0], timezone.utc).isoformat()[:16]), (10, "2027-01-02T17:00"))
+        with mock.patch.object(a.time, "time", lambda: a.D050[3] - 1700), mock.patch("urllib.request.urlopen") as net, self.assertRaises(a.Stop):
+            n.rpc("x", [])
+        self.assertEqual((net.call_count, n.total), (0, 0))
+        self.assertFalse((self.root / "BLOQUEIO.txt").exists())
+
     def trial(self, **k):
-        return {"slots": 10, "found": {"ações": 20, "criptos": 40}, "calls_slot": 20, "changes_each": 2, "tally": {"born": 300, "hidden": 10}, "owners_ok": [10, 20, 20], "aero": [10, 10], "amounts": [10, 10], "price_gap": [.001]} | k
+        return {"found": {"ações": 24, "criptos": 48}, "calls_moment": 40, "steps_moment": {1: 40, 2: 34, 5: 26, 10: 20}, "tally": {"born": 300, "hidden": 30}, "owners_ok": [10, 20, 20], "aero": [9, 10], "amounts": [10, 10], "prices": [{"gap": -.01}] * 10} | k
 
     def test_plan(self):
-        p = a.plan(self.trial(), 300)
-        self.assertEqual((p["fails"], p["per_group"], p["fine"]), ([], 450, 1))
-        self.assertLess(p["calls"], 24_000)
-        for bad, why in (({"found": {"ações": 9, "criptos": 9}}, "amostra do piloto"), ({"tally": {"born": 100, "hidden": 11}}, "posições invisíveis"), ({"owners_ok": [9, 20, 20]}, "donos"), ({"owners_ok": [10, 19, 20]}, "donos"),
-                         ({"aero": [8, 10]}, "AERO"), ({"aero": [9, 9]}, "AERO"), ({"amounts": [9, 10]}, "tokens"), ({"price_gap": [.02]}, "preço"), ({"changes_each": 60}, "projeção"), ({"found": {"ações": 0, "criptos": 0}}, "projeção")):
-            self.assertIn(why, a.plan(self.trial(**bad), 300)["fails"], bad)
-        heavy = a.plan(self.trial(changes_each=3), 300)
-        self.assertEqual((heavy["per_group"], heavy["fails"]), (450, []))
-        rare = a.plan(self.trial(found={"ações": 1, "criptos": 60}, calls_slot=30), 300)       # um grupo raro não derruba o outro
-        self.assertEqual(rare["fails"], [])
-        self.assertLess(rare["slots_needed"], 1000)
+        p = a.plan(self.trial(), 1500)
+        self.assertEqual((p["fails"], p["count"], p["fine"]), ([], 180, 1))
+        for bad, why in (({"found": {"ações": 9, "criptos": 9}}, "amostra do piloto"), ({"tally": {"born": 100, "hidden": 11}}, "posições invisíveis"), ({"tally": {"born": 0, "hidden": 0}}, "posições invisíveis"), ({"owners_ok": [9, 20, 20]}, "donos"),
+                         ({"owners_ok": [10, 19, 20]}, "donos"), ({"aero": [8, 10]}, "AERO"), ({"aero": [9, 9]}, "AERO"), ({"amounts": [9, 10]}, "tokens"), ({"prices": [{"gap": -.0101}] * 10}, "preço"), ({"prices": [{"gap": 0}] * 9}, "preço"),
+                         ({"calls_moment": 900}, "projeção"), ({"found": {"ações": 10, "criptos": 12}}, "projeção")):
+            self.assertIn(why, a.plan(self.trial(**bad), 1500)["fails"], bad)
+        self.assertEqual(a.plan(self.trial(found={"ações": 2, "criptos": 60}), 1500)["fails"], [])      # um grupo raro não derruba o outro
 
     def test_owner_kind(self):
         self.assertEqual([a.owner_kind(*x) for x in (("0x", False), ("0xef0100ab", True), ("0x60", True), ("0x60", False), (None, False))],
@@ -183,6 +206,9 @@ class Collect(unittest.TestCase):
             n.rpc("z", [])
 
 
+CLOCK = [(0, 1686789347), (53178127, 1793145601), (53556127, 1793901601), (76560122, 1798502400)]
+
+
 class Whole(unittest.TestCase):
     """Coleta e relatório de ponta a ponta com uma rede falsa. Tudo vale US$ 1; o AERO acumula em ritmo constante."""
 
@@ -190,7 +216,7 @@ class Whole(unittest.TestCase):
     REF = {t: "0x" + f"{k:02x}" * 20 for k, t in enumerate(a.REFS, 0xb1)}
     NAMES = ("pool()", "token0()", "token1()", "gauge()", "decimals()", "symbol()", "slot0()", "positions(uint256)", "ownerOf(uint256)", "getBasefee()", "getPool(address,address,int24)", "gaugeFactory()", "referralConfig(address)",
              "getRewardGrowthInside(int24,int24,uint256)", "getThreshold()", "entryPoint()", "balanceOf(address)", "policyId(bytes32)", "isPaused(uint8)",
-             "stakedContains(address,uint256)", "earned(address,uint256[])", "rewardGrowthInside(uint256)")
+             "voter()", "stakedLiquidity()", "lastCumulativeRewardShare()", "projectedCumulativeRewardShare(address)", "stakedContains(address,uint256)", "earned(address,uint256[])", "rewardGrowthInside(uint256)")
     LOW, HIGH = -277320, -275320
 
     def setUp(self):
@@ -198,15 +224,15 @@ class Whole(unittest.TestCase):
         self.liq = int(500e18 / unit[0])
         self.size = sum(x / d for x, d in zip(m.amounts(self.liq, self.LOW, self.HIGH, 1e-6), (1e18, 1e6)))
         self.sel, self.calls, self.lives = {a.digest(k)[:4]: k for k in self.NAMES}, 0, {}
-        # uma posição a cada 200 s: resto 0 fica aberta; 1 sai em 3,4 dias; 2 vive 100 s; 3 vive 20 s; 4 dobra em 2,5 dias; 5 só entra no gauge após 30 min
-        self.first = 1000
-        self.total = (a.STOP - a.START) // 200
+        # uma posição a cada 2,5 s: resto 0 fica aberta; 1 sai em 3,4 dias; 2 vive 100 s; 3 pisca; 4 dobra em 2,5 dias; 5 só entra no gauge após 30 min
+        self.first, self.brief = 1000, 1.6
+        self.total = int((a.STOP - a.START) / 2.5)
 
     def life(self, i):
         if not self.first <= i < self.first + self.total:
             return None
-        born, k = a.START + 200 * (i - self.first) + 7, (i - self.first) % 6
-        return born, born + {1: 3.4 * 86400, 2: 100, 3: 20}.get(k, 1e9), k
+        born, k = a.START + 2.5 * (i - self.first) + .35, (i - self.first) % 6
+        return born, born + {1: 3.4 * 86400, 2: 100, 3: self.brief}.get(k, 1e9), k
 
     def answer(self, to, d, block):
         t, sig, arg = a.when(block), self.sel[d[:4]], [a.num(d[4:], i) for i in range((len(d) - 4) // 32)]
@@ -231,8 +257,12 @@ class Whole(unittest.TestCase):
                 if pair == {token, a.USDC} and arg[2] == 100:
                     return pad(int(p, 16))
             return pad(0)
-        if sig == "getRewardGrowthInside(int24,int24,uint256)":         # 1 AERO por dia para a liquidez padrão, dando a volta no contador
-            return pad(2 ** 256 - 1000 + int((t - a.START) / 86400 * 1e18 * 2 ** 128 / self.liq))
+        # 1 AERO por dia para a liquidez padrão, dando a volta no contador; o pool só grava a cada 5.000 s, e o resto fica pendente no gauge
+        grown = lambda x: int((x - a.START) / 86400 * 1e18 * 2 ** 128 / self.liq)
+        if sig == "getRewardGrowthInside(int24,int24,uint256)":
+            return pad(2 ** 256 - 1000 + grown(t - t % 5000))
+        if sig == "projectedCumulativeRewardShare(address)":
+            return pad(77 + (grown(t) - grown(t - t % 5000)) * 3 * self.liq // 2 ** 128)
         if sig == "gauge()":
             return pad(int(gauge(to), 16))
         if sig == "earned(address,uint256[])":
@@ -247,13 +277,13 @@ class Whole(unittest.TestCase):
                 if p == to:
                     e = dec.get(token, 18) - 6
                     return pad(int(10.0 ** ((-e if token < a.USDC else e) / 2) * 2 ** 96), *[0] * 5)
-            return pad(int(1e-6 * 2 ** 96), *[0] * 5)
-        return {"getBasefee()": pad(10 ** 9), "gaugeFactory()": pad(9), "referralConfig(address)": pad(8, 100_000), "balanceOf(address)": pad(5), "policyId(bytes32)": pad(5), "isPaused(uint8)": pad(0), "stakedContains(address,uint256)": pad(1), "rewardGrowthInside(uint256)": pad(4)}.get(sig)
+            return pad(int(1e-6 * 2 ** 96), -276324, *[0] * 4)
+        return {"voter()": pad(6), "stakedLiquidity()": pad(3 * self.liq), "lastCumulativeRewardShare()": pad(77), "getBasefee()": pad(10 ** 9), "gaugeFactory()": pad(9), "referralConfig(address)": pad(8, 100_000), "balanceOf(address)": pad(5), "policyId(bytes32)": pad(5), "isPaused(uint8)": pad(0), "stakedContains(address,uint256)": pad(1), "rewardGrowthInside(uint256)": pad(4)}.get(sig)
 
     def http(self, url, body, label):
         self.calls += 1
         if body is None:
-            return {"coins": {f"base:{t}": {"price": 1.0} for t in (a.AERO, a.WETH)}}
+            return {"coins": {f"base:{t}": {"price": 1.0, "timestamp": int(url.split("/")[-2]) - 90} for t in (a.AERO, a.WETH)}}
         q = body["params"]
         if q[0]["to"] == a.NPM if isinstance(q[0], dict) else False:
             size = a.num(bytes.fromhex(q[0]["data"][2:])[4:], 1)
@@ -264,7 +294,7 @@ class Whole(unittest.TestCase):
             if q[0] != a.NPM:
                 return {"result": a.topic(int(q[1][-4:], 16) % 150 + 1)}
             t = a.when(int(q[2], 16))
-            return {"result": a.topic((3 << 176) + self.first + min(self.total, max(0, int((t - a.START - 7) // 200 + 1))))}
+            return {"result": a.topic((3 << 176) + self.first + min(self.total, max(0, int((t - a.START - .35) // 2.5 + 1))))}
         d, parts = bytes.fromhex(q[0]["data"][2:])[4:], []
         for k in range(a.num(d, 1)):
             at = 64 + a.num(d, 2 + k)
@@ -280,45 +310,52 @@ class Whole(unittest.TestCase):
         n.mine += 1
         return self.http(*x)
 
-    def test_pilot_passes_and_fits(self):
+    def run_pilot(self):
         stock = self.POOLS["0x" + "a2" * 20][0]
         with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.counted(n, *x)), mock.patch.object(a, "set_clock", lambda n: [0.0]):
             n = a.Node(Path(d), "pilot")
-            n.mine = 27
             n.keep("official", [stock])
-            out = a.pilot(n, {"pass": [stock], "stocks": {stock: {"policies": {s: (5, None) for s in a.SCOPES}}}})
-        self.assertEqual((out["aero"][0], out["amounts"][0]), (out["aero"][1], out["amounts"][1]))
-        self.assertEqual([x for x in out["fails"] if x != "posições invisíveis"], [])
-        self.assertIn("posições invisíveis", out["fails"])                   # uma em cada seis vive 20 s: a trava pega
-        self.assertAlmostEqual(out["hidden_share"], 1 / 6, delta=.08)
-        self.assertLess(n.mine, 380)
+            return a.pilot(n, {"pass": [stock], "stocks": {stock: {"policies": {s: (5, None) for s in a.SCOPES}}}}), n.mine
+
+    def test_pilot_passes_and_fits(self):
+        with mock.patch.object(a, "CLOCK", CLOCK), mock.patch.object(a, "PER_POOL", 8):       # só há 2 pools falsos
+            out, used = self.run_pilot()
+            self.assertEqual(out["fails"], [])
+            self.assertGreaterEqual(out["aero"][1], 10)
+            self.assertEqual((out["aero"][0], out["amounts"][0]), (out["aero"][1], out["amounts"][1]))
+            self.assertLess(used, 1100)
+            self.assertTrue(set(out["unseen"]) <= {"menos de 2 s, no gauge"})
+            self.brief = .01                                                 # mesmo bloco: a trava pega e o piloto diz o que são
+            out, _ = self.run_pilot()
+            self.assertEqual((out["fails"], list(out["unseen"])), (["posições invisíveis"], ["nasceu e morreu no mesmo bloco"]))
+            self.assertAlmostEqual(out["hidden_share"], 1 / 6, delta=.03)
 
     def test_collection_and_report(self):
         stock = self.POOLS["0x" + "a2" * 20][0]
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.http(*x)), mock.patch("builtins.print"), mock.patch.object(m, "DRAWS", 200):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.http(*x)), mock.patch("builtins.print"), mock.patch.object(m, "DRAWS", 200), mock.patch.object(a, "CLOCK", CLOCK):
             n = a.Node(Path(d), "main")
             n.keep("official", [stock])
             zero = {"pass": [stock], "stocks": {stock: {"policies": {s: (5, None) for s in a.SCOPES}}}}
-            trial = {"per_group": 45, "slots_needed": 60, "fine": 1}
+            trial = {"count": 16, "fine": 1}
             px, chosen, tally = a.collect(n, zero, trial)
             a.weekend(n, px, chosen)
             before = self.calls
             out = a.report(Path(d), zero, trial)
             self.assertEqual((self.calls, out["missing_reads"], out["tally"]), (before, 0, tally))
             rows = [json.loads(x) for x in (Path(d) / "rows.jsonl").read_text().splitlines()]
-        self.assertEqual([(out["groups"][g]["positions"], out["groups"][g]["failed"]) for g in ("ações", "criptos")], [(45, 0)] * 2)
-        self.assertEqual(tally["born"], 3 * tally["slots"])
-        self.assertGreater(tally["hidden"], 0)                               # as de 20 s escapam, e são contadas
-        self.assertGreater(tally["between_photos"], tally["hidden"])         # as de 100 s são vistas de minuto em minuto
+        self.assertEqual(sum(g["positions"] for g in out["groups"].values()), len(chosen))
+        self.assertEqual([g["failed"] for g in out["groups"].values()], [0, 0])
+        self.assertEqual((tally["moments"], tally["born"]), (16, 8 * 16))
+        self.assertEqual(tally["hidden"] + len(chosen), tally["born"])       # tudo o que não foi visto está contado
         kinds = set()
         for r in rows:
             born, dead, k = self.life(r["id"])
             kinds.add(k)
-            self.assertNotEqual((k, r["days"] < 1), (0, True))
+            self.assertIn(r["when"], ("pregão", "noite", "fim de semana"))
             if k == 1:
                 self.assertAlmostEqual(r["days"], 3.4, delta=.0021)          # precisão de 1 a 2 minutos
             elif k == 2:
-                self.assertLess(r["days"], .0045)
+                self.assertLess(r["days"], .0021)
             elif k != 3:
                 self.assertTrue(29 <= r["days"] <= 30, r)
             days = r["days"] if k != 4 else 2.5 + 2 * (r["days"] - 2.5)
@@ -330,7 +367,7 @@ class Whole(unittest.TestCase):
             self.assertAlmostEqual(r["vs_hold"], r["aero"] * .997 - gas, places=4)
             self.assertAlmostEqual(r["dollars"], r["vs_hold"], places=4)
             self.assertEqual(r["type"], "carteira comum")
-        self.assertLessEqual({0, 1, 2, 4, 5}, kinds)
+        self.assertLessEqual({0, 1, 2, 3, 4, 5}, kinds)
         w = out["weekend"]
         self.assertGreater(w["fim de semana"]["pieces"], 20)
         self.assertAlmostEqual(w["fim de semana"]["gain"] / w["fim de semana"]["usd_days"], w["semana"]["gain"] / w["semana"]["usd_days"], delta=.0008)

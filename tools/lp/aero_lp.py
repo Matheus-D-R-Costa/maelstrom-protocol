@@ -16,9 +16,12 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Iterable
+from datetime import datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 from Crypto.Hash import keccak
 
@@ -27,12 +30,15 @@ from tools.lp import aero_math as am
 from tools.lp.gate import volatile
 
 NODE, STOCKS, COINS = "https://mainnet.base.org", "https://api.coinbase.com/v1/tokenized-stocks?page_size=500", "https://coins.llama.fi/prices/historical"
-CAPS, TOTAL = {"stage0": 40, "pilot": 400, "main": 25000}, 25000
+CAPS, TOTAL = {"stage0": 40, "pilot": 1534, "main": 25000}, 25000
 DAY, HOUR, MONTH = 86400, 3600, 30 * 86400
 CLOCK = [(0, 1686789347), (53178127, 1793145601)]            # (bloco, horário): 2 s por bloco até novembro; o piloto acrescenta a mudança
 START, STOP = 1793145600, 1795910400                         # 28/10 e 29/11/2026 00:00 UTC (28/11 incluído)
-MINUTE, SLOT, DAYS, SLOTS = 60, 600, 62, (STOP - START) // 600      # intervalos de 10 min em que uma posição pode nascer
-FINE, SIZES, HIDDEN, SMALL = (1, 2, 5, 10), (450, 400, 350, 300), .10, .01
+MINUTE, DAYS, NEW_YORK = 60, 62, ZoneInfo("America/New_York")
+WINDOW, STEP, AFTER = 20, 2, (5, 10, 20, 40, 80, 160, 320, 640, 1280, 2400, 3600)     # momento de 20 s, foto a cada 2 s e fotos depois dele
+TRIAL, MOMENTS, FINE, HIDDEN, SMALL = 12, (240, 180, 120, 90, 60), (1, 2, 5, 10), .10, .01
+D050 = [datetime(2027, 1, d, h, m, tzinfo=ZoneInfo("America/Sao_Paulo")).timestamp() for d, h, m in ((2, 14, 0), *((d, h, m) for d in (4, 5, 6) for h, m in ((11, 30), (15, 30), (22, 0))))]
+PER_POOL = 3                                                         # posições por pool na conferência do AERO
 NEXT_ID, STAKER, GAS = 14, 12, 1_000_000                             # posições de memória dos contratos; gás suposto por movimento
 SEED, MIN_USD = 20261230, 100
 NPM, FACTORY = "0x4857db576ee0e45f10525ec59527bfd10beec60b", "0x9cb220581b91b0c83223012fe69688b92ad07a76"
@@ -76,9 +82,11 @@ class Node:
             raise Stop("PAROU antes: " + self.stop.read_text())
         if self.total >= TOTAL or self.mine >= CAPS[self.part]:
             raise Stop(f"PAROU: teto de consultas em {self.part}")
+        if any(b - 1800 <= time.time() <= b + 9600 for b in D050):
+            raise Stop("PAUSA: bloco da D-050; rode de novo depois, e a coleta continua do disco")
         self.total, self.mine = self.total + 1, self.mine + 1
         time.sleep(max(0.0, self.next - time.time()))
-        self.next = time.time() + (1 if self.part == "stage0" or self.part == "pilot" and self.mine <= 130 else .6)
+        self.next = time.time() + .6
         code: Any = "erro"
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={
@@ -132,6 +140,7 @@ class Node:
             got = self.rpc("eth_call", [{"to": MULTICALL, "data": "0x" + bundle(calls[i:i + 400]).hex()}, tag])
             out += unbundle(bytes.fromhex(got[2:])) if got else [None] * len(calls[i:i + 400])
         return out
+
 
 def topic(v: int) -> str:
     return "0x" + v.to_bytes(32, "big").hex()
@@ -326,11 +335,12 @@ def describe(n: Node, px: Prices, keys: Iterable[tuple[str, str, int]], block: i
         return
     pools = [addr(b) if b else ZERO for b in n.many([(FACTORY, "getPool(address,address,int24)", k) for k in new], block)]
     gauges = [addr(b) if b else ZERO for b in n.many([(p, "gauge()", ()) for p in pools], block)]
+    voters = [addr(b) if b else ZERO for b in n.many([(g, "voter()", ()) for g in gauges], block)]
     makers = [addr(b) if b else ZERO for b in n.many([(g, "gaugeFactory()", ()) for g in gauges], block)]
     share = n.many([(m, "referralConfig(address)", (g,)) for m, g in zip(makers, gauges)], block)
-    for k, p, g, r in zip(new, pools, gauges, share):
+    for k, p, g, v, r in zip(new, pools, gauges, voters, share):
         px.by_key[k] = p
-        px.pools[p] = {"gauge": g, "token0": k[0], "token1": k[1], "spacing": k[2], "referral": num(r, 1) / 1e6 if r else 0.0}
+        px.pools[p] = {"gauge": g, "voter": v, "token0": k[0], "token1": k[1], "spacing": k[2], "referral": num(r, 1) / 1e6 if r else 0.0}
     tokens = sorted({t for k in new for t in k[:2]} - set(px.tokens))
     got = n.many([(t, "decimals()", ()) for t in tokens] + [(t, "symbol()", ()) for t in tokens], block)
     px.tokens |= {t: {"decimals": num(got[i], 0), "symbol": string(got[len(tokens) + i])} for i, t in enumerate(tokens) if got[i]}
@@ -354,28 +364,39 @@ def next_id(n: Node, block: int) -> int:
 
 
 def look(n: Node, px: Prices, second: int, ids: list[int], known: dict[int, Row]) -> dict[int, Row]:
-    """Situação dos NFTs em um instante. Para os já conhecidos, também o acumulador de AERO da faixa e os preços."""
+    """Situação dos NFTs em um instante. Para os já conhecidos, também os preços e o AERO acumulado na faixa, como o gauge calcula."""
     block = block_at(second)
-    pools = sorted({known[i]["pool"] for i in ids if i in known} | set(px.refs.values()))
+    old = [i for i in ids if i in known]
+    mine = sorted({known[i]["pool"] for i in old})
+    pools = sorted({*mine, *px.refs.values()})
     calls: list[Any] = [(p, "slot0()", ()) for p in pools] + [(MULTICALL, "getBasefee()", ())]
+    for p in mine:
+        g = px.pools[p]["gauge"]
+        calls += [(p, "stakedLiquidity()", ()), (g, "lastCumulativeRewardShare()", ()), (px.pools[p]["voter"], "projectedCumulativeRewardShare(address)", (g,))]
     for i in ids:
         calls += [(NPM, "positions(uint256)", (i,)), (NPM, "ownerOf(uint256)", (i,))]
-    old = [i for i in ids if i in known]
     calls += [(known[i]["pool"], "getRewardGrowthInside(int24,int24,uint256)", (known[i]["low"] % 2 ** 256, known[i]["high"] % 2 ** 256, 0)) for i in old]
     got = n.many(calls, block)
     if not got[len(pools)]:
         raise Stop("PAROU: uma foto ficou sem resposta")
     px.base[block] = num(got[len(pools)], 0)
+    tick, waiting, start = {}, {}, len(pools) + 1
     for p, b in zip(pools, got):
         if b and num(b, 0):
-            px.sqrt[block, p] = num(b, 0) / am.Q96
-    start, out = len(pools) + 1, {}
+            px.sqrt[block, p], tick[p] = num(b, 0) / am.Q96, signed(b, 1)
+    for k, p in enumerate(mine):
+        three = got[start + 3 * k:start + 3 * k + 3]
+        if all(three) and p in tick:                       # AERO que o gauge já reconhece e o pool ainda não gravou
+            staked, last, now = (num(b, 0) for b in three)
+            waiting[p] = max(0, now - last) * 2 ** 128 // staked if staked else 0
+    start, out = start + 3 * len(mine), {}
     growth = dict(zip(old, got[start + 2 * len(ids):]))
     for k, i in enumerate(ids):
         p, o = got[start + 2 * k:start + 2 * k + 2]
         out[i] = {"L": 0} if not p or not o else {"L": num(p, 7), "low": signed(p, 5), "high": signed(p, 6), "key": (addr(p, 2), addr(p, 3), signed(p, 4)), "holder": addr(o)}
-        if growth.get(i):
-            out[i]["growth"] = num(growth[i], 0)
+        if growth.get(i) and known[i]["pool"] in waiting:
+            pool = known[i]["pool"]
+            out[i]["growth"] = (num(growth[i], 0) + (waiting[pool] if known[i]["low"] <= tick[pool] < known[i]["high"] else 0)) % 2 ** 256
     return out
 
 
@@ -384,56 +405,93 @@ def in_gauge(px: Prices, r: Row) -> bool:
     return bool(pool and pool != ZERO and px.pools[pool]["gauge"] == r["holder"])
 
 
-def births(n: Node, px: Prices, slot: int) -> tuple[list[tuple[int, int, Row]], Row]:
-    """Quem nasceu num intervalo de 10 minutos, visto de minuto em minuto, e quem entrou no gauge em até 1 hora."""
-    t0 = START + SLOT * slot
-    first, last = (next_id(n, block_at(t)) for t in (t0, t0 + SLOT))
-    ids, seen, start, now = list(range(first, last)), set(), {}, {}
-    for t in [t0 + MINUTE * k for k in range(1, 11)] + [t0 + SLOT + HOUR]:
-        ask = ids if t <= t0 + SLOT else [i for i in ids if i not in start and now.get(i, {"L": 0})["L"]]
+def session(second: float) -> str:
+    """Pregão de Nova York, noite de dia útil (com o feriado de 26/11) ou fim de semana, do fechamento de sexta à abertura de segunda."""
+    d = datetime.fromtimestamp(second, NEW_YORK)
+    minute, day, date = d.hour * 60 + d.minute, d.weekday(), (d.month, d.day)
+    close = 780 if date == (11, 27) else 960
+    if day > 4 or day == 4 and minute >= close or day == 0 and minute < 570:
+        return "fim de semana"
+    return "pregão" if 570 <= minute < close and date != (11, 26) else "noite"
+
+
+@cache
+def order() -> list[int]:
+    """Todos os momentos do período, sorteados dentro de cada tipo e intercalados: qualquer começo da lista respeita a parte de cada tipo no período."""
+    rng, kinds = random.Random(SEED), {}
+    for t in range(START, STOP, WINDOW):
+        kinds.setdefault(session(t), []).append(t)
+    ranked = []
+    for name in sorted(kinds):
+        rng.shuffle(kinds[name])
+        ranked += [((k + .5) / len(kinds[name]), name, t) for k, t in enumerate(kinds[name])]
+    return [t for _, _, t in sorted(ranked)]
+
+
+def moment(n: Node, px: Prices, t0: int, zero: Row, tally: Row) -> tuple[list[Row], list[int]]:
+    """Todas as posições nascidas em 20 segundos: as elegíveis, com fotos da primeira hora, e as que nenhuma foto viu."""
+    t1 = t0 + WINDOW
+    ids = list(range(next_id(n, block_at(t0)), next_id(n, block_at(t1))))
+    known, began, gone, mine, done = {}, {}, {}, {}, set()
+    count = lambda k, v=1: tally.update({k: tally.get(k, 0) + v})
+    for t in [*range(t0 + STEP, t1 + 1, STEP), *(t1 + x for x in AFTER)]:
+        ask = [i for i in ids if i not in gone and (t <= t1 or i in began) and (t <= t1 + 80 or i not in done)]
         if not ask:
             continue
-        got = look(n, px, t, ask, {})
+        old, got = {i: known[i] for i in ask if i in known}, look(n, px, t, ask, known)
         describe(n, px, {r["key"] for r in got.values() if r["L"]}, block_at(STOP))
         for i, r in got.items():
             if r["L"]:
-                seen.add(i)
-            if i not in start and in_gauge(px, r):
-                start[i] = (i, t, r)
-        if t <= t0 + SLOT:
-            now = got
-    alive = sum(bool(r["L"]) for r in now.values())
-    return list(start.values()), {"born": len(ids), "hidden": len(ids) - len(seen), "between_photos": len(ids) - alive, "staked": len(start)}
-
-
-def candidates(n: Node, px: Prices, slot: int, zero: Row, count: dict[str, int], limit: int, tally: Row) -> list[Row]:
-    """Posições elegíveis de um intervalo, já com preço e acumulador no instante inicial."""
-    started, stats = births(n, px, slot)
-    for k, v in stats.items():
-        tally[k] = tally.get(k, 0) + v
-    passed, fresh = cleared(n, zero, {t for _, _, r in started for t in r["key"][:2]}), []
-    for i, t, r in started:
-        pool = px.by_key[r["key"]]
-        g = group(px.pools[pool], px.tokens, official(n), passed)
-        if g and count[g] < limit:
-            fresh.append({"id": i, "group": g, "pool": pool, "low": r["low"], "high": r["high"], "start": t, "photos": {}})
-    out = []
-    for t in sorted({p["start"] for p in fresh}):
-        now = [p for p in fresh if p["start"] == t]
-        got = look(n, px, t, [p["id"] for p in now], {p["id"]: p for p in now})
-        for p in now:
-            p["photos"][t] = got[p["id"]]
+                began.setdefault(i, t)
+                if px.by_key[r["key"]] != ZERO:
+                    known.setdefault(i, {"pool": px.by_key[r["key"]], "low": r["low"], "high": r["high"]})
+            elif i in began:
+                gone[i] = t
+            if i in mine and i not in done:
+                mine[i]["photos"][t] = r
+                if not alive(px, mine[i], r):
+                    done.add(i)
+        fresh = [i for i, r in got.items() if i not in mine and i not in done and in_gauge(px, r)]
+        if not fresh:
+            continue
+        again = [i for i in fresh if i not in old]
+        got |= look(n, px, t, again, known) if again else {}
+        passed = cleared(n, zero, {x for i in fresh for x in got[i]["key"][:2]})
+        for i in fresh:
+            count("staked")
+            p = known[i] | {"id": i, "moment": t0, "when": session(t0), "start": t, "photos": {t: got[i]}}
+            p["group"] = group(px.pools[p["pool"]], px.tokens, official(n), passed)
             try:
-                p["usd"] = px.value(p["pool"], block_at(t), *am.amounts(got[p["id"]]["L"], p["low"], p["high"], px.sqrt[block_at(t), p["pool"]]))
+                p["usd"] = px.value(p["pool"], block_at(t), *am.amounts(got[i]["L"], p["low"], p["high"], px.sqrt[block_at(t), p["pool"]])) if p["group"] else 0.0
             except KeyError:
-                tally["no_price"] = tally.get("no_price", 0) + 1
+                count("no_price")
+                done.add(i)
                 continue
-            if p["usd"] < MIN_USD:
-                tally["small"] = tally.get("small", 0) + 1
-            elif count[p["group"]] < limit:
-                count[p["group"]] += 1
-                out.append(p)
-    return out
+            if p["group"] and p["usd"] >= MIN_USD:
+                mine[i] = p
+            else:
+                count("small" if p["group"] else "other_group")
+                done.add(i)
+    hidden = [i for i in ids if i not in began]
+    count("moments")
+    count("born", len(ids))
+    count("hidden", len(hidden))
+    count("up_to_1_min", sum(gone[i] - began[i] <= MINUTE for i in gone))
+    return list(mine.values()), hidden
+
+
+def blink(n: Node, px: Prices, t0: int, i: int) -> str:
+    """Vida de uma posição que nenhuma foto viu: acha o bloco em que nasceu e olha se ela ainda existe no fim dele."""
+    low, high = block_at(t0), block_at(t0 + WINDOW)
+    while high - low > 1:
+        mid = (low + high) // 2
+        low, high = (low, mid) if next_id(n, mid) > i else (mid, high)
+    p, o = n.many([(NPM, "positions(uint256)", (i,)), (NPM, "ownerOf(uint256)", (i,))], high)
+    if not p or not o or not num(p, 7):
+        return "nasceu e morreu no mesmo bloco"
+    key = (addr(p, 2), addr(p, 3), signed(p, 4))
+    describe(n, px, {key}, block_at(STOP))
+    return "menos de 2 s, no gauge" if in_gauge(px, {"L": 1, "key": key, "holder": addr(o)}) else "menos de 2 s, fora do gauge"
 
 
 def alive(px: Prices, p: Row, r: Row) -> bool:
@@ -500,14 +558,15 @@ def history(px: Prices, p: Row) -> tuple[list[Row], Row, int]:
     """Transforma as fotos em movimentos para a conta. A saída vale o preço da primeira foto sem a posição."""
     times, pool = sorted(p["photos"]), p["pool"]
     size = lambda liquidity, t: dict(zip(("a0", "a1"), am.amounts(liquidity, p["low"], p["high"], px.sqrt[block_at(t), pool])))
-    x = p["photos"][times[0]]
+    x, last = p["photos"][times[0]], [t for t in times if alive(px, p, p["photos"][t])][-1]
+    kept = alive(px, p, p["photos"][times[-1]]) or block_at(last) - block_at(times[0]) >= 5       # sair em menos de 5 blocos perde tudo
     events, moves = [{"block": block_at(times[0]), "index": 0, "kind": "in", "liquidity": x["L"], **size(x["L"], times[0])}], 2
     for a, b in zip(times, times[1:]):
         x, y, block = p["photos"][a], p["photos"][b], block_at(b)
         if not alive(px, p, y):
             events += [{"block": block, "index": 1, "kind": "out", "liquidity": x["L"]}, {"block": block, "index": 2, "kind": "collect", **size(x["L"], b)}]
             return events, {"block": block, "a0": 0.0, "a1": 0.0, "aero": 0.0}, moves
-        events.append({"block": block, "index": 0, "kind": "aero", "amount": earned(px, p, x, y)})
+        events.append({"block": block, "index": 0, "kind": "aero", "amount": earned(px, p, x, y) * kept})
         more = y["L"] - x["L"]
         moves += abs(more) >= SMALL * x["L"]
         if more > 0:
@@ -518,10 +577,6 @@ def history(px: Prices, p: Row) -> tuple[list[Row], Row, int]:
 
 
 # --- Piloto ---
-def order() -> list[int]:
-    return random.Random(SEED).sample(range(SLOTS), SLOTS)
-
-
 def begin(n: Node) -> tuple[Prices, Row]:
     refs = references(n, block_at(START))
     px = Prices(n, refs, {}, {})
@@ -542,50 +597,73 @@ def pilot(n: Node, zero: Row) -> Row:
     out |= {"refs": refs, "counter_ok": any(near[:200]) and not any(near[200:])}
     if len(refs) < 3 or not out["counter_ok"]:
         return out | {"fails": ["contador de NFTs"]}
-    before, tally, count, chosen, used = n.mine, {}, {"ações": 0, "criptos": 0}, [], 0
-    for slot in order()[:16]:
-        chosen += candidates(n, px, slot, zero, count, 10 ** 9, tally)
-        used += 1
-        if used >= 8 and len(chosen) >= 40 or n.mine > 170:
-            break
-    out |= {"slots": used, "tally": tally, "found": count, "calls_slot": (n.mine - before) / used}
+    before, tally, chosen, unseen = n.mine, {}, [], []
+    for t0 in order()[:TRIAL]:
+        found, hidden = moment(n, px, t0, zero, tally)
+        chosen += found
+        unseen += [(t0, i) for i in hidden[::max(1, math.ceil(len(hidden) / 3))]]
+    out |= {"moments": [[t, session(t)] for t in order()[:TRIAL]], "tally": tally, "found": {g: sum(p["group"] == g for p in chosen) for g in ("ações", "criptos")}, "calls_moment": (n.mine - before) / TRIAL}
+    kinds = [blink(n, px, t0, i) for t0, i in unseen]
+    out["unseen"] = {k: kinds.count(k) for k in sorted(set(kinds))}
     daily(n, px, chosen)
-    out["changes_each"] = sum(len(changes(px, p)) for p in chosen) / max(1, len(chosen))
+    gaps = [b - a for p in chosen for a, b in changes(px, p)]
+    out["steps_moment"] = {f: sum(max(0, math.ceil(math.log2(g / f / MINUTE))) for g in gaps) / TRIAL for f in FINE}
+    out["lives"] = {g: lives(px, [p for p in chosen if p["group"] == g]) for g in ("ações", "criptos")}
     test = chosen[:20]
     who = [staker(n, px, p) for p in test]
     ok = [n.many([(px.pools[p["pool"]]["gauge"], "stakedContains(address,uint256)", (w or ZERO, p["id"]))], block_at(p["start"]))[0] for p, w in zip(test[:10], who)]
     out["owners_ok"] = [sum(bool(b and num(b, 0)) for b in ok), sum(w is not None for w in who), len(test)]
     out["aero"] = same_aero(n, px, chosen)
     out["amounts"] = same_amounts(n, px, top)
-    gaps = []
+    out["prices"] = []
     for k in range(5):
-        t = START + 12 * DAY * k + DAY
-        look(n, px, t, [], {})
-        got = (n.http(f"{COINS}/{t}/base:{AERO},base:{WETH}", None, "preço") or {}).get("coins", {})
-        gaps += [abs(px.ref(block_at(t), c) / got[f"base:{c}"]["price"] - 1) if f"base:{c}" in got else 9 for c in (AERO, WETH)]
-    out["price_gap"] = [round(x, 5) for x in gaps]
+        day = START + 12 * DAY * k + DAY
+        url = f"{COINS}/{day}/base:{AERO},base:{WETH}"
+        got = n.seen.get(url) or n.keep(url, (n.http(url, None, "preço") or {}).get("coins", {}))
+        for c in (AERO, WETH):
+            x = got.get(f"base:{c}")
+            if x and x.get("timestamp"):                   # mesma hora dos dois lados
+                look(n, px, int(x["timestamp"]), [], {})
+                out["prices"].append({"day": day, "token": px.tokens[c]["symbol"], "seconds_off": x["timestamp"] - day, "gap": px.ref(block_at(x["timestamp"]), c) / x["price"] - 1})
+            else:
+                out["prices"].append({"day": day, "token": px.tokens[c]["symbol"], "seconds_off": None, "gap": 9})
     return out | plan(out, n.total)
 
 
+def lives(px: Prices, positions: list[Row]) -> Row:
+    """Quantas saíram do gauge em cada prazo, pela primeira foto sem elas."""
+    out = {k: 0 for k in ("até 10 s", "até 1 min", "até 5 min", "até 1 h", "até 1 dia", "mais de 1 dia")}
+    for p in positions:
+        end = max(p["photos"])
+        life = end - p["start"] if not alive(px, p, p["photos"][end]) else MONTH
+        out[next(k for k, x in zip(out, (10, MINUTE, 5 * MINUTE, HOUR, DAY, 1e12)) if life <= x)] += 1
+    return out
+
+
 def same_aero(n: Node, px: Prices, chosen: list[Row]) -> list[int]:
-    """Compara o acumulador com o `earned` do gauge ao longo de 6 horas, em posições que não sacaram: [certas, comparáveis]."""
+    """Compara o acumulador com o `earned` do gauge, da foto de 5 s até a última da primeira hora, sem saque no meio: [certas, comparáveis]."""
     good = tried = 0
-    days = sorted(range(1, DAYS), key=lambda d: -sum(START + DAY * d in p["photos"] and alive(px, p, p["photos"][START + DAY * d]) for p in chosen))
-    for d in days[:3]:
-        t0, t1 = START + DAY * d, START + DAY * d + 6 * HOUR
-        now = [p for p in chosen if t0 in p["photos"] and alive(px, p, p["photos"][t0])][:15]
-        if not now or tried >= 10:
+    pools: dict[str, int] = {}
+    pairs: dict[tuple[int, int], list[Row]] = {}
+    for p in chosen:
+        t1 = p["moment"] + WINDOW
+        a, late = t1 + 5, [t1 + x for x in AFTER if x >= 320 and t1 + x in p["photos"] and alive(px, p, p["photos"][t1 + x])]
+        if a in p["photos"] and late and pools.get(p["pool"], 0) < PER_POOL:
+            pools[p["pool"]] = pools.get(p["pool"], 0) + 1
+            pairs.setdefault((a, late[-1]), []).append(p)
+    for (t0, t1), now in pairs.items():
+        if tried >= 30:
             break
-        got = look(n, px, t1, [p["id"] for p in now], {p["id"]: p for p in now})
-        own = {p["id"]: staker(n, px, p) or ZERO for p in now}
-        asks = [c for p in now for g in [px.pools[p["pool"]]["gauge"]] for c in ((g, "earned(address,uint256[])", (own[p["id"]], 64, 1, p["id"])), (g, "rewardGrowthInside(uint256)", (p["id"],)))]
+        asks = [c for p in now for g in [px.pools[p["pool"]]["gauge"]] for c in ((g, "earned(address,uint256[])", (staker(n, px, p) or ZERO, 64, 1, p["id"])), (g, "rewardGrowthInside(uint256)", (p["id"],)))]
         a, b = (n.many(asks, block_at(t)) for t in (t0, t1))
         for i, p in enumerate(now):
             e0, c0, e1, c1 = a[2 * i], a[2 * i + 1], b[2 * i], b[2 * i + 1]
-            if None in (e0, c0, e1, c1) or c0 != c1 or num(e1, 0) <= num(e0, 0) or not alive(px, p, got[p["id"]]):
+            x, y = p["photos"][t0], p["photos"][t1]
+            if None in (e0, c0, e1, c1) or c0 != c1 or x["L"] != y["L"] or "growth" not in x or "growth" not in y:
                 continue
-            real, mine = (num(e1, 0) - num(e0, 0)) / 1e18, earned(px, p, p["photos"][t0], got[p["id"]])
-            tried, good = tried + 1, good + (abs(mine / real - 1) <= .02)
+            real, mine = (num(e1, 0) - num(e0, 0)) / 1e18, earned(px, p, x, y)
+            if real > 0 or mine > 0:
+                tried, good = tried + 1, good + (abs(mine - real) <= .02 * real)
     return [good, tried]
 
 
@@ -609,36 +687,28 @@ def same_amounts(n: Node, px: Prices, top: int) -> list[int]:
 
 
 def plan(p: Row, used: int) -> Row:
-    """Maior amostra e melhor precisão que cabem no teto, e as reprovações do piloto."""
-    rate = {g: c / p["slots"] for g, c in p["found"].items() if c}
-    best: Row = {"per_group": 0, "fine": None, "slots_needed": None, "calls": None}
-    for size, fine in ((s, f) for s in SIZES for f in FINE):
-        need = sorted(min(SLOTS, size * 1.15 / r) for r in rate.values() if r * SLOTS >= size)      # para um grupo e para os dois
-        for slots in [need[-1] - (need[-1] - need[0]) * k / 20 for k in range(21)] if need else []:
-            people = sum(min(size, r * slots) for r in rate.values())
-            calls = slots * p["calls_slot"] + 500 + people * (2 + p["changes_each"] * math.log2(1440 / fine))
-            if used + calls <= TOTAL * .95:
-                best = {"per_group": size, "fine": fine, "slots_needed": math.ceil(slots), "calls": round(calls)}
-                break
-        if best["per_group"]:
+    """Saída mais precisa e, com ela, mais momentos que caibam no teto; e as reprovações do piloto."""
+    people, best = sum(p["found"].values()) / TRIAL, {"count": 0, "fine": None, "calls": None}
+    for fine, count in ((f, c) for f in FINE for c in MOMENTS):
+        calls = count * (p["calls_moment"] + 2 * people + p["steps_moment"][fine]) + 500
+        if used + calls <= TOTAL * .95 and max(p["found"].values()) / TRIAL * count >= am.MIN_POSITIONS * 1.15:
+            best = {"count": count, "fine": fine, "calls": round(calls)}
             break
-    born, t = max(1, p["tally"].get("born", 0)), p["tally"]
-    bad = {"amostra do piloto": sum(p["found"].values()) < 20, "posições invisíveis": t.get("hidden", 0) > HIDDEN * born, "donos": p["owners_ok"][0] < 10 or p["owners_ok"][1] < p["owners_ok"][2],
-           "AERO": p["aero"][1] < 10 or p["aero"][0] < .9 * p["aero"][1], "tokens": p["amounts"][1] < 5 or p["amounts"][0] < p["amounts"][1], "preço": max(p["price_gap"], default=9) > .01, "projeção": not best["per_group"]}
-    return best | {"hidden_share": t.get("hidden", 0) / born, "between_photos_share": t.get("between_photos", 0) / born, "fails": [k for k, v in bad.items() if v]}
+    t = p["tally"]
+    bad = {"amostra do piloto": sum(p["found"].values()) < 20, "posições invisíveis": not t["born"] or t["hidden"] > HIDDEN * t["born"], "donos": p["owners_ok"][0] < 10 or p["owners_ok"][1] < p["owners_ok"][2],
+           "AERO": p["aero"][1] < 10 or p["aero"][0] < .9 * p["aero"][1], "tokens": p["amounts"][1] < 5 or p["amounts"][0] < p["amounts"][1],
+           "preço": len(p["prices"]) < 10 or max(abs(x["gap"]) for x in p["prices"]) > .01, "projeção": not best["count"]}
+    return best | {"hidden_share": t["hidden"] / max(1, t["born"]), "expected": {g: round(c / TRIAL * best["count"]) for g, c in p["found"].items()}, "fails": [k for k, v in bad.items() if v]}
 
 
 # --- Coleta ---
 def collect(n: Node, zero: Row, trial: Row) -> tuple[Prices, list[Row], Row]:
     """Mesmo caminho na coleta e no relatório; no relatório, tudo vem do disco."""
     px, _ = begin(n)
-    count, tally, chosen, limit = {"ações": 0, "criptos": 0}, {}, [], trial["per_group"]
-    for slot in order()[:trial["slots_needed"]]:
-        if min(count.values()) >= limit:
-            break
-        chosen += candidates(n, px, slot, zero, count, limit, tally)
-        tally["slots"] = tally.get("slots", 0) + 1
-    print("escolhidas", count, tally, n.total, flush=True)
+    tally, chosen = {}, []
+    for t0 in order()[:trial["count"]]:
+        chosen += moment(n, px, t0, zero, tally)[0]
+    print("escolhidas", len(chosen), tally, n.total, flush=True)
     daily(n, px, chosen)
     print("fotos diárias", n.total, flush=True)
     refine(n, px, chosen, trial["fine"])
@@ -720,7 +790,7 @@ def report(root: Path, zero: Row, trial: Row) -> Row:
             failed[p["group"]] += 1
             continue
         pool = px.pools[p["pool"]]
-        rows.append(r | {k: p[k] for k in ("id", "group", "pool", "owner", "type")} | {"with_aero": AERO in (pool["token0"], pool["token1"]), "days": (when(end["block"]) - p["start"]) / DAY, "moves": moves,
+        rows.append(r | {k: p[k] for k in ("id", "group", "pool", "owner", "type", "moment", "when")} | {"with_aero": AERO in (pool["token0"], pool["token1"]), "days": (when(end["block"]) - p["start"]) / DAY, "moves": moves,
                     "name": "/".join(px.tokens[pool[k]]["symbol"] for k in ("token0", "token1")), "width": 1.0001 ** (p["high"] - p["low"]) - 1})
     out: Row = {"tally": tally, "groups": {}, "weekend": weekend(n, px, chosen), "missing_reads": n.missing}
     for g in ("ações", "criptos"):
@@ -744,8 +814,8 @@ def details(rows: list[Row]) -> Row:
     return {"all": part(rows), "aero": am.rate(rows, "aero"), "price_and_fees": am.rate(rows, "price_and_fees"), "gas": am.rate(rows, "gas"), "positive": sum(r["vs_hold"] > 0 for r in rows) / len(rows),
             "positive_dollars": sum(r["dollars"] > 0 for r in rows) / len(rows), "median_on_deposit": ranked[len(ranked) // 2]["vs_hold"] / max(1e-9, ranked[len(ranked) // 2]["deposit"]),
             "median_days": sorted(r["days"] for r in rows)[len(rows) // 2], "top10_of_gains": sum(won[:10]) / sum(won) if won else None,
-            "by_type": {k: part([r for r in rows if r["type"] == k]) for k in sorted({r["type"] for r in rows})}, "with_aero": part([r for r in rows if r["with_aero"]]), "without_aero": part([r for r in rows if not r["with_aero"]]),
-            "by_days": {k: part([r for r in rows if a <= r["days"] < b]) for k, a, b in (("<1", 0, 1), ("1-7", 1, 7), ("7-29", 7, 29), ("29-30", 29, 99))},
+            "by_type": {k: part([r for r in rows if r["type"] == k]) for k in sorted({r["type"] for r in rows})}, "by_when": {k: part([r for r in rows if r["when"] == k]) for k in ("pregão", "noite", "fim de semana")}, "with_aero": part([r for r in rows if r["with_aero"]]), "without_aero": part([r for r in rows if not r["with_aero"]]),
+            "by_days": {k: part([r for r in rows if a <= r["days"] < b]) for k, a, b in (("<1h", 0, 1 / 24), ("1h-1d", 1 / 24, 1), ("1-7", 1, 7), ("7-29", 7, 29), ("29-30", 29, 99))},
             "by_width": {k: part([r for r in rows if a <= r["width"] < b]) for k, a, b in (("<5%", 0, .05), ("5-20%", .05, .2), (">20%", .2, 1e99))}, "pairs": {k: part([r for r in rows if r["name"] == k]) for k in names[:15]}}
 
 

@@ -10,6 +10,7 @@ from typing import Any
 
 CUT, LEVEL, TAX, DRAWS = .01, .975, .003, 10_000
 MIN_POSITIONS, MIN_OWNERS, MIN_POOLS, MAX_FAILED, TOP = 300, 100, 8, .05, 3
+MIN_MOMENTS, MIN_KIND = 30, 5                               # momentos de nascimento ao todo; e em pregão e em fim de semana
 Q96 = 2.0 ** 96
 Row = dict[str, Any]
 Value = Callable[[int, float, float], float]                # (bloco, quantidade0, quantidade1) -> dólares
@@ -83,14 +84,16 @@ def without_top(rows: list[Row], n: int = TOP) -> float:
 
 def judge(rows: list[Row], failed: int) -> Row:
     owners, pools = {r["owner"] for r in rows}, {r["pool"] for r in rows}
-    out: Row = {"positions": len(rows), "owners": len(owners), "pools": len(pools), "failed": failed}
+    moments = {r["moment"]: r["when"] for r in rows}
+    kinds = [sum(w == k for w in moments.values()) for k in ("pregão", "fim de semana")]
+    out: Row = {"positions": len(rows), "owners": len(owners), "pools": len(pools), "moments": len(moments), "moments_open_weekend": kinds, "failed": failed}
     if not rows:
         return out | {"verdict": "INCONCLUSIVO", "why": "sem posições"}
-    both = [interval(rows, by) for by in ("owner", "pool")]
-    low, high = max(both, key=lambda x: x[1] - x[0])
+    three = [interval(rows, by) for by in ("owner", "pool", "moment")]
+    low, high = max(three, key=lambda x: x[1] - x[0])
     main, dollars, rest = rate(rows), rate(rows, "dollars"), without_top(rows)
     out |= {"vs_hold": main, "interval": [low, high], "dollars": dollars, "without_top3": rest, "vs_hold_with_swaps": rate(rows, "vs_hold_swaps")}
-    if len(rows) < MIN_POSITIONS or len(owners) < MIN_OWNERS or len(pools) < MIN_POOLS:
+    if len(rows) < MIN_POSITIONS or len(owners) < MIN_OWNERS or len(pools) < MIN_POOLS or len(moments) < MIN_MOMENTS or min(kinds) < MIN_KIND:
         word, why = "INCONCLUSIVO", "amostra abaixo do mínimo"
     elif failed > MAX_FAILED * (len(rows) + failed):
         word, why = "INCONCLUSIVO", "mais de 5% de falhas"
