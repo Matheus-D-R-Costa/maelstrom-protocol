@@ -1,6 +1,13 @@
 # LP só com SOL na Meteora: a mecânica explica o ganho? (D-046)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum retorno foi calculado para este plano. Zero consultas. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, da cobertura ao relatório final, com zero consultas. Dezembro, janeiro, v5b, v6 e gravador intocados.
+
+**Script:** [`mechanics.py`](../../tools/meteora/mechanics.py), com [testes](../../tools/meteora/test_mechanics.py), publicado antes de qualquer retorno. Detalhes fixados nele:
+- o hábito repetido conta só posições de novembro com formato reconhecido;
+- uma cadeia iniciada em outubro que entra em novembro fica em outubro inteira;
+- a reamostragem sorteia a carteira ou a moeda com tudo o que ela tem dentro e fora da candidata;
+- se outubro não escolher ninguém numa hipótese, novembro não é calculado para ela;
+- a pedido do fundador, uma linha informativa mostra o efeito de 0,002 SOL de rede por perna, por tamanho de cadeia.
 
 **Pergunta:** o jeito de operar, conhecido **antes** da entrada, separa quem ganha de quem perde? Duas hipóteses:
 1. **Formato:** Spot rende diferente de Bid-Ask?
