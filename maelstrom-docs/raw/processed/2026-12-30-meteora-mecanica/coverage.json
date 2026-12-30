@@ -1,0 +1,17 @@
+{
+ "measured": 11257,
+ "Spot": {
+  "wallets": 39,
+  "coins": 224,
+  "chains": 2004,
+  "repeat": 0.8984547461368654
+ },
+ "Bid-Ask": {
+  "wallets": 121,
+  "coins": 312,
+  "chains": 3901,
+  "repeat": 0.9124087591240876
+ },
+ "deposits": 0.6278243159412994,
+ "ok": true
+}
