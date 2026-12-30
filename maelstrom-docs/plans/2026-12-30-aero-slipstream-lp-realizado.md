@@ -1,6 +1,6 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **plano revisado, aguardando revisão do fundador** (2026-12-30). A primeira versão, por busca de eventos, foi aprovada e [parou no piloto por HTTP 429](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/2f21283/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). Esta versão mede por **fotos do estado**. Nenhuma consulta foi feita depois da parada e nenhum resultado de LP foi visto. D-050, v5b, v6 e gravador intocados.
+**Status:** **plano revisado e aprovado na íntegra pelo fundador** (2026-12-30), antes de qualquer nova consulta. A primeira versão, por busca de eventos, foi aprovada e [parou no piloto por HTTP 429](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/2f21283/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). Esta versão mede por **fotos do estado**. Nenhuma consulta foi feita depois da parada e nenhum resultado de LP foi visto. D-050, v5b, v6 e gravador intocados.
 
 **Não mudou:** pergunta, grupos, período, amostra mínima, corte de 1% e vereditos.
 

@@ -8,7 +8,7 @@ O fundador respondeu "Aprovo integralmente as duas escolhas" e autorizou a Etapa
 
 **A Etapa 0 passou** (38 de 38 ações abertas a qualquer endereço). **O piloto parou na primeira verificação:** o script supunha blocos de 2 segundos, e a Base passou a 0,2 segundo no começo de novembro. Nenhum resultado foi visto. O fundador autorizou corrigir o relógio, refazer o piloto nas mesmas 400 consultas e subir o teto total para 25 mil, sem mudar a regra de decisão. **A segunda tentativa parou por HTTP 429** na primeira busca de eventos; relógio e histórico passaram. Nenhum resultado foi visto.
 
-O fundador aprovou "escrever e publicar o plano revisado da D-054 (Caminho A)", com fotos do estado no mesmo nó, "sem fazer nenhuma consulta ainda". Pediu uma trava no piloto para a fração de posições que nascem e morrem entre duas fotos. Plano, script e testes foram publicados e aguardam revisão.
+O fundador aprovou "escrever e publicar o plano revisado da D-054 (Caminho A)", com fotos do estado no mesmo nó, "sem fazer nenhuma consulta ainda". Pediu uma trava no piloto para a fração de posições que nascem e morrem entre duas fotos. Plano, script e testes foram publicados para revisão. O fundador respondeu "Aprovado na íntegra" e autorizou arquivar o registro do 429, rodar o piloto e, "somente se o piloto passar em todas as checagens", a coleta completa.
 
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
