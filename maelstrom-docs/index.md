@@ -37,7 +37,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 
 ## Validação e sustentabilidade
 - [Validação em Shadow Mode](wiki/validacao-shadow-mode.md) — PnL líquido, atraso, vieses e critérios ainda por definir.
-- [Critérios de Avanço e Interrupção](wiki/criterios-avanco-interrupcao.md) — três estados de evidência e alcance de cada conclusão experimental.
+- [Critérios de Avanço e Interrupção](wiki/criterios-avanco-interrupcao.md) — três estados de evidência, alcance de cada conclusão experimental e diretriz de *kill-fast* por variante com análise exaustiva por múltiplos ângulos até esgotar a fonte.
 - [Protocolo Estatístico de Validação](wiki/protocolo-estatistico.md) — lucro absoluto versus delta do grafo, poder, dependência e testes repetidos.
 - [Estudo de Copy Trading — Alcance da Evidência](wiki/evidencia-estudo-copy-trading.md) — conferência do artigo 14%/3% e limites de transferência ao Maelstrom.
 - [Infraestrutura e Custos](wiki/infraestrutura-custos.md) — estimativas históricas de RPC/gRPC/VPS, sem contratação ou preços verificados.

@@ -2,7 +2,7 @@
 titulo: "Estratégia de Negócio — Cascata de Escolhas e Monopólio"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
+atualizado: 2026-12-30
 decisoes: []
 supersede: []
 ---
@@ -43,7 +43,7 @@ Hipótese de posicionamento empresarial do Maelstrom estruturada pela *Cascade o
   3. Comunidades fechadas Web3 (Discord/Telegram de DeFi e Hyperliquid) e parcerias com *curators*/agregadores DeFi.
 - **Estágios Verticais de Produção:**
   - *Fora do escopo (terceirizado à infra existente):* blockchain, livro de ordens/liquidez (HyperCore/Polygon) e custódia centralizada.
-  - *Controlados de ponta a ponta:* (1) pesquisa quantitativa *kill-fast* sem viés → (2) motor de execução e gestão de risco 24/7 → (3) camada *on-chain* de confiança (`ERC-4626/7540`, travas de permissão e segurança) → (4) interface transparente e distribuição (*Builder Code* / depósito em 1 clique).
+  - *Controlados de ponta a ponta:* (1) pesquisa quantitativa *kill-fast* por variante sem viés, explorando todos os ângulos e visões da fonte até esgotá-la ([Critérios de Avanço e Interrupção](criterios-avanco-interrupcao.md)) → (2) motor de execução e gestão de risco 24/7 → (3) camada *on-chain* de confiança (`ERC-4626/7540`, travas de permissão e segurança) → (4) interface transparente e distribuição (*Builder Code* / depósito em 1 clique).
 
 ## 3. How Will You Win (Proposta de valor e vantagem competitiva)
 - **Proposta de Valor:** *"Rendimento em dólar 100% verificável on-chain, com risco matematicamente travado em código, zero caixa-preta e transparência institucional."*
@@ -60,7 +60,7 @@ Hipótese de posicionamento empresarial do Maelstrom estruturada pela *Cascade o
 5. **Gestão de capacidade e portfólio multi-motor:** saber travar TVL (*cap*) para preservar o retorno e integrar novos motores descorrelacionados apenas após validação isolada.
 
 ## 5. What Management Systems Are Required (Sistemas de suporte e métricas)
-1. **Governança de Pesquisa *(em operação)*:** segundo cérebro (`DECISIONS.md`), pré-registro antes dos dados, testes sem viés de sobrevivência e regras explícitas de `PARAR`.
+1. **Governança de Pesquisa *(em operação)*:** segundo cérebro (`DECISIONS.md`), pré-registro antes dos dados, testes sem viés de sobrevivência, regras explícitas de `PARAR` por variante (*kill-fast*) e análise exaustiva de todos os ângulos e visões antes de encerrar uma fonte ([Critérios de Avanço e Interrupção](criterios-avanco-interrupcao.md)).
 2. **Telemetria e Alertas 24/7:** monitoramento contínuo de patrimônio, *drawdown*, exposição bruta/líquida, *slippage* real vs. simulado, saúde da API e *kill-switch* automático com alertas em tempo real.
 3. **Ritual de Transparência Pública:** relatórios mensais/quinzenais automatizados com retorno líquido, Sharpe, *MaxDD*, custos e diagnóstico aberto (alimenta aquisição e retenção).
 4. **Scorecard semanal rumo aos US$ 20k/mês:**
@@ -107,3 +107,4 @@ Em vez de `PT/YT` com vencimento, dois desenhos contínuos (*realtime*, sem data
 - [Escala e Monetização](escala-monetizacao.md)
 - [Premissas Financeiras e Evidência](premissas-financeiras.md)
 - [Gestão de Risco](gestao-risco.md)
+- [Critérios de Avanço e Interrupção](criterios-avanco-interrupcao.md)

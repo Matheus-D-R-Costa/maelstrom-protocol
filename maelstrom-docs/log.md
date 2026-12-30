@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Diretriz de pesquisa: kill-fast por variante e esgotamento por ângulos (2026-12-30)
+
+A pedido explícito do fundador ("anote que toda hipotese que olharmos temos que analisar de todos os angulos e visões até esgotar ela! anote onde falamos do kill-fast e tals"), foram atualizadas [Critérios de Avanço e Interrupção](wiki/criterios-avanco-interrupcao.md), [Estratégia de Negócio — Cascata de Escolhas e Monopólio](wiki/estrategia-negocio-cascata-escolhas.md) e [index.md](index.md) para explicitar a distinção entre *kill-fast* estrito sobre cada variante pré-registrada e análise exaustiva de todos os ângulos/visões antes de encerrar uma fonte inteira, preservando a fronteira anti-*p-hacking* (novo pré-registro e dado limpo fora da amostra a cada ângulo). Nenhuma decisão `D-NNN` foi aberta ou alterada; `v5b`, `v6` e gravador (D-040) seguem intocados.
+
 ## Draft de captação de TVL, crowdfunding, pontos e airdrop (2026-12-30)
 
 A pedido explícito do fundador ("Anote isso na wiki como draft por favor"), foi criada a página hub em `status: draft` [Captação de TVL, Crowdfunding, Pontos e Airdrop — Estratégia de Go-to-Market](wiki/captacao-tvl-crowdfunding-airdrop.md), registrando o sequenciamento exploratório de aquisição de usuários/TVL (*cap* progressivo, pontos/desconto vitalício de *performance fee*, *Syndicate* com *rev-share* em `USDC` real e *Build in Public* técnico) e financiamento de auditoria/desenvolvimento sem dívida bancária (*grants* de ecossistema e *crowdfunding* Web3 condicionado a parecer jurídico *offshore*), mantendo a proibição de lançar token ou *airdrop* antes de motor provado + TVL real. Atualizados [index.md](index.md) (50 páginas) e as referências cruzadas em [Estratégia de Negócio](wiki/estrategia-negocio-cascata-escolhas.md). Nenhuma decisão `D-NNN` foi criada ou reaberta; `v5b`, `v6`, gravador (D-040) e a coleta da Etapa 1 da D-045 seguem intocados.
