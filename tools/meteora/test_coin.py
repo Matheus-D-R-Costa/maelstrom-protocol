@@ -1,3 +1,4 @@
+import time
 import unittest
 
 from tools.meteora import coin as x
@@ -10,26 +11,28 @@ def candle(t, o=1.0, c=1.0, v=10.0):
 
 
 def row(**k):
-    return {"found": True, "candles": 5, "price_ok": True, "volume_ratio": 1.0, "dead": True, "inverted": False, "features": {"volume": 1, "move": 0}} | k
+    return {"candles": 5, "price_ok": True, "volume_ratio": 1.0, "dead": True, "inverted": False, "features": {"volume": 1, "move": 0}} | k
+
+
+def first(n=40, **k):
+    return [{"pool": f"p{i:02}", "opened": T, "created": T - 250 * x.DAY, "dead": True, "inverted": False, "volume_ratio": 1.0} | k for i in range(n)]
 
 
 class Fake:
-    """API com velas de 5 minutos, uma por intervalo, e no máximo `limit` por resposta."""
-    def __init__(self, limit=10**9, missing=()):
-        self.limit, self.missing, self.n = limit, missing, {"api": 0}
+    """Como a API: recusa mais de 100 velas (400 vira None no cliente)."""
+    def __init__(self, missing=()):
+        self.missing, self.n, self.asked = missing, {"api": 0}, []
 
     def get(self, path):
         self.n["api"] += 1
         pool = path.split("/")[2]
-        if pool in self.missing:
-            return None
         if "ohlcv" not in path:
-            return {"created_at": (T - 5 * x.DAY) * 1000, "token_x": {"address": "meme"}, "volume": {"24h": 0}, "cumulative_metrics": {"volume": 70.0}}
+            return {"cumulative_metrics": {"volume": 10.0 * self.days}}
         q = dict(kv.split("=") for kv in path.split("?")[1].split("&"))
-        a, b = int(q["start_time"]), int(q["end_time"])
-        if q["timeframe"] == "24h":
-            return {"data": [candle(a + i * x.DAY) for i in range(7)]}
-        return {"data": [candle(t) for t in range(-(-a // 300) * 300, b + 1, 300)][:self.limit]}
+        a, b, step = int(q["start_time"]), int(q["end_time"]), {"5m": 300, "24h": x.DAY}[q["timeframe"]]
+        rows = [candle(t) for t in range(-(-a // step) * step, b + 1, step)]
+        self.asked.append((q["timeframe"], len(rows), rows[0]["timestamp"]))
+        return None if len(rows) > 100 or pool in self.missing else {"data": rows}
 
 
 def entries(n=45, days=20):
@@ -60,30 +63,33 @@ class CoinTests(unittest.TestCase):
         self.assertEqual(x.windows([T, T + 100, T + x.DAY], x.DAY), 2)
         self.assertEqual(x.windows([T, T + x.DAY - x.HOUR], x.DAY), 1)
 
-    def test_pilot_passes_and_stays_under_the_cap(self):
+    def test_pilot_repeats_with_short_requests(self):
         c = Fake()
-        r = x.pilot(entries(), c)
+        r = x.pilot(entries(), first(), c)
         self.assertEqual(r["pilot"], "PASSOU", r["checks"])
-        self.assertEqual((r["span_days"], r["stage1_calls"], r["with_hour_before"]), (62, 90, 40))
-        self.assertLessEqual(c.n["api"], 130)
+        self.assertEqual((c.n["api"], r["stage1_calls"], r["with_hour_before"]), (40, 135, 40))
+        self.assertEqual(r["rows"][0]["features"]["volume"], 120)
         self.assertNotIn("pnl", str(r))
 
-    def test_short_answers_shrink_the_span(self):
-        self.assertEqual(x.pilot(entries(), Fake(limit=2100))["span_days"], 7)
-        self.assertEqual(x.pilot(entries(days=6), Fake(limit=400))["span_days"], 1)
+    def test_old_pool_volume_is_read_in_pieces_without_overlap(self):
+        c = Fake()
+        now = int(time.time())
+        c.days = len(range((T - 250 * x.DAY) // x.DAY * x.DAY, now, x.DAY))
+        r = x.pilot(entries(), first(39) + first(40, volume_ratio=0.0)[39:], c)
+        daily = [a for a in c.asked if a[0] == "24h"]
+        self.assertEqual(sum(a[1] for a in daily), c.days)
+        self.assertLessEqual(max(a[1] for a in daily), 100)
+        self.assertAlmostEqual(r["rows"][-1]["volume_ratio"], 1)
 
     def test_each_check_can_fail(self):
         ok, e = [row() for _ in range(40)], {"p": [{"opened": T}]}
-        long = [{"whole_ok": True, "week_ok": True}]
         for name, bad in (("1_velas_antigas", {"candles": 0}), ("2_preco", {"price_ok": False}), ("3_volume_em_dolar", {"volume_ratio": 60})):
-            r = x.judge(ok[:35] + [row(**bad)] * 5, long, e)
+            r = x.judge(ok[:35] + [row(**bad)] * 5, e)
             self.assertEqual((r["pilot"], [k for k, v in r["checks"].items() if not v]), ("PARAR E AVISAR", [name]))
-        many = {str(i): [{"opened": T}] for i in range(4_501)}
-        self.assertFalse(x.judge(ok, long, many)["checks"]["4_cabe_no_teto"])
+        self.assertFalse(x.judge(ok, {str(i): [{"opened": T}] for i in range(5_001)})["checks"]["4_cabe_no_teto"])
 
-    def test_missing_pool_counts_as_failure(self):
-        r = x.pilot(entries(40), Fake(missing={f"p{i:02}" for i in range(5)}))
-        self.assertFalse(r["checks"]["1_velas_antigas"])
+    def test_missing_candles_count_as_failure(self):
+        self.assertFalse(x.pilot(entries(), first(), Fake(missing={f"p{i:02}" for i in range(5)}))["checks"]["1_velas_antigas"])
 
 
 if __name__ == "__main__":

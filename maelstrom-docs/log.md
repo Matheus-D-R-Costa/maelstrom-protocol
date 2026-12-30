@@ -12,6 +12,8 @@ Para o desenho, o agente leu a documentação pública da API e usou só dados s
 
 Com 100 velas por resposta, a Etapa 1 precisa de cerca de 9.410 consultas, acima do teto de 9 mil. Foram usadas 136 das 200 consultas. Nenhum critério foi afrouxado e nenhum retorno foi calculado. Ver o [piloto](raw/processed/2026-12-30-meteora-moeda-piloto/pilot.json) e o [diagnóstico](raw/processed/2026-12-30-meteora-moeda-piloto/diagnostico.json).
 
+**Repetição e ajustes aprovados (mesmo dia):** o fundador aprovou "repetir o piloto com o pedido corrigido (até 100 velas por consulta, dentro das 64 consultas restantes) e subir o teto da Etapa 1 para 10 mil consultas, parando para me avisar antes de começar a Etapa 1". Antes de qualquer retorno, pediu dois ajustes: colunas informativas com diluição de 3% e sem diluição, sem mudar a regra dos 340 SOL; e que um PARAR encerre de vez os filtros simples de uma hora, mas deixe para ele a decisão sobre a Meteora inteira. O piloto repete os mesmos pools, posições e critérios, e reaproveita o volume já conferido em 35 deles.
+
 ## Plano de cópia ou regra própria na Meteora (D-044, 2026-12-30)
 
 Depois do CONFIRMADO da [D-043](DECISIONS.md), o fundador decidiu continuar a frente em vez de esperar as leituras de janeiro e escreveu: "Pode escrever e publicar o plano desse próximo teste (selecionar carteiras só pelo passado e medir quanto sobra para quem copia com atraso), sem coleta e sem robô ainda, para eu revisar." Pediu um filtro de duração mínima antes do sinal, a medição ou o limite da diluição do nosso capital e uma primeira checagem com os dados em disco, para separar "qual carteira copiar" de regras que um robô próprio repetiria. Ver o [plano](plans/2026-12-30-meteora-copia-ou-regra.md).

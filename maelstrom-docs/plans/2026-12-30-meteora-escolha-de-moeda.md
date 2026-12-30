@@ -1,6 +1,6 @@
 # LP só com SOL na Meteora: a escolha da moeda vira regra? (D-045)
 
-**Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. **O piloto parou (mesmo dia):** a API recusa mais de 100 a 143 velas por resposta, e o script pediu 300; aguarda ok para repetir. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
+**Status:** **quatro pontos e piloto aprovados pelo fundador em 2026-12-30**, com até 200 consultas à Meteora e nenhuma à Solana. **O piloto parou (mesmo dia):** a API recusa mais de 100 a 143 velas por resposta, e o script pediu 300; repetição autorizada com até 100 velas e os mesmos critérios. A Etapa 1 depende de novo ok. v5b, v6 e gravador intocados.
 
 **Script do piloto:** [`coin.py`](../../tools/meteora/coin.py), com [testes](../../tools/meteora/test_coin.py), publicado antes da primeira consulta. O código da Etapa 1 será publicado depois do piloto e antes da coleta, porque depende do tamanho das respostas da API.
 
@@ -8,7 +8,7 @@
 
 **Origem:** na [Etapa 1 da D-044](../raw/processed/2026-12-30-meteora-persistencia-report.md), cerca de metade da vantagem das boas carteiras pareceu vir da moeda e do dia, com muita incerteza. A cópia de carteiras foi encerrada.
 
-**Este é o último teste da frente.** Se parar em qualquer etapa, a recomendação será encerrar a Meteora, sem procurar outra variável.
+**Um PARAR encerra esta linha de vez:** nenhum outro filtro simples de uma hora, variável ou combinação será testado. Encerrar a Meteora inteira ou avaliar o que ficou de fora, como a política de saída, fica para o fundador decidir depois de ver a tabela completa.
 
 ## Primeiro, o tamanho
 Contas com dados já salvos. O SOL valia **US$ 58,79** na última leitura do projeto, em 28/12; assim, US$ 20 mil por mês são cerca de **340 SOL**.
@@ -70,6 +70,8 @@ Uma candidata só serve se cumprir **tudo**:
 
 **Nenhuma serve: PARAR,** sem gastar dezembro. Se mais de uma servir, vai a que tiver o maior limite inferior do intervalo. As nove são publicadas, inclusive as que falharem.
 
+**Colunas informativas, sem efeito no veredito,** pedidas pelo fundador antes de qualquer retorno: nossa parte em SOL por mês também com **diluição moderada (−3% das taxas)** e **sem diluição**. Mostram se uma candidata falhou por falta de sinal ou só pela hipótese de pior caso. Os 3% são um cenário, não uma medição. Valem também na Etapa 2.
+
 ### Etapa 2: dezembro testa a escolhida
 | Ordem | Veredito | Condição |
 |---|---|---|
@@ -91,7 +93,7 @@ Só leitura, API da Meteora, desta máquina. Até 3 consultas por segundo, uma c
 | Parte | O que lê | Teto |
 |---|---|---|
 | **Piloto** | 40 pools de outubro e novembro | 200 consultas |
-| **Etapa 1** | 1.622 pools e cerca de 5 mil dias de velas | 9 mil |
+| **Etapa 1** | 1.622 pools e suas velas, até 100 por resposta | 10 mil (eram 9 mil) |
 | **Etapa 2** | cerca de 1.070 pools e suas velas | 6 mil |
 
 HTTP 401, 403 ou 429: tudo para e eu aviso.
@@ -117,7 +119,7 @@ Se algo falhar, paro antes da Etapa 1. O piloto não calcula retorno.
 1. **Régua de 340 SOL por mês** para nós, com 10% dos depósitos. Se o objetivo for viver de taxa de Vault, ela teria de ser cerca de cinco vezes maior.
 2. **Três variáveis, sem TVL e sem combinações.**
 3. **Janeiro de 05 a 18,** só se dezembro passar.
-4. **PARAR em qualquer etapa encerra a frente da Meteora.**
+4. **PARAR em qualquer etapa encerra a linha de filtros simples de uma hora.** Ajustado pelo fundador antes de qualquer retorno; antes, encerrava a Meteora.
 
 ## Execução, depois do ok
 1. Script e testes publicados; piloto; **parar e avisar**.

@@ -1,13 +1,11 @@
 """LP só com SOL na Meteora: a escolha da moeda vira regra? (D-045). Só leitura pública da API da Meteora, sem conta nem chave.
 
-Uso: python3 -m tools.meteora.coin pilot PASTA_DO_PASSO_2 PASTA_DO_CUSTO_DE_VENDA PASTA_DE_SAIDA
-O piloto não calcula retorno. Plano: maelstrom-docs/plans/2026-12-30-meteora-escolha-de-moeda.md
+Uso: python3 -m tools.meteora.coin pilot PASTA_DO_PASSO_2 PASTA_DO_CUSTO_DE_VENDA PASTA_DO_PILOTO
+Repete o piloto de pilot.json com até 100 velas por consulta e grava pilot-2.json. O piloto não calcula retorno. Plano: maelstrom-docs/plans/2026-12-30-meteora-escolha-de-moeda.md
 """
 from __future__ import annotations
 
 import json
-import random
-import statistics as st
 import sys
 import time
 from pathlib import Path
@@ -15,8 +13,8 @@ from typing import Any
 
 from tools.meteora.lp_realized import SOL, Client, read_rows
 
-SEED, POOLS, LONG, CAP, CAP_STAGE1 = 20261231, 40, 5, 200, 9_000
-STEP, HOUR, DAY, WEEK = 300, 3600, 86400, 7 * 86400
+CAP, CAP_STAGE1, CANDLES = 200, 10_000, 100   # a API recusa 144 velas por resposta
+STEP, HOUR, DAY = 300, 3600, 86400
 SHARE, NEAR = .9, .10
 Row = dict[str, Any]
 
@@ -54,11 +52,6 @@ def near_top(rows: list[Row], opened: int, top: float, inverted: bool) -> bool |
     return lo * (1 - NEAR) <= top <= hi * (1 + NEAR)
 
 
-def covers(rows: list[Row], first: int, last: int) -> bool:
-    """A resposta longa chega às duas pontas em que sabemos que havia atividade?"""
-    return bool(rows) and rows[0]["timestamp"] <= first + HOUR and rows[-1]["timestamp"] >= last - HOUR
-
-
 def windows(entries: list[int], span: int) -> int:
     """Quantas respostas de `span` segundos cobrem todas as entradas e a hora anterior a cada uma."""
     n, end = 0, -1
@@ -72,50 +65,37 @@ def share(ok: list[bool]) -> float:
     return sum(ok) / len(ok) if ok else 0.0
 
 
-def pilot(entries: dict[str, list[Row]], c: Client) -> Row:
-    """`entries`: pool → posições de outubro e novembro, com `opened` e `hi`."""
-    rng, now, rows = random.Random(SEED), int(time.time()), []
-    for p in rng.sample(sorted(entries), POOLS):
-        e = rng.choice(sorted(entries[p], key=lambda x: x["id"]))
-        info, day = c.get(f"/pools/{p}"), e["opened"] // DAY * DAY
-        if not info:
-            rows.append({"pool": p, "opened": e["opened"], "found": False})
-            continue
-        fine, created = candles(c, p, "5m", day - HOUR, day + DAY - 1), info["created_at"] // 1000
-        life, inverted = candles(c, p, "24h", created // DAY * DAY, now), info["token_x"]["address"] == SOL
-        total, summed = info["cumulative_metrics"]["volume"], sum(x["volume"] for x in life)
-        same_day = [x["volume"] for x in life if x["timestamp"] == day]
-        rows.append({"pool": p, "opened": e["opened"], "found": True, "created": created, "dead": not info["volume"]["24h"], "inverted": inverted, "candles": len(fine),
-                     "dense": len(fine) > 1 and all(b["timestamp"] - a["timestamp"] == STEP for a, b in zip(fine, fine[1:])),
-                     "price_ok": near_top(fine, e["opened"], e["hi"], inverted), "features": features(created, fine, e["opened"], inverted),
-                     "volume_ratio": summed / total if total else None,
-                     "day_ratio": sum(x["volume"] for x in fine if x["timestamp"] >= day) / same_day[0] if same_day and same_day[0] else None})
-    spread = lambda p: max(x["opened"] for x in entries[p]) - min(x["opened"] for x in entries[p])
-    long = []
-    for p in sorted(entries, key=lambda p: (-spread(p), p))[:LONG]:
-        first, last = min(x["opened"] for x in entries[p]), max(x["opened"] for x in entries[p])
-        times = sorted(x["opened"] for x in entries[p])
-        stop = max(t for t in times if t <= first + WEEK - HOUR)
-        whole, week = candles(c, p, "5m", first - HOUR, last), candles(c, p, "5m", first - HOUR, stop)
-        long.append({"pool": p, "days": (last - first) / DAY, "whole": len(whole), "whole_ok": covers(whole, first, last), "week": len(week), "week_ok": covers(week, first, stop)})
-    return judge(rows, long, entries) | {"calls": c.n}
+def life(c: Client, pool: str, created: int, now: int) -> float:
+    """Volume somado das velas diárias desde a criação, em respostas de até 100 velas."""
+    day = created // DAY * DAY
+    return sum(x["volume"] for a in range(day, now, CANDLES * DAY) for x in candles(c, pool, "24h", a, min(now, a + (CANDLES - 1) * DAY)))
 
 
-def judge(rows: list[Row], long: list[Row], entries: dict[str, list[Row]]) -> Row:
-    found = [r for r in rows if r["found"]]
-    ratios = [r["volume_ratio"] for r in found if r["volume_ratio"] is not None]
-    span = 62 * DAY if all(r["whole_ok"] for r in long) else WEEK if all(r["week_ok"] for r in long) else DAY
-    need = len(entries) + sum(windows([x["opened"] for x in e], span) for e in entries.values())
-    prices = [r["price_ok"] for r in found if r["price_ok"] is not None]
-    checks = {"1_velas_antigas": share([r["found"] and r["candles"] > 0 for r in rows]) >= SHARE,
-              "2_preco": share(prices) >= SHARE,
-              "3_volume_em_dolar": share([abs(x - 1) <= NEAR for x in ratios]) >= SHARE,
-              "4_cabe_no_teto": need <= CAP_STAGE1}
-    return {"pilot": "PASSOU" if all(checks.values()) else "PARAR E AVISAR", "checks": checks,
-            "with_candles": sum(r["found"] and r["candles"] > 0 for r in rows), "pools": len(rows), "dead": sum(r["dead"] for r in found), "inverted": sum(r["inverted"] for r in found),
-            "price_checked": len(prices), "price_ok": sum(prices), "volume_checked": len(ratios), "volume_ratio_median": st.median(ratios) if ratios else None,
-            "with_hour_before": sum(r["features"]["volume"] is not None for r in found), "with_move": sum(r["features"]["move"] is not None for r in found),
-            "span_days": span // DAY, "stage1_calls": need, "long": long, "rows": rows}
+def pilot(entries: dict[str, list[Row]], first: list[Row], c: Client) -> Row:
+    """Mesmos pools e posições do primeiro piloto. Velas primeiro; volume só de quem falhou antes pelo tamanho do pedido."""
+    rows = []
+    for old in first:
+        t, start = old["opened"], old["opened"] // STEP * STEP - HOUR
+        top = next(e["hi"] for e in entries[old["pool"]] if e["opened"] == t)
+        fine = candles(c, old["pool"], "5m", start, start + (CANDLES - 1) * STEP)
+        rows.append({k: old[k] for k in ("pool", "opened", "created", "dead", "inverted", "volume_ratio")} | {
+            "candles": len(fine), "price_ok": near_top(fine, t, top, old["inverted"]), "features": features(old["created"], fine, t, old["inverted"])})
+    for r in rows:
+        if not r["volume_ratio"]:
+            total = c.get(f"/pools/{r['pool']}")["cumulative_metrics"]["volume"]
+            r["volume_ratio"] = life(c, r["pool"], r["created"], int(time.time())) / total
+    return judge(rows, entries) | {"calls": c.n}
+
+
+def judge(rows: list[Row], entries: dict[str, list[Row]]) -> Row:
+    ratios, prices = [r["volume_ratio"] for r in rows], [r["price_ok"] for r in rows if r["price_ok"] is not None]
+    need = len(entries) + sum(windows([x["opened"] for x in e], CANDLES * STEP) for e in entries.values())
+    checks = {"1_velas_antigas": share([r["candles"] > 0 for r in rows]) >= SHARE, "2_preco": share(prices) >= SHARE,
+              "3_volume_em_dolar": share([abs(x - 1) <= NEAR for x in ratios]) >= SHARE, "4_cabe_no_teto": need <= CAP_STAGE1}
+    return {"pilot": "PASSOU" if all(checks.values()) else "PARAR E AVISAR", "checks": checks, "pools": len(rows), "with_candles": sum(r["candles"] > 0 for r in rows),
+            "dead": sum(r["dead"] for r in rows), "inverted": sum(r["inverted"] for r in rows), "price_checked": len(prices), "price_ok": sum(prices),
+            "volume_ok": sum(abs(x - 1) <= NEAR for x in ratios), "with_hour_before": sum(r["features"]["volume"] is not None for r in rows),
+            "with_move": sum(r["features"]["move"] is not None for r in rows), "stage1_calls": need, "rows": rows}
 
 
 def load(step2: Path, sale: Path) -> dict[str, list[Row]]:
@@ -132,9 +112,9 @@ def main(argv: list[str]) -> None:
     if len(argv) != 4 or argv[0] != "pilot":
         raise SystemExit(__doc__)
     root = Path(argv[3])
-    root.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(pilot(load(Path(argv[1]), Path(argv[2])), Client(root, {"api": CAP})), indent=1, ensure_ascii=False)
-    (root / "pilot.json").write_text(text + "\n")
+    first = json.loads((root / "pilot.json").read_text())["rows"]
+    text = json.dumps(pilot(load(Path(argv[1]), Path(argv[2])), first, Client(root, {"api": CAP})), indent=1, ensure_ascii=False)
+    (root / "pilot-2.json").write_text(text + "\n")
     print(text)
 
 
