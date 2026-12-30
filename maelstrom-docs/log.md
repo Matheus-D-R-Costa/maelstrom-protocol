@@ -6,6 +6,8 @@ O fundador concordou "100% em respeitar o PARAR e encerrar de vez formato dos bi
 
 O agente concordou e separou quatro grupos no [plano](plans/2026-12-30-meteora-short-porta-de-tamanho.md). Apontou que a [D-029](DECISIONS.md) havia descartado LP concentrado com hedge: o argumento sobre concentração continua valendo, mas a comparação entre taxas e perda por pool nunca foi medida. O corte de 25% usa como referência a amostra em disco, em que sobraram 20% das taxas depois da perda de preço. Só documentação pública foi lida; nenhum dado de mercado foi consultado.
 
+**Plano aprovado (mesmo dia):** o fundador aprovou o corte de 25%, só perpétuos do mercado principal da Hyperliquid, os quatro grupos separados e a "reabertura parcial da D-029 limitada estritamente a esta pergunta empírica". Autorizou publicar o script, conferir o IP e "rodar as até 442 consultas públicas gratuitas (parando em qualquer 429/403 ou se passar de 400 pools) e seguir até o relatório final", com conferência independente, commit e push. Script e testes publicados antes da primeira consulta.
+
 ## Plano da mecânica na Meteora (D-046, 2026-12-30)
 
 Com os filtros da [D-045](DECISIONS.md) encerrados, o fundador e o agente discutiram o que faltava testar. O fundador aprovou duas hipóteses com dados em disco (formato dos bins e situação na abertura) e uma lista fechada: "depois, no máximo proteção com short em perpétuo e taxa dinâmica (cada uma com plano próprio se chegarmos lá); e janeiro reservado para confirmar uma única regra limpa. Se essa lista fechada falhar, encerramos a Meteora em paz". Pediu contabilidade por cadeia inteira, um primeiro diagnóstico de taxas na mesma moeda e dia, e cobertura mínima de carteiras por formato. Ver o [plano](plans/2026-12-30-meteora-mecanica.md).

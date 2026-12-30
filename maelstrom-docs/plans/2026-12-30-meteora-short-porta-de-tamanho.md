@@ -1,6 +1,12 @@
 # LP na Meteora com short em perpétuo: a porta de tamanho (D-047)
 
-**Status:** **aguardando revisão do fundador** (2026-12-30). Nenhum dado de mercado foi consultado para este plano, só documentação pública. Dezembro, janeiro, v5b, v6 e gravador intocados.
+**Status:** **aprovado pelo fundador em 2026-12-30**, com os quatro pontos de revisão, até o relatório final. Dezembro, janeiro, v5b, v6 e gravador intocados.
+
+**Script:** [`perp_size.py`](../../tools/meteora/perp_size.py), com [testes](../../tools/meteora/test_perp_size.py), publicado antes da primeira consulta. Detalhes fixados nele:
+- o símbolo ignora maiúsculas e um `$` inicial (`$WIF` = `WIF`); o preço continua separando as cópias;
+- outros tokens com símbolo SOL são recusados;
+- só entram pools fora da lista de bloqueio da Meteora;
+- a lista para se passar de 40 páginas ou se não trouxer nenhum pool SOL/USDC.
 
 **Pergunta:** existe taxa suficiente, em pools cujo ativo tem perpétuo, para a nossa parte chegar a US$ 20 mil por mês?
 
