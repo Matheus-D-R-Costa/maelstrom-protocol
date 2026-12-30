@@ -1,6 +1,8 @@
 # Aero Slipstream: sobrou dinheiro para o LP que recebe AERO? (D-054)
 
-**Status:** **aprovado integralmente pelo fundador** (2026-12-30), com a medida contra segurar os tokens e o corte de 1%. Script e testes publicados antes de qualquer consulta. **Etapa 0 passou; o piloto parou duas vezes, a segunda por HTTP 429**, e aguarda o fundador (veja o fim da página). D-050, v5b, v6 e gravador intocados.
+**Status:** **plano revisado, aguardando revisão do fundador** (2026-12-30). A primeira versão, por busca de eventos, foi aprovada e [parou no piloto por HTTP 429](https://github.com/Matheus-D-R-Costa/maelstrom-protocol/blob/2f21283/maelstrom-docs/plans/2026-12-30-aero-slipstream-lp-realizado.md). Esta versão mede por **fotos do estado**. Nenhuma consulta foi feita depois da parada e nenhum resultado de LP foi visto. D-050, v5b, v6 e gravador intocados.
+
+**Não mudou:** pergunta, grupos, período, amostra mínima, corte de 1% e vereditos.
 
 **Pergunta:** quem pôs liquidez em pares voláteis da Aero na Base e recebeu AERO terminou com mais dólares do que se tivesse só segurado os mesmos tokens?
 
@@ -14,53 +16,56 @@
 - **Mas o emissor pode bloquear.** O padrão B20 aceita listas de bloqueio, pausa e até [confisco de saldo](https://docs.base.org/build-on-base/issue-rwa/seize-and-cancel-units.md). Um Vault bloqueado prenderia o dinheiro de todos.
 - **Há restrição legal.** As ações são vendidas só fora dos Estados Unidos, em jurisdições elegíveis. A Etapa 0 mede o acesso no contrato, não a permissão jurídica.
 - **O preço de referência para no fim de semana,** e o pool continua aberto.
-- **Sair em menos de 5 blocos,** cerca de 10 segundos, perde todo o AERO. É o padrão no código do gauge.
+- **Sair em menos de 5 blocos,** cerca de 1 segundo, perde todo o AERO. É o padrão no código do gauge.
 
 **Expectativa:** cética. Na Meteora, o lucro ficou entre 12% e 30% das taxas. Os critérios abaixo não mudam por isso.
 
-## Etapa 0: acesso sem KYC, até 40 consultas
-Só leitura e simulação, sem enviar transação. Vale para cada ação com pool que paga AERO.
+## Etapa 0: acesso sem KYC (concluída, passou)
+**As 38 ações com pool que paga AERO aceitam qualquer endereço.** Testei as regras de transferência, endereços nunca usados e uma transferência simulada de cada uma, em 8 consultas ([`stage0.json`](../raw/processed/2026-12-30-aero-slipstream-lp/stage0.json)).
 
-| Verificação | A ação fica se |
-|---|---|
-| Regras de quem envia, recebe e movimenta o token | sem regra ou só lista de **bloqueio**; lista de **permissão** reprova |
-| Três endereços nunca usados | os três autorizados |
-| Transferência simulada do pool para um endereço novo | funciona |
-| Pool, gauge e gerenciador de posições da Aero | autorizados |
-| Pausa | não está ativa |
-
-- **Regra que eu não conseguir ler reprova.** Ação reprovada sai do teste.
-- **Se nenhuma passar,** o teste segue só com criptos.
-- **Também relatado:** quem pode bloquear, pausar ou confiscar, e se já usou esses poderes. Não reprova, mas pesa contra um Vault.
+- **As 38 usam a mesma lista de bloqueio.** Quem entrar nela trava em todas. O confisco usa outra lista.
+- **Ação nova na amostra** só entra se tiver exatamente as mesmas regras de transferência e não estiver pausada.
 
 ## Como sortear sem viés
-Partir de carteiras ou pools de hoje favoreceria quem sobreviveu. Na Aero, cada posição é um NFT numerado em ordem de criação.
+Partir de carteiras ou pools de hoje favoreceria quem sobreviveu. Na Aero, cada posição é um NFT numerado em ordem de criação, e o contador pode ser lido em qualquer data.
 
-1. Achar o primeiro e o último número criados entre **28/10 e 28/11/2026** (UTC).
-2. **Sortear números** nesse intervalo, com semente `20261230`. Posições fechadas ou de pools mortos têm a mesma chance.
-3. Ler na ordem do sorteio até **600 posições elegíveis por grupo**.
-4. Seguir cada posição até o fechamento ou por **30 dias**, o que vier antes. Assim todas têm o mesmo prazo.
+1. Dividir o período de **28/10 a 28/11/2026** (UTC) em 4.608 intervalos de 10 minutos.
+2. **Sortear intervalos** com semente `20261230` e olhar **todas** as posições nascidas em cada um. Todas têm a mesma chance, inclusive as que já fecharam.
+3. Seguir na ordem do sorteio até o alvo de **450 posições elegíveis por grupo**.
+4. Seguir cada posição até ela sair do gauge ou por até **30 dias**. Quem fica até o fim é medido por 29 a 30 dias, até a última foto diária.
 
 **Posição elegível:**
-- entrou no gauge em até 1 hora da criação, ou seja, escolheu AERO;
-- depósito inicial de US$ 100 ou mais;
+- entrou no gauge em até 1 hora do fim do intervalo em que nasceu, ou seja, escolheu AERO;
+- vale US$ 100 ou mais na primeira foto dentro do gauge;
 - grupo **ações**: um dos tokens está na lista oficial da Coinbase, incluindo ETFs;
 - grupo **criptos**: um dos tokens fica fora da lista de moedas principais da D-053.
 
 A Aero atual começou em 21/10. A primeira semana fica fora por causa da migração.
 
+## Como as fotos funcionam
+| Momento | Precisão |
+|---|---|
+| Nascimento | uma foto por minuto, durante os 10 minutos do intervalo sorteado |
+| Vida | uma foto por dia |
+| Saída ou mudança de tamanho | o trecho é dividido ao meio até **1 minuto**; se não couber no teto, 2, 5 ou 10 |
+
+- **A precisão da saída é escolhida pelo piloto,** antes de qualquer resultado.
+- **AERO:** o contrato guarda um acumulador por faixa de preço. A diferença entre duas fotos dá o AERO ganho, mesmo que o LP tenha sacado no meio.
+- **Sem espiar o futuro:** a posição entra na primeira foto em que aparece no gauge e sai pelo preço da primeira foto em que não está mais. É como copiar com um pequeno atraso.
+
 ## A conta
-Tudo em dólares, pelo preço do próprio pool no bloco de cada evento.
+Tudo em dólares, pelo preço do próprio pool no bloco de cada foto.
 
 | Medida | Conta |
 |---|---|
-| **Dólar no bolso** | retiradas + taxas + AERO + saldo no fim − depósitos − custos |
-| **Contra segurar** (principal) | o mesmo, mas comparado com segurar os tokens depositados |
+| **Dólar no bolso** | valor na saída + AERO − valor na entrada − custos |
+| **Contra segurar** (principal) | o mesmo, mas comparado com segurar os tokens da entrada |
 
 - **Por que a segunda é a principal:** se VVV dobrar, quase todo LP de VVV ganha em dólar sem mérito nenhum. Contra segurar, sobra só o que o LP ganhou ou perdeu por ser LP.
-- **AERO:** o valor líquido que o gauge pagou, já sem multa e comissão, no preço do momento do saque. O ainda não sacado conta no fim.
-- **Custos:** gás real de cada transação e 0,30% para vender o AERO.
-- **Fora da conta principal:** a troca para montar e desmontar o par. A coleta não identifica com segurança quem fez a troca só para isso. Mostro o resultado também com metade do capital trocada na entrada e na saída.
+- **AERO:** já sem a comissão de indicação, vendido a cada foto, ou seja, pelo menos uma vez por dia. Não carrega aposta no preço do AERO.
+- **O último trecho antes da saída** não conta AERO. Na precisão escolhida, são no máximo 10 minutos.
+- **Custos:** 0,30% para vender o AERO e gás **estimado**, de 1 milhão de unidades por movimento, pelo preço do gás no dia. As fotos não mostram as transações.
+- **Fora da conta principal:** a troca para montar e desmontar o par. Mostro o resultado também com metade do capital trocada na entrada e na saída.
 - **Unidade:** % por 30 dias sobre o capital, somando dólares e tempo de todas as posições do grupo.
 
 ## Regra de decisão, por grupo
@@ -87,30 +92,38 @@ Tudo em dólares, pelo preço do próprio pool no bloco de cada evento.
 |---|---|
 | Carteira comum | sem código, ou conta comum com delegação |
 | Carteira-contrato | código conhecido, como Safe ou Coinbase Smart Wallet |
-| ALM ou outro contrato | qualquer outro código, ou depósito feito por endereço diferente do dono |
+| ALM ou outro contrato | qualquer outro código |
 
 Para cada tipo: capital, resultado e parte do lucro. Também mostro quanto do lucro fica com os 10 maiores. **Uma carteira comum pode ser um robô;** isso eu não consigo separar com certeza.
 
-**3. Outros:** pares com AERO à parte; mediana e % no azul; perda de preço, AERO e gás separados; duração; largura da faixa; e posições que preferiram taxas.
+**3. Outros:** pares com AERO à parte; mediana e % no azul; perda de preço, AERO e gás separados; duração; largura da faixa; e a fração das posições que não entrou no gauge.
 
 Um grupo bom nos diagnósticos **não reverte um PARAR**.
 
 ## Piloto: a conta funciona?
-**Até 400 consultas.** Não soma resultados. Se algo falhar, paro e aviso.
+**Dentro das mesmas 400 consultas,** das quais 27 já foram usadas. Não soma resultados. Se algo falhar, paro e aviso.
 
 | Verificação | Segue se |
 |---|---|
-| Estado antigo da Base disponível no nó público | 6 de 6 blocos do período |
-| Números sorteados têm criação registrada | ≥ 95% de 40 |
-| Liquidez que entrou menos a que saiu bate com o contrato | 20 de 20 |
-| AERO dos eventos bate com o AERO emitido na mesma transação | 10 de 10 |
+| Relógio | erro ≤ 2 segundos em 8 blocos |
+| Contador de NFTs | separa os números que existem dos que ainda não nasceram |
+| **Posições invisíveis** | **≤ 10% das nascidas não aparecem em nenhuma foto de minuto** |
+| Dono dentro do gauge | lido em todas de até 20, e o contrato confirma 10 de 10 |
+| AERO do acumulador bate com o que o gauge declara, em 6 horas | diferença ≤ 2% em 90% de pelo menos 10 |
+| Fórmula de tokens bate com a retirada simulada pelo contrato | todas, com pelo menos 5 |
 | Preço do pool para AERO e ETH bate com o DefiLlama | diferença ≤ 1% em 10 de 10 |
-| Projeção da coleta | cabe no teto e chega à amostra mínima em pelo menos um grupo |
+| Projeção | pelo menos 300 posições em um dos grupos, dentro do teto |
+
+**A trava pedida pelo fundador.** O piloto mede duas frações pela numeração dos NFTs:
+- **nasceram e morreram entre duas fotos de 10 minutos:** só relatada, porque a foto por minuto ainda consegue vê-las e medi-las;
+- **não aparecem nem de minuto em minuto:** estas escapam de verdade, e é nelas que está a trava de 10%.
 
 ## Limites de coleta
-- **Fontes, sem conta nem chave:** nó público `mainnet.base.org`; a lista oficial de ações da Coinbase, em 1 consulta; e até 10 consultas de preço ao DefiLlama. Só desta máquina, nada na OCI.
-- **Teto:** 15 mil consultas ao todo, uma por segundo, uma conexão. São cerca de 4 a 5 horas.
-- **O nó é gratuito e limitado.** A Base diz que reduziu o limite de leitura em outubro. **HTTP 401, 403 ou 429: paro e aviso,** sem repetir nem trocar de servidor.
+- **Fontes, sem conta nem chave:** nó público `mainnet.base.org`, só com leituras de estado, e 5 consultas de preço ao DefiLlama. Só desta máquina, nada na OCI.
+- **Teto:** 25 mil consultas ao todo, contando as 35 já feitas. O plano precisa caber em 95% disso.
+- **Ritmo:** as primeiras consultas do piloto a 1 por segundo e o resto a uma a cada 0,6 segundo, o ritmo que rodou limpo na D-049. Se o piloto passar, a coleta segue a 0,6. São no máximo cerca de 4 horas.
+- **HTTP 401, 403 ou 429: paro e aviso,** sem repetir nem trocar de servidor.
+- **Falha comum da rede:** até 3 tentativas, todas contadas.
 - **Falha não vira zero.** Posição sem dado completo sai da amostra e é contada. Acima de 5% de falhas, o grupo fica INCONCLUSIVO.
 - **D-050 tem prioridade.** Nada roda de 30 minutos antes a 30 minutos depois de cada bloco.
 
@@ -120,42 +133,24 @@ Um grupo bom nos diagnósticos **não reverte um PARAR**.
 - Uma pessoa pode ter várias carteiras.
 - Acordos por fora, como bônus de projetos a LPs, não aparecem.
 - Contra segurar supõe proteção perfeita contra a variação do preço. Na prática, ela custa e talvez não exista para vários tokens.
+- **Posições que vivem menos de 1 minuto podem escapar.** A numeração diz quantas são, não quanto capital tinham.
+- **Quem sai e volta com a mesma liquidez entre duas fotos** conta como se não tivesse saído.
+- **Mudança de tamanho abaixo de 1%** é datada na foto do dia, sem refinar.
 
 ## Execução, depois da aprovação
-1. Script e testes simulados publicados antes de qualquer consulta.
-2. Etapa 0 e piloto, com relatório curto. **Paro ali se falhar.**
-3. Se passarem, coleta completa. Durante ela, acompanho só contagens.
-4. Conferência independente, relatório, commit e push.
+1. O registro do 429 é arquivado, e o piloto roda.
+2. Se passar, coleta completa direto. Durante ela, acompanho só contagens.
+3. Conferência independente, relatório, commit e push.
 
-## Detalhes do script, fixados antes dos dados
-Código em `tools/lp/aero_lp.py` (coleta) e `tools/lp/aero_math.py` (conta e regra), com 15 testes simulados.
+## Script
+Código em `tools/lp/aero_lp.py` (fotos) e `tools/lp/aero_math.py` (conta e regra, sem mudança), com 17 testes simulados. Um deles roda o piloto inteiro, e outro a coleta e o relatório, contra uma rede falsa.
 
-- **Preço em dólar:** o do próprio pool, ancorado em stablecoin, WETH, cbBTC ou AERO, nessa ordem. Esses três usam o pool com mais USDC no começo do período. Par sem nenhuma âncora fica fora e é contado.
-- **Stablecoins valem US$ 1.**
-- **Fim do prazo:** exatamente 30 dias após a criação, em blocos de 2 segundos. O piloto confere o relógio.
-- **Gás:** dividido entre os NFTs que a transação tocou. Se o teto de consultas não couber todos os recibos, leio uma amostra aleatória e aplico o custo médio ao resto.
-- **Tamanho da amostra:** o piloto diz quantas posições cabem no teto, até 600 por grupo. Fixo o número antes de ler resultados.
-- **Falha comum da rede:** até 3 tentativas, todas contadas. Bloqueio não tem segunda tentativa.
-- **Regra de ação tokenizada:** só passa lista de bloqueio. Lista de permissão, regra invertida ou união de listas reprova.
-- **Fim de semana:** só trechos sem depósito nem retirada, comparados com trechos de segunda a sexta das mesmas ações.
+- **Preço em dólar:** o do próprio pool, ancorado em stablecoin, WETH, cbBTC ou AERO, nessa ordem. Esses três usam o pool com mais USDC no começo do período. Par sem nenhuma âncora fica fora e é contado. Stablecoins valem US$ 1.
+- **Tamanho da amostra:** o piloto escolhe entre 450, 400, 350 e 300 por grupo, o maior que couber.
+- **Se um grupo for raro demais,** o teste segue com o outro, e o raro fica INCONCLUSIVO.
+- **Fim de semana:** só trechos com a mesma liquidez nas duas pontas, comparados com trechos de segunda a sexta das mesmas ações.
 
-## Andamento (2026-12-30)
-- **Etapa 0: passou.** As 38 ações com pool que paga AERO deixam qualquer endereço negociar. As três regras de transferência são a mesma lista de bloqueio, comum às 38. O confisco existe para quem entrar em outra lista. Foram 8 consultas. Resultado: [`stage0.json`](../raw/processed/2026-12-30-aero-slipstream-lp/stage0.json).
-- **Piloto: parou após 8 consultas.** O histórico está disponível, 6 de 6 blocos. O que falhou foi o relógio: o script supunha um bloco a cada 2 segundos, e a Base passou a um a cada 0,2 segundo. Pelas leituras, a mudança foi por volta de 05/11.
-- **Consequência:** o período tem perto de 23 milhões de blocos, não 2,6 milhões. Pela minha estimativa, o teto de 15 mil consultas não garante a amostra mínima.
-- **Nenhum resultado de LP foi visto.** A multa de saída, de 5 blocos, também passa a valer cerca de 1 segundo, e não 10.
-
-### Correção aprovada pelo fundador, antes de novos dados
-- **Relógio:** lido da própria rede e conferido em 8 blocos, com erro máximo de 2 segundos. Todos os prazos passam a ser contados em tempo, não em blocos.
-- **Teto total: 25 mil consultas.** O piloto continua com até 400, contando as 8 já usadas.
-- **Alvo: 450 posições por grupo,** em vez de 600. O mínimo de 300 não muda.
-- **Trechos maiores:** o piloto testa buscas de até 100 mil blocos. Recusa por tamanho é erro comum, não bloqueio.
-- **Ritmo:** mantido em 1 consulta por segundo, por prioridade de não tomar 429.
-- **Busca cortada:** entradas e saídas do gauge só são lidas na abertura. Depois dela, só serviam ao diagnóstico de fim de semana.
-
-### Segunda tentativa do piloto: HTTP 429 (2026-12-30)
-- **O que passou:** relógio, com erro de até 0,8 segundo, e histórico, 6 de 6 blocos.
-- **O que parou:** a primeira busca de eventos (`eth_getLogs`), num trecho de só 100 blocos, recebeu 429. As 34 consultas anteriores do teste passaram. Não repeti nem troquei de servidor.
-- **Leitura provável, não confirmada:** o nó público restringe esse tipo de busca, e não o ritmo geral.
-- **Mesmo sem o 429, não caberia.** A [documentação da Base](https://docs.base.org/base-chain/api-reference/ethereum-json-rpc-api/eth_getLogs.md) recomenda no máximo 2 mil blocos por busca. Seriam perto de 34 mil consultas só de eventos, contra o teto de 25 mil.
-- **Uso:** 35 consultas ao todo, 27 delas no piloto. **Nenhum resultado de LP foi visto.**
+## Histórico (2026-12-30)
+- **Primeiro piloto:** parou porque o script supunha blocos de 2 segundos. A Base passou a 0,2 segundo em 05/11. O relógio agora é lido da rede, com erro de até 0,8 segundo.
+- **Segundo piloto:** a primeira busca de eventos (`eth_getLogs`) recebeu HTTP 429, num trecho de 100 blocos. As 34 consultas anteriores passaram.
+- **Decisão do fundador:** trocar eventos por fotos do estado, com teto de 25 mil consultas.

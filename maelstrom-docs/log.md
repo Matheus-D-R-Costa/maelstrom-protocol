@@ -8,6 +8,8 @@ O fundador respondeu "Aprovo integralmente as duas escolhas" e autorizou a Etapa
 
 **A Etapa 0 passou** (38 de 38 ações abertas a qualquer endereço). **O piloto parou na primeira verificação:** o script supunha blocos de 2 segundos, e a Base passou a 0,2 segundo no começo de novembro. Nenhum resultado foi visto. O fundador autorizou corrigir o relógio, refazer o piloto nas mesmas 400 consultas e subir o teto total para 25 mil, sem mudar a regra de decisão. **A segunda tentativa parou por HTTP 429** na primeira busca de eventos; relógio e histórico passaram. Nenhum resultado foi visto.
 
+O fundador aprovou "escrever e publicar o plano revisado da D-054 (Caminho A)", com fotos do estado no mesmo nó, "sem fazer nenhuma consulta ainda". Pediu uma trava no piloto para a fração de posições que nascem e morrem entre duas fotos. Plano, script e testes foram publicados e aguardam revisão.
+
 ## Terceiro parecer independente: restrições, spread P2P de crédito e Pump.fun (2026-12-30)
 
 Arquivado e versionado em `raw/processed/` o terceiro parecer independente recebido em 2026-12-30 ([restrições, vaults e Pump.fun](raw/processed/2026-12-30-maelstrom-restricoes-vaults-pumpfun.md)), indexado em [index.md](index.md). Material estritamente exploratório: não cria decisão `D-NNN` e não altera `D-050`, `D-053`, `v5b`, `v6` nem o gravador (D-040).

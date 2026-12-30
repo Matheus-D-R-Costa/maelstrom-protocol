@@ -14,27 +14,6 @@ def pad(*v):
     return b"".join((x % 2 ** 256).to_bytes(32, "big") for x in v)
 
 
-def log(kind, i, block, *data, index=0, address=a.NPM, owner=7, caller=7):
-    at = {"in": [i], "out": [i], "collect": [i], "stake": [caller, owner, i], "claim": [owner, i, owner], "mint": [0, owner, i]}[kind]
-    return {"blockNumber": hex(block), "logIndex": hex(index), "transactionHash": f"0x{i}{block}", "address": address, "topics": [a.SIG[kind], *map(a.topic, at)], "data": "0x" + pad(*data).hex()}
-
-
-class Chain(a.Node):
-    """Nó falso: devolve os eventos que casam com o filtro."""
-
-    def __init__(self, root, logs):
-        super().__init__(root, "main")
-        self.all, self.asked = logs, 0
-
-    def http(self, url, body, label):
-        self.asked += 1
-        q = body["params"][0]
-        lo, hi = int(q["fromBlock"], 16), int(q["toBlock"], 16)
-        def fits(x):
-            return lo <= int(x["blockNumber"], 16) <= hi and all(t is None or x["topics"][k] in (t if isinstance(t, list) else [t]) for k, t in enumerate(q["topics"]))
-        return {"result": [x for x in self.all if fits(x)]}
-
-
 class Math(unittest.TestCase):
     def run_it(self, events, end, price=lambda b: 1.0, gas=0.0):
         return m.account(events, end, lambda b, x, y: x * price(b) + y, lambda b: 2.0, lambda b: b * 86400.0, gas)
@@ -149,20 +128,6 @@ class Collect(unittest.TestCase):
         self.assertEqual((g("0xs", a.USDC), g("0xv", a.WETH), g(a.WETH, a.USDC), g("0xe", a.USDC), g("0xv", "0xe")), ("ações", "criptos", None, None, None))
         self.assertIsNone(g("0xs", a.USDC, ()))
 
-    def test_openings_find_all_and_respect_the_hour(self):
-        lo, logs, ids = a.block_at(a.START), [], list(range(10, 4000, 2))
-        for i in ids:
-            b = lo + i * 300
-            logs.append(log("in", i, b, 5, 1, 1, -10, 10))
-            logs.append(log("in", i, b + 5, 5, 1, 1, -10, 10))
-            if i % 4 == 0:
-                logs.append(log("stake", i, b + (1802 if i % 8 == 0 else 1799), 5, address="0xg"))
-        n = Chain(self.root, logs)
-        birth, stake = a.openings(n, ids[::-1] + [5001], 10_000)
-        self.assertEqual({i: e["block"] for i, e in birth.items()}, {i: lo + i * 300 for i in ids})
-        self.assertEqual(set(stake), {i for i in ids if i % 8 == 4})
-        self.assertLess(n.asked, 330)
-
     def test_clock_finds_the_change_of_pace(self):
         turn = (53556127, 1793901601)
         real = lambda b: 1686789347 + 2 * b if b <= turn[0] else turn[1] + (b - turn[0]) // 5
@@ -173,45 +138,25 @@ class Collect(unittest.TestCase):
             self.assertAlmostEqual(a.when(a.later(turn[0] - 900, 3600)) - a.when(turn[0] - 900), 3600, delta=1)
             self.assertEqual(a.later(turn[0] - 900, 3600), turn[0] + 9000)
 
-    def test_refused_range_is_split(self):
-        n = Chain(self.root, [log("in", 3, b, 5) for b in (1, 4000, 9999)])
-        answer = n.http
-        n.http = lambda u, q, l: answer(u, q, l) if int(q["params"][0]["toBlock"], 16) - int(q["params"][0]["fromBlock"], 16) < 3000 else {"error": {"code": -32000, "message": "too big"}}
-        self.assertEqual([x["block"] for x in n.logs(0, 9999, [a.SIG["in"]])], [1, 4000, 9999])
-        n.http = lambda *x: {"error": {"code": -32000, "message": "no"}}
-        self.assertIsNone(n.logs(0, 9999, [a.SIG["out"]]))
-
-    def test_events(self):
-        n = Chain(self.root, [log("in", 3, 1, 5, 6, 7, -20, 40), log("out", 3, 2, 5, 6, 7), log("collect", 3, 3, 9, 6, 7), log("claim", 3, 4, 2 * 10 ** 18, address="0xG", owner=8), log("stake", 3, 1, 5, address="0xG", owner=8, caller=9), log("in", 4, 1, 5, 6, 7, 0, 0)])
-        e = {x["kind"]: x for x in a.follow(n, [3], 0, 9)}
-        self.assertEqual((e["in"]["low"], e["in"]["high"], e["in"]["a0"], e["in"]["liquidity"]), (-20, 40, 6, 5))
-        self.assertEqual((e["collect"]["a0"], e["collect"]["a1"], e["aero"]["amount"], e["aero"]["gauge"]), (6, 7, 2, "0xg"))
-        self.assertEqual((e["stake"]["owner"][-1], e["stake"]["caller"][-1]), ("8", "9"))
-        self.assertEqual(len(a.follow(n, [3], 0, 9)), 5)
-
-    def test_claim_matches_transfer(self):
-        claim = [log("claim", i, 1, v, address="0xg", owner=8) for i, v in ((3, 10), (4, 5))]
-        sent = log("mint", 0, 1, 15, address=a.AERO, owner=8)
-        sent["topics"] = sent["topics"][:3]
-        self.assertTrue(a.matches({"logs": claim + [sent]}))
-        self.assertFalse(a.matches({"logs": claim[:1] + [sent]}))
-        self.assertFalse(a.matches({"logs": [sent]}))
-
     def trial(self, **k):
-        return {"step": 10_000, "blocks_each": 4, "txs_each": 4, "share": {"ações": .1, "criptos": .3}, "first_id": 0, "last_id": 100_000, "drawn": 48, "found": 48, "liquidity_ok": 20, "claims_ok": 10, "price_gap": [.001]} | k
+        return {"slots": 10, "found": {"ações": 20, "criptos": 40}, "calls_slot": 20, "changes_each": 2, "tally": {"born": 300, "hidden": 10}, "owners_ok": [10, 20, 20], "aero": [10, 10], "amounts": [10, 10], "price_gap": [.001]} | k
 
     def test_plan(self):
         p = a.plan(self.trial(), 300)
-        self.assertEqual(p["fails"], [])
-        self.assertLessEqual(p["fixed_calls"] + p["calls_each"] * 2 * p["per_group"], 24_700)
-        for bad, why in (({"found": 40}, "sorteio"), ({"liquidity_ok": 19}, "liquidez"), ({"claims_ok": 9}, "AERO"), ({"price_gap": [.02]}, "preço"), ({"txs_each": 90}, "projeção"), ({"last_id": 500}, "projeção"), ({"step": 200}, "projeção")):
+        self.assertEqual((p["fails"], p["per_group"], p["fine"]), ([], 450, 1))
+        self.assertLess(p["calls"], 24_000)
+        for bad, why in (({"found": {"ações": 9, "criptos": 9}}, "amostra do piloto"), ({"tally": {"born": 100, "hidden": 11}}, "posições invisíveis"), ({"owners_ok": [9, 20, 20]}, "donos"), ({"owners_ok": [10, 19, 20]}, "donos"),
+                         ({"aero": [8, 10]}, "AERO"), ({"aero": [9, 9]}, "AERO"), ({"amounts": [9, 10]}, "tokens"), ({"price_gap": [.02]}, "preço"), ({"changes_each": 60}, "projeção"), ({"found": {"ações": 0, "criptos": 0}}, "projeção")):
             self.assertIn(why, a.plan(self.trial(**bad), 300)["fails"], bad)
+        heavy = a.plan(self.trial(changes_each=3), 300)
+        self.assertEqual((heavy["per_group"], heavy["fails"]), (450, []))
+        rare = a.plan(self.trial(found={"ações": 1, "criptos": 60}, calls_slot=30), 300)       # um grupo raro não derruba o outro
+        self.assertEqual(rare["fails"], [])
+        self.assertLess(rare["slots_needed"], 1000)
 
-    def test_owner_and_fee(self):
-        self.assertEqual([a.owner_kind(*x) for x in (("0x", False, False), ("0xef0100ab", True, False), ("0x60", True, False), ("0x60", False, False), ("0x", False, True), (None, False, False))],
-                         ["carteira comum", "carteira comum", "carteira-contrato", "ALM ou outro contrato", "ALM ou outro contrato", "não lido"])
-        r = {"gasUsed": hex(100), "effectiveGasPrice": hex(10 ** 16), "l1Fee": hex(10 ** 18), "logs": [log("in", 1, 1, 0), log("in", 2, 1, 0), log("collect", 2, 1, 0)]}
-        self.assertEqual(a.fee(r), (2.0, 2))
+    def test_owner_kind(self):
+        self.assertEqual([a.owner_kind(*x) for x in (("0x", False), ("0xef0100ab", True), ("0x60", True), ("0x60", False), (None, False))],
+                         ["carteira comum", "carteira comum", "carteira-contrato", "ALM ou outro contrato", "não lido"])
 
     def test_node_limits(self):
         n = a.Node(self.root, "stage0")
@@ -239,99 +184,156 @@ class Collect(unittest.TestCase):
 
 
 class Whole(unittest.TestCase):
-    """Coleta e relatório de ponta a ponta com uma rede falsa de preço constante."""
+    """Coleta e relatório de ponta a ponta com uma rede falsa. Tudo vale US$ 1; o AERO acumula em ritmo constante."""
 
-    POOLS = {"0x" + "a1" * 20: ("0x" + "11" * 20, "VVV"), "0x" + "a2" * 20: ("0x" + "22" * 20, "NVDAc")}
+    POOLS = {"0x" + "a1" * 20: ("0x" + "11" * 20, "VVV", 1), "0x" + "a2" * 20: ("0x" + "22" * 20, "NVDAc", 1)}
     REF = {t: "0x" + f"{k:02x}" * 20 for k, t in enumerate(a.REFS, 0xb1)}
-    OWNER = "0x" + "07".rjust(40, "0")
+    NAMES = ("pool()", "token0()", "token1()", "gauge()", "decimals()", "symbol()", "slot0()", "positions(uint256)", "ownerOf(uint256)", "getBasefee()", "getPool(address,address,int24)", "gaugeFactory()", "referralConfig(address)",
+             "getRewardGrowthInside(int24,int24,uint256)", "getThreshold()", "entryPoint()", "balanceOf(address)", "policyId(bytes32)", "isPaused(uint8)",
+             "stakedContains(address,uint256)", "earned(address,uint256[])", "rewardGrowthInside(uint256)")
+    LOW, HIGH = -277320, -275320
+
+    def setUp(self):
+        unit = m.amounts(1, self.LOW, self.HIGH, 1e-6)
+        self.liq = int(500e18 / unit[0])
+        self.size = sum(x / d for x, d in zip(m.amounts(self.liq, self.LOW, self.HIGH, 1e-6), (1e18, 1e6)))
+        self.sel, self.calls, self.lives = {a.digest(k)[:4]: k for k in self.NAMES}, 0, {}
+        # uma posição a cada 200 s: resto 0 fica aberta; 1 sai em 3,4 dias; 2 vive 100 s; 3 vive 20 s; 4 dobra em 2,5 dias; 5 só entra no gauge após 30 min
+        self.first = 1000
+        self.total = (a.STOP - a.START) // 200
+
+    def life(self, i):
+        if not self.first <= i < self.first + self.total:
+            return None
+        born, k = a.START + 200 * (i - self.first) + 7, (i - self.first) % 6
+        return born, born + {1: 3.4 * 86400, 2: 100, 3: 20}.get(k, 1e9), k
 
     def answer(self, to, d, block):
-        sig = {a.digest(k)[:4]: k for k in ("pool()", "token0()", "token1()", "gauge()", "tickSpacing()", "isPool(address)", "decimals()", "symbol()", "slot0()", "positions(uint256)", "ownerOf(uint256)",
-                                            "earned(address,uint256[])", "deferredEmissions(address)", "getThreshold()", "entryPoint()")}[d[:4]]
-        arg = [a.num(d[4:], i) for i in range((len(d) - 4) // 32)]
-        gauge = {p: "0x" + p[2:4].replace("a", "c") * 20 for p in self.POOLS}
-        back = {g: p for p, g in gauge.items()}
+        t, sig, arg = a.when(block), self.sel[d[:4]], [a.num(d[4:], i) for i in range((len(d) - 4) // 32)]
+        gauge = lambda p: "0x" + p[2:4].replace("a", "c") * 20
         dec = {a.USDC: 6, a.BTC: 8}
-        if sig == "pool()":
-            return pad(int(back[to], 16))
-        if sig in ("token0()", "token1()"):
-            return pad(int(self.POOLS[to][0] if sig == "token0()" else a.USDC, 16))
+        if sig == "positions(uint256)" or sig == "ownerOf(uint256)":
+            x = self.life(arg[0])
+            if not x or not x[0] <= t < x[1]:
+                return None
+            pool = list(self.POOLS)[arg[0] // 6 % 2]
+            staked = t >= x[0] + ((1800 if arg[0] < self.first + self.total - 200 else 9e9) if x[2] == 5 else 0)
+            if sig == "ownerOf(uint256)":
+                return pad(int(gauge(pool), 16) if staked else 7)
+            size = self.liq * (2 if x[2] == 4 and t > x[0] + 2.5 * 86400 else 1)
+            return pad(0, 0, int(self.POOLS[pool][0], 16), int(a.USDC, 16), 1, self.LOW, self.HIGH, size, 0, 0, 0, 0)
+        if sig == "getPool(address,address,int24)":
+            pair = {f"0x{x:040x}" for x in arg[:2]}
+            for p, (t0, _, spacing) in self.POOLS.items():
+                if pair == {t0, a.USDC} and arg[2] == spacing:
+                    return pad(int(p, 16))
+            for token, p in self.REF.items():
+                if pair == {token, a.USDC} and arg[2] == 100:
+                    return pad(int(p, 16))
+            return pad(0)
+        if sig == "getRewardGrowthInside(int24,int24,uint256)":         # 1 AERO por dia para a liquidez padrão, dando a volta no contador
+            return pad(2 ** 256 - 1000 + int((t - a.START) / 86400 * 1e18 * 2 ** 128 / self.liq))
         if sig == "gauge()":
-            return pad(int(gauge[to], 16))
-        if sig in ("tickSpacing()", "isPool(address)"):
-            return pad(1)
+            return pad(int(gauge(to), 16))
+        if sig == "earned(address,uint256[])":
+            return pad(int(.9e18 * (t - a.START) / 86400 * (2 if self.life(arg[3])[2] == 4 and t > self.life(arg[3])[0] + 2.5 * 86400 else 1)))
         if sig == "decimals()":
             return pad(dec.get(to, 18))
         if sig == "symbol()":
-            text = {t: n for t, n in self.POOLS.values()}.get(to, "WETH").encode()
+            text = {x[0]: x[1] for x in self.POOLS.values()}.get(to, "WETH").encode()
             return pad(32, len(text)) + text.ljust(32, b"\0")
-        if sig == "slot0()":                                      # tudo vale US$ 1
-            for t, p in self.REF.items():
+        if sig == "slot0()":
+            for token, p in self.REF.items():
                 if p == to:
-                    raw = 10.0 ** (6 - dec.get(t, 18)) if t < a.USDC else 10.0 ** (dec.get(t, 18) - 6)
-                    return pad(int(raw ** .5 * 2 ** 96), *[0] * 5)
+                    e = dec.get(token, 18) - 6
+                    return pad(int(10.0 ** ((-e if token < a.USDC else e) / 2) * 2 ** 96), *[0] * 5)
             return pad(int(1e-6 * 2 ** 96), *[0] * 5)
-        if sig == "positions(uint256)":
-            return None if arg[0] % 2 else pad(0, 0, 0, 0, 1, self.low, self.high, self.liq, 0, 0, 0, 0)
-        if sig == "ownerOf(uint256)":
-            return pad(int(gauge[list(self.POOLS)[arg[0] // 2 % 2]], 16))
-        return {"earned(address,uint256[])": pad(3 * 10 ** 18), "deferredEmissions(address)": pad(10 ** 18)}.get(sig)
+        return {"getBasefee()": pad(10 ** 9), "gaugeFactory()": pad(9), "referralConfig(address)": pad(8, 100_000), "balanceOf(address)": pad(5), "policyId(bytes32)": pad(5), "isPaused(uint8)": pad(0), "stakedContains(address,uint256)": pad(1), "rewardGrowthInside(uint256)": pad(4)}.get(sig)
 
     def http(self, url, body, label):
         self.calls += 1
-        m, q = body["method"], body["params"]
-        if m == "eth_getLogs":
-            return Chain.http(self, url, body, label)
-        if m == "eth_getCode":
+        if body is None:
+            return {"coins": {f"base:{t}": {"price": 1.0} for t in (a.AERO, a.WETH)}}
+        q = body["params"]
+        if q[0]["to"] == a.NPM if isinstance(q[0], dict) else False:
+            size = a.num(bytes.fromhex(q[0]["data"][2:])[4:], 1)
+            return {"result": "0x" + pad(*(int(x) for x in m.amounts(size, self.LOW, self.HIGH, 1e-6))).hex()}
+        if body["method"] == "eth_getCode":
             return {"result": "0x"}
-        if m == "eth_getTransactionReceipt":
-            return {"result": {"gasUsed": hex(10 ** 6), "effectiveGasPrice": hex(10 ** 10), "logs": []}}      # 0,01 ETH = US$ 0,01
-        d = bytes.fromhex(q[0]["data"][2:])[4:]
-        parts = []
+        if body["method"] == "eth_getStorageAt":
+            if q[0] != a.NPM:
+                return {"result": a.topic(int(q[1][-4:], 16) % 150 + 1)}
+            t = a.when(int(q[2], 16))
+            return {"result": a.topic((3 << 176) + self.first + min(self.total, max(0, int((t - a.START - 7) // 200 + 1))))}
+        d, parts = bytes.fromhex(q[0]["data"][2:])[4:], []
         for k in range(a.num(d, 1)):
             at = 64 + a.num(d, 2 + k)
             to, size = a.addr(d[at:]), a.num(d[at:], 3)
             parts.append(self.answer(to, d[at + 128:at + 128 + size], int(q[1], 16)))
         heads, tails, at = b"", b"", 32 * len(parts)
         for r in parts:
-            body_ = pad(int(r is not None), 64, len(r or b"")) + (r or b"") + b"\0" * (-len(r or b"") % 32)
-            heads, tails, at = heads + pad(at), tails + body_, at + len(body_)
+            one = pad(int(r is not None), 64, len(r or b"")) + (r or b"") + b"\0" * (-len(r or b"") % 32)
+            heads, tails, at = heads + pad(at), tails + one, at + len(one)
         return {"result": "0x" + (pad(32, len(parts)) + heads + tails).hex()}
 
+    def counted(self, n, *x):
+        n.mine += 1
+        return self.http(*x)
+
+    def test_pilot_passes_and_fits(self):
+        stock = self.POOLS["0x" + "a2" * 20][0]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.counted(n, *x)), mock.patch.object(a, "set_clock", lambda n: [0.0]):
+            n = a.Node(Path(d), "pilot")
+            n.mine = 27
+            n.keep("official", [stock])
+            out = a.pilot(n, {"pass": [stock], "stocks": {stock: {"policies": {s: (5, None) for s in a.SCOPES}}}})
+        self.assertEqual((out["aero"][0], out["amounts"][0]), (out["aero"][1], out["amounts"][1]))
+        self.assertEqual([x for x in out["fails"] if x != "posições invisíveis"], [])
+        self.assertIn("posições invisíveis", out["fails"])                   # uma em cada seis vive 20 s: a trava pega
+        self.assertAlmostEqual(out["hidden_share"], 1 / 6, delta=.08)
+        self.assertLess(n.mine, 380)
+
     def test_collection_and_report(self):
-        self.calls, self.asked, self.low, self.high = 0, 0, -277320, -275320
-        lo = a.block_at(a.START)
-        unit = m.amounts(1, self.low, self.high, 1e-6)
-        self.liq = int(500e18 / unit[0])
-        a0, a1 = (int(x) for x in m.amounts(self.liq, self.low, self.high, 1e-6))
-        self.all, value = [], (a0 / 1e18 + a1 / 1e6)
-        for i in range(100, 160):                                 # pares ficam abertas; ímpares fecham em 10 dias e queimam o NFT
-            b, gauge = lo + i * 1000, "0x" + ("c1", "c2")[i // 2 % 2] * 20
-            self.all += [log("in", i, b, self.liq, a0, a1, self.low, self.high, index=1), log("stake", i, b, self.liq, index=2, address=gauge)]
-            if i % 2:
-                e = b + 10 * 43200
-                self.all += [log("claim", i, e, 5 * 10 ** 18, index=1, address=gauge), log("out", i, e, self.liq, a0, a1, index=2), log("collect", i, e, 7, a0, a1, index=3)]
-                self.all.append(log("claim", i, e, 10 ** 24, index=9, address="0x" + "ee" * 20))      # gauge falso não conta
+        stock = self.POOLS["0x" + "a2" * 20][0]
         with tempfile.TemporaryDirectory() as d, mock.patch.object(a.Node, "http", lambda n, *x: self.http(*x)), mock.patch("builtins.print"), mock.patch.object(m, "DRAWS", 200):
             n = a.Node(Path(d), "main")
-            n.seen["official"] = [self.POOLS["0x" + "a2" * 20][0]]
-            zero = {"pass": n.seen["official"], "stocks": {n.seen["official"][0]: {"policies": {s: (5, None) for s in a.SCOPES}}}}
-            n.keep("official", n.seen["official"])
-            a.main_run(n, zero, {"step": 10_000, "per_group": 50, "first_id": 100, "last_id": 160, "draw": 60, "refs": self.REF, "fails": []})
+            n.keep("official", [stock])
+            zero = {"pass": [stock], "stocks": {stock: {"policies": {s: (5, None) for s in a.SCOPES}}}}
+            trial = {"per_group": 45, "slots_needed": 60, "fine": 1}
+            px, chosen, tally = a.collect(n, zero, trial)
+            a.weekend(n, px, chosen)
             before = self.calls
-            out = a.report(Path(d))
-            self.assertEqual(self.calls, before)
+            out = a.report(Path(d), zero, trial)
+            self.assertEqual((self.calls, out["missing_reads"], out["tally"]), (before, 0, tally))
             rows = [json.loads(x) for x in (Path(d) / "rows.jsonl").read_text().splitlines()]
-        self.assertEqual([out["groups"][g]["positions"] for g in ("ações", "criptos")], [30, 30])
-        self.assertEqual([out["groups"][g]["failed"] for g in ("ações", "criptos")], [0, 0])
+        self.assertEqual([(out["groups"][g]["positions"], out["groups"][g]["failed"]) for g in ("ações", "criptos")], [(45, 0)] * 2)
+        self.assertEqual(tally["born"], 3 * tally["slots"])
+        self.assertGreater(tally["hidden"], 0)                               # as de 20 s escapam, e são contadas
+        self.assertGreater(tally["between_photos"], tally["hidden"])         # as de 100 s são vistas de minuto em minuto
+        kinds = set()
         for r in rows:
-            odd = r["id"] % 2
-            self.assertAlmostEqual(r["vs_hold"], (5 * .997 - .02) if odd else (2 * .997 - .01), places=3)
-            self.assertAlmostEqual(r["usd_days"], value * (10 if odd else 30), delta=1)
-            self.assertEqual((r["days"], r["type"]), (10 if odd else 30, "carteira comum"))
+            born, dead, k = self.life(r["id"])
+            kinds.add(k)
+            self.assertNotEqual((k, r["days"] < 1), (0, True))
+            if k == 1:
+                self.assertAlmostEqual(r["days"], 3.4, delta=.0021)          # precisão de 1 a 2 minutos
+            elif k == 2:
+                self.assertLess(r["days"], .0045)
+            elif k != 3:
+                self.assertTrue(29 <= r["days"] <= 30, r)
+            days = r["days"] if k != 4 else 2.5 + 2 * (r["days"] - 2.5)
+            self.assertAlmostEqual(r["aero"], .9 * days, delta=.005)         # já sem os 10% de comissão
+            self.assertAlmostEqual(r["usd_days"], self.size * days, delta=5)
+            gas = r["moves"] * .001
+            self.assertEqual(r["moves"], 3 if k == 4 else 2)
+            self.assertAlmostEqual(r["gas"], gas)
+            self.assertAlmostEqual(r["vs_hold"], r["aero"] * .997 - gas, places=4)
+            self.assertAlmostEqual(r["dollars"], r["vs_hold"], places=4)
+            self.assertEqual(r["type"], "carteira comum")
+        self.assertLessEqual({0, 1, 2, 4, 5}, kinds)
         w = out["weekend"]
         self.assertGreater(w["fim de semana"]["pieces"], 20)
-        self.assertAlmostEqual(w["fim de semana"]["gain"], 0, places=6)      # acumulado constante, preço constante
+        self.assertAlmostEqual(w["fim de semana"]["gain"] / w["fim de semana"]["usd_days"], w["semana"]["gain"] / w["semana"]["usd_days"], delta=.0008)
 
 
 if __name__ == "__main__":
