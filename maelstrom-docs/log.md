@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Porta de tamanho da Liquity V2 (D-051, 2026-12-30)
+
+O fundador leu a análise dos dois pareceres e respondeu "Aprovo 100% essa checagem rápida da Liquity V2 (BOLD)", com até 20 consultas gratuitas na Ethereum e "o corte duro de PARAR se a média ficar abaixo de US$ 1 milhão/mês (ou só passar por causa de um único mês)". Descartou os leilões da Yearn, cujo volume num exemplo generoso ficou 24 vezes abaixo do necessário; deixou Liquidador e Solver "fora por enquanto"; e guardou a cópia de transições de *hedge* para depois de 21/01. Se der PARAR, "descansamos a fila sem abrir nada novo até sábado 02/01". Regra, script e testes foram publicados antes de qualquer consulta.
+
 ## Pareceres independentes (quarta visão sobre Meteora, Copy Trading e Vaults DeFi, 2026-12-30)
 
 A pedido do fundador, foram arquivados e versionados em `raw/processed/` os dois pareceres independentes produzidos em 2026-12-30: [quarta visão sobre a Meteora DLMM](raw/processed/2026-12-30-meteora-quarta-visao.md) e [motores de Vault — Jupiter, Copy Trading e oportunidades estruturais em DeFi](raw/processed/2026-12-30-motores-vault-jupiter-copy-defi.md), indexados em [index.md](index.md). Ambos são material exploratório de discussão: não reabrem D-048 (Meteora segue encerrada), não criam decisão `D-NNN` e não alteram `v5b`, `v6`, gravador (D-040) nem os blocos agendados da D-050.
