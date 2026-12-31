@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Pontes descartadas e leitura de opções (D-058, 2026-12-31)
+
+O fundador leu a conta das pontes e respondeu: "Concordo em descartar pontes". A conta usou um [estudo de 2025](https://arxiv.org/html/2602.17805v1): na Across, cerca de US$ 130 mil por mês de lucro para 60 operadores; na deBridge, um operador fazia 94% das entregas. Pediu "uma leitura pública rápida (sem coletar nada ainda)" das opções sem KYC e, só se falhassem, da troca de taxas. A Derive passou em tamanho e, com ressalvas, em acesso e margem. O [plano da porta](plans/2026-12-31-opcoes-derive-porta.md) aguarda revisão. Boros e semelhantes seguem na reserva.
+
 ## Revogação da trava "sem v7" (D-057, 2026-12-31)
 
 Por pedido explícito do fundador ("ajuste a wiki, pois tem um mar de possibilidades para um v7. remova essa decisão"), foi selada [D-057](DECISIONS.md), que **supersede a trava "sem v7" de D-012** (preservando o registro histórico de D-012). A `v5b`, a `v6` e o gravador `D-040` seguem rodando intocados na OCI até 19–21/01, e qualquer eventual `v7` ou nova camada de copy trading continua exigindo plano pré-registrado e aprovação explícita do fundador. Páginas atualizadas: [DECISIONS.md](DECISIONS.md), [index.md](index.md), [Motor Consolidado](wiki/motor-consolidado-multibloco-hyperliquid.md), [Teto Estrutural da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md), [Confluência](wiki/confluencia-especialista-ativo-hyperliquid.md), [Execução e Alpha Skew](wiki/execucao-identidade-carteira-skew-hyperliquid.md) e [Triagem Spot](wiki/triagem-spot-hyperliquid.md).
