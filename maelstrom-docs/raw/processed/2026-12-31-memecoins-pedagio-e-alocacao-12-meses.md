@@ -4,6 +4,8 @@
 
 **Sobre os números externos:** vêm de artigos e painéis de terceiros, com datas e métodos diferentes. Trato todos como ordem de grandeza a verificar; onde a fonte é fraca, digo. As probabilidades da Missão 3 são opinião minha, não medida.
 
+**Corrigenda (mesma data):** a Ideia 1 foi descartada pelo fundador (D-028). Na Ideia 2, o bolo de devolução aos makers e o hedge em perpétuo estavam errados; a conta corrigida está no [parecer seguinte](2026-12-31-quinto-cerebro-motores-fora-da-caixa.md).
+
 ## Resposta em uma página
 
 1. **Memecoins estão fechadas nas três caixas.** Um estudo com 655.770 lançamentos mostra que quem compra na curva da Pump.fun paga entre 16% e 47% acima do valor justo da aposta, antes de qualquer taxa. Quem ganha é quem entrou no bloco zero, e esse lugar é do criador e do bundle dele. Vault não tem função ali, porque o capital não é o recurso escasso.
