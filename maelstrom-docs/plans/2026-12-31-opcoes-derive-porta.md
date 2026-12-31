@@ -1,6 +1,6 @@
 # Vender volatilidade na Derive: porta de acesso, tamanho e preço (D-058)
 
-**Status:** **executado** (2026-12-31): **INCONCLUSIVO, sem nenhum PARAR.** Veja o [relatório](../raw/processed/2026-12-31-opcoes-derive-report.md). Repetição pendente de aprovação.
+**Status:** **executado** (2026-12-31): **INCONCLUSIVO, sem nenhum PARAR.** Veja o [relatório](../raw/processed/2026-12-31-opcoes-derive-report.md). **Repetição aprovada** para 04/01/2027 às 9h, com a emenda no fim desta página.
 
 **Ideia:** quem compra opção paga por proteção ou alavancagem. Um Vault em USDC vende essa opção, neutraliza a direção com perps e fica com a diferença entre a volatilidade paga e a que acontece. Não depende de prever o preço nem de velocidade.
 
@@ -81,3 +81,12 @@ D-050, v5b, v6 e gravador intocados.
 - **O dono da conta é outra história:** o vault é uma subconta da carteira do gestor, e o dono tem todos os poderes. Não achei regra que o impeça de sacar do vault, nem que diga que ele pode.
 - **Condição:** o dono teria de ser um [contrato nosso](https://docs.derive.xyz/authentication/contract-owned-accounts.md) que só saiba autorizar a chave de negociar e de acertar cotas. Antes de qualquer capital, isso precisa ser provado na rede de testes.
 - Mesmo assim, uma chave de negociar roubada pode perder dinheiro com ordens ruins.
+
+## Emenda da repetição (aprovada em 31/12, publicada antes da coleta)
+O fundador aprovou comparar 3 preços de exercício por foto e fazer mais 76 consultas, além das 28 que sobravam. Roda em **04/01/2027 às 9h**, com o script atualizado e 9 testes. Teto: 104 consultas; previsão: 85.
+
+- **Item 1:** leio as 64 páginas que faltam. Sem amostra, não há faixa, e a mediana decide pelos mesmos cortes. Se o histórico tiver mudado de tamanho, paro.
+- **Item 2:** já é SEGUE e não será refeito.
+- **Item 3:** 3 fotos com 30 minutos entre elas, 6 comparações em cada, 18 no total; mínimo de 8. **Só as fotos novas contam.** Os cortes são os mesmos. Como é dia útil, mais de 2,75 pontos agora é PARAR.
+- **Vencimento fixo em 29/01/2027,** o mensal, que existe nas duas bolsas. Isso evita repetir o erro do vencimento inativo.
+- **Bloqueio 401, 403 ou 429:** paro e aviso.

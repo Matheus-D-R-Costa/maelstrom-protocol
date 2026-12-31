@@ -1,9 +1,8 @@
 import json
 import math
 import tempfile
-import time
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -26,13 +25,6 @@ class Math(unittest.TestCase):
         self.assertEqual(g.deribit_name("BTC-20270108-70000-C"), "BTC-8JAN27-70000-C")
         end, strike, call = g.parse("BTC-20270129-70000-P")
         self.assertEqual((datetime.fromtimestamp(end, timezone.utc).isoformat(), strike, call), ("2027-01-29T08:00:00+00:00", 70000, False))
-
-    def test_windows_fit_the_limit_and_cover_the_month(self):
-        for y, m in g.MONTHS:
-            (a, b), (c, d) = g.windows(y, m)
-            self.assertEqual(b + 1, c)
-            self.assertLess(max(b - a, d - c), 30 * 86400_000)
-            self.assertEqual(datetime.fromtimestamp((d + 1) / 1000, timezone.utc).day, 1)
 
     def test_each_trade_counts_once(self):
         r = g.tidy([trade(1000, 2), trade(1000, 2, "maker"), trade(500, 1, rfq="x")])
@@ -65,61 +57,63 @@ class Rules(unittest.TestCase):
         self.assertEqual((few["low"], few["high"]), (0, math.inf))
         self.assertIsNone(g.monthly([{"month": "a", "count": None, "num": None, "pages": {}}])[0]["premium"])
 
-    def test_photos(self):
-        shot = lambda usd, gap: {"usd": usd, "pairs": [{"derive": None if gap is None else .5 - gap / 100, "deribit": .5}] * 4}
-        self.assertEqual(g.judge_photos([shot(6e5, .5)] * 3)[:2], ("SEGUE", "SEGUE"))
-        self.assertEqual(g.judge_photos([shot(6e5, 2)] * 2 + [shot(1e5, 2)])[:2], ("INCONCLUSIVO", "INCONCLUSIVO"))
-        self.assertEqual(g.judge_photos([shot(6e5, 3)] * 3)[1], "FALHOU")
-        self.assertEqual(g.judge_photos([shot(6e5, None)] * 3)[1], "FALHOU")          # sem comprador não some da conta
-        self.assertEqual(g.judge_photos([shot(6e5, .5)] * 2)[:2], ("INCONCLUSIVO", "INCONCLUSIVO"))
+    def test_price(self):
+        shot = lambda gap: {"pairs": [{"derive": None if gap is None else .5 - gap / 100, "deribit": .5}] * 6}
+        self.assertEqual(g.judge_price([shot(.5)] * 3)[0], "SEGUE")
+        self.assertEqual(g.judge_price([shot(2)] * 3)[0], "INCONCLUSIVO")
+        self.assertEqual(g.judge_price([shot(3)] * 3)[0], "PARAR")
+        self.assertEqual(g.judge_price([shot(None)] * 3)[0], "PARAR")                 # sem comprador não some da conta
+        self.assertEqual(g.judge_price([shot(.5)] * 2)[0], "INCONCLUSIVO")
 
 
 class World(unittest.TestCase):
-    """As três etapas contra uma rede falsa."""
+    """A repetição inteira contra uma rede falsa."""
 
     def setUp(self):
-        self.pages, self.vol = 9, .5
-        d = datetime.now(timezone.utc)
-        self.days = [(d + timedelta(days=k)).strftime("%Y%m%d") for k in (5, 22, 29, 60)]
-        self.names = [f"BTC-{x}-{s}-{c}" for x in self.days for s in (76000, 78000, 80000, 82000, 84000) for c in "CP"]
+        self.count = 9000
+        self.names = [f"BTC-{g.EXPIRY}-{s}-{c}" for s in (76000, 78000, 80000, 82000, 84000) for c in "CP"]
+        page = {"rows": 1000, "taker_rows": 500, "premium": 5e6, "block": 0, "notional": 1}
+        self.size = {"halves": [{"month": f"2026-{m:02d}", "window": [m, m + 1], "count": 9000, "num": 9, "pages": {str(k): page for k in (1, 4)}} for m in range(6, 12)]}
 
     def http(self, n, url, body=None):
         n.spend("x")
+        price = lambda x, v: g.black(80100, g.parse(x)[1], (g.parse(x)[0] - 1_798_000_000) / 31_536_000, v, g.parse(x)[2])
         if url.endswith("get_trade_history"):
-            return {"pagination": {"count": self.pages * 1000, "num_pages": self.pages}, "trades": [trade(1000 + body["page"], 5), trade(1000 + body["page"], 5, "maker")] * 500}
-        if url.endswith("get_vaults"):
-            conf = {"cooldown_sec": 1, "management_fee_bps": 1, "performance_fee_bps": 1, "max_slippage_bps": 1}
-            return {"vaults": [{"name": "v", "nav_usd": "5.5", "whitelist_only": False, "protocol": {"closed": False, "protocol_fee_share_bps": 1000, "config": conf}}]}
-        if url.endswith("get_all_instruments"):
-            return {"instruments": [{"instrument_name": x} for x in self.names], "pagination": {"num_pages": 1}}
-        price = lambda x, v: g.black(80100, g.parse(x)[1], (g.parse(x)[0] - time.time()) / 31_536_000, v, g.parse(x)[2])
+            return {"pagination": {"count": self.count}, "trades": [trade(1000, 10), trade(1000, 10, "maker")] * 500}
         if url.endswith("get_tickers"):
-            return {"tickers": {x: {"b": str(price(x, self.vol - .01)), "I": "80000", "option_pricing": {"f": "80100", "df": "1", "i": str(self.vol)}} for x in self.names if x.split("-")[1] == str(body["expiry_date"])}}
+            return {"tickers": {x: {"b": str(price(x, .49)), "option_pricing": {"f": "80100", "df": "1", "i": ".5"}} for x in self.names}}
         name = next(x for x in self.names if g.deribit_name(x) in url)
-        return {"underlying_price": 80100, "best_bid_price": price(name, .495) / 80100, "mark_iv": 50}
+        return {"underlying_price": 80100, "best_bid_price": price(name, .495) / 80100}
 
-    def books(self, n, names):
-        n.spend("orderbook", len(names))
-        price = lambda x, v: g.black(80100, g.parse(x)[1], (g.parse(x)[0] - time.time()) / 31_536_000, v, g.parse(x)[2])
-        return {x: {"bids": [[str(price(x, self.vol - .01)), "1"], [str(price(x, self.vol - .03)), "50"]], "asks": []} for x in names}
-
-    def test_end_to_end(self):
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(g.Net, "http", self.wrap(self.http)), mock.patch.object(g.Net, "books", self.wrap(self.books)), mock.patch.object(g.time, "sleep"), mock.patch("builtins.print"):
-            for mode in ("size", "photo", "report"):
+    def run_all(self, d, *modes):
+        root = Path(d)
+        (root / "size.json").write_text(json.dumps(self.size))
+        (root / "calls.txt").write_text("1 x\n" * 122)
+        for k in (1, 2, 3):
+            (root / f"photo-{k}.json").write_text('{"usd": 5000000}')
+        with mock.patch.object(g.Net, "http", lambda n, *a: self.http(n, *a)), mock.patch.object(g.time, "sleep"), mock.patch.object(g.time, "time", return_value=1_798_000_000), mock.patch("builtins.print"):
+            for mode in modes:
                 with mock.patch.object(g.sys, "argv", ["x", mode, d]):
                     g.main()
-            out, calls = json.loads((Path(d) / "report.json").read_text()), len((Path(d) / "calls.txt").read_text().splitlines())
-            shot = json.loads((Path(d) / "photo-1.json").read_text())
-        self.assertLessEqual(calls, g.CAP)
-        self.assertEqual(shot["expiries"], self.days[1:3])
-        self.assertEqual((len(shot["options"]), len(shot["pairs"])), (12, 4))
-        self.assertAlmostEqual(shot["usd"], 12 * 80000)                               # só o nível a 1 ponto conta; o de 3 pontos fica fora
-        self.assertAlmostEqual(out["gap_points"], .5, delta=.02)
-        self.assertEqual(out["items"], {"1. tamanho": "SEGUE", "2. venda": "SEGUE", "3. preço": "SEGUE"})
-        self.assertAlmostEqual(out["months"][0]["premium"], 2 * 9 * 500 * 5 * 1005, delta=2e5)
 
-    def wrap(self, f):
-        return lambda n, *a: f(n, *a)
+    def test_end_to_end(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.run_all(d, "repeat", "report")
+            out = json.loads((Path(d) / "report-2.json").read_text())
+            calls = len((Path(d) / "calls.txt").read_text().splitlines())
+            shot = json.loads((Path(d) / "repeat-3.json").read_text())
+        self.assertEqual(calls, 122 + 6 * 7 + 3 * 7)
+        self.assertEqual(len(shot["pairs"]), 6)
+        self.assertAlmostEqual(out["gap_points"], .5, places=3)
+        self.assertEqual({m["read"] for m in out["months"]}, {1})
+        self.assertEqual(out["months"][0]["premium"], 2 * 5e6 + 7 * 5e6)
+        self.assertEqual(out["months"][0]["low"], out["months"][0]["high"])
+        self.assertEqual(out["items"], {"1. tamanho": "SEGUE", "2. venda": "SEGUE", "3. preço": "SEGUE"})
+
+    def test_changed_history_stops(self):
+        self.count = 9001
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(SystemExit):
+            self.run_all(d, "repeat")
 
     def test_block_and_cap_stop(self):
         with tempfile.TemporaryDirectory() as d:

@@ -74,4 +74,4 @@ Os 11 vaults da Derive somam **US$ 0,94 milhão**. O maior tem US$ 310 mil; o Re
 1. **Item 1:** ler as 64 páginas que faltam. Sem amostra, não há faixa: a mediana decide.
 2. **Item 3:** repetir em dia útil. Até meados de janeiro deve haver só um vencimento na faixa, então a repetição precisa comparar os 3 preços de exercício por foto, não só o do dinheiro. **É mudança de regra e exige aprovação antes.**
 
-São cerca de 104 consultas; restam 28 das aprovadas.
+São cerca de 104 consultas; restam 28 das aprovadas. **Aprovado pelo fundador em 31/12:** veja a [emenda](../../plans/2026-12-31-opcoes-derive-porta.md).
