@@ -15,6 +15,7 @@ de PAUSE segundos entre o início de duas consultas quaisquer (≤ 2 por segundo
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import random
 import sys
@@ -114,10 +115,11 @@ class Client:
 
     def _fetch(self, url: str, params: dict[str, Any]) -> tuple[int, str]:
         q = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}, doseq=True)
-        req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": UA, "Accept": "application/json"})
+        req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": UA, "Accept": "application/json", "Accept-Encoding": "gzip"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return r.status, r.read().decode()
+                body = r.read()
+                return r.status, (gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body).decode()
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode(errors="replace")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
