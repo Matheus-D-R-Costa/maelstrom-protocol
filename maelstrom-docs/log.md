@@ -1,3 +1,7 @@
+## Porta de tamanho do Motor 1 (D-060, 2026-12-31)
+
+O fundador leu a crítica ao Motor 1 e ao Motor 2 e respondeu: "Autorizo publicar a regra e rodar hoje as até 100 consultas públicas gratuitas à Polymarket para a porta de tamanho do Motor 1", com o corte de US$ 1,7 milhão por mês. Pediu, sem mudar a regra, o volume mensal dos contratos "tocar em X" e dezembro, se viesse junto. Concordou em deixar o Motor 2 para depois de 06/01 e em testar a Derive só com USDC. **Por que não usar os dados da D-025:** só 7 mercados "acima de X" têm negócios gravados, em 3 datas, e as janelas foram escolhidas em torno das carteiras informadas. [Plano](plans/2026-12-31-polymarket-limiar-tamanho.md).
+
 ## Segunda rodada do quinto cérebro arquivada — motores fora da caixa (2026-12-31)
 
 O fundador descartou a ideia de ferramenta do parecer anterior (D-028 é inegociável; a D-059 serve só para atrair depositantes a um motor) e pediu apenas motores de retorno. Arquivado e indexado o novo parecer ([Quinto cérebro — motores de retorno fora da caixa](raw/processed/2026-12-31-quinto-cerebro-motores-fora-da-caixa.md)), feito com leitura pública de artigos e estudos, sem chamadas a APIs de mercado, RPC ou OCI. Ele corrige dois erros do parecer anterior sobre as binárias rápidas (devolução de 20% e hedge inviável em 5 minutos), propõe quatro motores com régua de SEGUE e PARAR ainda não executada e descarta sete ângulos na própria conta. Uma linha de corrigenda foi acrescentada ao parecer anterior. Não altera `DECISIONS.md`, a wiki, `D-058`, `D-050`, `v5b`, `v6` ou o gravador.
