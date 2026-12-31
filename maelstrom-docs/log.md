@@ -1,6 +1,6 @@
 ## Motor 4 arquivado e leitura de troca de taxas (D-061, 2026-12-31)
 
-O fundador respondeu "Aprovado nos dois pontos": arquivar o Motor 4 sem rodar, porque "o teto real de US$ 4 a 6 mil/mês dependente de uma única ação + baixo poder estatístico não compensa o esforço", e fazer a leitura pública de Boros, Spectra, Exponent e RateX, sem coleta. Manteve a repetição da Derive em 04/01, mesmo com a expectativa menor. **Leitura:** [nenhuma das quatro tem tamanho](raw/processed/2026-12-31-troca-de-taxas-leitura.md); a recomendação é descartar, à espera da resposta dele.
+O fundador respondeu "Aprovado nos dois pontos": arquivar o Motor 4 sem rodar, porque "o teto real de US$ 4 a 6 mil/mês dependente de uma única ação + baixo poder estatístico não compensa o esforço", e fazer a leitura pública de Boros, Spectra, Exponent e RateX, sem coleta. Manteve a repetição da Derive em 04/01, mesmo com a expectativa menor. **Leitura:** [nenhuma das quatro tem tamanho](raw/processed/2026-12-31-troca-de-taxas-leitura.md); a recomendação foi descartar. **O fundador aprovou:** "Aprovado registrar o descarte de Boros, Spectra, Exponent e RateX por tamanho", com releitura da Boros só se ela passar três meses acima de US$ 400 milhões em aberto.
 
 ## Motor 1 encerrado, plano da Derive revisto e checagem do Motor 4 (2026-12-31)
 

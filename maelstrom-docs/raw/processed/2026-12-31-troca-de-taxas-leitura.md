@@ -28,7 +28,9 @@ O mercado troca a taxa de *funding* variável por uma fixa. O volume impressiona
 - **Spectra:** o maior cofre com curador que achei tem cerca de [US$ 3 milhões](https://www.spectra.finance/markets).
 - **RateX:** o volume total é de cerca de US$ 1 milhão em 30 dias.
 
-## Recomendação
+## Decisão: descartadas
+**O fundador aprovou em 31/12** ([D-061](../../DECISIONS.md)). A recomendação foi:
+
 **Descartar as quatro,** como as pontes. O motivo é tamanho, não prova de que perdem dinheiro. Se a Boros voltar a passar de US$ 400 milhões em aberto por três meses, vale reler.
 
 D-050, D-058, v5b, v6 e gravador intocados.
