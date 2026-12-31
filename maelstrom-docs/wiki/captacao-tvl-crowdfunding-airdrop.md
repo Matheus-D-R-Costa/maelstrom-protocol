@@ -2,8 +2,8 @@
 titulo: "Captação de TVL, Crowdfunding, Pontos e Airdrop — Estratégia de Go-to-Market"
 tipo: wiki
 status: draft
-atualizado: 2026-12-30
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-059]
 supersede: []
 ---
 
@@ -43,7 +43,8 @@ Três alavancas complementares de custo fixo próximo de zero, alinhadas ao perf
 - Em vez de pagar *marketing* adiantado ou inflar token nativo, o protocolo oferece rastreamento *on-chain* onde *curators*, comunidades fechadas de DeFi e criadores técnicos recebem **`20%` a `30%` da *performance fee* do gestor em `USDC` real** enquanto o capital originado permanecer ativo e lucrativo no Vault.
 - **Alinhamento estrutural:** custo de aquisição (CAC) 100% variável; o protocolo só remunera o parceiro quando o motor gera lucro líquido realizado.
 
-### 2.3. *Build in Public* técnico no X/Twitter
+### 2.3. *Build in Public* técnico no X/Twitter e Discord ([D-059](../DECISIONS.md))
+- Conforme esclarecido pelo fundador em [D-059](../DECISIONS.md), **aparecer em redes sociais e comunidades (X/Twitter, Discord e conteúdo técnico aberto) é permitido** — a restrição de exposição do projeto aplica-se apenas a **vendas B2B tradicionais com reuniões comerciais recorrentes** e a trabalho operacional/serviço manual (o produto em si segue 100% código 24/7).
 - Publicação recorrente e sem maquiagem dos bastidores da pesquisa: testes pré-registrados, hipóteses encerradas com `PARAR`, auditorias de código, *drawdowns* reais e relatórios mensais auditáveis *on-chain*.
 - Investidores DeFi de tíquete médio/alto desconfiam de promessas promocionais e respondem à autoridade técnica verificável (código aberto, endereço público e disciplina estatística).
 

@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Esclarecimento sobre presença pública vs. vendas B2B (D-059, 2026-12-31)
+
+O fundador esclareceu explicitamente o limite registrado em D-049 ("sem mostrar a cara"): "eu até posso aparecer, mas tipo em twitter, discord e tals, o aparecer que falo seria vender para um b2b no caso com reuniões e tals". Selada [D-059](DECISIONS.md) e atualizadas as páginas [Estratégia de Negócio](wiki/estrategia-negocio-cascata-escolhas.md) e [Captação de TVL](wiki/captacao-tvl-crowdfunding-airdrop.md): presença pública e comunidade em X/Twitter e Discord (*Build in Public*) são permitidas; vendas B2B com reuniões recorrentes e trabalho operacional manual seguem fora do escopo (produto 100% código 24/7). D-058, D-050, v5b, v6 e gravador intocados.
+
 ## Quarto parecer independente arquivado — V7-R e novos vetores DeFi (2026-12-31)
 
 Arquivado e indexado o quarto parecer independente ([V7 na Hyperliquid e novos vetores DeFi](raw/processed/2026-12-31-v7-copy-e-novos-vetores-defi.md)), elaborado após D-057 sem consultas de API/RPC. Rebaixa transições de *hedge* a diagnóstico, propõe a **rotação pareada dentro da mesma carteira (`V7-R`)** com porta cega de contagem nos dados `D-040` após 21/01, e não aprova nenhuma vertical DeFi externa na conta adversária. Não constitui decisão selada nem altera `D-058`, `D-050`, `v5b`, `v6` ou o gravador.

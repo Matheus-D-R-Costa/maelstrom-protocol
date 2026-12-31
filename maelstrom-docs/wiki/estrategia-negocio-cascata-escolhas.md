@@ -2,8 +2,8 @@
 titulo: "Estratégia de Negócio — Cascata de Escolhas e Monopólio"
 tipo: wiki
 status: draft
-atualizado: 2026-12-30
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-059]
 supersede: []
 ---
 
@@ -37,10 +37,9 @@ Hipótese de posicionamento empresarial do Maelstrom estruturada pela *Cascade o
 - **Segmento de Clientes:**
   - *Primário (TVL):* investidores *on-chain* e *prosumers* DeFi com **US$ 25 mil a US$ 500 mil em USDC** que já se queimaram em vaults de "+300% APR" (30 dias anualizados) com queda brusca, acham o retorno do HLP (~8% a.a.) baixo e buscam rendimento em dólar consistente sem caixa-preta e sem custódia.
   - *Secundário (Degrau 1 — Builder Code):* traders ativos e pequenos gestores interessados em automação, leitura real de conta unificada e guardas de risco.
-- **Canais (hipóteses a testar):**
-  1. Vitrine *on-chain* nativa (conta pública auditável e histórico verificável);
-  2. *Build in public* técnico no X/Twitter (publicando pesquisa sem maquiagem, auditorias, quedas e relatórios mensais);
-  3. Comunidades fechadas Web3 (Discord/Telegram de DeFi e Hyperliquid) e parcerias com *curators*/agregadores DeFi.
+- **Canais e fronteira de exposição do fundador ([D-059](../DECISIONS.md)):**
+  - *Permitidos (pós-validação do motor):* (1) vitrine *on-chain* nativa (conta pública auditável e histórico verificável); (2) presença pública do fundador e *Build in Public* técnico no **X/Twitter** e **Discord** (publicando pesquisa sem maquiagem, auditorias, quedas e relatórios mensais); (3) comunidades Web3 e integrações técnicas/programáticas com *curators* e agregadores DeFi.
+  - *Excluídos:* **vendas B2B tradicionais com reuniões comerciais recorrentes** e trabalho operacional/consultoria manual (ex.: auditoria ou curadoria humana contínua). O motor e o produto continuam 100% código rodando 24/7.
 - **Estágios Verticais de Produção:**
   - *Fora do escopo (terceirizado à infra existente):* blockchain, livro de ordens/liquidez (HyperCore/Polygon) e custódia centralizada.
   - *Controlados de ponta a ponta:* (1) pesquisa quantitativa *kill-fast* por variante sem viés, explorando todos os ângulos e visões da fonte até esgotá-la ([Critérios de Avanço e Interrupção](criterios-avanco-interrupcao.md)) → (2) motor de execução e gestão de risco 24/7 → (3) camada *on-chain* de confiança (`ERC-4626/7540`, travas de permissão e segurança) → (4) interface transparente e distribuição (*Builder Code* / depósito em 1 clique).
