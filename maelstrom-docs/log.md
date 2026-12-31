@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Aero encerrada (D-056, 2026-12-31)
+
+O fundador leu o relatório da D-055 e respondeu: "pode encerrar a frente da Aero e registrar como D-056 (por falta de sinal + tamanho pequeno, mantendo D-050, v5b, v6 e gravador intocados)". Próximo compromisso: conferir o primeiro bloco da D-050 no sábado 02/01, depois das 16:10.
+
 ## Aero Slipstream reaberta (D-055, 2026-12-30)
 O fundador escreveu: "decidi reabrir explicitamente a medição da Aero Slipstream (como decisão nova minha, já que nenhum retorno foi calculado, então não há p-hacking)". Pediu uma leitura de dois caminhos antes do próximo plano, "sem fazer novas consultas ainda".
 
