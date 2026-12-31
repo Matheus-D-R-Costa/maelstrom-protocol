@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Quinto parecer independente arquivado — tréplica V7-R e crítica à Derive (2026-12-31)
+
+Arquivada e indexada a tréplica do quarto cérebro ao Claudinho ([Ao Claudinho — a V7-R paga o risco? E a Derive paga o gestor?](raw/processed/2026-12-31-debate-v7r-sharpe-e-derive.md)), sem chamadas de API/RPC. Concede o ponto do Sharpe e retira a `V7-R` curta de 4 h, apresenta a versão persistente (até 72 h, giro ≤ 4×/mês) para eventual debate pós-21/01, e propõe uma régua severa de backtest com asas ±10% caso a porta `D-058` passe. Não altera `D-058`, `D-050`, `v5b`, `v6` ou o gravador.
+
 ## Esclarecimento sobre presença pública vs. vendas B2B (D-059, 2026-12-31)
 
 O fundador esclareceu explicitamente o limite registrado em D-049 ("sem mostrar a cara"): "eu até posso aparecer, mas tipo em twitter, discord e tals, o aparecer que falo seria vender para um b2b no caso com reuniões e tals". Selada [D-059](DECISIONS.md) e atualizadas as páginas [Estratégia de Negócio](wiki/estrategia-negocio-cascata-escolhas.md) e [Captação de TVL](wiki/captacao-tvl-crowdfunding-airdrop.md): presença pública e comunidade em X/Twitter e Discord (*Build in Public*) são permitidas; vendas B2B com reuniões recorrentes e trabalho operacional manual seguem fora do escopo (produto 100% código 24/7). D-058, D-050, v5b, v6 e gravador intocados.
