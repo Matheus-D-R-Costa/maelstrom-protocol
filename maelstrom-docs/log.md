@@ -1,3 +1,7 @@
+## Sexto parecer independente arquivado — memecoins, pedágio e alocação de 12 meses (2026-12-31)
+
+Arquivado e indexado o parecer pedido pelo fundador ([Memecoins, pedágio e os próximos 12 meses](raw/processed/2026-12-31-memecoins-pedagio-e-alocacao-12-meses.md)), feito com leitura pública na web e sem chamadas de API/RPC de mercado. Fecha memecoins nas três caixas com base em estudo publicado da curva da Pump.fun, não propõe motor de Vault novo, sugere uma ferramenta com *builder code* na Hyperliquid com duas portas de demanda ainda não executadas e, em segundo plano, o maker com hedge nas binárias rápidas de cripto. A recomendação de produto diverge do foco fixado em D-028 e depende de decisão explícita do fundador. Não altera `D-058`, `D-050`, `v5b`, `v6` ou o gravador.
+
 # Maelstrom — histórico documental
 
 ## Quinto parecer independente arquivado — tréplica V7-R e crítica à Derive (2026-12-31)
