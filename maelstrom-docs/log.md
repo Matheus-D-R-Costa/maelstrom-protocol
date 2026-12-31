@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Quarto parecer independente arquivado — V7-R e novos vetores DeFi (2026-12-31)
+
+Arquivado e indexado o quarto parecer independente ([V7 na Hyperliquid e novos vetores DeFi](raw/processed/2026-12-31-v7-copy-e-novos-vetores-defi.md)), elaborado após D-057 sem consultas de API/RPC. Rebaixa transições de *hedge* a diagnóstico, propõe a **rotação pareada dentro da mesma carteira (`V7-R`)** com porta cega de contagem nos dados `D-040` após 21/01, e não aprova nenhuma vertical DeFi externa na conta adversária. Não constitui decisão selada nem altera `D-058`, `D-050`, `v5b`, `v6` ou o gravador.
+
 ## Pontes descartadas e leitura de opções (D-058, 2026-12-31)
 
 O fundador leu a conta das pontes e respondeu: "Concordo em descartar pontes". A conta usou um [estudo de 2025](https://arxiv.org/html/2602.17805v1): na Across, cerca de US$ 130 mil por mês de lucro para 60 operadores; na deBridge, um operador fazia 94% das entregas. Pediu "uma leitura pública rápida (sem coletar nada ainda)" das opções sem KYC e, só se falhassem, da troca de taxas. A Derive passou em tamanho e, com ressalvas, em acesso e margem. O [plano da porta](plans/2026-12-31-opcoes-derive-porta.md) aguarda revisão. Boros e semelhantes seguem na reserva.
