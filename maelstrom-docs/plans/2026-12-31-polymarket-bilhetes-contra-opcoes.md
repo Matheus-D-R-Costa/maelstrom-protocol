@@ -1,6 +1,6 @@
 # Bilhetes da Polymarket contra opções da Deribit: estão caros?
 
-**Status:** **proposta, à espera da revisão do fundador** (2026-12-31). Ele autorizou escrever e publicar, com **zero consultas**. Só documentação e contas locais foram usadas.
+**Status:** **aprovado na íntegra pelo fundador** (2026-12-31). Ele autorizou a **Etapa 1**, com até 300 consultas. A Etapa 2 só começa se a 1 passar, e com nova aprovação.
 
 **Pergunta:** quem compra um bilhete de até 15 centavos de "BTC acima de X" paga mais do que as opções dizem que ele vale, depois dos custos? E isso soma dinheiro suficiente?
 
@@ -23,6 +23,14 @@ Sorteio 60 contratos "acima de X" de BTC e ETH, de setembro a novembro, com chan
 | **INCONCLUSIVO** | o resto, ou mais de 6 contratos sem leitura completa |
 
 **Sempre relatar:** a unidade real do campo de volume, a divisão por faixa de preço e quanto do volume acontece no último dia.
+
+**Como o script aplica** (`tools/polymarket/ticket_size.py`, com 8 testes, publicado antes da coleta):
+- 20 sorteios por mês, com reposição e semente fixa. Contrato sorteado duas vezes conta duas vezes.
+- Só contratos de BTC e ETH com 1 dia ou mais. O SOL, cerca de 1% do volume, fica de fora.
+- Até 15 páginas de mil negócios por contrato. Acima disso, conta como não lido.
+- A faixa de 95% vem de sortear de novo os contratos dentro de cada mês.
+
+**Referência do fundador:** US$ 1,7 milhão serve a um Spoke ou banca própria. Um Vault que renda US$ 20 mil por mês com 20% de taxa precisaria de perto de US$ 8 milhões nessa faixa.
 
 ## Etapa 2: os bilhetes estão caros? (só se a 1 passar)
 **Orçamento e autorização próprios,** com o custo por contrato já medido na Etapa 1.
