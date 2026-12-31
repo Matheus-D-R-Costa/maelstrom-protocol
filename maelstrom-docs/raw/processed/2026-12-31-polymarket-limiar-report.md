@@ -30,7 +30,7 @@ Volume em milhões de dólares, no mês em que o contrato termina. BTC, ETH e SO
 1. **Quanto disso está nos bilhetes de até 15 centavos.** O motor precisa de US$ 1,7 milhão, ou cerca de 4% do volume de novembro.
 2. **Se eles estão caros** contra as opções na mesma hora. É a pergunta que decide.
 3. **Quando o volume acontece.** Se for quase todo no último dia, o hedge fica caro.
-4. **O que o campo de volume conta.** Se for US$ 1 por contrato, e não o valor pago, um bilhete de 8 centavos vale 12 vezes menos do que parece.
+4. **O que o campo de volume conta.** Se for US$ 1 por contrato, e não o valor pago, um bilhete de 8 centavos vale 12 vezes menos do que parece. **Atualização no mesmo dia:** a [documentação](https://docs.polymarket.com/api-reference/markets/get-live-volume-for-an-event.md) diz que a API de dados conta em contratos. Se este campo for igual, os valores em dólar desta página são contratos, e a folga pode sumir. O veredito da regra não muda; a próxima etapa mede isso.
 
 ## Conferência
 - **66 consultas** de 100. Uma foi recusada por falta de um cabeçalho de compressão, corrigido antes de ver qualquer volume. Nenhum 401, 403 ou 429.
@@ -40,4 +40,4 @@ Volume em milhões de dólares, no mês em que o contrato termina. BTC, ETH e SO
 - D-050, D-058, v5b, v6 e gravador intocados.
 
 ## Próximo passo sugerido
-Um plano que compare, na mesma hora, o preço do bilhete com o das opções da Deribit. A fonte gratuita seria a mesma do [teste de cinco anos](../../plans/2026-12-31-opcoes-btc-cinco-anos.md): o dia 1º de cada mês. **Exige aprovação própria.**
+Um plano que compare, na mesma hora, o preço do bilhete com o das opções da Deribit. A fonte gratuita seria a mesma do [teste de cinco anos](../../plans/2026-12-31-opcoes-btc-cinco-anos.md): o dia 1º de cada mês. **Exige aprovação própria.** [Plano](../../plans/2026-12-31-polymarket-bilhetes-contra-opcoes.md).
