@@ -1,3 +1,7 @@
+## Motor 4 arquivado e leitura de troca de taxas (D-061, 2026-12-31)
+
+O fundador respondeu "Aprovado nos dois pontos": arquivar o Motor 4 sem rodar, porque "o teto real de US$ 4 a 6 mil/mês dependente de uma única ação + baixo poder estatístico não compensa o esforço", e fazer a leitura pública de Boros, Spectra, Exponent e RateX, sem coleta. Manteve a repetição da Derive em 04/01, mesmo com a expectativa menor. **Leitura:** [nenhuma das quatro tem tamanho](raw/processed/2026-12-31-troca-de-taxas-leitura.md); a recomendação é descartar, à espera da resposta dele.
+
 ## Motor 1 encerrado, plano da Derive revisto e checagem do Motor 4 (2026-12-31)
 
 O fundador respondeu: "aprovado registrar o encerramento do Motor 1 da Polymarket, deixando 'tocar em X' apenas na reserva e sem nenhuma coleta" ([D-060](DECISIONS.md)). Contou que o quinto cérebro refez a conta com código próprio, chegou aos mesmos US$ 258 mil e concordou com o PARAR. Trouxe quatro ajustes para o [plano de cinco anos](plans/2026-12-31-opcoes-btc-cinco-anos.md); os quatro entraram, sem mexer na repetição de 04/01. **Achado na revisão:** a asa de baixo custa 82% de volatilidade na Derive, e o ganho esperado cai de 1,06% para cerca de 0,57% ao mês. Pediu também a checagem do Motor 4: MU tem volume e há velas gratuitas, então saiu o [plano curto](plans/2026-12-31-fechamento-nova-york.md), com recomendação de não rodar. Nada foi coletado.

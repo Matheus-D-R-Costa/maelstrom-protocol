@@ -1,6 +1,6 @@
 # Fechamento de Nova York com ETFs 2× de uma ação só
 
-**Status:** **proposta, à espera da revisão do fundador** (2026-12-31). Zero coleta. **Minha recomendação é não rodar;** o motivo está abaixo.
+**Status:** **arquivado sem rodar pelo fundador** (2026-12-31, [D-061](../DECISIONS.md)). Zero coleta. O motivo está abaixo.
 
 **Ideia, do [Motor 4](../raw/processed/2026-12-31-quinto-cerebro-motores-fora-da-caixa.md):** um ETF 2× precisa comprar mais quando a ação sobe e vender quando cai, perto do fechamento. Entrar às 15h30 na direção do dia e sair às 16h, pelos perps do xyz.
 
