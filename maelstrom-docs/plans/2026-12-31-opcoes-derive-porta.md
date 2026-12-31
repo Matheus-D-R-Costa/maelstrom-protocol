@@ -1,6 +1,6 @@
 # Vender volatilidade na Derive: porta de acesso, tamanho e preço (D-058)
 
-**Status:** **aguardando revisão do fundador** (2026-12-31). Só leitura pública até aqui: nenhuma coleta, script ou retorno próprio.
+**Status:** **aprovado na íntegra pelo fundador** (2026-12-31). Regra, script e testes publicados antes da coleta.
 
 **Ideia:** quem compra opção paga por proteção ou alavancagem. Um Vault em USDC vende essa opção, neutraliza a direção com perps e fica com a diferença entre a volatilidade paga e a que acontece. Não depende de prever o preço nem de velocidade.
 
@@ -63,3 +63,21 @@ Só dados públicos da Derive e da Deribit, sem conta nem chave. **Não calcula 
 O teste de verdade é o retorno: cinco anos de BTC na Deribit, com custos da Derive e a regra fixada antes. Ele teria plano e aprovação próprios. **SEGUE nesta porta não diz que a ideia dá lucro.**
 
 D-050, v5b, v6 e gravador intocados.
+
+## Como o script aplica a regra (publicado antes da coleta)
+`tools/options/derive_gate.py`, com 9 testes simulados.
+
+**Item 1, prêmios por mês.** Junho a novembro de 2026, os seis últimos meses completos.
+- Cada negócio conta uma vez, pelo lado de quem tomou a oferta. Prêmio = preço × quantidade.
+- Pode haver páginas demais para 150 consultas. Nesse caso, sorteio páginas e estimo o mês, com faixa de 95%.
+- **SEGUE usa o lado baixo da faixa; PARAR usa o lado alto.** Mês sem leitura deixa o item INCONCLUSIVO.
+
+**Item 2, dá para vender.** Os dois vencimentos mais próximos de 30 dias, dentro de 20 a 40, e os 3 preços de exercício mais perto do dinheiro, compra e venda: até 12 opções por foto. Somo as ofertas de compra até 2 pontos de vol abaixo da referência da própria Derive. É uma soma otimista: quem compra numa opção pode sair das outras.
+
+**Item 3, preço.** Só as opções no dinheiro, 4 por foto. Comparo a melhor compra das duas bolsas em pontos de vol, com a mesma fórmula. **Sem comprador na Derive, conta como o pior caso.** Mínimo de 8 pares.
+
+**Item 4, já respondido pela documentação: SEGUE, com uma condição.**
+- A chave do robô [pode receber só o poder de negociar](https://docs.derive.xyz/authentication/access-scopes.md); saque e transferência são poderes separados.
+- **O dono da conta é outra história:** o vault é uma subconta da carteira do gestor, e o dono tem todos os poderes. Não achei regra que o impeça de sacar do vault, nem que diga que ele pode.
+- **Condição:** o dono teria de ser um [contrato nosso](https://docs.derive.xyz/authentication/contract-owned-accounts.md) que só saiba autorizar a chave de negociar e de acertar cotas. Antes de qualquer capital, isso precisa ser provado na rede de testes.
+- Mesmo assim, uma chave de negociar roubada pode perder dinheiro com ordens ruins.

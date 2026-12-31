@@ -6,7 +6,7 @@ Arquivado e indexado o quarto parecer independente ([V7 na Hyperliquid e novos v
 
 ## Pontes descartadas e leitura de opções (D-058, 2026-12-31)
 
-O fundador leu a conta das pontes e respondeu: "Concordo em descartar pontes". A conta usou um [estudo de 2025](https://arxiv.org/html/2602.17805v1): na Across, cerca de US$ 130 mil por mês de lucro para 60 operadores; na deBridge, um operador fazia 94% das entregas. Pediu "uma leitura pública rápida (sem coletar nada ainda)" das opções sem KYC e, só se falhassem, da troca de taxas. A Derive passou em tamanho e, com ressalvas, em acesso e margem. O [plano da porta](plans/2026-12-31-opcoes-derive-porta.md) aguarda revisão. Boros e semelhantes seguem na reserva.
+O fundador leu a conta das pontes e respondeu: "Concordo em descartar pontes". A conta usou um [estudo de 2025](https://arxiv.org/html/2602.17805v1): na Across, cerca de US$ 130 mil por mês de lucro para 60 operadores; na deBridge, um operador fazia 94% das entregas. Pediu "uma leitura pública rápida (sem coletar nada ainda)" das opções sem KYC e, só se falhassem, da troca de taxas. A Derive passou em tamanho e, com ressalvas, em acesso e margem. O fundador respondeu "Aprovado na íntegra" ao [plano da porta](plans/2026-12-31-opcoes-derive-porta.md) e pediu para anotar a parte da Derive nas taxas do gestor e os prazos de resgate. Boros e semelhantes seguem na reserva.
 
 ## Revogação da trava "sem v7" (D-057, 2026-12-31)
 
