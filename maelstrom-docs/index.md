@@ -137,7 +137,7 @@ Copy trading de memecoins na Solana orientado por grafos, acumulação e gestão
 - [Aero: cota do Beefy e pool inteiro contra segurar (relatório)](raw/processed/2026-12-30-aero-cota-report.md) — D-055: INCONCLUSIVO nos dois grupos; cota líquida abaixo de segurar, sem precisão para PARAR; frente encerrada pela D-056;
 - [Vender volatilidade na Derive: porta de acesso, tamanho e preço (plano)](plans/2026-12-31-opcoes-derive-porta.md) — D-058: executado; regra publicada antes da coleta;
 - [Vender volatilidade na Derive: resultado da porta (relatório)](raw/processed/2026-12-31-opcoes-derive-report.md) — D-058: INCONCLUSIVO sem PARAR; dá para vender, preço perto da Deribit, vaults somam só US$ 0,94 milhão;
-- [Vender volatilidade de BTC com asas de ±30%: teste de cinco anos (plano)](plans/2026-12-31-opcoes-btc-cinco-anos.md) — proposta revista; até 87 parcelas; as asas reais custam o triplo do suposto; nada coletado;
+- [Vender volatilidade de BTC com asas de ±30%: teste de cinco anos (plano)](plans/2026-12-31-opcoes-btc-cinco-anos.md) — proposta revista; até 87 parcelas; dois braços, com e sem asas (D-062); nada coletado;
 - [Fechamento de Nova York com ETFs 2× de uma ação só (plano)](plans/2026-12-31-fechamento-nova-york.md) — Motor 4: MU tem volume, mas o teto fica abaixo da meta; arquivado sem rodar (D-061);
 - [Troca de taxas: leitura pública de Boros, Spectra, Exponent e RateX](raw/processed/2026-12-31-troca-de-taxas-leitura.md) — D-061: as quatro descartadas por tamanho;
 - [Bilhetes de preço de cripto na Polymarket: porta de tamanho (plano)](plans/2026-12-31-polymarket-limiar-tamanho.md) — D-060: regra publicada antes da coleta;
