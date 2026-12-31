@@ -1,0 +1,889 @@
+{
+ "halves": [
+  {
+   "month": "2026-06",
+   "window": [
+    1780272000000,
+    1781567999999
+   ],
+   "count": 11472,
+   "num": 12,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 271966.9342805144,
+     "block": 138867.11360051442,
+     "notional": 14930935.547280671
+    },
+    "5": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1302954.4049458678,
+     "block": 1239295.556015868,
+     "notional": 21394613.386067882
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 516033.7046198313,
+     "block": 52975.732309831306,
+     "notional": 18218281.33101486
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 564824.9105836096,
+     "block": 367766.3923036096,
+     "notional": 19615040.782836337
+    },
+    "7": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 384742.23525262804,
+     "block": 138547.04087262804,
+     "notional": 15547090.100635575
+    },
+    "10": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 560918.4503417799,
+     "block": 252045.53335177986,
+     "notional": 15452063.113658136
+    },
+    "9": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 696473.1982357686,
+     "block": 359178.64281576854,
+     "notional": 22220154.703594983
+    }
+   }
+  },
+  {
+   "month": "2026-06",
+   "window": [
+    1781568000000,
+    1782863999999
+   ],
+   "count": 6970,
+   "num": 7,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1792329.2447761265,
+     "block": 1525711.1242061264,
+     "notional": 51173075.27203257
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 462502.7409088558,
+     "block": 375639.5212588558,
+     "notional": 35566031.43156423
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 2237585.0996421836,
+     "block": 2050402.5546221836,
+     "notional": 261057557.6569206
+    },
+    "7": {
+     "rows": 970,
+     "taker_rows": 485,
+     "premium": 260511.9258367159,
+     "block": 100859.32530671592,
+     "notional": 31852131.887509003
+    }
+   }
+  },
+  {
+   "month": "2026-07",
+   "window": [
+    1782864000000,
+    1784159999999
+   ],
+   "count": 6908,
+   "num": 7,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 734168.4265308231,
+     "block": 186397.64526082316,
+     "notional": 36507240.171576865
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1180524.8571821388,
+     "block": 1076728.2505121387,
+     "notional": 86504879.73437177
+    },
+    "3": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 683535.6793830835,
+     "block": 276372.7244030835,
+     "notional": 55252863.22230022
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1063447.9842504254,
+     "block": 952365.7708804253,
+     "notional": 156486435.23249453
+    }
+   }
+  },
+  {
+   "month": "2026-07",
+   "window": [
+    1784160000000,
+    1785542399999
+   ],
+   "count": 5454,
+   "num": 6,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 501,
+     "premium": 374487.0486441587,
+     "block": 229945.5945041587,
+     "notional": 84329605.13748915
+    },
+    "5": {
+     "rows": 1000,
+     "taker_rows": 499,
+     "premium": 698255.1021484178,
+     "block": 590309.7570984178,
+     "notional": 51572795.713347524
+    },
+    "3": {
+     "rows": 1000,
+     "taker_rows": 501,
+     "premium": 1005429.7837002301,
+     "block": 808556.7584202301,
+     "notional": 94496811.13918933
+    },
+    "6": {
+     "rows": 454,
+     "taker_rows": 227,
+     "premium": 138584.3399645499,
+     "block": 51596.102704549914,
+     "notional": 9641624.751060484
+    }
+   }
+  },
+  {
+   "month": "2026-08",
+   "window": [
+    1785542400000,
+    1786838399999
+   ],
+   "count": 5878,
+   "num": 6,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 245789.6026771777,
+     "block": 182614.9601471777,
+     "notional": 21767386.096662268
+    },
+    "3": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 157033.3764447002,
+     "block": 41206.32526470021,
+     "notional": 25100957.475602824
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 247263.25142437732,
+     "block": 102951.05364437732,
+     "notional": 22589359.199256476
+    },
+    "6": {
+     "rows": 878,
+     "taker_rows": 439,
+     "premium": 99612.50010287123,
+     "block": 34142.17114287124,
+     "notional": 16625327.943537142
+    }
+   }
+  },
+  {
+   "month": "2026-08",
+   "window": [
+    1786838400000,
+    1788220799999
+   ],
+   "count": 10388,
+   "num": 11,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 739366.5749262002,
+     "block": 579960.7377262003,
+     "notional": 35212927.001086935
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 9367188.120005958,
+     "block": 9093356.478645958,
+     "notional": 185393355.04779318
+    },
+    "11": {
+     "rows": 388,
+     "taker_rows": 194,
+     "premium": 108894.63769620136,
+     "block": 52208.38319620135,
+     "notional": 8174646.280226844
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 3025482.440591717,
+     "block": 2358280.189501717,
+     "notional": 203654749.67152715
+    },
+    "9": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 723126.7966181202,
+     "block": 539863.3730381201,
+     "notional": 29357722.77027837
+    },
+    "3": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 3361408.054924224,
+     "block": 2660901.545954224,
+     "notional": 91220729.10051253
+    },
+    "8": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 938705.2566210169,
+     "block": 694682.6319810168,
+     "notional": 30705276.214623656
+    }
+   }
+  },
+  {
+   "month": "2026-09",
+   "window": [
+    1788220800000,
+    1789516799999
+   ],
+   "count": 7246,
+   "num": 8,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1101567.5881355936,
+     "block": 595935.3733655935,
+     "notional": 51720988.73877413
+    },
+    "8": {
+     "rows": 246,
+     "taker_rows": 123,
+     "premium": 334573.13457543,
+     "block": 215803.65182543,
+     "notional": 15534441.409053773
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1549310.5517960654,
+     "block": 1206940.9191960653,
+     "notional": 163265977.77044815
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 420581.7970392146,
+     "block": 166656.1078392146,
+     "notional": 25398747.299374104
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 670513.2955107936,
+     "block": 554424.6332507936,
+     "notional": 101304857.68235788
+    }
+   }
+  },
+  {
+   "month": "2026-09",
+   "window": [
+    1789516800000,
+    1790812799999
+   ],
+   "count": 11098,
+   "num": 12,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1216801.2526194858,
+     "block": 237504.5172994858,
+     "notional": 30605373.053706214
+    },
+    "9": {
+     "rows": 1000,
+     "taker_rows": 499,
+     "premium": 2397640.0429313364,
+     "block": 2210757.7814213363,
+     "notional": 223476053.393814
+    },
+    "10": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1474743.9954584667,
+     "block": 1330209.6701084666,
+     "notional": 81019832.43954138
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 897945.838464591,
+     "block": 540223.830074591,
+     "notional": 46617842.6761245
+    },
+    "7": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1705112.8289606243,
+     "block": 1173601.7013706244,
+     "notional": 72161708.89891559
+    },
+    "11": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 491230.50817449734,
+     "block": 420166.60716449737,
+     "notional": 65492948.54447058
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1784816.8299729305,
+     "block": 1390515.2403629303,
+     "notional": 184529369.9684516
+    }
+   }
+  },
+  {
+   "month": "2026-10",
+   "window": [
+    1790812800000,
+    1792108799999
+   ],
+   "count": 10312,
+   "num": 11,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1438913.9700807293,
+     "block": 743729.5044407295,
+     "notional": 114460822.85536563
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 292028.69366108975,
+     "block": 141759.75175108976,
+     "notional": 27449268.15894095
+    },
+    "9": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 776462.1903545394,
+     "block": 235815.1903545394,
+     "notional": 65186496.7212888
+    },
+    "5": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1397305.539141657,
+     "block": 1029297.8350816569,
+     "notional": 89742058.06345789
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1954039.3729566464,
+     "block": 1000814.4004066464,
+     "notional": 165241248.4467928
+    },
+    "8": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1584756.0528473132,
+     "block": 1388631.1719373132,
+     "notional": 431338268.8047313
+    }
+   }
+  },
+  {
+   "month": "2026-10",
+   "window": [
+    1792108800000,
+    1793491199999
+   ],
+   "count": 15188,
+   "num": 16,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1416934.6726707565,
+     "block": 1286050.6066007565,
+     "notional": 89014503.90534389
+    },
+    "2": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 219850.71658449073,
+     "block": 39505.98480449072,
+     "notional": 28508049.74263737
+    },
+    "12": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 2238344.433795471,
+     "block": 1968877.9220754711,
+     "notional": 187403874.21313944
+    },
+    "14": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 98233.2732214669,
+     "block": 20628.06432146689,
+     "notional": 24895990.46122874
+    },
+    "5": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 710283.6142359052,
+     "block": 578779.8330859052,
+     "notional": 51254284.17925941
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 386341.44091815216,
+     "block": 247517.6033981522,
+     "notional": 25077093.125581313
+    },
+    "15": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1363523.5512915535,
+     "block": 715179.0531215536,
+     "notional": 122161048.36076315
+    },
+    "9": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 321993.5081416414,
+     "block": 54962.9779116414,
+     "notional": 23609656.580999322
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 561718.7920086125,
+     "block": 254073.29237861253,
+     "notional": 48181277.01642837
+    }
+   }
+  },
+  {
+   "month": "2026-11",
+   "window": [
+    1793491200000,
+    1794787199999
+   ],
+   "count": 23914,
+   "num": 24,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 475507.39602592913,
+     "block": 96857.93569592913,
+     "notional": 22298605.81354546
+    },
+    "8": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 708907.7190271319,
+     "block": 342229.28588713193,
+     "notional": 20868021.257008027
+    },
+    "15": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 2046280.4973515004,
+     "block": 1760278.6494615003,
+     "notional": 45321525.09936474
+    },
+    "17": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 513038.8813539191,
+     "block": 193552.98519391913,
+     "notional": 16075729.738802113
+    },
+    "4": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 330980.2063045531,
+     "block": 116925.2955045531,
+     "notional": 18460202.64983023
+    },
+    "3": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1427973.4524316005,
+     "block": 1177861.4427116006,
+     "notional": 75450615.8227058
+    },
+    "14": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 17192620.09974719,
+     "block": 17057343.808067188,
+     "notional": 59087799.56410768
+    },
+    "11": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 564960.5988876341,
+     "block": 314244.90097763407,
+     "notional": 34358184.18049543
+    },
+    "16": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 243321.52684160537,
+     "block": 32957.82355160537,
+     "notional": 28550226.48093952
+    },
+    "23": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1002133.239975302,
+     "block": 807135.969595302,
+     "notional": 94914897.56327894
+    },
+    "10": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1732315.7661485965,
+     "block": 1434515.4426785966,
+     "notional": 45128361.076325156
+    },
+    "7": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1227909.0254130838,
+     "block": 1021108.4859930839,
+     "notional": 20197045.135456067
+    },
+    "19": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1443823.9606226236,
+     "block": 616005.0854626236,
+     "notional": 38899198.82471441
+    },
+    "20": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 814880.7387057787,
+     "block": 159332.4408357787,
+     "notional": 87039630.19421242
+    }
+   }
+  },
+  {
+   "month": "2026-11",
+   "window": [
+    1794787200000,
+    1796083199999
+   ],
+   "count": 33934,
+   "num": 34,
+   "pages": {
+    "1": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 460253.6464665481,
+     "block": 399444.2129365481,
+     "notional": 30200849.294851687
+    },
+    "14": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 306579.1784441632,
+     "block": 85122.52328416317,
+     "notional": 16413752.002154697
+    },
+    "15": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 700332.3531632365,
+     "block": 242451.04106323654,
+     "notional": 18241670.623473257
+    },
+    "13": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 953516.5677201226,
+     "block": 182100.7920801226,
+     "notional": 23110344.237105392
+    },
+    "19": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 442910.4021366533,
+     "block": 78541.38101665334,
+     "notional": 21270511.256796062
+    },
+    "5": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 482009.8812118,
+     "block": 91421.16297179997,
+     "notional": 29621539.25841527
+    },
+    "21": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 388324.3889105327,
+     "block": 53450.56661053271,
+     "notional": 18054187.655457444
+    },
+    "17": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 4582287.4910242185,
+     "block": 3742223.3284442187,
+     "notional": 150711437.73318863
+    },
+    "6": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 175649.6332134635,
+     "block": 92068.3219634635,
+     "notional": 31835765.02754075
+    },
+    "16": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 420232.23737723375,
+     "block": 188321.1533772337,
+     "notional": 17069594.98939973
+    },
+    "25": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 449835.357779266,
+     "block": 202493.79339926603,
+     "notional": 24192702.52326546
+    },
+    "8": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 430072.72522179567,
+     "block": 137245.54928179568,
+     "notional": 14010046.399205392
+    },
+    "34": {
+     "rows": 934,
+     "taker_rows": 467,
+     "premium": 297302.63050157845,
+     "block": 49458.82890157842,
+     "notional": 22052573.51686872
+    },
+    "31": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1130226.5167564466,
+     "block": 860094.3976964465,
+     "notional": 58271260.69604767
+    },
+    "18": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1144339.20453901,
+     "block": 81366.35917901016,
+     "notional": 36554256.653207935
+    },
+    "20": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 670254.6463920526,
+     "block": 430734.3778720526,
+     "notional": 31517113.294323094
+    },
+    "12": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1666414.560138958,
+     "block": 88056.89564895797,
+     "notional": 40996155.623961054
+    },
+    "24": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 1628189.053465447,
+     "block": 518198.31689544703,
+     "notional": 27380749.593251616
+    },
+    "27": {
+     "rows": 1000,
+     "taker_rows": 500,
+     "premium": 424075.1692999943,
+     "block": 161515.1868799943,
+     "notional": 23775800.092186153
+    }
+   }
+  }
+ ],
+ "vaults": [
+  {
+   "name": "OrderX RWA Options MM",
+   "nav_usd": 310104,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 259200,
+   "management_fee_bps": 0,
+   "performance_fee_bps": 2000,
+   "max_slippage_bps": 200
+  },
+  {
+   "name": "KoolKrypto Basis",
+   "nav_usd": 252589,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 86400,
+   "management_fee_bps": 0,
+   "performance_fee_bps": 1000,
+   "max_slippage_bps": 100
+  },
+  {
+   "name": "OrderX Altcoin Options MM",
+   "nav_usd": 221283,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 259200,
+   "management_fee_bps": 0,
+   "performance_fee_bps": 2000,
+   "max_slippage_bps": 200
+  },
+  {
+   "name": "Flippening.money",
+   "nav_usd": 53343,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 3600,
+   "management_fee_bps": 0,
+   "performance_fee_bps": 1000,
+   "max_slippage_bps": 50
+  },
+  {
+   "name": "ghost capital",
+   "nav_usd": 47425,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 86400,
+   "management_fee_bps": 200,
+   "performance_fee_bps": 2000,
+   "max_slippage_bps": 100
+  },
+  {
+   "name": "SP500 Wheel by inDeFi.io",
+   "nav_usd": 20041,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 86400,
+   "management_fee_bps": 200,
+   "performance_fee_bps": 1000,
+   "max_slippage_bps": 100
+  },
+  {
+   "name": "Unified - Cash Secured US Indices",
+   "nav_usd": 10151,
+   "whitelist_only": true,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 86400,
+   "management_fee_bps": 50,
+   "performance_fee_bps": 1000,
+   "max_slippage_bps": 50
+  },
+  {
+   "name": "Stratos Tilt",
+   "nav_usd": 9970,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 86400,
+   "management_fee_bps": 0,
+   "performance_fee_bps": 2000,
+   "max_slippage_bps": 50
+  },
+  {
+   "name": "Re7 BTC Options Overlay",
+   "nav_usd": 8620,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 604800,
+   "management_fee_bps": 100,
+   "performance_fee_bps": 1000,
+   "max_slippage_bps": 100
+  },
+  {
+   "name": "fXRP Vault",
+   "nav_usd": 5919,
+   "whitelist_only": false,
+   "closed": false,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 604800,
+   "management_fee_bps": 100,
+   "performance_fee_bps": 0,
+   "max_slippage_bps": 50
+  },
+  {
+   "name": "[DO NOT DEPOSIT] - Test vault for Flippening.money",
+   "nav_usd": 0,
+   "whitelist_only": false,
+   "closed": true,
+   "protocol_fee_share_bps": 1000,
+   "cooldown_sec": 604800,
+   "management_fee_bps": 100,
+   "performance_fee_bps": 500,
+   "max_slippage_bps": 100
+  }
+ ]
+}

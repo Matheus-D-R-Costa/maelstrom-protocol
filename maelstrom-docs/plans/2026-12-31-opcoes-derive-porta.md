@@ -1,6 +1,6 @@
 # Vender volatilidade na Derive: porta de acesso, tamanho e preço (D-058)
 
-**Status:** **aprovado na íntegra pelo fundador** (2026-12-31). Regra, script e testes publicados antes da coleta.
+**Status:** **executado** (2026-12-31): **INCONCLUSIVO, sem nenhum PARAR.** Veja o [relatório](../raw/processed/2026-12-31-opcoes-derive-report.md). Repetição pendente de aprovação.
 
 **Ideia:** quem compra opção paga por proteção ou alavancagem. Um Vault em USDC vende essa opção, neutraliza a direção com perps e fica com a diferença entre a volatilidade paga e a que acontece. Não depende de prever o preço nem de velocidade.
 
