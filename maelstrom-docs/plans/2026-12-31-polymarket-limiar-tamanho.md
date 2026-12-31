@@ -1,6 +1,6 @@
 # Bilhetes de preço de cripto na Polymarket: porta de tamanho (D-060)
 
-**Status:** **aprovado pelo fundador** (2026-12-31). Regra, script e testes publicados antes da coleta.
+**Status:** **executado** (2026-12-31): **PASSA.** Veja o [relatório](../raw/processed/2026-12-31-polymarket-limiar-report.md). Regra, script e testes publicados antes da coleta.
 
 **Ideia, do [Motor 1](../raw/processed/2026-12-31-quinto-cerebro-motores-fora-da-caixa.md):** vender contratos baratos do tipo "BTC acima de X na data D", com o preço justo tirado das opções e o risco travado em perp.
 

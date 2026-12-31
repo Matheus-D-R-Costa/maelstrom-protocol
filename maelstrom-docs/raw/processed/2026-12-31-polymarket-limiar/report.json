@@ -1,0 +1,324 @@
+{
+ "verdict": "PASSA",
+ "coverage": 1.0,
+ "known": 71,
+ "missing": [],
+ "months_done": [
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "table": {
+  "2026-09": {
+   "tocar": {
+    "contracts": 1576,
+    "volume": 57417939.14141093,
+    "volume_1d": 48080321.82629701
+   },
+   "outro": {
+    "contracts": 57,
+    "volume": 121551.368,
+    "volume_1d": 121551.368
+   },
+   "acima": {
+    "contracts": 27054,
+    "volume": 61611946.79330912,
+    "volume_1d": 60770257.24584894
+   },
+   "faixa": {
+    "contracts": 810,
+    "volume": 5271995.211189993,
+    "volume_1d": 5271995.211189993
+   }
+  },
+  "2026-10": {
+   "acima": {
+    "contracts": 27929,
+    "volume": 52348484.912616916,
+    "volume_1d": 51430968.04904295
+   },
+   "tocar": {
+    "contracts": 1658,
+    "volume": 56323384.77383913,
+    "volume_1d": 41309499.459627025
+   },
+   "faixa": {
+    "contracts": 843,
+    "volume": 5804126.743842007,
+    "volume_1d": 5804126.743842007
+   },
+   "outro": {
+    "contracts": 116,
+    "volume": 34126.90118099997,
+    "volume_1d": 34126.90118099997
+   }
+  },
+  "2026-11": {
+   "acima": {
+    "contracts": 26990,
+    "volume": 46454513.08207051,
+    "volume_1d": 44964956.43363402
+   },
+   "tocar": {
+    "contracts": 1702,
+    "volume": 67866708.43709001,
+    "volume_1d": 42496216.21368005
+   },
+   "outro": {
+    "contracts": 139,
+    "volume": 15264.626593000019,
+    "volume_1d": 15264.626593000019
+   },
+   "faixa": {
+    "contracts": 816,
+    "volume": 6558633.692620001,
+    "volume_1d": 6558633.692620001
+   }
+  },
+  "2026-12": {
+   "tocar": {
+    "contracts": 3,
+    "volume": 979.9007200000001,
+    "volume_1d": 979.9007200000001
+   },
+   "acima": {
+    "contracts": 36,
+    "volume": 796.237387,
+    "volume_1d": 0.0
+   }
+  }
+ },
+ "largest": {
+  "acima": [
+   [
+    "Will the price of Ethereum be above $2,400 on October 22?",
+    "2026-10",
+    894240
+   ],
+   [
+    "Will the price of Bitcoin be above $84,000 on September 23?",
+    "2026-09",
+    580274
+   ],
+   [
+    "Will the price of Bitcoin be above $78,000 on September 11?",
+    "2026-09",
+    514842
+   ],
+   [
+    "Will the price of Bitcoin be above $80,000 on September 18?",
+    "2026-09",
+    493548
+   ],
+   [
+    "Will the price of Bitcoin be above $74,000 on October 4?",
+    "2026-10",
+    450781
+   ],
+   [
+    "Will the price of Bitcoin be above $80,000 on September 11?",
+    "2026-09",
+    448670
+   ],
+   [
+    "Will the price of Ethereum be above $2,400 on November 3?",
+    "2026-11",
+    428554
+   ],
+   [
+    "Will the price of Bitcoin be above $74,000 on October 3?",
+    "2026-10",
+    401832
+   ],
+   [
+    "Will the price of Bitcoin be above $80,000 on September 3?",
+    "2026-09",
+    397558
+   ],
+   [
+    "Will the price of Bitcoin be above $84,000 on September 21?",
+    "2026-09",
+    397050
+   ],
+   [
+    "Will the price of Bitcoin be above $86,000 on September 21?",
+    "2026-09",
+    385848
+   ],
+   [
+    "Will the price of Bitcoin be above $80,000 on September 4?",
+    "2026-09",
+    383745
+   ],
+   [
+    "Will the price of Bitcoin be above $82,000 on September 25?",
+    "2026-09",
+    383139
+   ],
+   [
+    "Will the price of Bitcoin be above $68,000 on September 15?",
+    "2026-09",
+    378202
+   ],
+   [
+    "Will the price of Bitcoin be above $86,000 on October 2?",
+    "2026-10",
+    373562
+   ]
+  ],
+  "tocar": [
+   [
+    "Will Bitcoin reach $100,000 in August?",
+    "2026-09",
+    3088033
+   ],
+   [
+    "Will Ethereum reach $4,000 in September?",
+    "2026-10",
+    2120605
+   ],
+   [
+    "Will Bitcoin reach $100,000 in September?",
+    "2026-10",
+    2016416
+   ],
+   [
+    "Will Bitcoin reach $82,500 in August?",
+    "2026-09",
+    1921253
+   ],
+   [
+    "Will Bitcoin reach $85,000 in August?",
+    "2026-09",
+    1684440
+   ],
+   [
+    "Will Bitcoin reach $80,000 in August?",
+    "2026-09",
+    1516227
+   ],
+   [
+    "Will Bitcoin reach $87,500 in September?",
+    "2026-10",
+    1474856
+   ],
+   [
+    "Will Bitcoin reach $87,500 in October?",
+    "2026-11",
+    1472645
+   ],
+   [
+    "Will Bitcoin dip to $60,000 in August?",
+    "2026-09",
+    1429084
+   ],
+   [
+    "Will Bitcoin reach $90,000 in September?",
+    "2026-10",
+    1413537
+   ],
+   [
+    "Will Bitcoin dip to $75,000 in October?",
+    "2026-11",
+    1400176
+   ],
+   [
+    "Will Bitcoin dip to $62,500 in August?",
+    "2026-09",
+    1390913
+   ],
+   [
+    "Will Bitcoin dip to $77,500 in October?",
+    "2026-11",
+    1332710
+   ],
+   [
+    "Will Bitcoin dip to $55,000 in August?",
+    "2026-09",
+    1181719
+   ],
+   [
+    "Will Bitcoin dip to $57,500 in August?",
+    "2026-09",
+    1165766
+   ]
+  ],
+  "outro": [
+   [
+    "Will Microstrategy announce a Bitcoin purchase August 25-31?",
+    "2026-09",
+    76328
+   ],
+   [
+    "MicroStrategy announces >1000 BTC purchase September 8-14?",
+    "2026-09",
+    12087
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase October 6-12?",
+    "2026-10",
+    9713
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase September 1-7?",
+    "2026-09",
+    8507
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase September 8-14?",
+    "2026-09",
+    6842
+   ],
+   [
+    "MicroStrategy announces >1000 BTC purchase August 25-31?",
+    "2026-09",
+    3613
+   ],
+   [
+    "Will Microstrategy announce selling any Bitcoin October 13-19?",
+    "2026-10",
+    3507
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase October 13-19?",
+    "2026-10",
+    2840
+   ],
+   [
+    "Will the Bitcoin difficulty adjustment at block 975,744 be up 0% to 3%?",
+    "2026-11",
+    2532
+   ],
+   [
+    "Will Bitcoin dominance be between 60.00% and 61.00% on October 16?",
+    "2026-10",
+    2098
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase September 15-21?",
+    "2026-09",
+    1916
+   ],
+   [
+    "MicroStrategy announces >1000 BTC purchase September 22-28?",
+    "2026-09",
+    1658
+   ],
+   [
+    "Will Microstrategy announce a Bitcoin purchase September 22-28?",
+    "2026-09",
+    1657
+   ],
+   [
+    "MicroStrategy announces >1000 BTC purchase September 29-October 5?",
+    "2026-10",
+    1615
+   ],
+   [
+    "Ethereum ETF Flows on September 14?",
+    "2026-09",
+    1605
+   ]
+  ]
+ }
+}
