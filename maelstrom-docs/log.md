@@ -1,5 +1,9 @@
 # Maelstrom — histórico documental
 
+## Revogação da trava "sem v7" (D-057, 2026-12-31)
+
+Por pedido explícito do fundador ("ajuste a wiki, pois tem um mar de possibilidades para um v7. remova essa decisão"), foi selada [D-057](DECISIONS.md), que **supersede a trava "sem v7" de D-012** (preservando o registro histórico de D-012). A `v5b`, a `v6` e o gravador `D-040` seguem rodando intocados na OCI até 19–21/01, e qualquer eventual `v7` ou nova camada de copy trading continua exigindo plano pré-registrado e aprovação explícita do fundador. Páginas atualizadas: [DECISIONS.md](DECISIONS.md), [index.md](index.md), [Motor Consolidado](wiki/motor-consolidado-multibloco-hyperliquid.md), [Teto Estrutural da v6](wiki/teto-estrutural-copy-perps-hyperliquid.md), [Confluência](wiki/confluencia-especialista-ativo-hyperliquid.md), [Execução e Alpha Skew](wiki/execucao-identidade-carteira-skew-hyperliquid.md) e [Triagem Spot](wiki/triagem-spot-hyperliquid.md).
+
 ## Aero encerrada (D-056, 2026-12-31)
 
 O fundador leu o relatório da D-055 e respondeu: "pode encerrar a frente da Aero e registrar como D-056 (por falta de sinal + tamanho pequeno, mantendo D-050, v5b, v6 e gravador intocados)". Próximo compromisso: conferir o primeiro bloco da D-050 no sábado 02/01, depois das 16:10.

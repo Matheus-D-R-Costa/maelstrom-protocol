@@ -2,8 +2,8 @@
 titulo: "Triagem Spot — Compradores de Projetos Novos na Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-22
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-057]
 supersede: []
 ---
 
@@ -34,7 +34,7 @@ Um caso HXMR relatado tinha compra e saldo reconciliados, mas uma única compra 
 - Medir preço executável **após** detecção, taxas, profundidade, impacto, sinais perdidos e resultado de carteira.
 - Comparar com referência adequada e declarar custo de infraestrutura, cobertura e vieses.
 
-Qualquer nova coleta ou shadow exige proposta e autorização próprias, além de respeitar D-007/D-009 e o escopo de D-012/D-013; não altera a pesquisa de perps.
+Qualquer nova coleta ou shadow exige proposta e autorização próprias, além de respeitar D-007/D-009 e o escopo de D-057/D-013 (D-057 revogou a trava "sem v7" de D-012); não altera a pesquisa de perps em curso.
 
 ## Fonte
 

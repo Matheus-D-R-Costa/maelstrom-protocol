@@ -2,8 +2,8 @@
 titulo: "Execução com Identidade de Carteira e Alpha Skew — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-24
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-057]
 supersede: []
 ---
 
@@ -11,7 +11,7 @@ supersede: []
 
 Hipóteses de quatro mecanismos de microestrutura para tentar contornar o bloqueio de taxa taker apontado em Ding & Zhai (2026) na Hyperliquid — seja como motor próprio ou como camada de execução passiva para melhorar a `v6`.
 
-**Hub:** conecta literatura de vetores, teto estrutural da v6, mercados HIP-3, motor consolidado e estratégia de negócio. **Registro exploratório a pedido do fundador em 2026-12-24. São hipóteses não testadas: não constituem decisão selada, não abrem coleta, não provam lucro e não alteram `v5b`, `v6`, `D-012`, `D-029` ou `D-036`.**
+**Hub:** conecta literatura de vetores, teto estrutural da v6, mercados HIP-3, motor consolidado e estratégia de negócio. **Registro exploratório a pedido do fundador em 2026-12-24. São hipóteses não testadas: não constituem decisão selada, não abrem coleta, não provam lucro e não alteram `v5b`, `v6`, `D-029`, `D-036` ou `D-057` (que revogou a trava "sem v7" de `D-012`).**
 
 ## 1. O gargalo exato na literatura (Ding & Zhai, 2026)
 

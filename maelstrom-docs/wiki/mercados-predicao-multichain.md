@@ -2,8 +2,8 @@
 titulo: "Mercados de Previsão (Polymarket) e Visão Multichain de Motores"
 tipo: wiki
 status: draft
-atualizado: 2026-12-28
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-057]
 supersede: []
 ---
 
@@ -68,7 +68,7 @@ As três ineficiências estruturais abaixo (soma ≠ US$ 1, *market making*, rea
 
 ## Regra de priorização
 Não abrir nova frente do zero enquanto a tese da Hyperliquid estiver em andamento:
-1. **Concluir Hyperliquid primeiro:** aguardar a leitura de 30 dias de `v5b` e `v6` na OCI (`D-012`/`D-013`) e decidir eventualmente sobre um único teste offline (usando os 27,2 MB de 2023–2026 já em disco) de **M2 lenta** (menor giro) e **Força Relativa Assimétrica** (*Long* líderes de liquidez × *Short* cesta pulverizada de altcoins fracas), análoga à estrutura observada nos maiores vaults independentes positivos ([Vaults de Referência](vaults-referencia-hyperliquid.md)).
+1. **Concluir Hyperliquid primeiro:** aguardar a leitura de 30 dias de `v5b` e `v6` na OCI ([D-057](../DECISIONS.md)/[D-013](../DECISIONS.md) — com D-057 revogando a trava "sem v7" de D-012) e decidir eventualmente sobre novas frentes ou arquiteturas na Hyperliquid (ex.: eventual `v7` estruturalmente distinta).
 2. **Eventual Motor 2 (Polymarket) somente depois:** se validado em pesquisa *kill-fast* própria no futuro, operaria como fonte descorrelacionada de retorno (baixa correlação com BTC/altcoins), somando-se aos motores aprovados da Hyperliquid.
 
 ## Por que mercados de previsão não significam "apostar" (hipótese mecânica)

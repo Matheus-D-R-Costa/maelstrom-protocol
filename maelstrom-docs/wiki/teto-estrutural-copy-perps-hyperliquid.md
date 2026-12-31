@@ -2,8 +2,8 @@
 titulo: "Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-28
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-057]
 supersede: []
 ---
 
@@ -11,7 +11,7 @@ supersede: []
 
 Análise estrutural do gargalo central da v6 (baixa persistência de retorno passado), duas contradições mecânicas no desenho atual, quatro hipóteses comportamentais alternativas e o checklist forense gratuito para a leitura de 21/01.
 
-**Hub:** conecta previsibilidade, motor de pesos, séries, rotação, confluência e o plano da v6. **Hipóteses e análise crítica recebidas do Maximus em 2026-12-24, registradas a pedido do fundador. Não é decisão selada, não comprova estratégia nem altera a v5b, a v6 ou a pausa até 19–21/01 ([D-012](../DECISIONS.md), [D-029](../DECISIONS.md)).**
+**Hub:** conecta previsibilidade, motor de pesos, séries, rotação, confluência e o plano da v6. **Hipóteses e análise crítica recebidas do Maximus em 2026-12-24, registradas a pedido do fundador. Não é decisão selada, não comprova estratégia nem altera a v5b, a v6 ou o gravador D-040 em execução até 19–21/01 ([D-057](../DECISIONS.md) revogou a trava "sem v7" de D-012 em 2026-12-31; [D-029](../DECISIONS.md)).**
 
 ## 1. O teto estatístico e econômico de copiar traders individuais de perps
 
@@ -44,9 +44,9 @@ Sem recorrer a retorno mensal passado, rebaixamento por perda ([Séries](series-
 | Ideia 1 (*Markout* residual por fill + geometria) | **Não hoje** | `v6-triage/evaluated.json` salvou só métricas resumidas, não os `userFills` brutos (que a API limita aos 10.000 mais recentes/conta). Nas 66 contas da v6, o *markout* das entradas de 30 dias sai offline dos logs da OCI em 21/01. |
 | Ideias 3 e 4 (Replicação assimétrica e dispersão/convicção) | **Não hoje; sim em 21/01** | `portfolio` histórico não traz posições abertas ao longo do tempo; os logs de estado de 30 dias gravados por `v5b`/`v6` na OCI permitem simular ambos a custo zero em 21/01. |
 
-## 5. Checklist forense gratuito para a leitura de 21/01 (sem alterar `D-012`)
+## 5. Checklist forense gratuito para a leitura de 21/01 (sem alterar a `v6` em curso)
 
-Ao encerrar os 30 dias da v6, além do critério oficial de [D-012](../DECISIONS.md)/[D-013](../DECISIONS.md):
+Ao encerrar os 30 dias da v6, além da leitura oficial ([D-057](../DECISIONS.md)/[D-013](../DECISIONS.md)):
 1. Separar contribuição de contas com *spot* volátil (conta unificada) vs. contas puras em *stablecoin*;
 2. Comparar **Livro A** (`1/vol` + travas) vs. **Livro B** (pesos iguais sem trava de direção/vol) e contra segurar sem rebalanceamento de 5 min;
 3. Medir o *markout* residual por entrada (excesso sobre beta do BTC) das 33 contas do Índice.
@@ -74,11 +74,11 @@ Em resposta à discussão sobre como curar as quebras de `−100%` do [índice d
 | **T3 — Ablação *Behavioral Freeze*** | Replay nos snapshots da `v6` comparando `R0` (Livro B bruto), `R1` (`R0` + `reduce-only` em $\Delta L_{\text{ativo}}$ / *averaging down*), `R2` (`R1` + corte em $Z_{\text{liq}}$ extremo) e `R3` (Livro A atual). | `R1`/`R2` não melhora retorno líquido nem *MaxDD* sobre `R0`, ou todas fecham negativas/indistinguíveis do Controle. |
 | **T4 — Seleção Adversa do `ALO`** | Replay realista exigindo cruzamento estrito do preço limite para preencher em `R1`, comparando trades preenchidos vs. não preenchidos. | Trades perdidos concentram o ganho e preenchidos ficam negativos após custos. |
 
-Se em 21/01 a `v6` reprovar em [D-012](../DECISIONS.md) e **`T1 + T2`** confirmarem acoplamento das caudas e $\alpha_{\text{rel}} \le 0$, o problema das quebras fica encerrado como limite estrutural do universo de traders copiáveis, sem justificar nova engenharia.
+Se em 21/01 a `v6` reprovar e **`T1 + T2`** confirmarem acoplamento das caudas e $\alpha_{\text{rel}} \le 0$, o desenho contínuo atual fica refutado como limite daquela formulação — restando eventual `v7` (aberta por [D-057](../DECISIONS.md)) apenas para mecanismos estruturalmente distintos, com plano pré-registrado e aprovação explícita do fundador.
 
 ## 7. Hipóteses de ajuste de giro e ruído na `v6` — e seus *trade-offs* (2026-12-24)
 
-**Hipóteses arquiteturais em `draft` (não testadas; não alteram a `v6` em execução na OCI nem `D-012`).** No código atual (`tools/hyperliquid/v6_index.py`), o motor rebalanceia a cada `5 min` (`REBALANCE_S = 300`), com banda de `10%` (`REBALANCE_REL = 0,10`) e piso de `US$ 50` (`0,5%` da banca), pagando `~19,5 bps`/lado (`base`) inclusive quando o desvio vem apenas de oscilação de preço (`positionValue / av`). Nos primeiros 2,1 dias na OCI, esse giro já projetava `~1,0%–1,5%/mês` de custo no `A|base` (e o dobro no `B|base`) contra `+1,55%/mês` brutos da Camada 1.
+**Hipóteses arquiteturais em `draft` (não testadas; não alteram a `v6` em execução na OCI).** No código atual (`tools/hyperliquid/v6_index.py`), o motor rebalanceia a cada `5 min` (`REBALANCE_S = 300`), com banda de `10%` (`REBALANCE_REL = 0,10`) e piso de `US$ 50` (`0,5%` da banca), pagando `~19,5 bps`/lado (`base`) inclusive quando o desvio vem apenas de oscilação de preço (`positionValue / av`). Nos primeiros 2,1 dias na OCI, esse giro já projetava `~1,0%–1,5%/mês` de custo no `A|base` (e o dobro no `B|base`) contra `+1,55%/mês` brutos da Camada 1.
 
 ### Soluções candidatas para o giro (custo de execução)
 
@@ -98,11 +98,11 @@ Se em 21/01 a `v6` reprovar em [D-012](../DECISIONS.md) e **`T1 + T2`** confirma
 | **B4. Alongar janela de validação (`30 d` → `90–180 d`)** | Único remédio real contra o ruído estatístico intrínseco de 1 mês (mesmo um motor de Sharpe `1,5` tem `~33%` de chance de fechar um mês isolado negativo, mas `~77%–85%` positivo em 3–6 meses). | **Custo de tempo e mudança de regime:** atrasa decisões em 3–6 meses, período em que o regime de mercado ou a composição dos traders pode mudar. |
 
 ### Regra de calibração e disciplina
-Nenhuma combinação `A1–A3` + `B1–B4` cria retorno positivo se o sinal subjacente for nulo (Teorema da Parada Opcional, Seção 6). Todos os ajustes acima ficam condicionados à leitura oficial de 19–21/01 (`D-012`/`D-013`) e ao raio-X **`T1–T4`**, e qualquer teste futuro exigirá pré-registro em amostra nova (sem otimizar banda ou frequência sobre os mesmos 30 dias da `v6`).
+Nenhuma combinação `A1–A3` + `B1–B4` cria retorno positivo se o sinal subjacente for nulo (Teorema da Parada Opcional, Seção 6). Todos os ajustes acima ficam condicionados à leitura oficial de 19–21/01 ([D-057](../DECISIONS.md)/[D-013](../DECISIONS.md)) e ao raio-X **`T1–T4`**, e qualquer teste futuro exigirá pré-registro em amostra nova (sem otimizar banda ou frequência sobre os mesmos 30 dias da `v6`).
 
 ## 8. Achados forenses ao vivo na `v6` (dia 3, 2026-12-25) e checklist extra para 21/01
 
-**Observação forense ao vivo (`draft`, sem alterar a `v6` rodando na OCI nem `D-012`).** A inspeção dos logs de 3 dias da `v6` (`A|base −1,05%` / `−US$ 105`, `C|base +0,51%`, contra BTC `+4,88%` no período de referência) somada a 8 consultas públicas gratuitas locais (`spotClearinghouseState` e `clearinghouseState`) autorizadas pelo fundador em 2026-12-25 trouxe quatro constatações concretas:
+**Observação forense ao vivo (`draft`, sem alterar a `v6` rodando na OCI).** A inspeção dos logs de 3 dias da `v6` (`A|base −1,05%` / `−US$ 105`, `C|base +0,51%`, contra BTC `+4,88%` no período de referência) somada a 8 consultas públicas gratuitas locais (`spotClearinghouseState` e `clearinghouseState`) autorizadas pelo fundador em 2026-12-25 trouxe quatro constatações concretas:
 
 1. **Sequestro por alavancagem (`MAX_TRADER_LEVERAGE = 3,0×`) confirmado ao vivo:** dos 9 traders do Índice posicionados em BTC, **6 estavam comprados** (`+5,17%` somados), mas apenas **2 contas (`0x169282af…` e `0x56f804f3…`)** bateram no teto `−3,0×`, empurrando `−17,92%` e invertendo o Índice inteiro para `−12,75%` *short* em BTC (`−US$ 45,74` no `A|base`; `−US$ 76,41` no `B|base`).
 2. **Não era *hedge* de *spot* na Hyperliquid — era alavancagem extrema (`6×–20×`) e entrada tardia em *short* antigo:**

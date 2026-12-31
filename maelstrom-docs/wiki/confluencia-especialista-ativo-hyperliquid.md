@@ -2,8 +2,8 @@
 titulo: "Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-22
-decisoes: []
+atualizado: 2026-12-31
+decisoes: [D-057]
 supersede: []
 ---
 
@@ -29,7 +29,7 @@ Esta hipótese é um refinamento seletivo de [Sinal Agregado de Contas Consisten
 - **Baixa frequência de eventos:** por disparar apenas em convergências raras, gera poucas operações por mês e exige janelas longas para validação estatística.
 
 ## Como testar sem nova coleta imediata (não autorizado)
-Se a v6 for autorizada e implantada, será preciso verificar se seus registros incluem snapshots suficientes e auditáveis de `clearinghouseState` a cada 60 s antes de afirmar que podem testar convergência. Qualquer análise futura continua subordinada às decisões vigentes, incluindo D-012/D-013.
+Se a v6 for autorizada e implantada, será preciso verificar se seus registros incluem snapshots suficientes e auditáveis de `clearinghouseState` a cada 60 s antes de afirmar que podem testar convergência. Qualquer análise futura continua subordinada às decisões vigentes, incluindo [D-057](../DECISIONS.md) (que revogou a trava "sem v7" de D-012) e D-013.
 
 ## Fonte
 - Discussão entre o fundador e o assistente em 2026-12-22, expandindo [Sinal Agregado de Contas Consistentes](sinal-agregado-hyperliquid.md).

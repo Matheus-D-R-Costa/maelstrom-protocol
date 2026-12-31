@@ -2,8 +2,8 @@
 titulo: "Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-23
-decisoes: [D-014, D-015, D-017, D-018, D-019, D-020, D-021, D-022, D-023, D-024]
+atualizado: 2026-12-31
+decisoes: [D-014, D-015, D-017, D-018, D-019, D-020, D-021, D-022, D-023, D-024, D-057]
 supersede: []
 ---
 
@@ -11,14 +11,14 @@ supersede: []
 
 Hipótese arquitetural: evoluir a pesquisa da Hyperliquid para um sistema quantitativo multi-bloco onde cada sensor/estratégia é validado isoladamente antes de entrar num único motor consolidado com *netting* global, orçamento de risco e proteção unificada — potencialmente empacotado como Vault ou ferramenta com Builder Code.
 
-**Visão exploratória discutida entre fundador e assistente em 2026-12-22, registrada como hipótese a pedido do fundador. Não é arquitetura aprovada nem reabre D-007.** Continua estritamente subordinada a D-009 e à regra de parada D-012 (se v5b e v6 falharem em entregar retorno líquido positivo em 30 dias, encerra-se o copy trading direcional sem criar v7).
+**Visão exploratória discutida entre fundador e assistente em 2026-12-22, registrada como hipótese a pedido do fundador. Não é arquitetura aprovada nem reabre D-007.** Continua subordinada a D-009 e a [D-057](../DECISIONS.md) (que revogou a trava "sem v7" de D-012 em 2026-12-31, mantendo v5b, v6 e o gravador D-040 intocados até 19–21/01 e exigindo plano pré-registrado e aprovação explícita para qualquer v7).
 
 ## Qual problema esta visão tenta resolver
 Substituir o copy trading ingênuo (escolher poucos "gênios" olhando o retrovisor do leaderboard, pagar taxa *taker* atrasada em cada trade e sofrer com hedge externo, troca de carteira ou tombos coletivos) por engenharia quantitativa de portfólio baseada em dados públicos *on-chain* da Hyperliquid.
 
 ## Princípio de validação: testar separado, combinar só o aprovado
 Misturar blocos não testados de uma vez esconde qual peça gera valor e qual vaza retorno (um bloco bom misturado a dois ruins pode somar zero). A sequência hipotética prevê validar cada bloco sozinho primeiro:
-- **Bloco 1 (D-012):** a [v5b](rotacao-filtros-hyperliquid.md) copia sinais em livros separados e bloqueia sinais contrários; a [v6](../plans/2026-12-21-hyperliquid-v6-indice-amplo.md) propõe índice de contas filtradas por PnL e copiabilidade, com posições agregadas, peso por risco e travas. São estruturas distintas.
+- **Bloco 1 (v5b/v6; D-057):** a [v5b](rotacao-filtros-hyperliquid.md) copia sinais em livros separados e bloqueia sinais contrários; a [v6](../plans/2026-12-21-hyperliquid-v6-indice-amplo.md) propõe índice de contas filtradas por PnL e copiabilidade, com posições agregadas, peso por risco e travas. São estruturas distintas.
 - **Bloco 2 (encerrado em 2026-12-22, [D-015](../DECISIONS.md)):** excesso extremo de manada e reversão pós-cascata de liquidações; a etapa A deu PARAR ([Pós-Cascata de Liquidações e Anti-Copy](pos-cascata-liquidacoes-hyperliquid.md), [Sinal Contrário das Contas Voláteis](sinal-contrario-volateis-hyperliquid.md)).
 - **Bloco 3 (encerrado em 2026-12-22, [D-014](../DECISIONS.md)):** grafo de migração, rastreável mas sem *swing* copiável, para localizar carteiras novas de traders lucrativos antes do *crowding* ([Troca de Carteiras e Traders que Somem](troca-carteiras-hyperliquid.md)).
 - **Camada opcional de base mecânica (*yield stacking*):** evitar capital ocioso rendendo zero em semanas sem sinal, alocando a base da margem em fluxo mecânico não direcional (como arbitragem de *funding* delta-neutro ou liquidez/HLP) e rodando apenas os blocos táticos aprovados por cima, com orçamento de risco estrito. **Carry de *funding* testado offline em 2026-12-22: PARAR.** O melhor resultado foi 5,9% a.a. líquido sobre o capital total (rotação nas 10 moedas, custo maker) e 5,0% no Core 4, abaixo do piso de 8% ([relatório](../raw/processed/2026-12-22-hyperliquid-funding-carry-report.md)).
@@ -41,8 +41,8 @@ Discussão registrada para evitar retorno a premissas infladas ([Premissas Finan
 - **Rotação é hipótese de controle de risco, não garantia de retorno:** rebaixar por perda recente piorou o resultado nas simulações por *whipsaw*. Rotação por mudança de comportamento ou risco pode ser investigada, mas não foi validada como proteção ([Séries](series-promocao-rebaixamento-hyperliquid.md) e [Motor de Pesos](motor-pesos-hyperliquid.md)).
 - **Ordem de grandeza sem comprovação:** `+1%` a `+3%/mês` líquido foi mencionado apenas como referência subjetiva, não meta nem previsão. Retornos táticos podem ser irregulares. Metas elevadas exigem demonstrar suas fontes de retorno, custos, capacidade e riscos; nenhuma regra universal sobre alavancagem é demonstrada aqui.
 
-## Caminhos alternativos conceituais caso `v5b` e `v6` falhem (hipótese — `D-012` intacta)
-Se `v5b` e `v6` falharem nos 30 dias, `D-012` encerra o copy trading direcional contínuo (ajustar parâmetros de uma `v6` similar seria perda de tempo). Em exercício exploratório solicitado pelo fundador (sem reabrir `D-012`/`D-015` nem autorizar execução), três rupturas conceituais distintas foram mapeadas e ordenadas para eventual decisão futura:
+## Caminhos alternativos conceituais caso `v5b` e `v6` falhem (hipótese — `D-057` aberta para `v7`)
+Se `v5b` e `v6` falharem nos 30 dias, ajustar apenas parâmetros superficiais de uma `v6` idêntica continuaria sendo má prática; porém, com a revogação da trava "sem v7" em [D-057](../DECISIONS.md), novas arquiteturas de copy trading (ex.: *Copy de Transições de Hedge*, confluência, anti-copy ou execução revisada) permanecem abertas mediante plano pré-registrado e autorização explícita do fundador. Em exercício exploratório solicitado pelo fundador (sem autorizar execução), três rupturas conceituais distintas foram mapeadas e ordenadas para eventual decisão futura:
 
 1. **Força Relativa Assimétrica Lenta + Execução *Maker* (prioridade 1 se revisitar Hyperliquid):** reaproveitar o motor de risco da `v6` trocando carteiras por mecânica de mercado — *Long* nos 2–3 líderes mais fortes do Top 8 contra *Short* em cesta pulverizada de 10–20 altcoins fracas/inflacionárias (posições 11–50), com rebalanceamento lento (quinzenal/mensal) e ordens limite para eliminar o giro de `340×–400×` que matou `M1/M2` ([Vaults de Referência](vaults-referencia-hyperliquid.md)). Testável *offline* sobre os 27,2 MB de 2023–2026 já em disco, mediante autorização explícita.
 2. **Sniper de Confluência Rara + Alta Convicção (prioridade 2 se ainda buscar sinal em carteiras):** ficar ~85%–90% do tempo em caixa e operar apenas quando ≥ 3–5 contas independentes entram na mesma direção em janela curta, com tamanho ≥ 2× o habitual e histórico positivo naquele ativo ([Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md)), cortando ~90% do giro — avaliável *offline* nos próprios logs de 30 dias gravados por `v5b`/`v6`.
