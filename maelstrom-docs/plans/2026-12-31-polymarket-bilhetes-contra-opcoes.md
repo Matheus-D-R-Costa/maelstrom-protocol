@@ -1,6 +1,6 @@
 # Bilhetes da Polymarket contra opções da Deribit: estão caros?
 
-**Status:** **aprovado na íntegra pelo fundador** (2026-12-31). Ele autorizou a **Etapa 1**, com até 300 consultas. A Etapa 2 só começa se a 1 passar, e com nova aprovação.
+**Status:** **aprovado na íntegra pelo fundador** (2026-12-31). Ele autorizou a **Etapa 1**, com até 300 consultas. A Etapa 2 só começa se a 1 passar, e com nova aprovação. **Etapa 1 executada: PARAR.** Veja o [relatório](../raw/processed/2026-12-31-polymarket-bilhetes-report.md). A Etapa 2 não começa.
 
 **Pergunta:** quem compra um bilhete de até 15 centavos de "BTC acima de X" paga mais do que as opções dizem que ele vale, depois dos custos? E isso soma dinheiro suficiente?
 

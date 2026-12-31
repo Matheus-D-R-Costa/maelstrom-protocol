@@ -2,6 +2,8 @@
 
 **Data:** 2026-12-31. **Plano:** [regra publicada antes da coleta](../../plans/2026-12-31-polymarket-limiar-tamanho.md). Nenhum retorno ou preço foi medido.
 
+> **Correção (31/12):** o volume desta página está em **contratos, não em dólares**. A [etapa seguinte](2026-12-31-polymarket-bilhetes-report.md) confirmou isso e deu **PARAR**.
+
 ## Veredito: PASSA
 Os contratos "acima ou abaixo de X" com 1 dia ou mais somaram **de US$ 45 a 61 milhões por mês**. O corte era US$ 1,7 milhão.
 

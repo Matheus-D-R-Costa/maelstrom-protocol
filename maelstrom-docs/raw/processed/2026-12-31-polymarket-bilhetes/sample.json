@@ -1,0 +1,368 @@
+{
+ "2026-09": [
+  {
+   "condition": "0xcd99caab84d8805a7a1a7fd680bd6e41b62059b5e4cf7ff0d90bf8a951e1ea4e",
+   "question": "Will the price of Ethereum be above $2,600 on September 2?",
+   "end": 1788364800,
+   "volume": 15487.507810999996
+  },
+  {
+   "condition": "0x3f514dff26c1904e577a764729ce0b76acefcc2ac7b4b3cd68d766b566de67c0",
+   "question": "Will the price of Bitcoin be less than $68,000 on September 19?",
+   "end": 1789833600,
+   "volume": 77367.493985
+  },
+  {
+   "condition": "0xf0ffa7fb8840d7680017378594b09106e4ad1059e17d3dfcf337b856e1316326",
+   "question": "Will the price of Bitcoin be above $72,000 on September 4?",
+   "end": 1788537600,
+   "volume": 231205.2302350001
+  },
+  {
+   "condition": "0xd8577e71c177925a0af8752bd193d7e092ef7386fda3dfc1d3a5b1e8fc2b4f5a",
+   "question": "Will the price of Bitcoin be above $76,000 on September 15?",
+   "end": 1789488000,
+   "volume": 281813.599137
+  },
+  {
+   "condition": "0x03c2c3f793fac63a48a1efaff644e3678c2419702e083e29a61a9cd019d0858f",
+   "question": "Will the price of Bitcoin be above $68,000 on September 20?",
+   "end": 1789920000,
+   "volume": 79382.791756
+  },
+  {
+   "condition": "0xf49f5da899d2a09af29abb5fab1024f944a1920fe6f663407d7515c4e0e6fd73",
+   "question": "Will the price of Bitcoin be above $82,000 on September 23?",
+   "end": 1790179200,
+   "volume": 237836.65234800003
+  },
+  {
+   "condition": "0xbd3052c6debcda2d0fc1ee26694c7a3989c4486dba8f0af4da88cf833bb6b6ce",
+   "question": "Will the price of Bitcoin be above $82,000 on September 1?",
+   "end": 1788278400,
+   "volume": 186056.96542300005
+  },
+  {
+   "condition": "0x0ddfdf67c09d91c3f5766d65847654cacf6c6826878409a765e163d05c7e3a4d",
+   "question": "Will the price of Bitcoin be above $80,000 on September 20?",
+   "end": 1789920000,
+   "volume": 257751.459126
+  },
+  {
+   "condition": "0x470113c5aa3184b51e62e3ae513cdc0209f5e44972755520445119326c7daf49",
+   "question": "Will the price of Bitcoin be above $80,000 on September 19?",
+   "end": 1789833600,
+   "volume": 221815.3147500001
+  },
+  {
+   "condition": "0xd6f5fdab5c02ebbdf7853ff7ffe06d558d4da75cc097e76145e3ac776f00e6d0",
+   "question": "Will the price of Bitcoin be above $74,000 on September 14?",
+   "end": 1789401600,
+   "volume": 221208.44649499998
+  },
+  {
+   "condition": "0x22b663abc93187c7c0a5cfc6b7b098f43d4eab556f5a60591dbf4b24c78815ac",
+   "question": "Will the price of Bitcoin be above $78,000 on September 24?",
+   "end": 1790265600,
+   "volume": 140080.357229
+  },
+  {
+   "condition": "0x05a2e545c89461b67da4881dd92be3ae4f7b7dec7f233384b15f736f94726502",
+   "question": "Will the price of Bitcoin be above $86,000 on September 14?",
+   "end": 1789401600,
+   "volume": 50445.876162
+  },
+  {
+   "condition": "0x59e8042c61dc29e72e25ae428986e6f775c000395243d73f897323e2160ccce5",
+   "question": "Will the price of Ethereum be above $2,900 on September 17?",
+   "end": 1789660800,
+   "volume": 25050.628174000005
+  },
+  {
+   "condition": "0xeadb17f4b23c7af2eb8df3b9d7d27a5609a756ecd5ea02994ed87a8cac0726dd",
+   "question": "Will the price of Bitcoin be above $80,000 on September 2?",
+   "end": 1788364800,
+   "volume": 216736.32394499995
+  },
+  {
+   "condition": "0x938f65154e0a6ce29f1e90d2407bd122cbac811b187a832874eebd72ea25f6cf",
+   "question": "Will the price of Bitcoin be less than $68,000 on September 24?",
+   "end": 1790265600,
+   "volume": 68450.08066600001
+  },
+  {
+   "condition": "0xed167a3633fd3a23e6e6ead8aee0353615563c940c80cd2fd61658bcef46c071",
+   "question": "Will the price of Bitcoin be above $74,000 on September 16?",
+   "end": 1789574400,
+   "volume": 206618.18906299997
+  },
+  {
+   "condition": "0x4b184297c578c17ccf66e9e77ccf43b2c3492f998f6766a6a88161a719c97f47",
+   "question": "Will the price of Bitcoin be above $82,000 on September 20?",
+   "end": 1789920000,
+   "volume": 219622.54089300003
+  },
+  {
+   "condition": "0x1f094d44161123a8735f5cb16b317de86e72518c8bf5d7b1649d16b9b339429e",
+   "question": "Will the price of Ethereum be above $2,400 on September 13?",
+   "end": 1789315200,
+   "volume": 34943.575066
+  },
+  {
+   "condition": "0x257d703ee804d85529b3d768127ca2e4931c8d450554c127113b84139238a30f",
+   "question": "Will the price of Bitcoin be above $86,000 on September 29?",
+   "end": 1790697600,
+   "volume": 242174.92711599998
+  },
+  {
+   "condition": "0xd2e25b4736345b15754a9013fde80c2350db97b65eca20d275861546e1d5e292",
+   "question": "Will the price of Bitcoin be above $74,000 on September 4?",
+   "end": 1788537600,
+   "volume": 278601.2797180001
+  }
+ ],
+ "2026-10": [
+  {
+   "condition": "0xcd17b2bf981a29a20d681724043b3b282be17ea3afa45fc75b6ba437fb8fe385",
+   "question": "Will the price of Bitcoin be above $82,000 on October 1?",
+   "end": 1790870400,
+   "volume": 365339.403525
+  },
+  {
+   "condition": "0xe03a5b8bee32aa19cb1b486081ebd3fa87826678ae78d0c8d69fb3b242458420",
+   "question": "Will the price of Bitcoin be above $80,000 on October 16?",
+   "end": 1792166400,
+   "volume": 370254.2151659998
+  },
+  {
+   "condition": "0x2d2cb7684bfc24cfdb84efe05edf72c1ad0fe3733a51368add63cf29dbb766d1",
+   "question": "Will the price of Bitcoin be above $86,000 on October 17?",
+   "end": 1792252800,
+   "volume": 67591.55435099998
+  },
+  {
+   "condition": "0x885b3e803dbc7b4e55bd79c31394271043dd7621ec79c19adc035f96e48397a9",
+   "question": "Will the price of Bitcoin be above $84,000 on October 27?",
+   "end": 1793116800,
+   "volume": 151299.390643
+  },
+  {
+   "condition": "0x62767ffca65adb779d79f11251aa295575a64961cee57bcdf0ee19d69c226abc",
+   "question": "Will the price of Bitcoin be above $82,000 on October 4?",
+   "end": 1791129600,
+   "volume": 130260.10236500003
+  },
+  {
+   "condition": "0x30d3f0988840f3ad6284bcd4d2318dcc09e24aaecaee8afa8cabc8ec28ee753a",
+   "question": "Will the price of Bitcoin be above $80,000 on October 30?",
+   "end": 1793376000,
+   "volume": 308579.80573900003
+  },
+  {
+   "condition": "0x3584ec664da99d01eec0bd1660801ee58a8777b1bbb63256d6349d8fd1c5be31",
+   "question": "Will the price of Ethereum be above $2,400 on October 17?",
+   "end": 1792252800,
+   "volume": 40550.825802
+  },
+  {
+   "condition": "0x5631199305ea4fbe852f2342aa54f6bcbfbf57ba4d554cd3343ef899d49ace2f",
+   "question": "Will the price of Bitcoin be above $76,000 on October 8?",
+   "end": 1791475200,
+   "volume": 102255.08039699993
+  },
+  {
+   "condition": "0xf05d009ff870bf67f92f3e632e334dfe1533e2b4624c6e24cabd5b6819c1ce0e",
+   "question": "Will the price of Ethereum be above $2,600 on October 1?",
+   "end": 1790870400,
+   "volume": 38376.907137
+  },
+  {
+   "condition": "0x8d37f3783a7886027c491556745cb568367a304ccf82f70f002bf40c704b7e0a",
+   "question": "Will the price of Ethereum be above $2,000 on October 19?",
+   "end": 1792425600,
+   "volume": 19589.969478
+  },
+  {
+   "condition": "0x4910060c059cadca91e2fd6165866e3305067e7d6f33bfc4a82ce3f27818fac6",
+   "question": "Will the price of Bitcoin be above $82,000 on October 29?",
+   "end": 1793289600,
+   "volume": 283969.428534
+  },
+  {
+   "condition": "0x310d34ce5be2f58764dc378ad0a95d3a451f2f8938f0621b3c61abd1651f44b2",
+   "question": "Will the price of Bitcoin be above $84,000 on October 16?",
+   "end": 1792166400,
+   "volume": 226847.709154
+  },
+  {
+   "condition": "0x16163ae42b82f7e9cb32d97157c85db81e4b807187298f7c4d9cf4823380eced",
+   "question": "Will the price of Bitcoin be above $80,000 on October 8?",
+   "end": 1791475200,
+   "volume": 260272.23250700004
+  },
+  {
+   "condition": "0xd9e06e6ed76d17891b3166c072a4a8c173262335d32b086d4860c85cd99a0b8c",
+   "question": "Will the price of Bitcoin be above $78,000 on October 24?",
+   "end": 1792857600,
+   "volume": 211665.248596
+  },
+  {
+   "condition": "0x47a4545b6633963e41286f89f5f2e16edbabd164a43be1bfea3805974dec06e6",
+   "question": "Will the price of Bitcoin be above $80,000 on October 23?",
+   "end": 1792771200,
+   "volume": 284605.874401
+  },
+  {
+   "condition": "0x30dbbcefd545bf0ed93f8f14d2ddab1898c157f416c0c4bec9eaa26c729a6a42",
+   "question": "Will the price of Ethereum be above $2,500 on October 21?",
+   "end": 1792598400,
+   "volume": 119953.768894
+  },
+  {
+   "condition": "0xb3c07902d4249e93fdc1a84e8de0ed0f4b6c6928eadb4bd15592c76e4709b518",
+   "question": "Will the price of Bitcoin be above $90,000 on October 5?",
+   "end": 1791216000,
+   "volume": 140487.135015
+  },
+  {
+   "condition": "0xf497dd2d2656d4551d37c94ce78e8be194f55f0109e1bf158d227eca0e6bef69",
+   "question": "Will the price of Bitcoin be above $84,000 on October 21?",
+   "end": 1792598400,
+   "volume": 232131.392798
+  },
+  {
+   "condition": "0xf497dd2d2656d4551d37c94ce78e8be194f55f0109e1bf158d227eca0e6bef69",
+   "question": "Will the price of Bitcoin be above $84,000 on October 21?",
+   "end": 1792598400,
+   "volume": 232131.392798
+  },
+  {
+   "condition": "0x4de4a4c18ced11752bb880cd46957fd7cb62dc1d8a87268a325705fcafa2c446",
+   "question": "Will the price of Bitcoin be above $78,000 on October 23?",
+   "end": 1792771200,
+   "volume": 250837.62242900004
+  }
+ ],
+ "2026-11": [
+  {
+   "condition": "0x036aca99fb6fc84b2de0d327f5c9ada11b5dbba87158b71226e18c5f8309045f",
+   "question": "Will the price of Bitcoin be above $62,000 on November 23?",
+   "end": 1795453200,
+   "volume": 162198.574744
+  },
+  {
+   "condition": "0xeedea47b8d4d0be564fcaff1b3d7a00ae2fb061e809fa7d075ae92e80da5916f",
+   "question": "Will the price of Bitcoin be above $56,000 on November 25?",
+   "end": 1795626000,
+   "volume": 276217.871594
+  },
+  {
+   "condition": "0xd13500844f267582e1c8a43c0995f84c13dad16ee66c49269ffceff6affd2144",
+   "question": "Will the price of Bitcoin be above $80,000 on November 4?",
+   "end": 1793811600,
+   "volume": 247672.89286199998
+  },
+  {
+   "condition": "0x36dc076e4fd3aea50301f37821d7e78458c9a8638d5a33eb52add798d7b7c29e",
+   "question": "Will the price of Bitcoin be above $70,000 on November 15?",
+   "end": 1794762000,
+   "volume": 134163.685169
+  },
+  {
+   "condition": "0x373f9a0c38e94321a4e8dc0d131fbea019c39f15d8b2b05ba5f38034695bbc1e",
+   "question": "Will the price of Ethereum be above $1,900 on November 20?",
+   "end": 1795194000,
+   "volume": 95548.79144799999
+  },
+  {
+   "condition": "0x057ec1492bf1b9d8f1f834b9a9ff4501fd1ac1009954d8c9e761d9e3bb3d7117",
+   "question": "Will the price of Bitcoin be above $76,000 on November 18?",
+   "end": 1795021200,
+   "volume": 11397.62638
+  },
+  {
+   "condition": "0x1a1daf85f553ea0a77634c8bb557fdf9fafc8c8a21f3a740d24b896bcb4110e0",
+   "question": "Will the price of Bitcoin be above $78,000 on November 9?",
+   "end": 1794243600,
+   "volume": 158852.03114
+  },
+  {
+   "condition": "0xa7b399ab1538caf4ab4d67a1d4e564d5dedbf0c8017ca259dd34131e12a46d92",
+   "question": "Will the price of Bitcoin be above $70,000 on November 9?",
+   "end": 1794243600,
+   "volume": 137806.203486
+  },
+  {
+   "condition": "0xbacb1d20346d240453614f28ed5f1df508e36072a78edee6d6547cc1d1779a49",
+   "question": "Will the price of Bitcoin be above $82,000 on November 17?",
+   "end": 1794934800,
+   "volume": 101732.603916
+  },
+  {
+   "condition": "0x22772f59ee1eb059d4879a1aaaeb622a0063313e2573c198c3b225cdca915888",
+   "question": "Will the price of Bitcoin be above $82,000 on November 5?",
+   "end": 1793898000,
+   "volume": 225806.854035
+  },
+  {
+   "condition": "0xe025702948f10d4897afb6a48f619a336feda98eb373389dcab17e0b9fef5043",
+   "question": "Will the price of Bitcoin be above $70,000 on November 6?",
+   "end": 1793984400,
+   "volume": 182434.538342
+  },
+  {
+   "condition": "0x041dbc0fc101f3c351e4b6c87c9ed22e3b18571cf4168503b388f15482f1bb39",
+   "question": "Will the price of Bitcoin be above $64,000 on November 20?",
+   "end": 1795194000,
+   "volume": 244843.84885999997
+  },
+  {
+   "condition": "0x9de236d7c602d08f7b718e4e279e67ccde2960a993653cb0c558474fa667d50f",
+   "question": "Will the price of Bitcoin be above $64,000 on November 19?",
+   "end": 1795107600,
+   "volume": 101905.65259
+  },
+  {
+   "condition": "0x8a21c1306fb84098fa776a7dd1cd771a938f23a08b14ba55fcea3fb64e0d94ff",
+   "question": "Will the price of Ethereum be above $1,600 on November 27?",
+   "end": 1795798800,
+   "volume": 55257.861466999995
+  },
+  {
+   "condition": "0x406c3e4735c85125ce5fe71dd9287d7e241414e50bc13296bd5580e13b827433",
+   "question": "Will the price of Bitcoin be above $66,000 on November 17?",
+   "end": 1794934800,
+   "volume": 174683.77687799998
+  },
+  {
+   "condition": "0x8a74df99ce3f0ebcfb91cea872d48fac59d2ca2b684890c78e9b4e730b7dd7cb",
+   "question": "Will the price of Bitcoin be above $82,000 on November 4?",
+   "end": 1793811600,
+   "volume": 176931.966235
+  },
+  {
+   "condition": "0x3f75929db6da90d69b8f4e7fff24ccbc7f8d5bb16beae078843d4c9483736e49",
+   "question": "Will the price of Ethereum be above $1,600 on November 16?",
+   "end": 1794848400,
+   "volume": 34820.781181
+  },
+  {
+   "condition": "0xa1e72d854bab7334419f23e4855cc3e77db265e0b8a418d56df9e91e0b32124d",
+   "question": "Will the price of Bitcoin be above $76,000 on November 3?",
+   "end": 1793725200,
+   "volume": 160453.105409
+  },
+  {
+   "condition": "0x3e7815a38578f541f97ed6385297d85a5fac791eeaa73ab815d0ddc9664fae64",
+   "question": "Will the price of Bitcoin be above $84,000 on November 9?",
+   "end": 1794243600,
+   "volume": 71504.95663999999
+  },
+  {
+   "condition": "0x747eddb935d0a4d87c78b700099e87942cac902d4cfcffd503567bea4f62dcfe",
+   "question": "Will the price of Bitcoin be above $64,000 on November 26?",
+   "end": 1795712400,
+   "volume": 110131.868418
+  }
+ ]
+}
