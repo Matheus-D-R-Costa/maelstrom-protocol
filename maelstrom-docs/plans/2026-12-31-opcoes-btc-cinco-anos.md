@@ -56,7 +56,7 @@ Esta tabela é o braço A. O braço B usa tudo igual, menos o que está na seç�
 | Saída | segura até o vencimento |
 | Filtros | nenhum. O corte de volatilidade em 48 veio de dados já vistos |
 
-**Entrada sem alguma das quatro opções:** o mês conta como faltante. Mais de 10% de faltantes, INCONCLUSIVO.
+**Entrada sem alguma das opções do braço:** o mês conta como faltante só para aquele braço. Mais de 10% de faltantes, INCONCLUSIVO para ele. A volatilidade no dinheiro exige as duas opções no dinheiro com compra e venda; sem elas, o mês falta nos dois.
 
 ## Braço B: o que muda
 | Item | Regra |
