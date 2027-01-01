@@ -2,7 +2,7 @@
 titulo: "Motor Consolidado Multi-Bloco e Empilhamento de Yield — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2026-12-31
+atualizado: 2027-01-01
 decisoes: [D-014, D-015, D-017, D-018, D-019, D-020, D-021, D-022, D-023, D-024, D-057]
 supersede: []
 ---
@@ -48,13 +48,46 @@ Se `v5b` e `v6` falharem nos 30 dias, ajustar apenas parâmetros superficiais de
 2. **Sniper de Confluência Rara + Alta Convicção (prioridade 2 se ainda buscar sinal em carteiras):** ficar ~85%–90% do tempo em caixa e operar apenas quando ≥ 3–5 contas independentes entram na mesma direção em janela curta, com tamanho ≥ 2× o habitual e histórico positivo naquele ativo ([Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md)), cortando ~90% do giro — avaliável *offline* nos próprios logs de 30 dias gravados por `v5b`/`v6`.
 3. **Mudança de arena ou modelo de negócio (prioridade 3):** migrar pesquisa para mercados ineficientes de baixa capacidade ([Mercados de Previsão / Polymarket](mercados-predicao-multichain.md)) ou pivotar a engenharia já construída para infraestrutura/ferramenta não-custodial monetizada por volume ([Builder Code / SaaS](monetizacao-hyperliquid.md)), onde o usuário escolhe as estratégias sem depender de um único *alpha* proprietário.
 
+## Arquitetura candidata "V8" — como buscar > 80% de anos positivos (hipótese, 2027-01-01)
+
+**Hipótese arquitetural em `draft`, registrada a pedido do fundador em `2027-01-01` para debate técnico.** Não é estratégia aprovada, não comprova retorno, não autoriza código/capital e mantém intactos `v5b`, `v6`, o gravador `D-040`, `D-050`, `D-058` e [D-057](../DECISIONS.md).
+
+### Clareza matemática antes do desenho
+- **Não existe filtro de *copy trading* com `80%` de chance de passar num teste científico inédito** — se existisse uma regra simples assim, fundos quantitativos já a teriam arbitrado.
+- **O que existe** é desenhar um sistema que, **uma vez validado**, tenha **`> 80%` de chance de fechar um ano inteiro no positivo**. Sob aproximação normal, isso exige **Sharpe líquido anual `≥ 0,85`** (`≥ 1,05` para `85%`; `≥ 1,30` para `90%`).
+- Dificilmente uma cesta isolada de *copy trading* direcional alcança Sharpe `1,0–1,3` consistente sozinha. A hipótese `V8` ataca simultaneamente as quatro causas centrais de falha observadas no projeto:
+
+1. **Mudar o critério de quem tem direito a votar (atacar o `p ≈ 50%` fora da amostra):**
+   Em vez de selecionar apenas por `perpAllTime ≥ US$ 50 mil` (que aprova sorte de um ciclo ou quem segura prejuízo em `25×`), filtrar votantes por três critérios comportamentais descritos em [Teto Estrutural da v6](teto-estrutural-copy-perps-hyperliquid.md):
+   - **Geometria de payoff limpa:** cortar perdas rápido e manter vencedores (`tempo_vencedor > tempo_perdedor`), zero *averaging down* no vermelho e alavancagem efetiva baixa.
+   - ***Markout* residual (`+4 h / +24 h / +72 h`) descontando BTC:** o trader só entra na cesta se o ativo escolhido superar o BTC após a entrada, separando seleção de exposição ao mercado.
+   - **Cluster anti-clones (`M2`):** contas com correlação `≥ 0,5` nas variações de posição contam como **1 único voto** ([Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md)), evitando que cinco operadores lendo o mesmo gráfico sejam contados como cinco sinais independentes.
+2. **Operar em *Long/Short* Relativo + Escudo de Manada (atacar risco de *crash* / agosto/2026):**
+   Em vez de carregar exposição *long* direcional pura, comprar as moedas de maior consenso líquido independente e vender as de consenso vendedor ou mais fraco (ou cobrir o beta líquido em `BTC`).
+   - **Escudo duplo:** (a) quando contas alavancadas e *funding* estiverem saturados no mesmo lado da `V8` ([Sinal Contrário das Contas Voláteis](sinal-contrario-volateis-hyperliquid.md)), reduzir o tamanho pela metade; (b) quando um votante entrar em *tilt* adicionando no prejuízo, congelar automaticamente o voto dele (*Behavioral Freeze*).
+3. **Cortar vazamento de taxas quase a zero (`39 bps` → próximo de `0–5 bps`):**
+   - Espaçar rebalanceamentos para **`4 h–6 h`** com banda larga de inércia, eliminando o giro excessivo da `v6`.
+   - Executar ajustes de *hedge* e rebalanceamentos não-urgentes com ordens passivas **`ALO` (*maker*)**, economizando em tese `~1%–1,5%/mês` de fricção (evitando *maker* passivo em rompimentos direcionais por seleção adversa).
+4. **Empilhar 2 a 3 motores realmente descorrelacionados + colateral rendendo:**
+   Consolidando o princípio desta página e a aritmética de portfólio discutida na [terceira rodada do quinto cérebro](../raw/processed/2026-12-31-quinto-cerebro-derive-skew-e-portfolio-motores.md):
+   - **1 motor isolado** com Sharpe `0,8` ainda tem `~22%` de chance de fechar um ano negativo e atravessa meses difíceis.
+   - **2 motores independentes** com Sharpe `0,8` cada (por exemplo, `V7/V8` Consenso Relativo *se passar pós-21/01* + venda de volatilidade na Derive *se passar em D-058 e nos 5 anos*, ou HIP-3 *Growth Mode* *se passar em D-050*, somados a colateral ocioso rendendo taxa base em vez de `0%`) multiplicam o Sharpe por $\sqrt{2}$ → **Sharpe `~1,13`** (**`~87%` de anos positivos**).
+   - **3 motores independentes** elevam o Sharpe para `~1,38` (**`~92%` de anos positivos**) e reduzem fortemente a queda máxima sob um escudo único de risco. *(Condição obrigatória: cada motor entra somente depois de passar em seus próprios gates isolados.)*
+
+### Diagnóstico exploratório dos pilares (2027-01-01) e escada pós-`21/01`
+- **Ablação nos `4,34` dias do gravador `D-040`:** os resultados detalhados por pilar (`Pilar 2`, `Pilar 3`, diagnóstico `M2` do `Pilar 1`, *win rate* e correlação ao vivo das 66 contas) estão registrados em [Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md). Resumo: *Long/Short* vendendo altcoin pequena (`ZEC`) quebrou (`−9,43%`), *hedge* de beta em `BTC` baixou o `MaxDD` para `0,54%–1,14%`, *Behavioral Freeze* (`+3,30%`) e rebalanceamento `4 h–6 h` + banda `25%` (`+2,76%` a `+3,68%`, `MaxDD 0,96%`) deram os ganhos mais limpos, enquanto `M2` agrupou `16` contas num único bloco em `HYPE`. O Pilar 1 completo (`90 d` de *markout* residual) e o Pilar 4 (empilhamento multi-motor) não são testáveis nos `4,34` dias nem na API `portfolio` histórica.
+- **Escada obrigatória caso a `V7`/`V8` passe na leitura de `21/01`:** o exame de `21/01` sobre os 24 dias do gravador `D-040` é ainda um *replay* retrospectivo; se passar nos testes destrutivos, o fluxo previsto ([Validação em Shadow Mode](validacao-shadow-mode.md), [Monetização](monetizacao-hyperliquid.md), [Captação de TVL](captacao-tvl-crowdfunding-airdrop.md)) segue cinco degraus: (1) *forward shadow* congelado da própria `V7`/`V8` na OCI (`30–60 d`) com livro `l2Book` real; (2) micro-piloto com banca própria pequena (`30 d`, *Agent Wallet* sem saque, validação do *live-to-sim gap*); (3) abertura de Vault com *cap* progressivo de TVL e manutenção periódica da cesta apenas por higiene/elegibilidade; (4) tração pública dentro de [D-028](../DECISIONS.md)/[D-059](../DECISIONS.md); e (5) acoplamento gradual de motores independentes aprovados (`V8`).
+
 ## Fonte
 - Conversa entre o fundador e o assistente em 2026-12-22 sobre expectativas realistas, rotação comportamental, ideias fora da caixa e arquitetura quantitativa multi-bloco.
+- Discussão de 2027-01-01 consolidando a hipótese arquitetural `V8` a partir de [Confluência e Especialista por Ativo](confluencia-especialista-ativo-hyperliquid.md), [Teto Estrutural da v6](teto-estrutural-copy-perps-hyperliquid.md), [Sinal Contrário das Contas Voláteis](sinal-contrario-volateis-hyperliquid.md) e [Quinto cérebro — inclinação da Derive e portfólio de motores](../raw/processed/2026-12-31-quinto-cerebro-derive-skew-e-portfolio-motores.md).
 
 ## Páginas relacionadas
 - [Maelstrom — Produto e Escopo](produto-maelstrom.md)
 - [Motor de Pesos do Índice de Traders — Hyperliquid](motor-pesos-hyperliquid.md)
+- [Teto Estrutural do Copy Trading de Perps e Contradições da v6 — Hyperliquid](teto-estrutural-copy-perps-hyperliquid.md)
 - [Pós-Cascata de Liquidações e Anti-Copy — Hyperliquid](pos-cascata-liquidacoes-hyperliquid.md)
+- [Sinal Contrário das Contas Voláteis — Hyperliquid](sinal-contrario-volateis-hyperliquid.md)
 - [Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid](confluencia-especialista-ativo-hyperliquid.md)
 - [Troca de Carteiras e Traders que Somem — Hyperliquid](troca-carteiras-hyperliquid.md)
 - [Séries de Promoção e Rebaixamento de Carteiras — Hyperliquid](series-promocao-rebaixamento-hyperliquid.md)
