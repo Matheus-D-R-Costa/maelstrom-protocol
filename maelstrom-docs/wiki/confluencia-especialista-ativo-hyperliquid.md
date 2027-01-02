@@ -131,9 +131,19 @@ Para evitar ilusão de regime ou *overfitting* nos `4,34` dias já olhados, qual
 | **Combo V8 Direcional (`M2` + *Freeze* + `4 h`, `19,5 bps`)** | **`+0,40%`** | `0,99%` | `11,8` | `0,61×` | `ZEC +40` (`38` bloqueios) |
 
 ### Três conclusões práticas para o debate de segunda-feira (`2027-01-04`)
-1. **Não fazer *Long/Short* vendendo altcoin pequena (`−9,43%`):** vender moedas menos consensuais expõe a *short squeezes* violentos (`ZEC +31,7%`). Se houver proteção contra queda geral do mercado, o *hedge* de beta deve usar apenas ativos líquidos (`BTC`/`ETH`), onde o `MaxDD` caiu para `0,54%–1,14%`.
+1. **Não fazer *Long/Short* vendendo altcoin pequena (`−9,43%`):** vender moedas menos consensuais expõe a *short squeezes* violentos (`ZEC +31,7%`). Se houver proteção contra queda geral do mercado, o *hedge* de beta deve usar apenas ativos líquidos (`BTC`/`ETH`), onde o `MaxDD` caiu para `0,54%–1,14%` (e a volatilidade anualizada caiu de `23%–30%` para `8,8%–9,6%`).
 2. **Os dois ganhos mecânicos mais limpos foram Pilar 3 (`4 h–6 h` + banda `25%`) e Pilar 2b (*Behavioral Freeze*):** espaçar o rebalanceamento cortou `~29%` do custo e baixou o `MaxDD` para `0,96%` mesmo no cenário *taker*; o *Behavioral Freeze* disparou `38` vezes, calou adições em prejuízo no `SHORT ZEC` e levou o retorno a `+3,30%` (ainda exigindo verificação de `MaxDD` em janela longa).
 3. **Alerta de *crowding* em `M2` (`16` contas num único bloco):** o agrupamento por correlação dentro da própria janela de `4,34` dias derrubou o resultado (`−0,41%`) porque condensou as `16` contas compradas em `HYPE` num único voto. Em teste limpo pós-`21/01`, a matriz de correlação precisa ser estimada **antes** da janela de avaliação para distinguir independência real de manada.
+
+### Variantes candidatas consolidadas para pré-registro pós-`21/01`
+- **`V8 Recomendada` (equilíbrio retorno × proteção):** quórum nas `66` contas com rebalanceamento `4 h` + banda `25%` (`Pilar 3a`) + *Behavioral Freeze* em *tilt* (`Pilar 2b`) + ***hedge* parcial de `50%` do beta líquido em `BTC`** (nunca vendendo altcoin pequena) + `ALO` apenas nos ajustes não-urgentes, deixando `M2` anti-clones para estimação prévia fora da janela.
+- **`V8 Defensiva` (`#6 Combo`, segurança máxima):** adiciona `M2` anti-clones + freio de *funding* + ***hedge* de `100%` do beta líquido em `BTC`** (exposição direcional líquida `0%`, `MaxDD 0,54%` e vol anualizada `8,8%` nos `4,34` dias).
+
+### Auditoria anti-*same-bar* (`+5 min` de atraso extra) e concentração de lucro (2027-01-01)
+Inspirada no checklist forense contra erro de execução na mesma barra (*same-bar / look-ahead bias*), foi executada checagem com atraso explícito de **`+5 min`** (`+1` slot) após o sinal e inspeção manual dos maiores dias/trades:
+- **Zero viés de *same-bar*:** com `+5 min` de atraso extra, `#2` (`6 h + 25%`) foi de `+3,68%` para **`+3,67%`** e `#1` (`4 h + 25%`) foi de `+2,76%` para **`+2,80%`**. Na inspeção manual de `31/12`, `LONG HYPE` já estava aberto desde `29/12 18:25 UTC` (`US$ 64,39 → US$ 71,20`, `+9,14%`), e `LONG ZEC` entrou em `31/12 00:25 UTC` (`US$ 979,8 → US$ 1.049`, `+6,05%`), rendendo apenas a partir do slot seguinte (`00:30 UTC`).
+- **Alerta de concentração de lucro:** **`86%`** de todo o lucro da `#2` (`+US$ 317` de `+US$ 368`) ocorreu em **um único dia (`31/12`)**, concentrado entre `00:00` e `05:00 UTC` (nos `5` dias calendário UTC: `3` dias positivos [`31/12`, `28/12`, `30/12`] e `2` negativos [`29/12 −0,54%`, `01/01 −0,23%`]).
+- **Regra operacional para todo *replay* futuro (pós-`21/01` e Derive `D-062`):** auditar manualmente os **3 maiores dias/trades de lucro**, conferindo (a) horário exato de disponibilidade total da informação (`t1`, nunca `t0`), (b) preço executável após `t1` e (c) a partir de qual slot o retorno passa a ser contabilizado.
 
 ### Regra de reseleção de carteiras (shadow vs. produção futura)
 - **Nos *shadows* atuais (`v5b` e `v6`):** a lista permanece **100% congelada por 30 dias** (`SHA-256` fixo; saldo `< US$ 10 mil` apenas zera a exposição daquela conta).
