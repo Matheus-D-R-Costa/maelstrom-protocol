@@ -145,6 +145,27 @@ Inspirada no checklist forense contra erro de execução na mesma barra (*same-b
 - **Alerta de concentração de lucro:** **`86%`** de todo o lucro da `#2` (`+US$ 317` de `+US$ 368`) ocorreu em **um único dia (`31/12`)**, concentrado entre `00:00` e `05:00 UTC` (nos `5` dias calendário UTC: `3` dias positivos [`31/12`, `28/12`, `30/12`] e `2` negativos [`29/12 −0,54%`, `01/01 −0,23%`]).
 - **Regra operacional para todo *replay* futuro (pós-`21/01` e Derive `D-062`):** auditar manualmente os **3 maiores dias/trades de lucro**, conferindo (a) horário exato de disponibilidade total da informação (`t1`, nunca `t0`), (b) preço executável após `t1` e (c) a partir de qual slot o retorno passa a ser contabilizado.
 
+### Atualização com mini-estresse ao vivo de `−4%` e *win rate* das 12 variações `V8` (`4,53` dias, `2027-01-01 22:10 BRT`)
+Entre `20:35 UTC` (`01/01`) e `01:10 UTC` (`02/01`, `22:10 BRT`), o mercado caiu `~−4%` (`BTC US$ 48.931 → US$ 46.988`, `ETH −4,0%`, `HYPE −4,2%`, `ZEC −3,4%`), fornecendo o primeiro teste exploratório de estresse em queda sobre `1.266` fotos (`4,53` dias) do gravador `D-040` (custo padrão `19,5 bps`/lado *taker* + *funding* real, exceto onde indicada sensibilidade *maker* `5 bps`/lado):
+
+| Variante `V8` (`4,53` dias · até `01/01 22:10 BRT`) | Retorno | MaxDD | *Win rate* (trades) | Ganho / Perda médios (US$) | Dias `+` |
+|---|---:|---:|---:|---:|---:|
+| **`V8` Pilar 3a (`4 h + 25%`, `0%` *hedge*)** | `+1,95%` | `1,33%` | **`75,0%`** (`6/8`) | `+51` / `−54` | `3/6` |
+| **`V8` Defensiva (`#6`: `M2 + Freeze + Hedge 100%`)** | **`+0,80%`** | **`0,54%`** | **`75,0%`** (`3/4`) | `+51` / `−72` | `2/3` |
+| **`V8` Recomendada + sensib. *maker* `5 bps`** | **`+2,52%`** | `1,68%` | **`66,7%`** (`6/9`) | `+53` / `−22` | `3/6` |
+| **`V8` Pilar 3b (`6 h + 25%`, `0%` *hedge*)** | **`+2,87%`** | `1,86%` | **`62,5%`** (`5/8`) | `+80` / `−38` | `3/6` |
+| **`V8` Recomendada s/ *Freeze* (`4 h + 25% + Hedge 50%`)** | `+1,28%` | **`0,73%`** | **`55,6%`** (`5/9`) | `+59` / `−42` | `3/6` |
+| **`V8` Direcional c/ `M2` (`M2 + Freeze`, `0%` *hedge*)** | `−0,28%` | `1,84%` | `50,0%` (`1/2`) | `+44` / `−72` | `1/3` |
+| **`V8` *Hedge* `100%` `BTC` (`4 h + Freeze`, s/ `M2`)** | `+1,61%` | `2,26%` | `44,4%` (`4/9`) | `+71` / `−25` | `2/6` |
+| **`V8` Pilar 2b (*Behavioral Freeze* `1 h`, `0%` *hedge*)** | `+1,67%` | `3,38%` | `40,0%` (`4/10`) | `+84` / `−28` | `4/6` |
+| **`V8` Direcional (`4 h + 25% + Freeze`, `0%` *hedge*)** | `+2,29%` | `2,71%` | `37,5%` (`3/8`) | `+95` / `−11` | `4/6` |
+| **`V8` Recomendada (`4 h + 25% + Freeze + Hedge 50%`, taker)** | **`+1,96%`** | `1,68%` | `33,3%` (`3/9`) | `+95` / `−15` | `3/6` |
+| **`V8` *Long/Short* Relativo (`M2 + Freeze + L/S`)** | `−2,25%` | `3,09%` | `27,3%` (`3/11`) | `+25` / `−37` | `1/6` |
+| **`V8` *Long/Short* Relativo puro (s/ `M2`, `1 h`)** | `−9,43%` | `9,67%` | `37,5%` (`9/24`) | `+57` / `−97` | `1/6` |
+
+- **Comportamento na queda de `−4%`:** variantes sem *hedge* devolveram `−0,8` a `−1,6 p.p.` em 4 h (`Pilar 2b` `+3,30% → +1,67%`; `Pilar 3a` `+2,76% → +1,95%`; `Pilar 3b` `+3,68% → +2,87%`), enquanto **`V8 Defensiva` (`100%` *hedge* `BTC`) subiu durante a queda (`+0,68% → +0,80%`, `MaxDD 0,54%`)** e **`V8 Recomendada` (`50%` *hedge*)** igualou `Pilar 3a` (`+1,96%` vs. `+1,95%`, com assimetria de `+US$ 95` vs. `−US$ 15` por trade; sem *Freeze*, `MaxDD` ficou em `0,73%`).
+- **Nota sobre custo *taker* (`19,5 bps`) vs. *maker* (`5 bps`):** todas as variantes usam por padrão o cenário conservador *taker* (`4,5 bps` taxa + `15 bps` *slippage* = `19,5 bps`/lado). A linha de `5 bps`/lado é apenas sensibilidade exploratória para estimar o potencial de ordens passivas (`ALO`), pois o gravador `D-040` não salva `l2Book` para simular preenchimento real. *(Amostra de `4` a `11` trades por variante — estritamente exploratória até `21/01`.)*
+
 ### Regra de reseleção de carteiras (shadow vs. produção futura)
 - **Nos *shadows* atuais (`v5b` e `v6`):** a lista permanece **100% congelada por 30 dias** (`SHA-256` fixo; saldo `< US$ 10 mil` apenas zera a exposição daquela conta).
 - **Em eventual produção futura:** reseleção mensal por ranking/lucro passado já falhou por *whipsaw* ([Séries](series-promocao-rebaixamento-hyperliquid.md), [Motor de Pesos](motor-pesos-hyperliquid.md)). A única manutenção coerente seria **reseleção periódica (mensal ou trimestral) por higiene/elegibilidade** — mantendo a maior parte da cesta e trocando apenas quem sacou (`< US$ 10k`), parou de operar, mudou de estilo (virou HFT/hedge) ou quebrou disciplina comportamental.
