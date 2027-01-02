@@ -2,7 +2,7 @@
 titulo: "Confluência de Alta Convicção e Especialista por Ativo — Hyperliquid"
 tipo: wiki
 status: draft
-atualizado: 2027-01-01
+atualizado: 2027-01-02
 decisoes: [D-057]
 supersede: []
 ---
@@ -136,8 +136,8 @@ Para evitar ilusão de regime ou *overfitting* nos `4,34` dias já olhados, qual
 3. **Alerta de *crowding* em `M2` (`16` contas num único bloco):** o agrupamento por correlação dentro da própria janela de `4,34` dias derrubou o resultado (`−0,41%`) porque condensou as `16` contas compradas em `HYPE` num único voto. Em teste limpo pós-`21/01`, a matriz de correlação precisa ser estimada **antes** da janela de avaliação para distinguir independência real de manada.
 
 ### Variantes candidatas consolidadas para pré-registro pós-`21/01`
-- **`V8 Recomendada` (equilíbrio retorno × proteção):** quórum nas `66` contas com rebalanceamento `4 h` + banda `25%` (`Pilar 3a`) + *Behavioral Freeze* em *tilt* (`Pilar 2b`) + ***hedge* parcial de `50%` do beta líquido em `BTC`** (nunca vendendo altcoin pequena) + `ALO` apenas nos ajustes não-urgentes, deixando `M2` anti-clones para estimação prévia fora da janela.
-- **`V8 Defensiva` (`#6 Combo`, segurança máxima):** adiciona `M2` anti-clones + freio de *funding* + ***hedge* de `100%` do beta líquido em `BTC`** (exposição direcional líquida `0%`, `MaxDD 0,54%` e vol anualizada `8,8%` nos `4,34` dias).
+- **`V8 Recomendada` (equilíbrio retorno × proteção — revista em `2027-01-02` sem *Behavioral Freeze*):** quórum nas `66` contas com rebalanceamento `4 h–6 h` + banda `25%` (`Pilar 3`) + ***hedge* parcial de `50%` do beta líquido em `BTC`** (comparado em `21/01` contra `0%` *hedge*, nunca vendendo altcoin pequena) + `ALO` apenas nos ajustes não-urgentes, deixando `M2` anti-clones para estimação prévia fora da janela. *(Originalmente incluía *Behavioral Freeze* em `01/01`, retirado do desenho principal após falhar na reversão de `02/01` abaixo.)*
+- **`V8 Defensiva` (`#6 Combo`, segurança máxima):** adiciona `M2` anti-clones + freio de *funding* + ***hedge* de `100%` do beta líquido em `BTC`** (exposição direcional líquida `0%`, `MaxDD 0,54%–1,31%` e vol anualizada `8,8%`).
 
 ### Auditoria anti-*same-bar* (`+5 min` de atraso extra) e concentração de lucro (2027-01-01)
 Inspirada no checklist forense contra erro de execução na mesma barra (*same-bar / look-ahead bias*), foi executada checagem com atraso explícito de **`+5 min`** (`+1` slot) após o sinal e inspeção manual dos maiores dias/trades:
@@ -165,6 +165,25 @@ Entre `20:35 UTC` (`01/01`) e `01:10 UTC` (`02/01`, `22:10 BRT`), o mercado caiu
 
 - **Comportamento na queda de `−4%`:** variantes sem *hedge* devolveram `−0,8` a `−1,6 p.p.` em 4 h (`Pilar 2b` `+3,30% → +1,67%`; `Pilar 3a` `+2,76% → +1,95%`; `Pilar 3b` `+3,68% → +2,87%`), enquanto **`V8 Defensiva` (`100%` *hedge* `BTC`) subiu durante a queda (`+0,68% → +0,80%`, `MaxDD 0,54%`)** e **`V8 Recomendada` (`50%` *hedge*)** igualou `Pilar 3a` (`+1,96%` vs. `+1,95%`, com assimetria de `+US$ 95` vs. `−US$ 15` por trade; sem *Freeze*, `MaxDD` ficou em `0,73%`).
 - **Nota sobre custo *taker* (`19,5 bps`) vs. *maker* (`5 bps`):** todas as variantes usam por padrão o cenário conservador *taker* (`4,5 bps` taxa + `15 bps` *slippage* = `19,5 bps`/lado). A linha de `5 bps`/lado é apenas sensibilidade exploratória para estimar o potencial de ordens passivas (`ALO`), pois o gravador `D-040` não salva `l2Book` para simular preenchimento real. *(Amostra de `4` a `11` trades por variante — estritamente exploratória até `21/01`.)*
+
+### Atualização pós-choque geopolítico e falha do *Behavioral Freeze* (`5,14` dias, `2027-01-02 12:45 BRT`)
+A continuação da queda após o choque geopolítico de `01–02/01` (ataques EUA/Israel ao Irã com mercados tradicionais fechados) virou o mercado acumulado dos `5,14` dias (`28/12 12:25 UTC → 02/01 15:45 UTC`, `1.481` fotos do `D-040`) para **negativo**: `BTC −3,90%` (`US$ 48.179 → US$ 46.301`), `ETH −3,61%`, `SOL −3,57%`, `HYPE −0,22%` (`US$ 68,13 → US$ 67,98`), e `ZEC +15,81%` (após cair `−14%` do pico de `US$ 1.049` para `US$ 901`). Na mesma hora (`02/01 15:51 UTC`), a `v6` oficial na OCI marcava `A|base −1,95%` (`US$ 9.805`), `B|base −3,53%` (`US$ 9.647`) e `C|base 0,00%` (`US$ 10.000`).
+
+| Variante (`5,14` dias · até `02/01 12:45 BRT` · custo base `19,5 bps`/lado) | Retorno | MaxDD | *Win rate* | Posição agora |
+|---|---:|---:|---:|---|
+| **`V7` Pilar 3b (`6 h + 25%`, `0%` *hedge*, s/ *Freeze*)** | **`+2,82%`** | `1,86%` | **`62%`** (`5/8`) | `100% CAIXA` |
+| **`V7` Pilar 3a (`4 h + 25%`, `0%` *hedge*, s/ *Freeze*)** | **`+1,99%`** | **`1,33%`** | **`75%`** (`6/8`) | `100% CAIXA` |
+| **`V8` s/ *Freeze* (`4 h + 25% + Hedge 50% BTC`)** | **`+1,29%`** | **`0,73%`** | **`56%`** (`5/9`) | `100% CAIXA` |
+| **`V7` Base (`66` contas, `1 h + 10%`, s/ *Freeze*)** | **`+1,44%`** | `2,28%` | `54%` (`7/13`) | `100% CAIXA` |
+| **`V8` Defensiva (`#6`: `M2 + Freeze + Hedge 100%`)** | **`+0,53%`** | `1,31%` | `43%` (`3/7`) | `100% CAIXA` |
+| **`V8` c/ *Freeze* + *Hedge* `50%` + sensib. *maker* `5 bps`** | `−0,13%` | `4,06%` | `56%` (`5/9`) | `100% CAIXA` |
+| **`V8` Direcional c/ *Freeze* (`4 h`, `0%` *hedge*)** | `−0,47%` | `5,00%` | `25%` (`2/8`) | `100% CAIXA` |
+| **`V8` c/ *Freeze* + *Hedge* `50%` (`4 h`, taker)** | `−0,77%` | `4,09%` | `22%` (`2/9`) | `100% CAIXA` |
+| **`V8` *Hedge* `100%` c/ *Freeze* (s/ `M2`)** | `−1,09%` | `3,19%` | `33%` (`3/9`) | `100% CAIXA` |
+
+**Posicionamento revisado para o debate com o desenvolvedor em segunda-feira (`2027-01-04`):**
+1. **O consenso puro sem *Behavioral Freeze* sobreviveu ao primeiro choque real de queda:** mesmo com `BTC`, `ETH`, `SOL` e `HYPE` negativos no acumulado dos `5,14` dias, o filtro de quórum levou todas as variantes para **`100%` em caixa** antes da queda mais forte de `02/01`, preservando `+1,99%` a `+2,82%` (`0%` *hedge*) e `+1,29%` com `MaxDD 0,73%` (`50%` *hedge* `BTC`).
+2. ***Behavioral Freeze* (`Pilar 2b`) rebaixado / retirado do desenho principal:** todas as quatro variantes com *Freeze* (sem `M2`) viraram negativas (`−0,13%` a `−1,09%`) com `MaxDD` explodindo de `0,73%` para `3,19%–5,00%`, porque bloquear votos *short* em prejuízo em `ZEC` manteve `LONG ZEC` aberto durante a queda de `−12%` (`US$ 1.025 → US$ 901`). Foco principal para pré-registro pós-`21/01`: **consenso limpo `4 h–6 h + banda 25%` comparando `0%` vs. `50%` de *hedge* em `BTC`**, sem *Behavioral Freeze*.
 
 ### Regra de reseleção de carteiras (shadow vs. produção futura)
 - **Nos *shadows* atuais (`v5b` e `v6`):** a lista permanece **100% congelada por 30 dias** (`SHA-256` fixo; saldo `< US$ 10 mil` apenas zera a exposição daquela conta).
